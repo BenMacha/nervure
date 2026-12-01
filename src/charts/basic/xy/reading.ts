@@ -5,7 +5,7 @@ import type { Plan } from './plan.ts';
 
 /** Tooltip of the nearest category, and zoom. */
 export function makeReadable(c: Ctx, plan: Plan): void {
-  const { range, s, n, H, sum, L, R, T, B, band, centre, whole } = plan;
+  const { range, s, n, H, sum, L, R, T, B, band, centre, whole, indexAt } = plan;
   const guide = svgEl(
     H ? 'rect' : 'line',
     {
@@ -25,8 +25,7 @@ export function makeReadable(c: Ctx, plan: Plan): void {
     c.svg,
   );
   const show = (px: number, py: number) => {
-    const pos = H ? (s.reverse ? B - py : py - T) : px - L;
-    const i = Math.max(0, Math.min(n - 1, Math.floor(pos / band)));
+    const i = indexAt(px, py);
     if (!n) return;
     const at = centre(i);
     for (const [k, v] of Object.entries(
@@ -55,12 +54,5 @@ export function makeReadable(c: Ctx, plan: Plan): void {
   hover(c, zone, show, () => {
     guide.setAttribute('visibility', 'hidden');
   });
-  if (whole.zoom && !H)
-    dragToZoom(
-      c,
-      zone,
-      { L, R, T, B },
-      (px) => plan.source(Math.max(0, Math.min(n - 1, Math.floor((px - L) / band)))),
-      range?.[0] ?? 0,
-    );
+  if (whole.zoom && !H) dragToZoom(c, zone, { L, R, T, B }, (px) => plan.source(indexAt(px)), range?.[0] ?? 0);
 }

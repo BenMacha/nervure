@@ -33,7 +33,7 @@ export interface Theme {
 /** A line across the chart: a target, an average, a date. */
 export interface ReferenceLine {
   value?: number;
-  /** Vertical line on a category (xy) or on the x axis (scatter). */ at?: string | number;
+  /** Vertical line on a category (xy) or on the x axis (scatter). */ at?: string | number | Date;
   axis?: number;
   label?: string;
   color?: string;
@@ -41,8 +41,9 @@ export interface ReferenceLine {
 }
 /** A shaded zone: a stretch of categories (`from`, `to`), or a range of values (`min`, `max`). */
 export interface Zone {
-  from?: string;
-  to?: string;
+  /** A category, or a date on a time axis. */
+  from?: string | number | Date;
+  to?: string | number | Date;
   min?: number;
   max?: number;
   axis?: number;
@@ -53,7 +54,7 @@ export interface Zone {
 }
 /** A note pinned on the chart. `at` is a category (xy) or an x value (scatter). */
 export interface Annotation {
-  at: string | number;
+  at: string | number | Date;
   value: number;
   text: string;
   color?: string;
@@ -116,7 +117,13 @@ export interface Base {
 }
 export interface XYSpec extends Base {
   type: 'xy';
-  categories: string[];
+  /** Names, or dates: Date objects, ISO texts (`2024-03-01`), or timestamps with `xScale: 'time'`. */
+  categories: (string | number | Date)[];
+  /**
+   * `time`: categories are dates, placed by time (uneven gaps drawn to scale), with ticks by span.
+   * Chosen alone when every category is a Date or an ISO date; `category` keeps them evenly spaced.
+   */
+  xScale?: 'category' | 'time';
   series: Series[];
   axes?: Axis[];
   horizontal?: boolean;

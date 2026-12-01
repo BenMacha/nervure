@@ -3,17 +3,17 @@ import type { Plan } from './plan.ts';
 
 /** Reference lines and notes. */
 export function drawNotes(c: Ctx, plan: Plan): void {
-  const { s, H, L, R, T, B, value, centre } = plan;
+  const { H, L, R, T, B, value, atX } = plan;
   const box = { L, R, T, B };
   c.lines.forEach((l) => {
-    const i = l.at === undefined ? -1 : s.categories.indexOf(String(l.at));
-    if (i >= 0) refLine(c, l, centre(i), !H, box);
+    const p = atX(l.at);
+    if (p !== null) refLine(c, l, p, !H, box);
     else if (isNum(l.value) && l.at === undefined && value[l.axis ?? 0])
       refLine(c, l, value[l.axis ?? 0](l.value), H, box);
   });
   c.notes.forEach((x) => {
-    const i = s.categories.indexOf(String(x.at));
+    const p = atX(x.at);
     const y = value[x.axis ?? 0];
-    if (i >= 0 && y) note(c, H ? y(x.value) : centre(i), H ? centre(i) : y(x.value), x);
+    if (p !== null && y) note(c, H ? y(x.value) : p, H ? p : y(x.value), x);
   });
 }

@@ -2,6 +2,7 @@ import { isNum, legend, SIZE, type Ctx } from '../../../core/context.ts';
 import { textWidth } from '../../../core/dom.ts';
 import { toFormatter } from '../../../core/format.ts';
 import { linear, logarithmic, logDomain, niceDomain, type Domain } from '../../../core/scale.ts';
+import { timeFormat, timesOf, toTime } from '../../../core/time.ts';
 import type { XYSpec } from '../../../types.ts';
 import { pick, thinIndexes } from './thin.ts';
 
@@ -31,11 +32,19 @@ export function makePlan(c: Ctx, whole: XYSpec) {
   const input = kept.length ? pick(visible, kept) : visible;
   const all = input.series.map((x, i) => {
     const color = c.color(x.name, x.color, i);
-    return { ...x, color, colors: x.colors?.map((v, k) => c.color(input.categories[k], v ?? color, i)) };
+    return { ...x, color, colors: x.colors?.map((v, k) => c.color(String(input.categories[k]), v ?? color, i)) };
   });
-  const s = { ...input, series: all.filter((x) => !c.hidden.has(x.name)) };
+  const H = !!whole.horizontal;
+  // dates: placed by time, written in the reader's language
+  const dated = !H && whole.xScale !== 'category' ? timesOf(whole.categories, whole.xScale === 'time') : null;
+  const times = dated ? input.categories.map((v) => toTime(v)!) : null;
+  const write = dated ? timeFormat(dated, c.locale) : null;
+  const s = {
+    ...input,
+    categories: input.categories.map((v, i) => (times && write ? write(times[i]) : String(v))),
+    series: all.filter((x) => !c.hidden.has(x.name)),
+  };
   const n = s.categories.length;
-  const H = !!s.horizontal;
   const F = c.theme.font;
   const axes = s.axes?.length ? s.axes : [{}];
   const bars = s.series.filter((x) => x.kind === 'bar');
@@ -133,8 +142,48 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     const scale = axes[k].scale === 'log' ? logarithmic : linear;
     return H ? scale(d, L, R) : scale(d, B, T);
   });
-  const band = (H ? B - T : R - L) / Math.max(1, n);
-  const centre = (i: number) => (H ? (s.reverse ? B - (i + 0.5) * band : T + (i + 0.5) * band) : L + (i + 0.5) * band);
+  let band = (H ? B - T : R - L) / Math.max(1, n);
+  const t0 = times?.[0] ?? 0;
+  const span = times && n > 1 ? times[n - 1] - t0 || 1 : 1;
+  if (times && n > 1) {
+    // bars as wide as the shortest gap between two dates
+    const gap = Math.min(
+      ...times
+        .slice(1)
+        .map((t, i) => t - times[i])
+        .filter((d) => d > 0),
+      span,
+    );
+    band = Math.max(2, Math.min(band, ((R - L) * gap) / (span + gap)));
+  }
+  /** Position of a date on a time axis. */
+  const timeX = (t: number) => (n > 1 ? L + band / 2 + ((t - t0) / span) * (R - L - band) : (L + R) / 2);
+  const centre = (i: number) =>
+    times ? timeX(times[i]) : H ? (s.reverse ? B - (i + 0.5) * band : T + (i + 0.5) * band) : L + (i + 0.5) * band;
+  /** Category under a point of the drawing. */
+  const indexAt = (px: number, py = 0): number => {
+    if (!times) {
+      const pos = H ? (s.reverse ? B - py : py - T) : px - L;
+      return Math.max(0, Math.min(n - 1, Math.floor(pos / band)));
+    }
+    let [a, b] = [0, n - 1];
+    while (b - a > 1) {
+      const m = (a + b) >> 1;
+      if (centre(m) <= px) a = m;
+      else b = m;
+    }
+    return Math.abs(centre(a) - px) <= Math.abs(centre(b) - px) ? a : b;
+  };
+  /** Place of a category, or of a date on a time axis; null when it is not shown. */
+  const atX = (at: string | number | Date | undefined): number | null => {
+    if (at === undefined) return null;
+    if (times) {
+      const t = toTime(at);
+      return t !== null && t >= t0 && t <= times[n - 1] ? timeX(t) : null;
+    }
+    const i = s.categories.indexOf(String(at));
+    return i >= 0 ? centre(i) : null;
+  };
 
   const inside = (x: number, label: string) => {
     const half = textWidth(label, SIZE, F) / 2 + 2;
@@ -170,6 +219,10 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     value,
     band,
     centre,
+    indexAt,
+    atX,
+    times,
+    timeX,
     inside,
     zero,
     drawable,

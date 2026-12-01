@@ -1,5 +1,6 @@
 import { isNum, text, type Ctx } from '../../../core/context.ts';
 import { svgEl } from '../../../core/dom.ts';
+import { toTime } from '../../../core/time.ts';
 import type { Plan } from './plan.ts';
 
 /** Shaded zones behind the series: a stretch of categories (`from`, `to`) or a range of values (`min`, `max`). */
@@ -9,8 +10,8 @@ export function drawZones(c: Ctx, plan: Plan): void {
   if (!zones.length) return;
   const g = svgEl('g', { 'data-part': 'zones' }, c.svg);
   // a category left out by thinning or zoom: the nearest one drawn
-  const at = (name: string): number => {
-    const i = s.categories.indexOf(name);
+  const at = (name: string | number | Date): number => {
+    const i = s.categories.indexOf(String(name));
     if (i >= 0) return i;
     const j = plan.whole.categories.indexOf(name);
     if (j < 0) return -1;
@@ -20,7 +21,14 @@ export function drawZones(c: Ctx, plan: Plan): void {
   zones.forEach((z) => {
     const color = z.color ?? c.theme.strong;
     let box: { x: number; y: number; w: number; h: number } | null = null;
-    if (z.from !== undefined) {
+    if (z.from !== undefined && plan.times) {
+      const a = toTime(z.from);
+      const b = z.to === undefined ? a : toTime(z.to);
+      if (a === null || b === null) return;
+      const p0 = Math.max(L, plan.timeX(Math.min(a, b)) - band / 2);
+      const p1 = Math.min(R, plan.timeX(Math.max(a, b)) + band / 2);
+      if (p1 > p0) box = { x: p0, y: T, w: p1 - p0, h: B - T };
+    } else if (z.from !== undefined) {
       const a = at(z.from);
       const b = z.to === undefined ? a : at(z.to);
       if (a < 0 || b < 0) return;
