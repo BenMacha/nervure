@@ -105,6 +105,14 @@
     "./samples": {
       "types": "./dist/samples.d.ts",
       "default": "./dist/samples.js"
+    },
+    "./dashboard": {
+      "types": "./dist/dashboard.d.ts",
+      "default": "./dist/dashboard.js"
+    },
+    "./stimulus": {
+      "types": "./dist/stimulus.d.ts",
+      "default": "./dist/stimulus.js"
     }
   },
   "scripts": {

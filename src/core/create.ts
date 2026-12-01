@@ -83,6 +83,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       lines: [...(own?.lines ?? []), ...lines],
       notes: [...(own?.annotations ?? []), ...notes],
       hidden,
+      toggled: (name, visible) => opts.onToggle?.(name, visible),
       view,
       redraw: draw,
     };

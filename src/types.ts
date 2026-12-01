@@ -319,6 +319,8 @@ export interface RenderOptions {
   animation?: boolean | AnimationOptions;
   /** Short form of `animation`. */
   animate?: boolean;
+  /** The reader shows or hides a series in the legend. */
+  onToggle?: (name: string, visible: boolean) => void;
   /** Export button. */
   toolbar?: boolean | ToolbarOptions;
 }

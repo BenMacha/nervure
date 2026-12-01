@@ -33,6 +33,7 @@ export interface Ctx {
   notes: Annotation[];
   /** Names switched off in the legend. */
   hidden: Set<string>;
+  toggled: (name: string, visible: boolean) => void;
   /** What the reader changed (zoom, folded nodes); kept between drawings. */
   view: View;
   redraw: () => void;
@@ -104,6 +105,7 @@ export function legend(c: Ctx, items: { name: string; color: string; value?: str
         clickable(entry, it.key, () => {
           if (off) c.hidden.delete(it.key);
           else c.hidden.add(it.key);
+          c.toggled(it.key, off);
           c.hide();
           c.redraw();
         });
