@@ -11,6 +11,14 @@ import { quadrant } from './quadrant.ts';
 import { sequence } from './sequence.ts';
 import { steps } from './steps.ts';
 import { triangle } from './triangle.ts';
+// diagrams, batch D
+import { decision } from './decision.ts';
+import { journey } from './journey.ts';
+import { pyramid } from './pyramid.ts';
+import { roadmap } from './roadmap.ts';
+import { swimlane } from './swimlane.ts';
+import { swot } from './swot.ts';
+import { wbs } from './wbs.ts';
 
 registerChart('cycle', cycle);
 registerChart('er', er);
@@ -24,3 +32,12 @@ registerChart('quadrant', quadrant);
 registerChart('sequence', sequence);
 registerChart('steps', steps);
 registerChart('triangle', triangle);
+
+// diagrams, batch D
+registerChart('decision', decision);
+registerChart('journey', journey);
+registerChart('pyramid', pyramid);
+registerChart('roadmap', roadmap);
+registerChart('swimlane', swimlane);
+registerChart('swot', swot);
+registerChart('wbs', wbs);

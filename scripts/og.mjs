@@ -47,7 +47,8 @@ const draw = (spec, w, h) => {
     locale: 'en-GB',
     theme: { font: 'Atkinson Hyperlegible' },
   });
-  const inner = chart.svg.innerHTML;
+  // innerHTML writes HTML entities (&nbsp; from number formats): XML only knows numeric ones
+  const inner = chart.svg.innerHTML.replace(/&nbsp;/g, '&#160;');
   chart.destroy();
   return inner;
 };

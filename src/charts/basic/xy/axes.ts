@@ -1,6 +1,7 @@
 import { SIZE, text, type Ctx } from '../../../core/context.ts';
 import { fit, svgEl, textWidth } from '../../../core/dom.ts';
 import { labelStride } from '../../../core/scale.ts';
+import { timeTicks } from '../../../core/time.ts';
 import type { Plan } from './plan.ts';
 
 /** Grid, axis labels and titles. */
@@ -26,6 +27,8 @@ export function drawAxes(c: Ctx, plan: Plan): void {
     band,
     centre,
     inside,
+    times,
+    timeX,
   } = plan;
   const back = svgEl('g', { 'data-part': 'axes' }, c.svg);
   if (!s.bare)
@@ -54,6 +57,16 @@ export function drawAxes(c: Ctx, plan: Plan): void {
     );
   if (s.bare) {
     /* no labels */
+  } else if (times) {
+    const t = timeTicks(times[0], times[n - 1], Math.max(2, Math.floor((R - L) / 90)), c.locale);
+    const labels = t.ticks.map((v, j) => t.label(v, j === 0));
+    const every = labelStride(labels.length, R - L, Math.max(0, ...labels.map((x) => textWidth(x, SIZE, F))) + 12);
+    t.ticks.forEach((v, j) => {
+      if (j % every) return;
+      const x = timeX(v);
+      svgEl('line', { x1: x, x2: x, y1: B, y2: B + 4, stroke: c.theme.grid }, back);
+      text(c, inside(x, labels[j]), B + 18, labels[j], back, { anchor: 'middle' });
+    });
   } else if (H) {
     const every = labelStride(n, B - T, 14);
     s.categories.forEach((x, i) => {

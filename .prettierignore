@@ -6,3 +6,7 @@ package-lock.json
 maps
 mcp/data.json
 skills
+packages/*/vendor
+packages/*/assets/node_modules
+# Composer writes its files with four spaces.
+packages/*/composer.json

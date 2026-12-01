@@ -5,7 +5,7 @@ import type { Plan } from './plan.ts';
 
 /** Bars: grouped, stacked, horizontal or not, with their labels. */
 export function drawBars(c: Ctx, plan: Plan, marks: SVGGElement): void {
-  const { s, H, F, bars, sum, domains, upright, value, band, centre, zero, drawable } = plan;
+  const { s, H, F, bars, sum, domains, upright, value, band, centre, zero, drawable, tick } = plan;
   const inner = band * 0.72;
   const thick = Math.max(1, s.stacked ? inner : inner / Math.max(1, bars.length));
   bars.forEach((b, k) => {
@@ -39,6 +39,7 @@ export function drawBars(c: Ctx, plan: Plan, marks: SVGGElement): void {
         },
         marks,
       );
+      plan.shapes.set(`${k}:${i}`, p);
       if (c.anim) {
         p.style.transformOrigin = H ? `${base}px 0` : `0 ${base}px`;
         c.animate(
@@ -48,8 +49,9 @@ export function drawBars(c: Ctx, plan: Plan, marks: SVGGElement): void {
           Math.min(500, i * 25) + k * 40,
         );
       }
-      if (s.stacked && b.showLabel !== false && len > textWidth(c.fmt(v), 11, F) + 8 && H)
-        text(c, (a + z) / 2, start + thick / 2 + 4, c.fmt(v), marks, { anchor: 'middle', size: 11, fill: '#ffffff' });
+      const inside = s.stacked === 'percent' ? tick(ax, v) : c.fmt(v);
+      if (s.stacked && b.showLabel !== false && len > textWidth(inside, 11, F) + 8 && H)
+        text(c, (a + z) / 2, start + thick / 2 + 4, inside, marks, { anchor: 'middle', size: 11, fill: '#ffffff' });
       if (!s.stacked && b.showLabel) {
         if (H)
           text(c, z + (positive ? 6 : -6), start + thick / 2 + 4, b.labels?.[i] ?? c.fmt(v, b.name), marks, {

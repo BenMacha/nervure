@@ -26,3 +26,21 @@ registerChart('pitch', pitch);
 registerChart('podium', podium);
 registerChart('ranking', ranking);
 registerChart('tables', tables);
+
+// Domains and places, batch E.
+import { rings } from './rings.ts';
+import { battery } from './battery.ts';
+import { weather } from './weather.ts';
+import { league } from './league.ts';
+import { hypnogram } from './hypnogram.ts';
+import { elevation } from './elevation.ts';
+import { seatmap } from './seatmap.ts';
+import { moon } from './moon.ts';
+registerChart('rings', rings);
+registerChart('battery', battery);
+registerChart('weather', weather);
+registerChart('league', league);
+registerChart('hypnogram', hypnogram);
+registerChart('elevation', elevation);
+registerChart('seatmap', seatmap);
+registerChart('moon', moon);

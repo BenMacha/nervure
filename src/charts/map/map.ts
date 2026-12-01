@@ -20,10 +20,15 @@ import { series } from '../shared.ts';
 const n = (v: number) => Math.round(v * 10) / 10;
 /** Properties hold anything: only text and numbers name a place. */
 const label = (v: unknown): string => (typeof v === 'string' || typeof v === 'number' ? String(v) : '');
-const idOf = (f: GeoFeature, key?: string) => label(key ? f.properties?.[key] : f.id);
-const nameOf = (f: GeoFeature, s: MapSpec) => label(f.properties?.[s.nameKey ?? 'name']) || idOf(f, s.key);
+export const idOf = (f: GeoFeature, key?: string) => label(key ? f.properties?.[key] : f.id);
+export const nameOf = (f: GeoFeature, s: Pick<MapSpec, 'key' | 'nameKey'>) =>
+  label(f.properties?.[s.nameKey ?? 'name']) || idOf(f, s.key);
 
-function projectionOf(s: MapSpec, features: GeoFeature[], turned: [number, number] | null): Projection {
+export function projectionOf(
+  s: Pick<MapSpec, 'projection' | 'rotate'>,
+  features: GeoFeature[],
+  turned: [number, number] | null,
+): Projection {
   switch (s.projection) {
     case 'equirectangular':
       return equirectangular;
@@ -63,7 +68,7 @@ function fitTo(c: Ctx, project: Projection, features: GeoFeature[], height: numb
   return (p) => [c.w / 2 + c.view.x + (p[0] - (x0 + x1) / 2) * k, height / 2 + c.view.y + (p[1] - (y0 + y1) / 2) * k];
 }
 
-function pathOf(f: GeoFeature, project: Projection, at: (p: Projected) => Projected): string {
+export function pathOf(f: GeoFeature, project: Projection, at: (p: Projected) => Projected): string {
   let d = '';
   for (const { points, closed } of linesOf(f)) {
     let pen = false;
@@ -91,7 +96,7 @@ const hex = (color: string): number[] | null => {
   return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : null;
 };
 /** Fill of a value between 0 and 1: a mix of two colours of the list, or one colour made lighter. */
-function shade(colors: string[], f: number): { fill: string; opacity: number } {
+export function shade(colors: string[], f: number): { fill: string; opacity: number } {
   if (colors.length < 2) return { fill: colors[0], opacity: 0.15 + 0.85 * f };
   const i = Math.min(colors.length - 2, Math.floor(f * (colors.length - 1)));
   const t = f * (colors.length - 1) - i;
@@ -264,7 +269,7 @@ function drawPoints(c: Ctx, s: MapSpec, project: Projection, at: (p: Projected) 
 }
 
 /** From the lowest to the highest value, under the map. */
-function drawScale(c: Ctx, colors: string[], lo: number, hi: number): void {
+export function drawScale(c: Ctx, colors: string[], lo: number, hi: number): void {
   const g = svgEl('g', { 'data-part': 'legend' }, c.svg);
   const w = Math.min(220, c.w * 0.5);
   const x = (c.w - w) / 2;

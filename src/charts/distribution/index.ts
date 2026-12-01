@@ -14,3 +14,24 @@ registerChart('hexbin', hexbin);
 registerChart('histogram', histogram);
 registerChart('ridgeline', ridgeline);
 registerChart('violin', violin);
+
+// Batch A: distribution and statistics.
+import { contour } from './contour.ts';
+import { density } from './density.ts';
+import { ecdf } from './ecdf.ts';
+import { fan } from './fan.ts';
+import { qq } from './qq.ts';
+import { raincloud } from './raincloud.ts';
+import { regression } from './regression.ts';
+import { strip } from './strip.ts';
+import { wilkinson } from './wilkinson.ts';
+
+registerChart('contour', contour);
+registerChart('density', density);
+registerChart('ecdf', ecdf);
+registerChart('fan', fan);
+registerChart('qq', qq);
+registerChart('raincloud', raincloud);
+registerChart('regression', regression);
+registerChart('strip', strip);
+registerChart('wilkinson', wilkinson);

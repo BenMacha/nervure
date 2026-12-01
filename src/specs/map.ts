@@ -59,4 +59,23 @@ export interface MapSpec extends Base {
   onFeatureClick?: (id: string, feature: GeoFeature) => void;
   onPointClick?: (point: MapPoint) => void;
 }
-export type MapCharts = MapSpec;
+/** Each place becomes a circle as large as its value, near its true position, none over another (Dorling). */
+export interface CartogramSpec extends Base {
+  type: 'cartogram';
+  /** GeoJSON or TopoJSON: polygons, or points at the middle of each place. */
+  geo: FeatureCollection | Topology;
+  object?: string;
+  projection?: MapSpec['projection'];
+  rotate?: [number, number];
+  values: Record<string, number | null>;
+  key?: string;
+  nameKey?: string;
+  /** Group of each place, by `key`: the circles take its colour, with a legend. */
+  groups?: Record<string, string>;
+  color?: string | string[];
+  legend?: boolean;
+  /** Draws the places, pale, under the circles: true by default. */
+  outline?: boolean;
+  onFeatureClick?: (id: string, feature: GeoFeature) => void;
+}
+export type MapCharts = MapSpec | CartogramSpec;
