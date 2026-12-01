@@ -7,7 +7,7 @@
       "name": "nervure",
       "source": "./",
       "description": "Skill and MCP server to draw charts, maps, diagrams and dashboards with nervure",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "category": "development",
       "keywords": ["charts", "svg", "dataviz"]
     }

@@ -119,6 +119,20 @@ A title, a subtitle and a caption can be written in the file only.
 
 Every mark is plain SVG, and what your stylesheet changes is kept in exports. `theme` takes `'light'`, `'dark'`, `'auto'` or your own colours; `setPalette` and `setColor` change them later.
 
+## Figures
+
+```ts
+import { createFigure } from 'nervure/figure';
+
+createFigure(host, {
+  value: 1284500,
+  format: { currency: 'EUR', compact: true, letters: ['K', 'M', 'B'] },  // counts up to €1.3M
+  compare: { value: 1100000, label: 'last year' },                       // ▲ 16.8% last year
+});
+```
+
+Any chart takes the same `format`. [More](https://nervure.benmacha.tn/guide/figures).
+
 ## Live data
 
 ```ts
