@@ -2,6 +2,7 @@ import { isNum, SIZE, text, type Ctx } from '../../core/context.ts';
 import { fit, svgEl } from '../../core/dom.ts';
 import { polar } from '../../core/path.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
+import { counted } from '../shared.ts';
 import type { GaugeSpec } from '../../types.ts';
 
 function draw(c: Ctx, s: GaugeSpec): void {
@@ -36,7 +37,8 @@ function draw(c: Ctx, s: GaugeSpec): void {
     const [x2, y2] = polar(cx, cy, r + 5, a);
     svgEl('line', { x1, y1, x2, y2, stroke: c.theme.strong, 'stroke-width': 3, 'data-part': 'target' }, c.svg);
   }
-  text(c, cx, cy - 6, `${c.fmt(s.value)}${s.unit ?? ''}`, c.svg, { anchor: 'middle', size: 24, weight: 700 });
+  const figure = text(c, cx, cy - 6, '', c.svg, { anchor: 'middle', size: 24, weight: 700 });
+  counted(c, figure, s.value, s.unit);
   if (s.name)
     text(c, cx, cy + 20, fit(s.name, c.w - 8, SIZE, c.theme.font), c.svg, { anchor: 'middle', fill: c.theme.muted });
 }

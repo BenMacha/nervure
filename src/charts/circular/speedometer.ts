@@ -4,7 +4,7 @@ import { polar, ringPath } from '../../core/path.ts';
 import { niceDomain } from '../../core/scale.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { SpeedometerSpec } from '../../specs/circular.ts';
-import { series } from '../shared.ts';
+import { series, counted } from '../shared.ts';
 
 function draw(c: Ctx, s: SpeedometerSpec): void {
   const min = s.min ?? 0;
@@ -62,12 +62,14 @@ function draw(c: Ctx, s: SpeedometerSpec): void {
       'cubic-bezier(.34,1.3,.64,1)',
     );
   svgEl('circle', { cx, cy, r: r * 0.07, fill: c.theme.strong }, g);
-  text(c, cx, cy + r * 0.36, `${c.fmt(s.value)}${s.unit ?? ''}`, g, {
+  const figure = text(c, cx, cy + r * 0.36, '', g, {
     anchor: 'middle',
     size: Math.max(14, r * 0.17),
     weight: 700,
     fill: c.theme.strong,
   });
+  counted(c, figure, s.value, s.unit, s.min);
+
   if (s.name)
     text(c, cx, cy + r * 0.54, fit(s.name, r * 1.3, 12, c.theme.font), g, { anchor: 'middle', fill: c.theme.muted });
 }

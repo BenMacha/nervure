@@ -1,5 +1,6 @@
 import { defineComponent, h, onBeforeUnmount, onMounted, shallowRef, watch, type PropType } from 'vue';
 import { createChart } from './core/create.ts';
+import { createFigure, type Figure, type FigureOptions } from './figure.ts';
 import type { AnimationOptions, ChartHandle, ChartSpec, ThemeInput, ToolbarOptions } from './types.ts';
 
 /** `<NervureChart :spec="spec" @ready="(chart) => …" />` for Vue 3 and Nuxt. */
@@ -33,6 +34,25 @@ export const NervureChart = defineComponent({
     onBeforeUnmount(() => chart.value?.destroy());
     expose({ chart });
     return () => h('div', { ref: host, style: { width: '100%', height: '100%' } });
+  },
+});
+
+/** `<NervureFigure :options="{ value: 1840, format: { currency: 'EUR' } }" />` */
+export const NervureFigure = defineComponent({
+  name: 'NervureFigure',
+  props: { options: { type: Object as PropType<FigureOptions>, required: true } },
+  setup(props) {
+    const host = shallowRef<HTMLElement>();
+    let figure: Figure | undefined;
+    onMounted(() => {
+      figure = createFigure(host.value!, props.options);
+    });
+    watch(
+      () => props.options,
+      (o) => figure?.update(o),
+    );
+    onBeforeUnmount(() => figure?.destroy());
+    return () => h('span', { ref: host });
   },
 });
 export default NervureChart;

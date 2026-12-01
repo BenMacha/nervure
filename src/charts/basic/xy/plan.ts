@@ -1,5 +1,6 @@
 import { isNum, legend, SIZE, type Ctx } from '../../../core/context.ts';
 import { textWidth } from '../../../core/dom.ts';
+import { toFormatter } from '../../../core/format.ts';
 import { linear, logarithmic, logDomain, niceDomain, type Domain } from '../../../core/scale.ts';
 import type { XYSpec } from '../../../types.ts';
 
@@ -67,7 +68,8 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     });
   });
 
-  const tick = (k: number, t: number) => (axes[k].format ?? ((v: number) => c.fmt(v)))(t);
+  const writers = axes.map((a) => (a.format ? toFormatter(a.format, c.locale) : c.fmt));
+  const tick = (k: number, t: number) => writers[k](t);
   const tickW = (d: Domain) => Math.max(0, ...d.ticks.map((t) => textWidth(tick(domains.indexOf(d), t), SIZE, F)));
   const angle = H ? 0 : (s.labelAngle ?? 0);
   const slope = Math.abs(Math.sin((angle * Math.PI) / 180));

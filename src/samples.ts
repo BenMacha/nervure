@@ -379,9 +379,12 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
   kpi: (r) => ({
     type: 'kpi',
     label: 'Monthly revenue',
-    value: r(18000, 64000),
-    unit: ' €',
-    previous: r(18000, 60000),
+    value: r(1800000, 6400000),
+    format: { currency: 'EUR', compact: true, letters: ['K', 'M', 'B'] },
+    compare: [
+      { value: r(1800000, 6000000), label: 'last year' },
+      { value: r(3000000, 5000000), label: 'target' },
+    ],
     trend: r.walk(14, 40, 12),
   }),
   rose: (r) => ({ type: 'rose', data: items(r, 8) }),

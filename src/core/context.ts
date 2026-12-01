@@ -24,6 +24,8 @@ export interface Ctx {
   /** Movement that never ends. */
   loop: (e: Element, frames: Keyframe[], duration: number) => void;
   fmt: (v: number, series?: string) => string;
+  /** Counts from one figure to another while the chart moves; writes the last one at once otherwise. */
+  count: (from: number, to: number, write: (value: number) => void) => void;
   /** Shows the tooltip at a point of the drawing. */
   tip: (x: number, y: number, title: string, rows: Row[]) => void;
   hide: () => void;

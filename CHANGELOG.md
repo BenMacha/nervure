@@ -2,6 +2,18 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.6.0 - 2026-12-01
+
+### Added
+
+- Figures that count and stop exactly (`nervure/figure`, `<nervure-figure>`, `Figure` in React, `NervureFigure` in Vue); the figures of `kpi`, `gauge`, `liquid`, `speedometer`, `thermometer` and `progress` count too
+- Formats by options: currencies, percentages, units, short numbers from a threshold with your letters
+- Comparisons with arrows: last year, a target, anything, in percent or in value
+
+### Changed
+
+- `format` takes a function or options
+
 ## 0.5.0 - 2026-12-01
 
 ### Added

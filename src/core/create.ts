@@ -1,7 +1,9 @@
 import { animator, looper, motion, whenVisible } from './animation.ts';
 import { newView, SIZE, text, type Ctx } from './context.ts';
+import { count } from './count.ts';
 import { fit, svgEl } from './dom.ts';
 import { exportCSV, exportPNG, exportSVG, save } from './export.ts';
+import { toFormatter } from './format.ts';
 import { definitionOf } from './registry.ts';
 import { prefersDark, resolveTheme } from './theme.ts';
 import { Toolbar } from './toolbar.ts';
@@ -41,6 +43,12 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   let toolbar: Toolbar | null = null;
   let toolbarOf: RenderOptions['toolbar'];
 
+  // Figures that are counting; they end before another drawing, and before an export.
+  let settling: (() => void)[] = [];
+  const settle = (): void => {
+    settling.forEach((end) => end());
+    settling = [];
+  };
   const theme = () => ({ ...resolveTheme(host, opts.theme), ...(palette ? { palette } : {}) });
 
   const draw = (): void => {
@@ -50,6 +58,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     const chart = definitionOf(spec);
     const said = spec.description ?? chart.describe(spec);
     const nf = new Intl.NumberFormat(opts.locale, { maximumFractionDigits: 2 });
+    settle();
     svg.replaceChildren();
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.setAttribute('data-type', spec.type);
@@ -61,6 +70,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     const inset = spec.insetTop ?? 0;
     const top = Math.min(inset + (spec.heading ? 24 : 0) + (spec.subheading ? 18 : 0), h / 2);
     const own = spec.type === 'xy' || spec.type === 'scatter' ? spec : undefined;
+    const m = moving ? motion(opts, true) : null;
     const ctx: Ctx = {
       svg: svgEl('g', { 'data-part': 'chart', ...(top ? { transform: `translate(0 ${top})` } : {}) }, svg),
       root: svg,
@@ -70,9 +80,13 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       theme: t,
       locale: opts.locale,
       anim: moving,
-      animate: animator(moving ? motion(opts, true) : null),
+      animate: animator(m),
       loop: looper(motion(opts)),
-      fmt: spec.format ?? ((v) => nf.format(v)),
+      fmt: spec.format ? toFormatter(spec.format, opts.locale) : (v) => nf.format(v),
+      count: (from, to, write) => {
+        const duration = m ? (m.duration ?? 1200) / (m.speed && m.speed > 0 ? m.speed : 1) : 0;
+        settling.push(count(from, to, duration, write, m?.delay ?? 0));
+      },
       tip: (x, y, title, rows) => {
         tooltip.show(x, y + top, w, h, t, title, rows);
       },
@@ -126,6 +140,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     ...o,
   });
   const download = async (format: ExportFormat, fileName = 'chart', o?: ExportOptions): Promise<void> => {
+    settle();
     if (format === 'csv') save(`${fileName}.csv`, `\ufeff${exportCSV(spec)}`, 'text/csv;charset=utf-8');
     else if (format === 'svg') save(`${fileName}.svg`, exportSVG(svg, theme(), exported(o)), 'image/svg+xml');
     else save(`${fileName}.png`, await exportPNG(svg, theme(), exported(o)), 'image/png');
@@ -226,6 +241,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     },
     destroy() {
       stopWaiting();
+      settle();
       observer?.disconnect();
       cancelAnimationFrame(frame);
       scheme?.removeEventListener('change', onScheme);
@@ -233,8 +249,14 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       tooltip.element.remove();
       svg.remove();
     },
-    toSVG: (o) => exportSVG(svg, theme(), exported(o)),
-    toPNG: (o, background) => exportPNG(svg, theme(), exported(typeof o === 'number' ? { scale: o, background } : o)),
+    toSVG: (o) => {
+      settle();
+      return exportSVG(svg, theme(), exported(o));
+    },
+    toPNG: (o, background) => {
+      settle();
+      return exportPNG(svg, theme(), exported(typeof o === 'number' ? { scale: o, background } : o));
+    },
     toCSV: () => exportCSV(spec),
     download,
   };

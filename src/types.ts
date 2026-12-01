@@ -1,3 +1,5 @@
+import type { Format } from './core/format.ts';
+export type { Format, FormatOptions } from './core/format.ts';
 import type { MapCharts } from './specs/map.ts';
 import type { GridCharts } from './specs/grid.ts';
 import type { DiagramCharts } from './specs/diagram.ts';
@@ -73,7 +75,8 @@ export interface Axis {
   min?: number;
   max?: number;
   title?: string;
-  format?: (value: number) => string;
+  /** A function, or options: { currency: 'EUR', compact: true }. */
+  format?: Format;
 }
 
 export interface DecorateContext {
@@ -85,7 +88,8 @@ export interface DecorateContext {
 export interface Base {
   title?: string;
   description?: string;
-  format?: (value: number, series?: string) => string;
+  /** Writes every figure: a function, or options such as { currency: 'EUR', compact: true }. */
+  format?: Format;
   /** Text written above the drawing (part of the exports). */
   heading?: string;
   subheading?: string;
