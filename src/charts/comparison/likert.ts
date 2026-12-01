@@ -14,7 +14,7 @@ function draw(c: Ctx, s: LikertSpec): void {
     c,
     s.answers.map((name, i) => ({ name, color: colors[i] })),
   );
-  const inner = { ...c, h: c.h - bottom };
+  const inner = { ...c, h: Math.max(20, c.h - bottom) };
   const shares = s.data.map((d) => {
     const t = d.values.reduce((a, v) => a + Math.max(0, v), 0) || 1;
     return s.answers.map((_, i) => Math.max(0, d.values[i] ?? 0) / t);
