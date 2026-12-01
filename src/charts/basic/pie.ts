@@ -1,4 +1,4 @@
-import { hover, legend, text, type Ctx } from '../../core/context.ts';
+import { addMark, hover, legend, said, text, type Ctx } from '../../core/context.ts';
 import { fit, svgEl, textWidth } from '../../core/dom.ts';
 import { polar, ringPath } from '../../core/path.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
@@ -60,12 +60,15 @@ function draw(c: Ctx, s: PieSpec): void {
         i * 60,
       );
     }
+    const rows = [{ color: d.color, name: s.title ?? '', value: `${c.fmt(d.value)} (${pct(d.value)})` }];
+    const [mx, my] = polar(cx, cy, (r0 + r1) / 2, mid);
+    addMark(c, { el: p, x: mx, y: my, title: d.name, rows, label: said(d.name, rows) });
     hover(
       c,
       p,
       (x, y) => {
         p.setAttribute('opacity', '0.82');
-        c.tip(x, y, d.name, [{ color: d.color, name: s.title ?? '', value: `${c.fmt(d.value)} (${pct(d.value)})` }]);
+        c.tip(x, y, d.name, rows);
       },
       () => p.removeAttribute('opacity'),
     );

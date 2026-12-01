@@ -35,7 +35,7 @@ export interface Theme {
 /** A line across the chart: a target, an average, a date. */
 export interface ReferenceLine {
   value?: number;
-  /** Vertical line on a category (xy) or on the x axis (scatter). */ at?: string | number;
+  /** Vertical line on a category (xy) or on the x axis (scatter). */ at?: string | number | Date;
   axis?: number;
   label?: string;
   color?: string;
@@ -43,8 +43,9 @@ export interface ReferenceLine {
 }
 /** A shaded zone: a stretch of categories (`from`, `to`), or a range of values (`min`, `max`). */
 export interface Zone {
-  from?: string;
-  to?: string;
+  /** A category, or a date on a time axis. */
+  from?: string | number | Date;
+  to?: string | number | Date;
   min?: number;
   max?: number;
   axis?: number;
@@ -55,7 +56,7 @@ export interface Zone {
 }
 /** A note pinned on the chart. `at` is a category (xy) or an x value (scatter). */
 export interface Annotation {
-  at: string | number;
+  at: string | number | Date;
   value: number;
   text: string;
   color?: string;
@@ -118,7 +119,13 @@ export interface Base {
 }
 export interface XYSpec extends Base {
   type: 'xy';
-  categories: string[];
+  /** Names, or dates: Date objects, ISO texts (`2024-03-01`), or timestamps with `xScale: 'time'`. */
+  categories: (string | number | Date)[];
+  /**
+   * `time`: categories are dates, placed by time (uneven gaps drawn to scale), with ticks by span.
+   * Chosen alone when every category is a Date or an ISO date; `category` keeps them evenly spaced.
+   */
+  xScale?: 'category' | 'time';
   series: Series[];
   axes?: Axis[];
   horizontal?: boolean;
@@ -357,6 +364,20 @@ export interface RenderOptions {
   zoom?: boolean;
   /** Export button. */
   toolbar?: boolean | ToolbarOptions;
+  /**
+   * Linked cursors: charts of the same group show the same category (or x value) under the pointer.
+   * Any name; leave the group with `destroy`.
+   */
+  sync?: string;
+  /** With `sync`: zooming an `xy` chart with `zoom` shows the same categories in the others. */
+  syncZoom?: boolean;
+  /** Reading with the keyboard (default `true`): Tab reaches the chart, arrows go from mark to mark. Read once. */
+  keyboard?: boolean;
+  /**
+   * The data as an HTML table, formatted like the chart: under the host (`true`, `below`),
+   * beside the drawing, or behind a Table button of the toolbar (`toggle`). Never in the SVG export.
+   */
+  table?: boolean | 'below' | 'beside' | 'toggle';
 }
 export interface ChartHandle {
   readonly svg: SVGSVGElement;

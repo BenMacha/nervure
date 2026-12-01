@@ -1,6 +1,7 @@
 import type { Ctx } from '../../../core/context.ts';
 import { svgEl } from '../../../core/dom.ts';
 import type { ChartDefinition } from '../../../core/registry.ts';
+import { isoDate, toTime } from '../../../core/time.ts';
 import type { XYSpec } from '../../../types.ts';
 import { drawAxes } from './axes.ts';
 import { drawBars } from './bars.ts';
@@ -27,7 +28,7 @@ export const xy: ChartDefinition<XYSpec> = {
   table: (s) => [
     ['', ...s.series.flatMap((x) => (x.kind === 'band' ? [`${x.name} (low)`, x.name] : [x.name]))],
     ...s.categories.map((k, i) => [
-      k,
+      k instanceof Date ? isoDate(toTime(k) ?? 0) : k,
       ...s.series.flatMap((x) => (x.kind === 'band' ? [x.low?.[i] ?? null, x.data[i] ?? null] : [x.data[i] ?? null])),
     ]),
   ],

@@ -39,6 +39,7 @@ export function drawBars(c: Ctx, plan: Plan, marks: SVGGElement): void {
         },
         marks,
       );
+      plan.shapes.set(`${k}:${i}`, p);
       if (c.anim) {
         p.style.transformOrigin = H ? `${base}px 0` : `0 ${base}px`;
         c.animate(

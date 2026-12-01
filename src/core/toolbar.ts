@@ -52,7 +52,19 @@ export class Toolbar {
     });
     document.addEventListener('pointerdown', this.outside);
     element.append(button, menu);
+    if (!menu.childNodes.length) button.style.display = 'none';
     host.appendChild(element);
+  }
+
+  /** A button before the export one. */
+  add(label: string, action: (button: HTMLButtonElement) => void): HTMLButtonElement {
+    const b = htmlEl('button', 'nervure-toolbar-button', this.button.style.cssText, label);
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      action(b);
+    });
+    this.element.insertBefore(b, this.button);
+    return b;
   }
 
   paint(theme: Theme): void {
