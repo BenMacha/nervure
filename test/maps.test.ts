@@ -5,7 +5,7 @@ import { createChart } from '../src/index.ts';
 import { listMaps, loadMap } from '../src/maps.ts';
 import type { Topology } from '../src/types.ts';
 
-const root = new URL('../maps/', import.meta.url).pathname;
+const root = `${process.cwd()}/maps/`;
 const files = (dir = ''): string[] =>
   readdirSync(root + dir, { withFileTypes: true }).flatMap((f) =>
     f.isDirectory() ? files(`${dir}${f.name}/`) : [`${dir}${f.name}`],
@@ -47,7 +47,7 @@ describe('map files', () => {
       ['world', 'naturalEarth'],
       ['world', 'orthographic'],
       ['countries/tn', 'conic'],
-      ['france/communes/75', 'mercator'],
+      ['france/communes/83', 'mercator'],
     ] as const) {
       const host = document.createElement('div');
       const c = createChart(host, { type: 'map', geo: map(p), projection, zoom: true }, { animation: false });
