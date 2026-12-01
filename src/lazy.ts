@@ -94,6 +94,15 @@ const loaders: Record<string, Loader> = {
   waterfall: async () => (await import('./charts/basic/waterfall.ts')).waterfall,
   wordcloud: async () => (await import('./charts/grid/wordcloud.ts')).wordcloud,
   xy: async () => (await import('./charts/basic/xy/index.ts')).xy,
+  // Domains and maps, batch E.
+  rings: async () => (await import('./charts/domain/rings.ts')).rings,
+  battery: async () => (await import('./charts/domain/battery.ts')).battery,
+  weather: async () => (await import('./charts/domain/weather.ts')).weather,
+  league: async () => (await import('./charts/domain/league.ts')).league,
+  hypnogram: async () => (await import('./charts/domain/hypnogram.ts')).hypnogram,
+  elevation: async () => (await import('./charts/domain/elevation.ts')).elevation,
+  seatmap: async () => (await import('./charts/domain/seatmap.ts')).seatmap,
+  moon: async () => (await import('./charts/domain/moon.ts')).moon,
 };
 
 const ready = new Map<string, Promise<void>>();
