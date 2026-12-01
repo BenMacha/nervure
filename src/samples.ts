@@ -990,6 +990,7 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       label,
       group: TEAMS[i % 3],
     })),
+  }),
   // flow, hierarchy and diagrams, batch D
   alluvial: (r) => {
     const stages = ['2022', '2023', '2024'];
