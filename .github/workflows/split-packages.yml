@@ -1,0 +1,59 @@
+# Packagist reads a whole repository, not a folder: each PHP package is copied to its own repository.
+#
+#   packages/symfony-ux-nervure -> BenMacha/ux-nervure       (benmacha/ux-nervure)
+#   packages/laravel-nervure    -> BenMacha/laravel-nervure  (benmacha/laravel-nervure)
+#
+# A push to main updates their main branch. A tag `ux-nervure-v1.2.3` or `laravel-nervure-v1.2.3`
+# publishes `v1.2.3` in the matching repository, which Packagist turns into a release.
+#
+# Needs the secret PACKAGES_SPLIT_TOKEN: a fine-grained token with "Contents: read and write" on the
+# two repositories (see packages/README.md).
+name: Split PHP packages
+on:
+  push:
+    branches: [main]
+    tags: ['ux-nervure-v*', 'laravel-nervure-v*']
+    paths: ['packages/**', '.github/workflows/split-packages.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: split-packages, cancel-in-progress: false }
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { folder: packages/symfony-ux-nervure, repository: BenMacha/ux-nervure, prefix: ux-nervure-v }
+          - { folder: packages/laravel-nervure, repository: BenMacha/laravel-nervure, prefix: laravel-nervure-v }
+    steps:
+      - name: Only the package of the tag
+        id: scope
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            case "$GITHUB_REF_NAME" in
+              "${{ matrix.prefix }}"*) echo "run=true" >> "$GITHUB_OUTPUT"; echo "version=v${GITHUB_REF_NAME#${{ matrix.prefix }}}" >> "$GITHUB_OUTPUT" ;;
+              *) echo "run=false" >> "$GITHUB_OUTPUT" ;;
+            esac
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.scope.outputs.run == 'true'
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: Split and push
+        if: steps.scope.outputs.run == 'true'
+        env:
+          TOKEN: ${{ secrets.PACKAGES_SPLIT_TOKEN }}
+          VERSION: ${{ steps.scope.outputs.version }}
+        run: |
+          test -n "$TOKEN" || { echo "::error::The secret PACKAGES_SPLIT_TOKEN is missing (packages/README.md)."; exit 1; }
+          git config user.name "Ali Ben Macha"
+          git config user.email "contact@benmacha.tn"
+          sha=$(git subtree split --prefix="${{ matrix.folder }}" HEAD)
+          remote="https://x-access-token:${TOKEN}@github.com/${{ matrix.repository }}.git"
+          if [ -n "$VERSION" ]; then
+            git push "$remote" "$sha:refs/tags/$VERSION"
+          else
+            git push "$remote" "$sha:refs/heads/main"
+          fi
