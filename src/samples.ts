@@ -990,6 +990,194 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       label,
       group: TEAMS[i % 3],
     })),
+  // flow, hierarchy and diagrams, batch D
+  alluvial: (r) => {
+    const stages = ['2022', '2023', '2024'];
+    const plans = ['Free', 'Basic', 'Pro', 'Gone'];
+    const flows: { path: string[]; value: number }[] = [];
+    for (const a of plans.slice(0, 3))
+      for (const b of plans)
+        for (const c of plans)
+          if (r(0, 9) > 5 || (a === b && b === c)) flows.push({ path: [a, b, c], value: r(5, 60) });
+    return { type: 'alluvial', stages, flows };
+  },
+  circlepack: (r) => ({
+    type: 'circlepack',
+    data: TEAMS.slice(0, 4).map((name) => ({
+      name,
+      children: r.some(CITIES, r(2, 3)).map((city) => ({
+        name: city,
+        children: r.some(FOODS, r(2, 4)).map((food) => ({ name: food, value: r(4, 40) })),
+      })),
+    })),
+  }),
+  adjacency: (r) => {
+    const nodes = Array.from({ length: 14 }, (_, i) => ({
+      id: `n${i}`,
+      label: i < 10 ? CITIES[i] : FOODS[i - 10],
+      group: TEAMS[i % 3],
+    }));
+    return {
+      type: 'adjacency',
+      nodes,
+      links: nodes
+        .slice(1)
+        .flatMap((n, i) => [
+          { source: n.id, target: nodes[r(0, i)].id, value: r(1, 9) },
+          ...(i % 2 ? [{ source: n.id, target: nodes[(i + 3) % 14].id, value: r(1, 9) }] : []),
+          ...(i > 2 ? [{ source: n.id, target: nodes[i - 2].id, value: r(1, 9) }] : []),
+        ]),
+    };
+  },
+  tidytree: (r) => ({
+    type: 'tidytree',
+    open: 2,
+    root: {
+      name: 'Shop',
+      children: ['Kitchen', 'Garden', 'Office', 'Sport'].map((name) => ({
+        name,
+        children: r.some(FOODS, r(1, 4)).map((k) => ({
+          name: k,
+          children: r(0, 2) ? r.some(CITIES, r(1, 3)).map((x) => ({ name: x })) : undefined,
+        })),
+      })),
+    },
+  }),
+  swimlane: () => ({
+    type: 'swimlane',
+    lanes: ['Customer', 'Sales', 'Warehouse', 'Finance'],
+    steps: [
+      { id: 'order', label: 'Places an order', lane: 'Customer', shape: 'round' },
+      { id: 'check', label: 'Checks the order', lane: 'Sales' },
+      { id: 'stock', label: 'In stock?', lane: 'Warehouse', shape: 'diamond' },
+      { id: 'buy', label: 'Orders from supplier', lane: 'Warehouse' },
+      { id: 'invoice', label: 'Sends the invoice', lane: 'Finance' },
+      { id: 'ship', label: 'Ships the parcel', lane: 'Warehouse' },
+      { id: 'pay', label: 'Pays', lane: 'Customer' },
+      { id: 'close', label: 'Closes the order', lane: 'Sales', shape: 'round' },
+    ],
+    links: [
+      { from: 'order', to: 'check' },
+      { from: 'check', to: 'stock' },
+      { from: 'stock', to: 'buy', label: 'no' },
+      { from: 'stock', to: 'ship', label: 'yes' },
+      { from: 'buy', to: 'ship' },
+      { from: 'ship', to: 'invoice' },
+      { from: 'invoice', to: 'pay' },
+      { from: 'pay', to: 'close' },
+    ],
+  }),
+  journey: (r) => ({
+    type: 'journey',
+    stages: [
+      { name: 'Discover', touchpoints: ['Social post', 'Friend'], score: r(3, 4) },
+      { name: 'Compare', touchpoints: ['Website', 'Reviews', 'Price page'], score: r(2, 4), note: 'Too many plans' },
+      { name: 'Buy', touchpoints: ['Checkout', 'Payment'], score: r(3, 5) },
+      { name: 'Wait', touchpoints: ['E-mail', 'Tracking'], score: r(1, 2), note: 'Late parcel' },
+      { name: 'Use', touchpoints: ['App', 'Guide'], score: r(4, 5) },
+      { name: 'Return', touchpoints: ['Newsletter'], score: r(3, 5) },
+    ],
+  }),
+  pyramid: (r) => ({
+    type: 'pyramid',
+    data: [
+      { name: 'Buyers', text: 'Paid at least once' },
+      { name: 'Leads', text: 'Asked for a quote' },
+      { name: 'Prospects', text: 'Opened an e-mail' },
+      { name: 'Contacts', text: 'Known by name' },
+    ].map((d, i) => ({ ...d, value: r(2, 5) * 3 ** i * 10 })),
+  }),
+  decision: (r) => ({
+    type: 'decision',
+    root: {
+      name: 'New product?',
+      children: [
+        {
+          name: 'Launch',
+          cost: 40,
+          children: [
+            { name: 'Strong demand', probability: 0.4, value: r(150, 220) },
+            { name: 'Fair demand', probability: 0.35, value: r(60, 100) },
+            { name: 'Weak demand', probability: 0.25, value: r(5, 20) },
+          ],
+        },
+        {
+          name: 'Test first',
+          cost: 10,
+          children: [
+            {
+              name: 'Good test',
+              probability: 0.55,
+              children: [
+                { name: 'Launch', cost: 40, value: r(120, 180) },
+                { name: 'Stop', value: 0 },
+              ],
+            },
+            { name: 'Bad test', probability: 0.45, value: 0 },
+          ],
+        },
+        { name: 'Do nothing', value: 0 },
+      ],
+    },
+  }),
+  roadmap: (r) => {
+    const st = ['done', 'doing', 'planned', 'risk'] as const;
+    const at = (a: number, b: number) => ({ start: a, end: b, status: st[a < 2 ? (b <= 2 ? 0 : 1) : r(2, 3)] });
+    return {
+      type: 'roadmap',
+      periods: ['Q1', 'Q2', 'Q3', 'Q4', 'Q1 next'],
+      themes: ['Mobile app', 'Payments', 'Search', 'Support'],
+      now: 1.6,
+      items: [
+        { theme: 'Mobile app', name: 'New design', ...at(0, 2) },
+        { theme: 'Mobile app', name: 'Offline mode', ...at(2, 4) },
+        { theme: 'Mobile app', name: 'Widgets', ...at(1, 3) },
+        { theme: 'Payments', name: 'Wallets', ...at(0, 1) },
+        { theme: 'Payments', name: 'Instalments', ...at(1, 3) },
+        { theme: 'Payments', name: 'Invoices', ...at(3, 5) },
+        { theme: 'Search', name: 'Filters', ...at(0, 2) },
+        { theme: 'Search', name: 'Suggestions', ...at(2, 3) },
+        { theme: 'Support', name: 'Chat', ...at(1, 2) },
+        { theme: 'Support', name: 'Help centre', ...at(2, 5) },
+      ],
+    };
+  },
+  swot: () => ({
+    type: 'swot',
+    strengths: ['Loyal customers', 'Fast delivery', 'Strong brand in the south'],
+    weaknesses: ['Small online shop', 'Few products for children'],
+    opportunities: ['Tourists in summer', 'New mall next year', 'Orders by phone'],
+    threats: ['Two new rivals', 'Rents going up', 'Higher price of flour'],
+  }),
+  wbs: (r) => ({
+    type: 'wbs',
+    root: {
+      name: 'New website',
+      children: [
+        {
+          name: 'Plan',
+          done: 1,
+          children: [
+            { name: 'Goals', done: 1 },
+            { name: 'Budget', done: 1 },
+          ],
+        },
+        {
+          name: 'Design',
+          done: r(5, 9) / 10,
+          children: [
+            { name: 'Sitemap', done: 1 },
+            { name: 'Mock-ups', done: r(4, 9) / 10, children: [{ name: 'Home' }, { name: 'Product page' }] },
+          ],
+        },
+        {
+          name: 'Build',
+          done: r(1, 4) / 10,
+          children: [{ name: 'Front end' }, { name: 'Back end' }, { name: 'Tests' }],
+        },
+        { name: 'Launch', done: 0, children: [{ name: 'Training' }, { name: 'Go live' }] },
+      ],
+    },
   }),
 };
 

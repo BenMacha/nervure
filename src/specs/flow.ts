@@ -54,4 +54,48 @@ export interface DendrogramSpec extends Base {
   root: TreeNode;
 }
 export type FlowCharts =
-  SankeySpec | ArcSpec | NetworkSpec | PipelineSpec | TunnelSpec | SunburstSpec | IcicleSpec | DendrogramSpec;
+  | SankeySpec
+  | ArcSpec
+  | NetworkSpec
+  | PipelineSpec
+  | TunnelSpec
+  | SunburstSpec
+  | IcicleSpec
+  | DendrogramSpec
+  // flow and hierarchy, batch D
+  | AlluvialSpec
+  | CirclePackSpec
+  | AdjacencySpec
+  | TidyTreeSpec;
+
+// Flow and hierarchy, batch D.
+/** Stages in columns, the same items in each: ribbons show how they move from one category to another. */
+export interface AlluvialSpec extends Base {
+  type: 'alluvial';
+  stages: string[];
+  /** A group of items: its category at each stage, in the order of `stages`, and how many they are. */
+  flows: { path: string[]; value: number }[];
+  colors?: Record<string, string>;
+}
+/** Circles inside circles; a click on a group zooms into it, a click on its edge comes back. */
+export interface CirclePackSpec extends Base {
+  type: 'circlepack';
+  data: SunburstNode[];
+}
+/** A network as a grid: one row and one column per node, a cell per link. */
+export interface AdjacencySpec extends Base {
+  type: 'adjacency';
+  nodes: { id: string; label?: string; group?: string; color?: string }[];
+  links: { source: string; target: string; value?: number }[];
+  /** Nodes of a group side by side (default), by name, by number of links, or as given. */
+  order?: 'group' | 'name' | 'links' | 'none';
+  /** A link from A to B does not fill the cell of B to A. */
+  directed?: boolean;
+}
+/** A tree from left to right, its branches packed close; a click on a node folds or unfolds it. */
+export interface TidyTreeSpec extends Base {
+  type: 'tidytree';
+  root: TreeNode;
+  /** Levels open at first; deeper branches start folded. */
+  open?: number;
+}

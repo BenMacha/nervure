@@ -124,6 +124,18 @@ const loaders: Record<string, Loader> = {
   regression: async () => (await import('./charts/distribution/regression.ts')).regression,
   strip: async () => (await import('./charts/distribution/strip.ts')).strip,
   wilkinson: async () => (await import('./charts/distribution/wilkinson.ts')).wilkinson,
+  // flow, hierarchy and diagrams, batch D
+  alluvial: async () => (await import('./charts/flow/alluvial.ts')).alluvial,
+  circlepack: async () => (await import('./charts/flow/circlepack.ts')).circlepack,
+  adjacency: async () => (await import('./charts/flow/adjacency.ts')).adjacency,
+  tidytree: async () => (await import('./charts/flow/tidytree.ts')).tidytree,
+  swimlane: async () => (await import('./charts/diagram/swimlane.ts')).swimlane,
+  journey: async () => (await import('./charts/diagram/journey.ts')).journey,
+  pyramid: async () => (await import('./charts/diagram/pyramid.ts')).pyramid,
+  decision: async () => (await import('./charts/diagram/decision.ts')).decision,
+  roadmap: async () => (await import('./charts/diagram/roadmap.ts')).roadmap,
+  swot: async () => (await import('./charts/diagram/swot.ts')).swot,
+  wbs: async () => (await import('./charts/diagram/wbs.ts')).wbs,
 };
 
 const ready = new Map<string, Promise<void>>();
