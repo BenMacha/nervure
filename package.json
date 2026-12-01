@@ -1,0 +1,59 @@
+{
+  "name": "nervure",
+  "version": "0.1.0",
+  "description": "Animated SVG charts. No dependency, framework-free, with a React wrapper.",
+  "keywords": [
+    "chart",
+    "charts",
+    "svg",
+    "animation",
+    "react",
+    "dataviz",
+    "accessible"
+  ],
+  "license": "MIT",
+  "author": "Ali Ben Macha <contact@benmacha.tn>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BenMacha/nervure.git"
+  },
+  "homepage": "https://github.com/BenMacha/nervure#readme",
+  "bugs": "https://github.com/BenMacha/nervure/issues",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "dev": "vite demo --open",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "jsdom": "^26.0.0",
+    "react": "^19.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.0.0",
+    "vitest": "^3.0.0"
+  }
+}
