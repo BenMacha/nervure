@@ -197,6 +197,14 @@ const families: [string, string, Row[]][] = [
     ['cartogram', 'Dorling cartogram', 'Each place becomes a circle as large as its value, near its true position, none over another.', 'Populations, votes and sales by country, where large places would hide small ones.'],
     ['bubblemap', 'Proportional symbol map', 'Circles as large as their value, on a pale map.', 'Amounts by city or by site.'],
     ['globe', 'Globe', 'The Earth as a ball that turns when you drag it, with values, points and routes.', 'Flights, trade and anything seen from far away.'],
+    // Maps
+    ['choropleth', 'Choropleth map', 'Each region as dark as its value, with a colour scale and a zoom.', 'Rates and densities by country, region or department.'],
+    ['flowmap', 'Flow map', 'Curved arrows from place to place, as wide as their volume.', 'Trade, migrations, deliveries and travel between places.'],
+    ['spikemap', 'Spike map', 'A spike at each place, as tall as its value.', 'Populations and amounts by place, without hiding the map.'],
+    ['dotdensity', 'Dot density map', 'Dots scattered inside each region, one dot for a given number, a colour for each group.', 'How people or things spread over a land, and how groups mix.'],
+    ['hexbinmap', 'Hexbin map', 'Hexagons over the map, as dark as the number of points inside.', 'Thousands of places, where single dots would pile up.'],
+    ['pinmap', 'Pin map', 'Pins that gather into numbered circles when close; a circle opens on zoom, a pin opens a card.', 'Shops, agencies and sites to find on a map.'],
+    ['piemap', 'Pie chart map', 'A small pie at each place, as large as its total, cut by its parts.', 'The mix of each place: energy, votes, sales by product.'],
   ]],
 ];
 

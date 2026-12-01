@@ -146,6 +146,13 @@ const loaders: Record<string, Loader> = {
   seatmap: async () => (await import('./charts/domain/seatmap.ts')).seatmap,
   moon: async () => (await import('./charts/domain/moon.ts')).moon,
   cartogram: async () => (await import('./charts/map/cartogram.ts')).cartogram,
+  // Maps
+  flowmap: async () => (await import('./charts/map/flowmap.ts')).flowmap,
+  spikemap: async () => (await import('./charts/map/spikemap.ts')).spikemap,
+  dotdensity: async () => (await import('./charts/map/dotdensity.ts')).dotdensity,
+  hexbinmap: async () => (await import('./charts/map/hexbinmap.ts')).hexbinmap,
+  pinmap: async () => (await import('./charts/map/pinmap.ts')).pinmap,
+  piemap: async () => (await import('./charts/map/piemap.ts')).piemap,
 };
 
 const ready = new Map<string, Promise<void>>();
