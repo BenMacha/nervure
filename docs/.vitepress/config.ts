@@ -45,14 +45,14 @@ export default defineConfig({
   themeConfig: {
     logo: { light: '/wordmark.svg', dark: '/wordmark-dark.svg', alt: 'nervure' },
     search: { provider: 'local', options: { _render(src, env, md) { const html = md.render(src, env); return env.relativePath?.startsWith('maps/') ? html.split('<h2')[0] : html; } } },
-    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Maps', link: '/maps/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' }],
+    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Dashboards', link: '/dashboards/' }, { text: 'Maps', link: '/maps/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' }],
     sidebar: {
       '/charts/': groups.map((g) => ({ text: g.name, collapsed: true, items: g.entries.map((e) => ({ text: e.title, link: `/charts/${e.id}` })) })),
-      '/maps/': [{ text: 'Maps', items: [{ text: 'Every map', link: '/maps/' }, { text: 'World', link: '/maps/world' }, { text: 'Continents', link: '/maps/continents' }, { text: 'French departments', link: '/maps/france-departments' }, { text: 'How maps work', link: '/guide/maps' }] }],
+      '/maps/': [{ text: 'Maps', items: [{ text: 'Every map', link: '/maps/' }, { text: 'World', link: '/maps/world' }, { text: 'Continents', link: '/maps/continents' }, { text: 'True size', link: '/maps/true-size' }, { text: 'French departments', link: '/maps/france-departments' }, { text: 'How maps work', link: '/guide/maps' }] }],
       '/': [
         { text: 'Start', items: [{ text: 'Install', link: '/guide/install' }, { text: 'First chart', link: '/guide/start' }, { text: 'Frameworks', link: '/guide/frameworks' }, { text: 'Symfony and Laravel', link: '/guide/symfony-laravel' }, { text: 'CDN and plain HTML', link: '/guide/cdn' }, { text: 'Size and lazy loading', link: '/guide/size' }] },
-        { text: 'Look', items: [{ text: 'Colours', link: '/guide/colours' }, { text: 'CSS', link: '/guide/css' }, { text: 'Figures', link: '/guide/figures' }, { text: 'Labels and notes', link: '/guide/labels' }, { text: 'Animation', link: '/guide/animation' }, { text: 'Accessibility', link: '/guide/accessibility' }] },
-        { text: 'Data', items: [{ text: 'Live data', link: '/guide/live' }, { text: 'Server side', link: '/guide/server' }, { text: 'Maps', link: '/guide/maps' }, { text: 'Dashboards', link: '/guide/dashboards' }, { text: 'Export', link: '/guide/export' }, { text: 'Your own chart', link: '/guide/custom' }] },
+        { text: 'Look', items: [{ text: 'Colours', link: '/guide/colours' }, { text: 'CSS', link: '/guide/css' }, { text: 'Figures', link: '/guide/figures' }, { text: 'Zoom', link: '/guide/zoom' }, { text: 'Labels and notes', link: '/guide/labels' }, { text: 'Animation', link: '/guide/animation' }, { text: 'Accessibility', link: '/guide/accessibility' }] },
+        { text: 'Data', items: [{ text: 'Live data', link: '/guide/live' }, { text: 'Server side', link: '/guide/server' }, { text: 'Maps', link: '/guide/maps' }, { text: 'Dashboards', link: '/guide/dashboards' }, { text: 'Dashboard templates', link: '/dashboards/' }, { text: 'Export', link: '/guide/export' }, { text: 'Your own chart', link: '/guide/custom' }] },
         { text: 'Project', items: [{ text: 'API', link: '/api' }, { text: 'Compare', link: '/compare/' }, { text: 'Roadmap', link: '/roadmap' }, { text: 'AI assistants', link: '/ai/' }, { text: 'Contribute', link: '/contribute' }, { text: 'Logo', link: '/logo' }, { text: 'Changelog', link: '/changelog' }] },
       ],
     },
