@@ -1,4 +1,4 @@
-import { clickable, hover, inkOn, SIZE, text, type Ctx, type Row } from '../core/context.ts';
+import { addMark, clickable, hover, inkOn, said, SIZE, text, type Ctx, type Row } from '../core/context.ts';
 import { fit, nextId, svgEl, textWidth, wrap } from '../core/dom.ts';
 import { labelStride, linear, type Domain } from '../core/scale.ts';
 import type { Item } from '../types.ts';
@@ -11,12 +11,14 @@ export const positive = (c: Ctx, data: Item[]) =>
     .sort((a, b) => b.value - a.value)
     .map((d, i) => ({ ...d, color: c.color(d.name, d.color, i) }));
 export function item(c: Ctx, e: SVGElement, d: Item & { color: string }, onItemClick?: (id: string) => void): void {
+  const rows = [{ color: d.color, name: '', value: shown(c, d) }];
+  addMark(c, { el: e, title: d.name, rows, label: said(d.name, rows) });
   hover(
     c,
     e,
     (x, y) => {
       e.setAttribute('opacity', '0.85');
-      c.tip(x, y, d.name, [{ color: d.color, name: '', value: shown(c, d) }]);
+      c.tip(x, y, d.name, rows);
     },
     () => e.removeAttribute('opacity'),
   );
@@ -77,6 +79,7 @@ export function appear(c: Ctx, e: SVGElement, delay = 0, duration = 400): void {
 
 /** Tooltip of one mark, which fades a little while it is read. */
 export function tips(c: Ctx, e: SVGElement, title: string, rows: Row[] = []): void {
+  addMark(c, { el: e, title, rows, label: said(title, rows) });
   hover(
     c,
     e,

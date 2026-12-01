@@ -227,6 +227,8 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     zero,
     drawable,
     whole,
+    /** Bars drawn, by series and index, for the keyboard. */
+    shapes: new Map<string, SVGElement>(),
   };
 }
 export type Plan = ReturnType<typeof makePlan>;

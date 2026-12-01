@@ -4,6 +4,7 @@ import { count } from './count.ts';
 import { fit, svgEl } from './dom.ts';
 import { exportCSV, exportPNG, exportSVG, save } from './export.ts';
 import { toFormatter } from './format.ts';
+import { readable, tableMarks } from './keyboard.ts';
 import { definitionOf } from './registry.ts';
 import { prefersDark, resolveTheme } from './theme.ts';
 import { Toolbar } from './toolbar.ts';
@@ -32,6 +33,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   const chosen = new Map<string, string>();
   const hidden = new Set<string>();
   let view = newView();
+  let drawn: Ctx | null = null;
 
   if (typeof getComputedStyle === 'function' && getComputedStyle(host).position === 'static')
     host.style.position = 'relative';
@@ -102,6 +104,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       toggled: (name, visible) => opts.onToggle?.(name, visible),
       view,
       redraw: draw,
+      marks: [],
     };
     moving = false;
     if (spec.heading)
@@ -120,6 +123,8 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     if (opts.zoom && !('zoom' in spec && spec.zoom)) detachZoom = makeZoomable(ctx, ctx.svg);
     else detachZoom = () => undefined;
     spec.decorate?.({ svg, width: w, height: h, theme: t });
+    drawn = ctx;
+    reader?.refresh();
   };
 
   const play = (): void => {
@@ -165,6 +170,14 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     });
   };
 
+  const reader =
+    opts.keyboard === false
+      ? null
+      : readable(host, svg, () => {
+          if (!drawn) return null;
+          const own = drawn.marks.filter((l) => l?.length);
+          return { c: drawn, marks: own.length ? own : [tableMarks(definitionOf(spec).table(spec), drawn.fmt)] };
+        });
   setToolbar();
   enter();
 
@@ -253,6 +266,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       cancelAnimationFrame(frame);
       scheme?.removeEventListener('change', onScheme);
       toolbar?.remove();
+      reader?.remove();
       tooltip.element.remove();
       svg.remove();
     },

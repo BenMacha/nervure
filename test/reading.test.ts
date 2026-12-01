@@ -1,0 +1,110 @@
+import { afterEach, expect, it } from 'vitest';
+import { createChart } from '../src/index.ts';
+import type { ChartSpec, RenderOptions } from '../src/types.ts';
+
+const host = () => {
+  const d = document.createElement('div');
+  Object.defineProperties(d, { clientWidth: { value: 600 }, clientHeight: { value: 300 } });
+  document.body.appendChild(d);
+  return d;
+};
+afterEach(() => {
+  document.body.replaceChildren();
+});
+const sales: ChartSpec = {
+  type: 'xy',
+  categories: ['Jan', 'Feb', 'Mar'],
+  series: [
+    { name: 'Sales', data: [10, 20, 30], kind: 'bar' },
+    { name: 'Goal', data: [15, 15, 25] },
+  ],
+};
+const make = (spec: ChartSpec, o: RenderOptions = {}) => {
+  const d = host();
+  return { d, c: createChart(d, spec, { animation: false, ...o }) };
+};
+const press = (svg: SVGSVGElement, key: string) =>
+  svg.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+const live = (d: HTMLElement) => d.querySelector('[aria-live]')!.textContent;
+const tip = (d: HTMLElement) => d.querySelector('.nervure-tooltip')!;
+
+it('reads every mark with the arrow keys', () => {
+  const { d, c } = make(sales, { locale: 'en-GB' });
+  expect(c.svg.getAttribute('tabindex')).toBe('0');
+  c.svg.focus();
+  press(c.svg, 'ArrowRight');
+  expect(live(d)).toBe('Sales, Jan: 10');
+  // the bar gets a ring, and the tooltip opens
+  expect(c.svg.querySelectorAll('[data-part="guide"] path')).toHaveLength(2);
+  expect((tip(d) as HTMLElement).style.opacity).toBe('1');
+  press(c.svg, 'ArrowRight');
+  expect(live(d)).toBe('Sales, Feb: 20');
+  press(c.svg, 'ArrowDown');
+  expect(live(d)).toBe('Goal, Feb: 15');
+  expect(c.svg.querySelectorAll('[data-part="guide"] circle')).toHaveLength(2);
+  press(c.svg, 'End');
+  expect(live(d)).toBe('Goal, Mar: 25');
+  press(c.svg, 'ArrowRight');
+  expect(live(d)).toBe('Goal, Mar: 25');
+  press(c.svg, 'Home');
+  press(c.svg, 'ArrowUp');
+  expect(live(d)).toBe('Sales, Jan: 10');
+  // the ring is never exported
+  expect(c.toSVG()).not.toContain('stroke-width="5"');
+  press(c.svg, 'Escape');
+  expect(c.svg.querySelector('[data-part="guide"] path')).toBeNull();
+  expect((tip(d) as HTMLElement).style.opacity).toBe('0');
+});
+
+it('maps pie slices, treemap items and scatter points, and clicks with Enter', () => {
+  const { d, c } = make({
+    type: 'pie',
+    data: [
+      { name: 'Tea', value: 3 },
+      { name: 'Coffee', value: 1 },
+    ],
+  });
+  press(c.svg, 'ArrowRight');
+  expect(live(d)).toMatch(/^Tea, 3 \(75/);
+  press(c.svg, 'ArrowRight');
+  expect(live(d)).toMatch(/^Coffee/);
+
+  let clicked = '';
+  const t = make({
+    type: 'treemap',
+    data: [
+      { name: 'A', value: 5, id: 'a' },
+      { name: 'B', value: 2, id: 'b' },
+    ],
+    onItemClick: (id) => (clicked = id),
+  });
+  press(t.c.svg, 'ArrowRight');
+  press(t.c.svg, 'ArrowRight');
+  expect(live(t.d)).toBe('B, 2');
+  press(t.c.svg, 'Enter');
+  expect(clicked).toBe('b');
+
+  const s = make({
+    type: 'scatter',
+    data: [
+      { x: 5, y: 1, label: 'Late', group: 'North' },
+      { x: 1, y: 2, label: 'Early', group: 'North' },
+      { x: 3, y: 3, label: 'South one', group: 'South' },
+    ],
+  });
+  press(s.c.svg, 'ArrowRight');
+  expect(live(s.d)).toMatch(/^North, Early/);
+  press(s.c.svg, 'ArrowRight');
+  expect(live(s.d)).toMatch(/^North, Late/);
+  press(s.c.svg, 'ArrowDown');
+  expect(live(s.d)).toMatch(/^South, South one/);
+});
+
+it('reads the rows of the table when a chart has no marks of its own', () => {
+  const { d, c } = make({ type: 'gauge', value: 72, name: 'Score' });
+  press(c.svg, 'ArrowRight');
+  expect(live(d)).not.toBe('');
+  expect(c.svg.querySelector('[data-part="guide"] circle, [data-part="guide"] path')).toBeNull();
+  const off = make(sales, { keyboard: false });
+  expect(off.c.svg.hasAttribute('tabindex')).toBe(false);
+});

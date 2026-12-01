@@ -1,4 +1,16 @@
-import { clickable, hover, isNum, legend, note, refLine, SIZE, text, type Ctx } from '../../core/context.ts';
+import {
+  addMark,
+  clickable,
+  hover,
+  isNum,
+  legend,
+  note,
+  refLine,
+  said,
+  SIZE,
+  text,
+  type Ctx,
+} from '../../core/context.ts';
 import { svgEl, textWidth } from '../../core/dom.ts';
 import { linear, niceDomain } from '../../core/scale.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
@@ -46,8 +58,19 @@ function draw(c: Ctx, s: ScatterSpec): void {
       `translate(12 ${(T + B) / 2}) rotate(-90)`,
     );
   const marks = svgEl('g', { 'data-part': 'series' }, c.svg);
-  s.data
-    .filter((p) => !p.group || !c.hidden.has(p.group))
+  const visible = s.data.filter((p) => !p.group || !c.hidden.has(p.group));
+  const linesOf = (p: ScatterPoint) => s.tooltip?.(p, (v) => c.fmt(v)) ?? [p.label, `${c.fmt(p.x)} · ${c.fmt(p.y)}`];
+  const tip = (p: ScatterPoint, px = x(p.x), py = y(p.y)) => {
+    const lines = linesOf(p);
+    c.tip(
+      px,
+      py,
+      lines[0] ?? '',
+      lines.slice(1).map((name) => ({ name })),
+    );
+  };
+  const dots = new Map<ScatterPoint, SVGCircleElement>();
+  [...visible]
     .sort((a, b) => (b.r ?? 0) - (a.r ?? 0))
     .forEach((p, i) => {
       const color = paint(p);
@@ -65,21 +88,29 @@ function draw(c: Ctx, s: ScatterSpec): void {
         },
         marks,
       );
+      dots.set(p, dot);
       if (active) clickable(dot, p.label, () => s.onPointClick!(p));
       if (s.labels) text(c, x(p.x), y(p.y) - (p.radius ?? 6) - 4, p.label, marks, { anchor: 'middle', size: 10 });
       hover(c, dot, (px, py) => {
-        const lines = s.tooltip?.(p, (v) => c.fmt(v)) ?? [p.label, `${c.fmt(p.x)} · ${c.fmt(p.y)}`];
-        c.tip(
-          px,
-          py,
-          lines[0] ?? '',
-          lines.slice(1).map((name) => ({ name })),
-        );
+        tip(p, px, py);
       });
       if (c.anim) {
         dot.style.transformOrigin = `${x(p.x)}px ${y(p.y)}px`;
         c.animate(dot, [{ transform: 'scale(0)' }, { transform: 'none' }], 500, Math.min(600, i * 12));
       }
+    });
+  // keyboard: points from left to right, one list by group
+  [...visible]
+    .sort((a, b) => a.x - b.x)
+    .forEach((p) => {
+      const [title = '', ...rest] = linesOf(p);
+      const rows = rest.map((name) => ({ name }));
+      const mark = { el: dots.get(p), x: x(p.x), y: y(p.y), title, rows };
+      addMark(
+        c,
+        { ...mark, label: said(p.group ? `${p.group}, ${title}` : title, rows) },
+        Math.max(0, groups.indexOf(p.group ?? '')),
+      );
     });
   c.lines.forEach((l) => {
     if (typeof l.at === 'number') refLine(c, l, x(l.at), true, { L, R, T, B });

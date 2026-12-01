@@ -360,6 +360,8 @@ export interface RenderOptions {
   zoom?: boolean;
   /** Export button. */
   toolbar?: boolean | ToolbarOptions;
+  /** Reading with the keyboard (default `true`): Tab reaches the chart, arrows go from mark to mark. Read once. */
+  keyboard?: boolean;
 }
 export interface ChartHandle {
   readonly svg: SVGSVGElement;
