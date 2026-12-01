@@ -24,7 +24,8 @@ The web component is included:
 In production, name a version: the file never changes.
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/BenMacha/nervure@v0.3.0/cdn/nervure.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nervure@0.4.0"></script>
+<script src="https://unpkg.com/nervure@0.4.0"></script>
 ```
 
-Live data is included too: `nervure.live`, `nervure.poll`, `nervure.events`, `nervure.socket` and `nervure.append`.
+Live data is included too: `nervure.live`, `nervure.poll`, `nervure.events`, `nervure.socket` and `nervure.append`, and so are `createDashboard`, `loadMap` and `sample`.

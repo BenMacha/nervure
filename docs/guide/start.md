@@ -18,7 +18,7 @@ const chart = createChart(document.querySelector('#chart')!, {
 });
 ```
 
-<Demo :spec="{ type: 'xy', categories: ['Jan', 'Feb', 'Mar', 'Apr'], legend: true, series: [{ name: 'This year', data: [12, 18, 25, 31] }, { name: 'Last year', data: [10, 14, 20, 24], dashed: true }] }" />
+<ClientOnly><Plot :spec="{ type: 'xy', categories: ['Jan', 'Feb', 'Mar', 'Apr'], legend: true, series: [{ name: 'This year', data: [12, 18, 25, 31] }, { name: 'Last year', data: [10, 14, 20, 24], dashed: true }] }" /></ClientOnly>
 
 The host element must have a size; the chart follows it.
 
