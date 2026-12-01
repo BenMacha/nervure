@@ -120,7 +120,8 @@ export interface XYSpec extends Base {
   series: Series[];
   axes?: Axis[];
   horizontal?: boolean;
-  stacked?: boolean;
+  /** `percent`: each category fills the axis, its bars as shares of 100 %. */
+  stacked?: boolean | 'percent';
   /** Horizontal bars: first category at the top (default) or at the bottom. */
   reverse?: boolean;
   totals?: boolean;

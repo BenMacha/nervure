@@ -16,6 +16,9 @@ const families: [string, string, Row[]][] = [
     ['log', 'Logarithmic chart', 'A scale where each step multiplies by ten.', 'Growth, and values that differ by thousands.'],
     ['sparkline', 'Sparkline', 'A line without axes, as small as a word.', 'A trend inside a table or beside a figure.'],
     ['bars3d', '3D bar chart', 'Isometric columns on a floor of rows and columns.', 'A few values on two dimensions, when the picture has to strike.'],
+    // batch B
+    ['bar_stacked100', '100 % stacked bar chart', 'Bars of the same height, split into shares.', 'How a mix changes from one category to the next, whatever the totals.'],
+    ['facet', 'Small multiples', 'The same small chart for each group, on one scale.', 'Comparing the shape of many series without a tangle of lines.'],
   ]],
   ['Shares', 'shares', [
     ['pie', 'Pie chart', 'Slices of a whole.', 'Two to five shares that add up to a total.'],
@@ -46,6 +49,8 @@ const families: [string, string, Row[]][] = [
     ['hexbin', 'Hexagonal bins', 'A cloud of points counted in hexagons.', 'Thousands of points that would cover one another.'],
     ['scatter', 'Scatter and bubble chart', 'Points on two axes, with a size and a group.', 'The link between two measures.'],
     ['ternary', 'Ternary plot', 'Three shares of a whole, in a triangle.', 'Mixtures: soils, alloys, votes between three parties.'],
+    // batch B
+    ['barcode', 'Barcode plot', 'One thin tick for each value, a row for each group.', 'Where values gather and where they are rare, in little room.'],
   ]],
   ['Comparison', 'comparison', [
     ['lollipop', 'Lollipop chart', 'A thin stem and a dot.', 'Many categories with close values.'],
@@ -60,6 +65,12 @@ const families: [string, string, Row[]][] = [
     ['parallel', 'Parallel coordinates', 'One line for each item, across several axes.', 'Comparing items on many measures.'],
     ['waterfall', 'Waterfall chart', 'Gains and losses between two totals.', 'Explaining a profit, a budget or a head count.'],
     ['kpi', 'Key figure', 'A figure, its change and its trend.', 'The top of a dashboard.'],
+    // batch B
+    ['diverging', 'Diverging bar chart', 'Bars that go left or right of a middle.', 'Gains and losses, above and below a target, agree and disagree.'],
+    ['range', 'Range bar chart', 'A floating bar from the lowest to the highest value, with a mark for today.', 'Temperatures, prices and salaries: a span and where we stand in it.'],
+    ['cleveland', 'Cleveland dot plot', 'One or two dots for each row, sorted.', 'Ranking many items, or showing before and after with less ink than bars.'],
+    ['scorecard', 'Scorecard', 'Names, figures, bars and arrows in a table.', 'A short list of results and how each one changed.'],
+    ['nested', 'Nested bar chart', 'A narrow bar for the result inside a wide one for the target.', 'Actual against plan, month by month.'],
   ]],
   ['Time', 'time', [
     ['stream', 'Stream graph', 'Layers that swell and shrink around a middle.', 'How a mix changes over time.'],
@@ -78,6 +89,8 @@ const families: [string, string, Row[]][] = [
     ['speedometer', 'Speedometer chart', 'A needle over coloured zones.', 'A value that is good, fair or bad.'],
     ['liquid', 'Liquid gauge', 'A vessel that fills, with a moving surface.', 'Levels: tanks, batteries, goals.'],
     ['thermometer', 'Thermometer chart', 'A column that rises in a tube.', 'Temperatures and fundraising.'],
+    // batch B
+    ['circularbar', 'Circular bar chart', 'Bars that radiate from a ring.', 'Many categories, with style, when a ranking is not the point.'],
   ]],
   ['Flows and networks', 'flows', [
     ['sankey', 'Sankey diagram', 'Ribbons as wide as what flows through them.', 'Money, energy or visitors from step to step.'],
@@ -108,6 +121,8 @@ const families: [string, string, Row[]][] = [
     ['hexmap', 'Hexagon map', 'Hexagons as tiles, with their value.', 'Maps where each place counts the same.'],
     ['triangles', 'Triangle grid', 'Triangles up and down, as dark as their value.', 'Many small values, as a pattern.'],
     ['wordcloud', 'Word cloud', 'Words as large as their weight.', 'A first look at a text.'],
+    // batch B
+    ['bubblematrix', 'Bubble matrix', 'Circles as large as their value, in rows and columns.', 'Two dimensions crossed, when sizes speak better than colours.'],
   ]],
   ['Sport', 'sport', [
     ['pitch', 'Football pitch and line-up', 'Two teams on a ground, by formation, and the path of the ball. Handball and basketball too.', 'Line-ups, tactics and match reports.'],
