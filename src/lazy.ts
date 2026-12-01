@@ -94,6 +94,16 @@ const loaders: Record<string, Loader> = {
   waterfall: async () => (await import('./charts/basic/waterfall.ts')).waterfall,
   wordcloud: async () => (await import('./charts/grid/wordcloud.ts')).wordcloud,
   xy: async () => (await import('./charts/basic/xy/index.ts')).xy,
+  /* batch B */
+  diverging: async () => (await import('./charts/comparison/diverging.ts')).diverging,
+  range: async () => (await import('./charts/comparison/range.ts')).range,
+  barcode: async () => (await import('./charts/comparison/barcode.ts')).barcode,
+  cleveland: async () => (await import('./charts/comparison/cleveland.ts')).cleveland,
+  circularbar: async () => (await import('./charts/comparison/circularbar.ts')).circularbar,
+  facet: async () => (await import('./charts/comparison/facet.ts')).facet,
+  bubblematrix: async () => (await import('./charts/comparison/bubblematrix.ts')).bubblematrix,
+  scorecard: async () => (await import('./charts/comparison/scorecard.ts')).scorecard,
+  nested: async () => (await import('./charts/comparison/nested.ts')).nested,
 };
 
 const ready = new Map<string, Promise<void>>();
