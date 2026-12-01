@@ -151,9 +151,32 @@ createDashboard(host, { link: true, editable: true, items: [
 ] });
 ```
 
-## Size and limits
+## Size
 
-The one-file build holds everything in about 56 kB gzipped. In a bundler, take only what you draw: `import { createChart } from 'nervure/core'`, then `registerChart('pie', pie)` with `pie` from `nervure/charts/basic/pie`.
+You only ship what you draw.
+
+| In your bundle | Gzipped |
+|---|---|
+| One chart (gauge, pie, candlestick) | 6 to 8 kB |
+| Lines, areas and bars | 12 kB |
+| Maps | 10 kB |
+| All 74 types | 49 kB |
+| The one-file build, with dashboards, maps and samples | 56 kB |
+
+```ts
+// Pick your charts
+import { createChart, registerChart } from 'nervure/core';
+import { pie } from 'nervure/charts/basic/pie';
+registerChart('pie', pie);
+
+// Or fetch each type the first time it is drawn: 7 kB at the start
+import { createChart } from 'nervure/lazy';
+const chart = await createChart(host, spec);
+```
+
+In a framework, `nervure/react/core`, `nervure/vue/core` and `nervure/svelte/core` come without any chart. Measure again with `npm run bench`.
+
+## Limits
 
 Each mark is an SVG element: aim for a few thousand at most. PNG files use system fonts. Until 1.0, a minor version may change the spec; see the [changelog](CHANGELOG.md).
 

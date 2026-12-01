@@ -14,6 +14,7 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor v
 - Export menu, CSV, and a title, a subtitle and a caption written in the file only
 - Themes by name, `--nervure-*` CSS variables; styles of the page are kept in exports
 - Legend that shows and hides series, zoom by dragging, log scale
+- `nervure/lazy`, which fetches a chart type the first time it is drawn, and `nervure/core` with the charts you pick
 - `registerChart` for your own chart types, and sample data for each type (`nervure/samples`)
 
 ### Changed
