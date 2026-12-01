@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress';
 import { groups } from './data/catalog';
+import pkg from '../../package.json';
 
 const description = 'Open source SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. MIT.';
 const url = 'https://nervure.benmacha.tn';
@@ -45,7 +46,17 @@ export default defineConfig({
   themeConfig: {
     logo: { light: '/wordmark.svg', dark: '/wordmark-dark.svg', alt: 'nervure' },
     search: { provider: 'local', options: { _render(src, env, md) { const html = md.render(src, env); return env.relativePath?.startsWith('maps/') ? html.split('<h2')[0] : html; } } },
-    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Dashboards', link: '/dashboards/' }, { text: 'Maps', link: '/maps/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' }],
+    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Dashboards', link: '/dashboards/' }, { text: 'Maps', link: '/maps/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' },
+      // the version of package.json, so the bar follows each release
+      {
+        text: `v${pkg.version}`,
+        items: [
+          { text: 'Changelog', link: '/changelog' },
+          { text: 'Releases on GitHub', link: 'https://github.com/BenMacha/nervure/releases' },
+          { text: 'npm', link: 'https://www.npmjs.com/package/nervure' },
+        ],
+      },
+    ],
     sidebar: {
       '/charts/': groups.map((g) => ({ text: g.name, collapsed: true, items: g.entries.map((e) => ({ text: e.title, link: `/charts/${e.id}` })) })),
       '/maps/': [{ text: 'Maps', items: [{ text: 'Every map', link: '/maps/' }, { text: 'World', link: '/maps/world' }, { text: 'Continents', link: '/maps/continents' }, { text: 'True size', link: '/maps/true-size' }, { text: 'French departments', link: '/maps/france-departments' }, { text: 'How maps work', link: '/guide/maps' }] }],
