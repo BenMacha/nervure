@@ -31,13 +31,30 @@ function draw(c: Ctx, s: GaugeSpec): void {
     );
     if (c.anim) c.animate(p, [{ strokeDasharray: '0 2' }, { strokeDasharray: `${f} 2` }], 1100);
   }
-  if (isNum(s.target)) {
-    const a = Math.PI * (Math.max(0, Math.min(1, s.target / (max || 1))) - 0.5);
-    const [x1, y1] = polar(cx, cy, r - w - 5, a);
-    const [x2, y2] = polar(cx, cy, r + 5, a);
-    svgEl('line', { x1, y1, x2, y2, stroke: c.theme.strong, 'stroke-width': 3, 'data-part': 'target' }, c.svg);
-  }
-  const figure = text(c, cx, cy - 6, '', c.svg, { anchor: 'middle', size: 24, weight: 700 });
+  // marks stay on the band, so they never cross the figure in the hole
+  const targets = (Array.isArray(s.target) ? s.target : [s.target]).filter(isNum);
+  targets.forEach((t, i) => {
+    const a = Math.PI * (Math.max(0, Math.min(1, t / (max || 1))) - 0.5);
+    const [x1, y1] = polar(cx, cy, r - w, a);
+    const [x2, y2] = polar(cx, cy, r + 4, a);
+    svgEl(
+      'line',
+      {
+        x1,
+        y1,
+        x2,
+        y2,
+        stroke: c.theme.strong,
+        'stroke-width': i ? 2 : 3,
+        'stroke-linecap': 'round',
+        'data-part': 'target',
+      },
+      c.svg,
+    );
+  });
+  // the figure grows with the gauge: 24 px on a usual card
+  const size = s.figureSize ?? Math.round(Math.max(14, Math.min(48, (r - w) * 0.62)));
+  const figure = text(c, cx, cy - 6, '', c.svg, { anchor: 'middle', size, weight: 700 });
   counted(c, figure, s.value, s.unit);
   if (s.name)
     text(c, cx, cy + 20, fit(s.name, c.w - 8, SIZE, c.theme.font), c.svg, { anchor: 'middle', fill: c.theme.muted });
