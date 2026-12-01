@@ -108,3 +108,31 @@ it('reads the rows of the table when a chart has no marks of its own', () => {
   const off = make(sales, { keyboard: false });
   expect(off.c.svg.hasAttribute('tabindex')).toBe(false);
 });
+
+it('draws the data as a table: below, beside, or behind a button', () => {
+  const below = make(sales, { table: true, format: undefined, locale: 'en-GB' } as RenderOptions);
+  const table = below.d.nextElementSibling!.querySelector('table')!;
+  expect([...table.querySelectorAll('thead th')].map((e) => e.textContent)).toEqual(['', 'Sales', 'Goal']);
+  expect(table.querySelector('tbody th')!.getAttribute('scope')).toBe('row');
+  expect(table.querySelector('tbody td')!.textContent).toBe('10');
+  expect(below.c.toSVG()).not.toContain('<table');
+  below.c.refresh({ ...sales, format: { currency: 'EUR' } });
+  expect(below.d.nextElementSibling!.querySelector('tbody td')!.textContent).toMatch(/10.*€|€.*10/);
+  below.c.destroy();
+  expect(document.querySelector('.nervure-table')).toBeNull();
+
+  const beside = make(sales, { table: 'beside' });
+  expect(beside.d.querySelector('.nervure-table')).not.toBeNull();
+  expect(beside.c.svg.getAttribute('viewBox')).toBe('0 0 360 300');
+
+  const toggle = make(sales, { table: 'toggle' });
+  const panel = toggle.d.querySelector<HTMLElement>('.nervure-table-panel')!;
+  expect(panel.hidden).toBe(true);
+  const button = [...toggle.d.querySelectorAll('button')].find((b) => b.textContent === 'Table')!;
+  button.click();
+  expect(panel.hidden).toBe(false);
+  expect(toggle.c.svg.style.display).toBe('none');
+  expect(button.textContent).toBe('Chart');
+  button.click();
+  expect(panel.hidden).toBe(true);
+});

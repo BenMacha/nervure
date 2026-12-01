@@ -362,6 +362,11 @@ export interface RenderOptions {
   toolbar?: boolean | ToolbarOptions;
   /** Reading with the keyboard (default `true`): Tab reaches the chart, arrows go from mark to mark. Read once. */
   keyboard?: boolean;
+  /**
+   * The data as an HTML table, formatted like the chart: under the host (`true`, `below`),
+   * beside the drawing, or behind a Table button of the toolbar (`toggle`). Never in the SVG export.
+   */
+  table?: boolean | 'below' | 'beside' | 'toggle';
 }
 export interface ChartHandle {
   readonly svg: SVGSVGElement;

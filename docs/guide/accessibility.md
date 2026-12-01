@@ -28,6 +28,17 @@ The mark gets a ring and its tooltip, and a live region says it to screen reader
 
 Click the chart or reach it with Tab, then use the arrows. `keyboard: false` turns this off, for a sparkline in a list for example.
 
+## Data table
+
+```ts
+createChart(host, spec, { table: true });      // under the chart
+createChart(host, spec, { table: 'beside' });  // on the right, the drawing takes 60 %
+createChart(host, spec, { table: 'toggle' });  // a Table button in the toolbar
+```
+
+The table is plain HTML (`<table>` with `<th scope>`), with the same rows as the CSV export and the format of the chart. It is never part of the SVG or PNG export. Style it with `.nervure-table`.
+
+<ClientOnly><Plot :height="240" :options="{ table: 'toggle' }" :spec="{ type: 'xy', title: 'Revenue', format: { currency: 'EUR' }, categories: ['Q1','Q2','Q3','Q4'], legend: true, series: [{ name: '2023', kind: 'bar', data: [1200, 1500, 1300, 1800] }, { name: '2024', kind: 'bar', data: [1400, 1600, 1700, 2100] }] }" /></ClientOnly>
 
 ## Safety
 

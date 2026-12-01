@@ -1,11 +1,12 @@
 import { animator, looper, motion, whenVisible } from './animation.ts';
 import { newView, SIZE, text, type Ctx } from './context.ts';
 import { count } from './count.ts';
-import { fit, svgEl } from './dom.ts';
+import { fit, htmlEl, svgEl } from './dom.ts';
 import { exportCSV, exportPNG, exportSVG, save } from './export.ts';
 import { toFormatter } from './format.ts';
 import { readable, tableMarks } from './keyboard.ts';
 import { definitionOf } from './registry.ts';
+import { dataTable } from './table.ts';
 import { prefersDark, resolveTheme } from './theme.ts';
 import { Toolbar } from './toolbar.ts';
 import { Tooltip } from './tooltip.ts';
@@ -45,6 +46,8 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   const tooltip = new Tooltip(host);
   let toolbar: Toolbar | null = null;
   let toolbarOf: RenderOptions['toolbar'];
+  let tableOf: RenderOptions['table'];
+  let panel: HTMLElement | null = null;
 
   let detachZoom = (): void => undefined;
   // Figures that are counting; they end before another drawing, and before an export.
@@ -56,7 +59,9 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   const theme = () => ({ ...resolveTheme(host, opts.theme), ...(palette ? { palette } : {}) });
 
   const draw = (): void => {
-    const w = host.clientWidth || 600;
+    const beside = opts.table === 'beside';
+    svg.style.width = beside ? '60%' : '100%';
+    const w = (beside ? Math.round(host.clientWidth * 0.6) : host.clientWidth) || 600;
     const h = host.clientHeight || 320;
     const t = theme();
     const chart = definitionOf(spec);
@@ -125,6 +130,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     spec.decorate?.({ svg, width: w, height: h, theme: t });
     drawn = ctx;
     reader?.refresh();
+    if (panel) panel.replaceChildren(dataTable(chart.table(spec), ctx.fmt, t, spec.title));
   };
 
   const play = (): void => {
@@ -157,17 +163,42 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     else save(`${fileName}.png`, await exportPNG(svg, theme(), exported(o)), 'image/png');
   };
   const setToolbar = (): void => {
-    if (opts.toolbar === toolbarOf) return;
+    if (opts.toolbar === toolbarOf && opts.table === tableOf) return;
     toolbarOf = opts.toolbar;
+    tableOf = opts.table;
     toolbar?.remove();
     toolbar = null;
-    if (!toolbarOf) return;
-    const o = typeof toolbarOf === 'object' ? toolbarOf : {};
+    panel?.remove();
+    panel = null;
+    svg.style.display = '';
+    const mode = tableOf === true ? 'below' : tableOf;
+    if (mode) {
+      panel = htmlEl(
+        'div',
+        'nervure-table-panel',
+        mode === 'below'
+          ? 'overflow-x:auto;margin-top:8px'
+          : `position:absolute;top:0;bottom:0;overflow:auto;${mode === 'beside' ? 'right:0;width:40%' : 'left:0;right:0;padding-top:20px'}`,
+      );
+      if (mode === 'below') host.after(panel);
+      else host.appendChild(panel);
+      panel.hidden = mode === 'toggle';
+    }
+    if (!toolbarOf && mode !== 'toggle') return;
+    const o = typeof toolbarOf === 'object' ? toolbarOf : toolbarOf ? {} : { formats: [] };
     toolbar = new Toolbar(host, o, (format) => {
       void download(format, o.fileName).catch((e: unknown) => {
         console.error(e);
       });
     });
+    if (mode === 'toggle')
+      toolbar.add('Table', (b) => {
+        const table = !!panel?.hidden;
+        if (panel) panel.hidden = !table;
+        svg.style.display = table ? 'none' : '';
+        b.textContent = table ? 'Chart' : 'Table';
+        b.setAttribute('aria-pressed', String(table));
+      });
   };
 
   const reader =
@@ -266,6 +297,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       cancelAnimationFrame(frame);
       scheme?.removeEventListener('change', onScheme);
       toolbar?.remove();
+      panel?.remove();
       reader?.remove();
       tooltip.element.remove();
       svg.remove();
