@@ -5,7 +5,7 @@ const LABELS: Record<ExportFormat, string> = { svg: 'SVG', png: 'PNG', csv: 'CSV
 
 /** The export button and its menu, in plain HTML: style `.nervure-toolbar` as you wish. */
 export class Toolbar {
-  readonly element = htmlEl('div', 'nervure-toolbar', 'position:absolute;top:0;right:0;z-index:15;font-size:12px');
+  readonly element = htmlEl('div', 'nervure-toolbar', 'position:absolute;top:-10px;right:0;z-index:15;font-size:12px');
   private readonly button = htmlEl(
     'button',
     'nervure-toolbar-button',
