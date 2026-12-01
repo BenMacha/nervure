@@ -125,6 +125,11 @@ export interface XYSpec extends Base {
   zoom?: boolean;
   /** No axis, no legend, no margin: a sparkline. */
   bare?: boolean;
+  /**
+   * Long series: keeps the lowest and highest points of each stretch, so peaks stay.
+   * `true`: about one point every 3 pixels; a number: the most points kept. Zooming in brings the detail back.
+   */
+  thin?: boolean | number;
 }
 export interface PieSpec extends Base {
   type: 'pie';

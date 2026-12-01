@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## Unreleased
+
+### Added
+
+- `thin` on lines, areas and bars: long series keep their peaks and dips with far fewer points
+
 ## 0.7.0 - 2026-12-01
 
 ### Added
