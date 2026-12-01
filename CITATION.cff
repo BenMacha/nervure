@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: nervure
+message: If you use nervure in a publication, please cite it.
+type: software
+authors:
+  - given-names: Ali
+    family-names: Ben Macha
+    email: contact@benmacha.tn
+    website: https://benmacha.tn
+repository-code: https://github.com/BenMacha/nervure
+url: https://nervure.benmacha.tn
+license: MIT
+version: 0.4.0
+date-released: 2026-12-01
+keywords: [charts, svg, data visualization, maps, diagrams, typescript]

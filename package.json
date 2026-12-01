@@ -1,7 +1,7 @@
 {
   "name": "nervure",
   "version": "0.4.0",
-  "description": "Animated SVG charts and maps for every framework: React, Next.js, Vue, Svelte, Angular, plain HTML. 17 chart types, live data, SVG, PNG and CSV export, no dependency.",
+  "description": "Animated SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. 74 chart types, live data, SVG, PNG and CSV export, no dependency.",
   "keywords": [
     "chart",
     "charts",
@@ -42,7 +42,16 @@
     "candlestick",
     "sankey",
     "sunburst",
-    "boxplot"
+    "boxplot",
+    "symfony",
+    "laravel",
+    "stimulus",
+    "turbo",
+    "angular",
+    "flowchart",
+    "diagram",
+    "mindmap",
+    "orgchart"
   ],
   "license": "MIT",
   "author": "Ali Ben Macha <contact@benmacha.tn>",
@@ -113,7 +122,16 @@
     "./stimulus": {
       "types": "./dist/stimulus.d.ts",
       "default": "./dist/stimulus.js"
-    }
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./charts/*": {
+      "types": "./dist/charts/*.d.ts",
+      "default": "./dist/charts/*.js"
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run cdn",
@@ -163,5 +181,9 @@
     "node": ">=20"
   },
   "unpkg": "./cdn/nervure.min.js",
-  "jsdelivr": "./cdn/nervure.min.js"
+  "jsdelivr": "./cdn/nervure.min.js",
+  "funding": "https://github.com/sponsors/BenMacha",
+  "publishConfig": {
+    "access": "public"
+  }
 }
