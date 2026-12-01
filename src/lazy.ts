@@ -95,8 +95,10 @@ const loaders: Record<string, Loader> = {
   wordcloud: async () => (await import('./charts/grid/wordcloud.ts')).wordcloud,
   xy: async () => (await import('./charts/basic/xy/index.ts')).xy,
   // Batch A: distribution and statistics.
+  contour: async () => (await import('./charts/distribution/contour.ts')).contour,
   density: async () => (await import('./charts/distribution/density.ts')).density,
   ecdf: async () => (await import('./charts/distribution/ecdf.ts')).ecdf,
+  fan: async () => (await import('./charts/distribution/fan.ts')).fan,
   qq: async () => (await import('./charts/distribution/qq.ts')).qq,
   raincloud: async () => (await import('./charts/distribution/raincloud.ts')).raincloud,
   regression: async () => (await import('./charts/distribution/regression.ts')).regression,
