@@ -563,6 +563,43 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       { date: '2026', text: 'One million clients' },
     ],
   }),
+  hexmap: (r) => ({
+    type: 'hexmap',
+    color: '#2a9d8f',
+    data: Array.from({ length: 28 }, (_, i) => ({
+      name: `Z${i + 1}`,
+      column: i % 7,
+      row: Math.floor(i / 7),
+      value: r(4, 99),
+    })),
+  }),
+  ternary: (r) => ({
+    type: 'ternary',
+    axes: ['Sand', 'Clay', 'Silt'],
+    data: Array.from({ length: 22 }, (_, i) => ({
+      name: `Sample ${i + 1}`,
+      values: [r(8, 70), r(5, 60), r(5, 60)] as [number, number, number],
+    })),
+  }),
+  calendar: (r) => ({
+    type: 'calendar',
+    data: Array.from({ length: 240 }, (_, i) => ({
+      date: new Date(Date.UTC(2026, 0, 1) + i * DAY).toISOString().slice(0, 10),
+      value: Math.max(0, r(-4, 12)),
+    })),
+  }),
+  punchcard: (r) => ({
+    type: 'punchcard',
+    rows: DAYS,
+    columns: Array.from({ length: 12 }, (_, i) => `${i * 2} h`),
+    values: DAYS.map(() => Array.from({ length: 12 }, () => r(0, 40))),
+  }),
+  wordcloud: (r) => ({ type: 'wordcloud', data: [...FOODS, ...CITIES].map((name) => ({ name, value: r(2, 100) })) }),
+  triangles: (r) => ({
+    type: 'triangles',
+    color: '#7a5195',
+    data: Array.from({ length: 21 }, (_, i) => ({ name: `T${i + 1}`, value: r(5, 99) })),
+  }),
 };
 
 /** A spec of this kind, from made-up data. */
