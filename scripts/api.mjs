@@ -2,8 +2,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const block = (file) => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8').trim();
-const live = block('live.ts').split('\n').filter((l) => /^export (interface|type|function)|^\/\*\* /.test(l)).map((l) => l.replace(/ \{$/, ' { … }')).join('\n');
-writeFileSync(new URL('../docs/api.md', import.meta.url), `---
+const live = block('live.ts')
+  .split('\n')
+  .filter((l) => /^export (interface|type|function)|^\/\*\* /.test(l))
+  .map((l) => l.replace(/ \{$/, ' { … }'))
+  .join('\n');
+writeFileSync(
+  new URL('../docs/api.md', import.meta.url),
+  `---
 description: Every field of the nervure specs, options and methods.
 ---
 
@@ -34,4 +40,5 @@ ${block('types.ts')}
 \`\`\`ts
 ${live}
 \`\`\`
-`);
+`,
+);

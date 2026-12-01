@@ -1,0 +1,85 @@
+import { hover, legend, text, type Ctx } from '../../core/context.ts';
+import { fit, svgEl } from '../../core/dom.ts';
+import { polar, linePath } from '../../core/path.ts';
+import { niceDomain } from '../../core/scale.ts';
+import type { ChartDefinition } from '../../core/registry.ts';
+import type { RadarSpec } from '../../types.ts';
+
+function draw(c: Ctx, input: RadarSpec): void {
+  const all = input.series.map((x, i) => ({ ...x, color: c.color(x.name, x.color, i) }));
+  const s = { ...input, series: all.filter((x) => !c.hidden.has(x.name)) };
+  const n = s.indicators.length;
+  if (!n) return;
+  const bottom = all.length > 1 ? legend(c, all, true) : 0;
+  const cx = c.w / 2;
+  const cy = (c.h - bottom) / 2;
+  const r = Math.max(10, Math.min(c.w / 2 - 80, cy - 26));
+  const max = niceDomain([...s.series.flatMap((x) => x.values), ...s.indicators.map((i) => i.max ?? 0)], {
+    zero: true,
+    count: 4,
+    min: 0,
+  });
+  const at = (i: number, v: number) => polar(cx, cy, (v / (max.max || 1)) * r, (i / n) * Math.PI * 2);
+  const ring = (f: (i: number) => number) => `${linePath(s.indicators.map((_, i) => at(i, f(i))))}Z`;
+  const back = svgEl('g', { 'data-part': 'axes' }, c.svg);
+  max.ticks
+    .filter((t) => t > 0)
+    .forEach((t) => {
+      svgEl('path', { d: ring(() => t), fill: 'none', stroke: c.theme.grid }, back);
+      if (t < max.max) text(c, cx + 4, cy - (t / max.max) * r - 3, c.fmt(t), back, { size: 10, fill: c.theme.muted });
+    });
+  s.indicators.forEach((ind, i) => {
+    const [x, y] = at(i, max.max);
+    svgEl('line', { x1: cx, y1: cy, x2: x, y2: y, stroke: c.theme.grid }, back);
+    const [lx, ly] = polar(cx, cy, r + 12, (i / n) * Math.PI * 2);
+    const dx = lx - cx;
+    const anchor = Math.abs(dx) < 8 ? 'middle' : dx > 0 ? 'start' : 'end';
+    const t = text(
+      c,
+      lx,
+      ly + 4,
+      fit(ind.name, anchor === 'middle' ? 160 : anchor === 'start' ? c.w - lx - 4 : lx - 4, 11, c.theme.font),
+      back,
+      { anchor, size: 11 },
+    );
+    if (t.textContent !== ind.name) svgEl('title', {}, t, ind.name);
+  });
+  const marks = svgEl('g', { 'data-part': 'series' }, c.svg);
+  s.series.forEach((x, k) => {
+    const p = svgEl(
+      'path',
+      {
+        d: ring((i) => x.values[i] ?? 0),
+        fill: x.color,
+        'fill-opacity': 0.2,
+        stroke: x.color,
+        'stroke-width': 2,
+        'stroke-linejoin': 'round',
+      },
+      marks,
+    );
+    if (c.anim) {
+      p.style.transformOrigin = `${cx}px ${cy}px`;
+      c.animate(p, [{ transform: 'scale(0)' }, { transform: 'none' }], 800, k * 120);
+    }
+  });
+  const zone = svgEl('circle', { cx, cy, r: r + 10, fill: 'transparent', 'data-part': 'hover' }, c.svg);
+  hover(c, zone, (px, py) => {
+    const i = ((Math.round((Math.atan2(px - cx, cy - py) / (Math.PI * 2)) * n) % n) + n) % n;
+    c.tip(
+      px,
+      py,
+      s.indicators[i].name,
+      s.series.map((x) => ({ color: x.color, name: x.name, value: c.fmt(x.values[i] ?? 0, x.name) })),
+    );
+  });
+}
+
+export const radar: ChartDefinition<RadarSpec> = {
+  draw,
+  describe: (s) => s.series.map((x) => x.name).join(', '),
+  table: (s) => [
+    ['', ...s.series.map((x) => x.name)],
+    ...s.indicators.map((d, i) => [d.name, ...s.series.map((x) => x.values[i] ?? null)]),
+  ],
+};
