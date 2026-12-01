@@ -14,3 +14,10 @@ registerChart('hexbin', hexbin);
 registerChart('histogram', histogram);
 registerChart('ridgeline', ridgeline);
 registerChart('violin', violin);
+
+// Batch A: distribution and statistics.
+import { density } from './density.ts';
+import { ecdf } from './ecdf.ts';
+
+registerChart('density', density);
+registerChart('ecdf', ecdf);

@@ -94,6 +94,9 @@ const loaders: Record<string, Loader> = {
   waterfall: async () => (await import('./charts/basic/waterfall.ts')).waterfall,
   wordcloud: async () => (await import('./charts/grid/wordcloud.ts')).wordcloud,
   xy: async () => (await import('./charts/basic/xy/index.ts')).xy,
+  // Batch A: distribution and statistics.
+  density: async () => (await import('./charts/distribution/density.ts')).density,
+  ecdf: async () => (await import('./charts/distribution/ecdf.ts')).ecdf,
 };
 
 const ready = new Map<string, Promise<void>>();
