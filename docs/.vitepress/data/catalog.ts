@@ -67,6 +67,9 @@ const families: [string, string, Row[]][] = [
     ['calendar', 'Calendar heatmap', 'A square for each day.', 'Habits and activity over a year.'],
     ['timeline', 'Gantt chart', 'Bars on a calendar.', 'Plans, phases and bookings.'],
     ['events', 'Event timeline', 'Dates along a line.', 'A history in a few moments.'],
+    // Batch E
+    ['weather', 'Weather forecast', 'Days or hours with a drawn sky, the highs and lows, and the chance of rain.', 'Forecasts, and the weather of an event or a trip.'],
+    ['moon', 'Moon phases', 'A month of drawn moons, computed from the dates, with the new and full moons.', 'Calendars, tides, gardening, night events.'],
   ]],
   ['Circles and gauges', 'circles', [
     ['radar', 'Radar chart', 'Several criteria around a centre.', 'Profiles of two or three items.'],
@@ -78,6 +81,8 @@ const families: [string, string, Row[]][] = [
     ['speedometer', 'Speedometer chart', 'A needle over coloured zones.', 'A value that is good, fair or bad.'],
     ['liquid', 'Liquid gauge', 'A vessel that fills, with a moving surface.', 'Levels: tanks, batteries, goals.'],
     ['thermometer', 'Thermometer chart', 'A column that rises in a tube.', 'Temperatures and fundraising.'],
+    // Batch E
+    ['battery', 'Battery level', 'Batteries filled to their charge, red when low, with a bolt when they charge.', 'Devices, vehicles and stocks that run down.'],
   ]],
   ['Flows and networks', 'flows', [
     ['sankey', 'Sankey diagram', 'Ribbons as wide as what flows through them.', 'Money, energy or visitors from step to step.'],
@@ -116,17 +121,31 @@ const families: [string, string, Row[]][] = [
     ['podium', 'Podium', 'First, second and third, with pictures.', 'Results and prizes.'],
     ['ranking', 'Top 5, top 10', 'A ranking with pictures, figures and changes of rank.', 'Best players, products, advisers.'],
     ['barrace', 'Bar chart race', 'Bars that overtake one another year after year.', 'How a ranking changed over time.'],
+    // Batch E
+    ['league', 'League table', 'Rank, games, goals, points and the last results of each team, with the zones of the table.', 'Championships, leagues and sales contests.'],
   ]],
   ['Health', 'health', [
     ['body', 'Human body', 'Figures on the organs of a body.', 'Check-ups and lessons. It explains; it is not a medical tool.'],
     ['organ', 'Organ', 'A heart that beats, lungs that breathe, with a figure.', 'Vital signs and lessons.'],
     ['ecg', 'Heartbeat trace', 'A trace on paper, at the rate you give.', 'Heart rates, and live signals.'],
+    // Batch E
+    ['rings', 'Activity rings', 'Rings that close when a goal is reached, with a second lap beyond it.', 'Daily goals: moving, exercise, steps, sales.'],
+    ['hypnogram', 'Sleep stages', 'The stages of a night as steps, with the time spent in each.', 'Sleep trackers and health reports.'],
   ]],
   ['Places', 'places', [
     ['floorplan', 'Floor plan', 'The rooms of a home, at scale, with their area.', 'Real estate, offices and shops.'],
     ['building', 'Building', 'Floors and units, by state.', 'Homes for sale, hotel rooms, beds, parking.'],
     ['tables', 'Table plan', 'Tables of a room and their seats, by state.', 'Restaurants, weddings, classrooms.'],
     ['parliament', 'Parliament chart', 'Seats in half circles.', 'Elections, votes, boards.'],
+    // Batch E
+    ['seatmap', 'Seat map', 'Seats of a plane, a cinema or a theatre, by state and price.', 'Booking seats and showing what is left.'],
+    ['elevation', 'Elevation profile', 'The height of a route along its length, coloured by slope, with its peaks and passes.', 'Hikes, bike rides, races and roads.'],
+  ]],
+  // Batch E
+  ['Maps', 'maps', [
+    ['cartogram', 'Dorling cartogram', 'Each place becomes a circle as large as its value, near its true position, none over another.', 'Populations, votes and sales by country, where large places would hide small ones.'],
+    ['bubblemap', 'Proportional symbol map', 'Circles as large as their value, on a pale map.', 'Amounts by city or by site.'],
+    ['globe', 'Globe', 'The Earth as a ball that turns when you drag it, with values, points and routes.', 'Flights, trade and anything seen from far away.'],
   ]],
 ];
 
