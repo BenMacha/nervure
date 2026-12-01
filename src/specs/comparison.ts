@@ -1,4 +1,7 @@
+import type { Comparison } from '../core/compare.ts';
 import type { Base, Item } from '../types.ts';
+
+export type { Comparison };
 
 export interface LollipopSpec extends Base {
   type: 'lollipop';
@@ -102,11 +105,20 @@ export interface KpiSpec extends Base {
   type: 'kpi';
   label: string;
   value: number;
+  /** Where counting starts, 0 by default. */
+  from?: number;
   unit?: string;
-  /** Compared with it. */ previous?: number;
+  /** Compared with it; short form of `compare`. */
+  previous?: number;
+  /** One or several figures to compare with: last year, the target… */
+  compare?: Comparison | Comparison[];
   trend?: number[];
   color?: string;
-  /** A fall is good news. */ lowerIsBetter?: boolean;
+  /** Colours of good and bad news. */
+  up?: string;
+  down?: string;
+  /** A fall is good news. */
+  lowerIsBetter?: boolean;
 }
 export type ComparisonCharts =
   | LollipopSpec

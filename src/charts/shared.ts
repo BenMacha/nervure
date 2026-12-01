@@ -182,3 +182,10 @@ export function arrow(c: Ctx, color: string): string {
   );
   return `url(#${id})`;
 }
+
+/** The main figure of a chart: it counts from `from` while the chart moves. */
+export function counted(c: Ctx, e: SVGTextElement, value: number, unit = '', from = 0): void {
+  c.count(from, value, (v) => {
+    e.textContent = `${c.fmt(v)}${unit}`;
+  });
+}
