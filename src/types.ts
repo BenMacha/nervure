@@ -1,10 +1,32 @@
 /** Colours and fonts. Every field is optional when passed by the caller. */
-export interface Theme { strong: string; label: string; muted: string; grid: string; halo: string; surface: string; font: string; /** Colours used when a series or a point has none. */ palette: string[] }
+export interface Theme {
+  strong: string;
+  label: string;
+  muted: string;
+  grid: string;
+  halo: string;
+  surface: string;
+  font: string;
+  /** Colours used when a series or a point has none. */ palette: string[];
+}
 
 /** A line across the chart: a target, an average, a date. */
-export interface ReferenceLine { value?: number; /** Vertical line on a category (xy) or on the x axis (scatter). */ at?: string | number; axis?: number; label?: string; color?: string; dashed?: boolean }
+export interface ReferenceLine {
+  value?: number;
+  /** Vertical line on a category (xy) or on the x axis (scatter). */ at?: string | number;
+  axis?: number;
+  label?: string;
+  color?: string;
+  dashed?: boolean;
+}
 /** A note pinned on the chart. `at` is a category (xy) or an x value (scatter). */
-export interface Annotation { at: string | number; value: number; text: string; color?: string; axis?: number }
+export interface Annotation {
+  at: string | number;
+  value: number;
+  text: string;
+  color?: string;
+  axis?: number;
+}
 
 export interface Series {
   name: string;
@@ -29,13 +51,28 @@ export interface Series {
   width?: number;
   opacity?: number;
 }
-export interface Axis { side?: 'left' | 'right'; min?: number; max?: number; title?: string; format?: (value: number) => string }
+export interface Axis {
+  side?: 'left' | 'right';
+  /** `log` ignores zero and negative values. */ scale?: 'linear' | 'log';
+  min?: number;
+  max?: number;
+  title?: string;
+  format?: (value: number) => string;
+}
 
-export interface DecorateContext { svg: SVGSVGElement; width: number; height: number; theme: Theme }
-interface Base {
-  title?: string; description?: string; format?: (value: number, series?: string) => string;
+export interface DecorateContext {
+  svg: SVGSVGElement;
+  width: number;
+  height: number;
+  theme: Theme;
+}
+export interface Base {
+  title?: string;
+  description?: string;
+  format?: (value: number, series?: string) => string;
   /** Text written above the drawing (part of the exports). */
-  heading?: string; subheading?: string;
+  heading?: string;
+  subheading?: string;
   /** Pixels kept free above the drawing, for a header added by `decorate`. */
   insetTop?: number;
   /** Pixels kept free under the drawing (a watermark). */
@@ -44,47 +81,221 @@ interface Base {
   decorate?: (context: DecorateContext) => void;
 }
 export interface XYSpec extends Base {
-  type: 'xy'; categories: string[]; series: Series[]; axes?: Axis[]; horizontal?: boolean; stacked?: boolean;
+  type: 'xy';
+  categories: string[];
+  series: Series[];
+  axes?: Axis[];
+  horizontal?: boolean;
+  stacked?: boolean;
   /** Horizontal bars: first category at the top (default) or at the bottom. */
   reverse?: boolean;
-  totals?: boolean; legend?: boolean; labelWidth?: number; grid?: boolean | 'dashed';
+  totals?: boolean;
+  legend?: boolean;
+  labelWidth?: number;
+  grid?: boolean | 'dashed';
   /** Title under the horizontal axis. */
   xTitle?: string;
   /** Angle of the category labels (vertical charts), for example -45. */
   labelAngle?: number;
-  lines?: ReferenceLine[]; annotations?: Annotation[];
+  lines?: ReferenceLine[];
+  annotations?: Annotation[];
+  /** Drag on the chart to look closer, double click to come back (vertical charts). */
+  zoom?: boolean;
   /** No axis, no legend, no margin: a sparkline. */
   bare?: boolean;
 }
-export interface PieSpec extends Base { type: 'pie'; data: { name: string; value: number; color?: string }[]; inner?: number; outer?: number; labels?: boolean; /** Outside label of a slice. */ label?: (name: string, value: number, percent: number) => string; /** Text in the hole of a donut. */ center?: string }
-export interface RadarSpec extends Base { type: 'radar'; indicators: { name: string; max?: number }[]; series: { name: string; values: number[]; color?: string }[] }
-export interface GaugeSpec extends Base { type: 'gauge'; value: number; max?: number; color?: string; /** Mark on the arc. */ target?: number; name?: string; unit?: string }
-export interface ScatterPoint { x: number; y: number; r?: number; label: string; color?: string; id?: string; /** Radius in pixels, instead of `r`. */ radius?: number; group?: string; [key: string]: unknown }
+export interface PieSpec extends Base {
+  type: 'pie';
+  data: { name: string; value: number; color?: string }[];
+  inner?: number;
+  outer?: number;
+  labels?: boolean;
+  /** Outside label of a slice. */ label?: (name: string, value: number, percent: number) => string;
+  /** Text in the hole of a donut. */ center?: string;
+}
+export interface RadarSpec extends Base {
+  type: 'radar';
+  indicators: { name: string; max?: number }[];
+  series: { name: string; values: number[]; color?: string }[];
+}
+export interface GaugeSpec extends Base {
+  type: 'gauge';
+  value: number;
+  max?: number;
+  color?: string;
+  /** Mark on the arc. */ target?: number;
+  name?: string;
+  unit?: string;
+}
+export interface ScatterPoint {
+  x: number;
+  y: number;
+  r?: number;
+  label: string;
+  color?: string;
+  id?: string;
+  /** Radius in pixels, instead of `r`. */ radius?: number;
+  group?: string;
+  [key: string]: unknown;
+}
 export interface ScatterSpec extends Base {
-  type: 'scatter'; data: ScatterPoint[]; color?: string; xLabel?: string; yLabel?: string;
+  type: 'scatter';
+  data: ScatterPoint[];
+  color?: string;
+  xLabel?: string;
+  yLabel?: string;
   /** Names written above the points. */
-  labels?: boolean; legend?: boolean; lines?: ReferenceLine[]; annotations?: Annotation[];
+  labels?: boolean;
+  legend?: boolean;
+  lines?: ReferenceLine[];
+  annotations?: Annotation[];
   tooltip?: (point: ScatterPoint, format: (v: number) => string) => string[];
   onPointClick?: (point: ScatterPoint) => void;
 }
-export interface Item { name: string; value: number; color?: string; label?: string; id?: string }
-interface Clickable { onItemClick?: (id: string) => void }
-export interface TreemapSpec extends Base, Clickable { type: 'treemap'; data: Item[] }
-export interface PackSpec extends Base, Clickable { type: 'pack'; data: Item[] }
-export interface FunnelSpec extends Base, Clickable { type: 'funnel'; data: Item[]; /** Share of the first step (default) or of the previous one. */ rate?: 'first' | 'previous' | false }
+export interface Item {
+  name: string;
+  value: number;
+  color?: string;
+  label?: string;
+  id?: string;
+}
+interface Clickable {
+  onItemClick?: (id: string) => void;
+}
+export interface TreemapSpec extends Base, Clickable {
+  type: 'treemap';
+  data: Item[];
+}
+export interface PackSpec extends Base, Clickable {
+  type: 'pack';
+  data: Item[];
+}
+export interface FunnelSpec extends Base, Clickable {
+  type: 'funnel';
+  data: Item[];
+  /** Share of the first step (default) or of the previous one. */ rate?: 'first' | 'previous' | false;
+}
 /** Steps from a start to an end; `total: true` restarts from zero. */
-export interface WaterfallSpec extends Base { type: 'waterfall'; data: { name: string; value: number; total?: boolean; color?: string }[]; up?: string; down?: string; totalColor?: string }
-export interface HeatmapSpec extends Base { type: 'heatmap'; columns: string[]; rows: string[]; values: (number | null)[][]; color?: string; /** Values written in the cells. */ labels?: boolean; labelWidth?: number }
-export interface TimelineBar { row: string; start: number; end: number; color?: string; label?: string; detail?: string }
-export interface TimelineMark { row: string; at: number; color?: string; label?: string; id?: string }
+export interface WaterfallSpec extends Base {
+  type: 'waterfall';
+  data: { name: string; value: number; total?: boolean; color?: string }[];
+  up?: string;
+  down?: string;
+  totalColor?: string;
+}
+export interface HeatmapSpec extends Base {
+  type: 'heatmap';
+  columns: string[];
+  rows: string[];
+  values: (number | null)[][];
+  color?: string;
+  /** Values written in the cells. */ labels?: boolean;
+  labelWidth?: number;
+}
+export interface TimelineBar {
+  row: string;
+  start: number;
+  end: number;
+  color?: string;
+  label?: string;
+  detail?: string;
+}
+export interface TimelineMark {
+  row: string;
+  at: number;
+  color?: string;
+  label?: string;
+  id?: string;
+}
 /** Dates are timestamps in milliseconds. */
-export interface TimelineSpec extends Base, Clickable { type: 'timeline'; rows: string[]; bars?: TimelineBar[]; marks?: TimelineMark[]; now?: number; nowLabel?: string; labelWidth?: number; formatDate?: (t: number) => string }
-export interface TreeNode { name: string; color?: string; children?: TreeNode[] }
+export interface TimelineSpec extends Base, Clickable {
+  type: 'timeline';
+  rows: string[];
+  bars?: TimelineBar[];
+  marks?: TimelineMark[];
+  now?: number;
+  nowLabel?: string;
+  labelWidth?: number;
+  formatDate?: (t: number) => string;
+}
+export interface TreeNode {
+  name: string;
+  color?: string;
+  children?: TreeNode[];
+}
 /** Radial tree; a click on a node folds or unfolds it. */
-export interface TreeSpec extends Base { type: 'tree'; root: TreeNode; /** Deepest level whose names are written. */ labelDepth?: number }
-export type ChartSpec = XYSpec | PieSpec | RadarSpec | GaugeSpec | ScatterSpec | TreemapSpec | PackSpec | FunnelSpec | WaterfallSpec | HeatmapSpec | TimelineSpec | TreeSpec;
+export interface TreeSpec extends Base {
+  type: 'tree';
+  root: TreeNode;
+  /** Deepest level whose names are written. */ labelDepth?: number;
+}
+/** A type added with `registerChart`. */
+export interface CustomSpec extends Base {
+  type: `custom:${string}`;
+  [key: string]: unknown;
+}
+export type BasicCharts =
+  | XYSpec
+  | PieSpec
+  | RadarSpec
+  | GaugeSpec
+  | ScatterSpec
+  | TreemapSpec
+  | PackSpec
+  | FunnelSpec
+  | WaterfallSpec
+  | HeatmapSpec
+  | TimelineSpec
+  | TreeSpec;
+export type ChartSpec = BasicCharts /* families */ | CustomSpec;
 
-export interface RenderOptions { theme?: Partial<Theme>; locale?: string; animate?: boolean }
+export interface AnimationOptions {
+  /** 2 is twice as fast. */
+  speed?: number;
+  /** Milliseconds for each element, instead of the timing of the chart. */
+  duration?: number;
+  /** Milliseconds before the first element. */
+  delay?: number;
+  /** `false`: everything moves together. */
+  stagger?: boolean;
+  /** Any CSS easing. */
+  easing?: string;
+  /** `fade` replaces movement by a fade. */
+  effect?: 'default' | 'fade';
+  /** When to play: at once, when first seen on screen, or by `play()`. */
+  start?: 'load' | 'visible' | 'manual';
+}
+export type ThemeInput = Partial<Theme> | 'light' | 'dark' | 'auto';
+export type ExportFormat = 'svg' | 'png' | 'csv';
+export interface ExportOptions {
+  /** Written in the file only. */
+  title?: string;
+  subtitle?: string;
+  caption?: string;
+  background?: string;
+  padding?: number;
+  /** PNG only. */
+  scale?: number;
+}
+export interface ToolbarOptions {
+  formats?: readonly ExportFormat[];
+  label?: string;
+  labels?: Partial<Record<ExportFormat, string>>;
+  icon?: string;
+  fileName?: string;
+  options?: ExportOptions;
+}
+export interface RenderOptions {
+  /** A named theme, or your own colours. Stylesheets can also set `--nervure-*`. */
+  theme?: ThemeInput;
+  locale?: string;
+  /** `false` draws at once. */
+  animation?: boolean | AnimationOptions;
+  /** Short form of `animation`. */
+  animate?: boolean;
+  /** Export button. */
+  toolbar?: boolean | ToolbarOptions;
+}
 export interface ChartHandle {
   readonly svg: SVGSVGElement;
   /** Draws another spec, with its entrance animation. */
@@ -92,6 +303,8 @@ export interface ChartHandle {
   /** Draws new data at once, without animation (live charts). */
   refresh(spec: ChartSpec): void;
   resize(): void;
+  /** Plays the entrance animation (again). */
+  play(): void;
   /** Colour of a series or of an item, by name. Kept until `resetColors`. */
   setColor(name: string, color: string): void;
   setPalette(colors: string[]): void;
@@ -100,8 +313,16 @@ export interface ChartHandle {
   addAnnotation(note: Annotation): void;
   addLine(line: ReferenceLine): void;
   clearNotes(): void;
+  /** Shows or hides a series, as the legend does. */
+  toggle(name: string, visible?: boolean): void;
+  /** Shows the categories from one index to another (`xy` with `zoom`). */
+  zoom(from: number, to: number): void;
+  resetZoom(): void;
   destroy(): void;
   /** Standalone SVG document. */
-  toSVG(): string;
-  toPNG(scale?: number, background?: string): Promise<Blob>;
+  toSVG(options?: ExportOptions): string;
+  toPNG(options?: ExportOptions | number, background?: string): Promise<Blob>;
+  toCSV(): string;
+  /** Saves a file on the reader's computer. */
+  download(format: ExportFormat, fileName?: string, options?: ExportOptions): Promise<void>;
 }
