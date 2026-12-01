@@ -1,3 +1,4 @@
 import './basic/index.ts';
 import './finance/index.ts';
 import './distribution/index.ts';
+import './comparison/index.ts';
