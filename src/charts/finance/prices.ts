@@ -6,6 +6,7 @@ import type { Cell } from '../../core/registry.ts';
 import { niceDomain } from '../../core/scale.ts';
 import { movingAverage } from '../../core/stats.ts';
 import type { Candle } from '../../specs/finance.ts';
+import { dragToZoom } from '../drag-zoom.ts';
 import { series, trace } from '../shared.ts';
 
 export const UP = '#2a9d8f';
@@ -16,6 +17,7 @@ export interface PriceOptions {
   down?: string;
   averages?: number[];
   volume?: boolean;
+  zoom?: boolean;
 }
 /** Draws the candle `d` in `g`, around `x`. */
 export type Mark = (
@@ -49,8 +51,11 @@ function drawVolume(c: Ctx, o: PriceOptions, f: Frame): void {
 }
 
 /** Axes, marks, averages and tooltip, shared by the price charts. */
-export function drawPrices(c: Ctx, o: PriceOptions, mark: Mark): void {
-  if (!o.data.length) return;
+export function drawPrices(c: Ctx, whole: PriceOptions, mark: Mark): void {
+  if (!whole.data.length) return;
+  const range = whole.zoom && c.view.range && c.view.range[1] < whole.data.length ? c.view.range : null;
+  const o = range ? { ...whole, data: whole.data.slice(range[0], range[1] + 1) } : whole;
+  const first = range?.[0] ?? 0;
   const domain = niceDomain(
     o.data.flatMap((d) => [d.low, d.high]),
     { count: ticksFor(c) },
@@ -82,10 +87,11 @@ export function drawPrices(c: Ctx, o: PriceOptions, mark: Mark): void {
   });
   const averages = (o.averages ?? []).map((size, k) => ({
     size,
+    // Averages keep the prices before the part shown.
     values: movingAverage(
-      o.data.map((d) => d.close),
+      whole.data.map((d) => d.close),
       size,
-    ),
+    ).slice(first, first + o.data.length),
     color: c.color(`MA ${size}`, undefined, k + 3),
   }));
   averages.forEach((a) => {
@@ -108,34 +114,23 @@ export function drawPrices(c: Ctx, o: PriceOptions, mark: Mark): void {
   averages.forEach((a, k) => {
     text(c, f.L + 4 + k * 54, f.T - 2, `MA ${a.size}`, c.svg, { size: 10, fill: a.color, weight: 600 });
   });
-  o.data.forEach((d, i) => {
-    const zone = svgEl(
-      'rect',
-      {
-        x: f.centre(i) - f.band / 2,
-        y: f.T,
-        width: f.band,
-        height: f.B - f.T,
-        fill: 'transparent',
-        'data-part': 'hover',
-      },
-      g,
-    );
-    const line = (name: string, v: number, color?: string) => ({ name, value: c.fmt(v), color });
-    hover(c, zone, (_, py) => {
-      c.tip(f.centre(i), py, d.label, [
-        line('Open', d.open),
-        line('High', d.high),
-        line('Low', d.low),
-        line('Close', d.close, d.close >= d.open ? (o.up ?? UP) : (o.down ?? DOWN)),
-        ...(isNum(d.volume) ? [line('Volume', d.volume)] : []),
-        ...averages.flatMap((a) => {
-          const v = a.values[i];
-          return isNum(v) ? [line(`MA ${a.size}`, v, a.color)] : [];
-        }),
-      ]);
+  const line = (name: string, v: number, color?: string) => ({ name, value: c.fmt(v), color });
+  const index = (px: number) => Math.max(0, Math.min(o.data.length - 1, Math.floor((px - f.L) / f.band)));
+  const box = { x: f.L, y: f.T, width: Math.max(1, f.R - f.L), height: Math.max(1, f.B - f.T) };
+  const zone = svgEl('rect', { ...box, fill: 'transparent', 'data-part': 'hover' }, c.svg);
+  hover(c, zone, (px, py) => {
+    const i = index(px);
+    const d = o.data[i];
+    const rows = [line('Open', d.open), line('High', d.high), line('Low', d.low)];
+    rows.push(line('Close', d.close, d.close >= d.open ? (o.up ?? UP) : (o.down ?? DOWN)));
+    if (isNum(d.volume)) rows.push(line('Volume', d.volume));
+    averages.forEach((m) => {
+      const v = m.values[i];
+      if (isNum(v)) rows.push(line(`MA ${m.size}`, v, m.color));
     });
+    c.tip(f.centre(i), py, d.label, rows);
   });
+  if (whole.zoom) dragToZoom(c, zone, f, index, first);
 }
 
 export const body: Mark = (g, d, x, width, color, y) => {

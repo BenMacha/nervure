@@ -1,4 +1,5 @@
 import type { Animate } from './animation.ts';
+import type { Pan } from './zoom.ts';
 import { fit, nextId, svgEl, textWidth } from './dom.ts';
 import type { Annotation, ReferenceLine, Theme } from '../types.ts';
 
@@ -25,7 +26,12 @@ export interface Ctx {
   loop: (e: Element, frames: Keyframe[], duration: number) => void;
   fmt: (v: number, series?: string) => string;
   /** Counts from one figure to another while the chart moves; writes the last one at once otherwise. */
-  count: (from: number, to: number, write: (value: number) => void) => void;
+  count: (
+    from: number,
+    to: number,
+    write: (value: number) => void,
+    options?: { duration?: number; linear?: boolean },
+  ) => void;
   /** Shows the tooltip at a point of the drawing. */
   tip: (x: number, y: number, title: string, rows: Row[]) => void;
   hide: () => void;
@@ -47,8 +53,18 @@ export interface View {
   x: number;
   y: number;
   rotate: [number, number] | null;
+  /** Zoom of the whole drawing. */
+  pan: Pan;
 }
-export const newView = (): View => ({ folded: new Set(), range: null, scale: 1, x: 0, y: 0, rotate: null });
+export const newView = (): View => ({
+  folded: new Set(),
+  range: null,
+  scale: 1,
+  x: 0,
+  y: 0,
+  rotate: null,
+  pan: { k: 1, x: 0, y: 0 },
+});
 
 export const text = (
   c: Ctx,
@@ -139,7 +155,8 @@ export function hover(c: Ctx, zone: Element, show: (x: number, y: number) => voi
   zone.addEventListener('pointermove', (e) => {
     const b = c.root.getBoundingClientRect();
     const p = e as PointerEvent;
-    show(p.clientX - b.left, p.clientY - b.top - c.top);
+    const { pan } = c.view;
+    show((p.clientX - b.left - pan.x) / pan.k, (p.clientY - b.top - c.top - pan.y) / pan.k);
   });
   zone.addEventListener('pointerleave', () => {
     leave?.();

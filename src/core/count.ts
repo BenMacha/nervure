@@ -10,6 +10,7 @@ export function count(
   duration: number,
   write: (value: number) => void,
   delay = 0,
+  linear = false,
 ): () => void {
   if (typeof requestAnimationFrame !== 'function' || !(duration > 0) || from === to) {
     write(to);
@@ -34,7 +35,8 @@ export function count(
       end();
       return;
     }
-    write(Number((from + (to - from) * ease(t)).toFixed(decimals)));
+    const value = from + (to - from) * (linear ? t : ease(t));
+    write(linear ? value : Number(value.toFixed(decimals)));
     frame = requestAnimationFrame(step);
   };
   write(from);
