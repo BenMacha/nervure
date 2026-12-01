@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
-<p align="center"><b>Animated SVG charts for JavaScript, TypeScript and React.</b><br>12 chart types, about 14 kB gzipped, no dependency, for every framework.</p>
+<p align="center"><b>Animated SVG charts, maps and diagrams for every framework.</b><br>74 chart types and maps, live data, dashboards, SVG, PNG and CSV export. No dependency. For every framework.</p>
 
 <p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/playground">Playground</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
 
@@ -23,21 +23,26 @@
 ## Install
 
 ```bash
-npm install nervure      # or pnpm add, yarn add, bun add
+npm install nervure
+yarn add nervure
+pnpm add nervure
+bun add nervure
+deno add npm:nervure
 ```
 
 Or one script tag:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/BenMacha/nervure@v0.3.0/cdn/nervure.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nervure@0.4"></script>
+<script src="https://unpkg.com/nervure@0.4"></script>
 ```
 
-## Quick start
+## Use
 
 ```ts
 import { createChart } from 'nervure';
 
-const chart = createChart(document.querySelector('#chart')!, {
+const chart = createChart(document.querySelector('#chart'), {
   type: 'xy',
   categories: ['Jan', 'Feb', 'Mar', 'Apr'],
   legend: true,
@@ -48,21 +53,72 @@ const chart = createChart(document.querySelector('#chart')!, {
 });
 ```
 
-The host element must have a size. The chart follows it.
+The element needs a height; the chart follows its size.
 
-### React
+| Framework | Import |
+|---|---|
+| JavaScript, TypeScript | `nervure` |
+| React, Next.js, Remix, Gatsby | `nervure/react` |
+| Vue 3, Nuxt | `nervure/vue` |
+| Svelte, SvelteKit | `nervure/svelte` |
+| Angular, Solid, Astro, Lit, plain HTML | `nervure/element`: `<nervure-chart>` |
+| Symfony UX and Turbo, Rails, Laravel | `nervure/stimulus`, or `<nervure-chart>` |
+| Live data | `nervure/live`, and `nervure/server` on your server |
+| Dashboards | `nervure/dashboard` |
+| Maps | `nervure/maps` |
 
-```tsx
-import { Chart } from 'nervure/react';
+Guides: [frameworks](https://nervure.benmacha.tn/guide/frameworks), [Symfony and Laravel](https://nervure.benmacha.tn/guide/symfony-laravel), [CDN](https://nervure.benmacha.tn/guide/cdn).
 
-<Chart spec={spec} locale="en-GB" style={{ height: 300 }} onReady={(chart) => { ref.current = chart; }} />
+## Charts
+
+| Family | Types |
+|---|---|
+| Lines, areas, bars | `xy`: lines (straight, smooth, steps), areas, bands, bars (grouped, stacked, horizontal), mixed, two axes, log scale, sparklines |
+| Shares | `pie`, `treemap`, `pack`, `waffle`, `marimekko`, `sunburst`, `icicle`, `venn`, `pictogram` |
+| Finance | `candlestick`, `ohlc`, `heikinashi`, `renko`, with volume and moving averages |
+| Distribution | `histogram`, `boxplot`, `violin`, `beeswarm`, `ridgeline`, `errorbar`, `hexbin`, `scatter` |
+| Comparison | `lollipop`, `dumbbell`, `bullet`, `slope`, `bump`, `pareto`, `likert`, `population`, `progress`, `parallel`, `waterfall`, `bars3d`, `kpi` |
+| Time | `stream`, `horizon`, `calendar`, `timeline` (Gantt), `events` |
+| Circular | `radar`, `rose`, `radialbar`, `polar`, `chord`, `gauge`, `speedometer`, `liquid`, `thermometer` |
+| Flow | `sankey`, `pipeline`, `funnel`, `tunnel`, `network`, `arc` |
+| Diagrams | `flowchart`, `orgchart`, `mindmap`, `sequence`, `er`, `tree`, `dendrogram`, `quadrant`, `fishbone`, `cycle`, `triangle`, `steps` |
+| Grids | `heatmap`, `punchcard`, `hexmap`, `triangles`, `ternary`, `wordcloud` |
+| Maps | `map`: choropleth, points and routes, five projections, globe |
+
+[See them all, with live code](https://nervure.benmacha.tn/charts/). Missing one? `registerChart` adds your own.
+
+## Animation
+
+```ts
+createChart(host, spec, { animation: false });                              // drawn at once
+createChart(host, spec, { animation: { start: 'visible' } });               // when the reader gets there
+createChart(host, spec, { animation: { start: 'manual' } }).play();         // when you decide
+createChart(host, spec, { animation: { speed: 2, effect: 'fade', easing: 'linear', stagger: false, delay: 200 } });
 ```
 
-Keep `spec` and `theme` memoised: a new object redraws the chart.
+Charts do not move for people who ask for reduced motion.
 
-Also `nervure/vue`, `nervure/svelte` and the `<nervure-chart>` web component (`nervure/element`) for Angular, Solid, Astro and plain HTML. See [frameworks](https://nervure.benmacha.tn/guide/frameworks).
+## Export
 
-### Live data
+```ts
+createChart(host, spec, { toolbar: true });                                 // a menu: SVG, PNG, CSV
+chart.download('png', 'orders', { title: 'Orders', caption: 'Source: me', background: '#fff' });
+chart.toSVG(); await chart.toPNG({ scale: 3 }); chart.toCSV();
+```
+
+A title, a subtitle and a caption can be written in the file only.
+
+## Style
+
+```css
+.sales { --nervure-palette: #264653, #e76f51, #2a9d8f; --nervure-label: #333; --nervure-font: Inter, sans-serif; }
+.sales [data-series="Last year"] { opacity: 0.5; }
+.sales [data-part="axes"] text { font-style: italic; }
+```
+
+Every mark is plain SVG, and what your stylesheet changes is kept in exports. `theme` takes `'light'`, `'dark'`, `'auto'` or your own colours; `setPalette` and `setColor` change them later.
+
+## Live data
 
 ```ts
 import { append, live, poll } from 'nervure/live';
@@ -72,83 +128,43 @@ live(chart, spec, poll('/api/price', { every: 1000 }), {
 });
 ```
 
-`events` reads server-sent events and `socket` a WebSocket; `nervure/server` streams from your own server. See [live data](https://nervure.benmacha.tn/guide/live).
+`events` reads server-sent events and `socket` a WebSocket. Retries, hidden tabs and bursts are handled. `nervure/server` streams from your own server.
 
-## Charts
-
-| `type` | Draws |
-|---|---|
-| `xy` | lines (straight, smooth, steps), areas, bands, bars (grouped, stacked, horizontal), two axes, sparklines (`bare`) |
-| `pie` | pie and donut, with outside labels |
-| `radar` | radar |
-| `gauge` | half-circle gauge, with a target |
-| `scatter` | scatter and bubbles, groups, quadrants |
-| `treemap`, `pack` | proportions as rectangles or circles |
-| `funnel` | steps and conversion rates |
-| `waterfall` | gains and losses between two totals |
-| `heatmap` | a value per row and column |
-| `timeline` | Gantt bars and milestones |
-| `tree` | radial tree, branches fold on click |
-
-## Colours
+## Maps
 
 ```ts
-// A palette for everything that has no colour of its own
-createChart(host, spec, { theme: { palette: ['#30466b', '#d1495b', '#2a9d8f'] } });
+import { loadMap } from 'nervure/maps';
 
-// Later, from a colour picker for example
-chart.setPalette(['#264653', '#e76f51', '#2a9d8f']);
-chart.setColor('Last year', '#b8b4ad');
-chart.resetColors();
+createChart(host, { type: 'map', geo: await loadMap('countries/tn'), values: { 'TN-11': 1056 }, legend: true, zoom: true });
 ```
 
-`theme` also sets text, grid and background colours and the font. CSS variables work, and are resolved in exports.
+World, continents, regions of every country, French departments and municipalities, or your own GeoJSON and TopoJSON. [Sources and licenses](maps/README.md).
 
-## Labels and notes
+## Dashboards
 
 ```ts
-const spec = {
-  type: 'xy',
-  heading: 'Orders', subheading: 'All shops',
-  xTitle: 'Month', axes: [{ title: 'Orders', format: (v) => `${v} k` }],
-  categories, series: [{ name: 'Orders', data, showLabel: true }],
-  lines: [{ value: 75, label: 'Target' }],
-  annotations: [{ at: 'May', value: 84, text: 'New shop' }],
-};
+import { createDashboard } from 'nervure/dashboard';
 
-chart.addLine({ value: 60, label: 'Average' });
-chart.addAnnotation({ at: 'Sep', value: 59, text: 'Holiday' });
-chart.clearNotes();
+createDashboard(host, { link: true, editable: true, items: [
+  { id: 'revenue', title: 'Revenue', width: 8, spec: revenue },
+  { id: 'goal', title: 'Goal', width: 4, spec: goal },
+] });
 ```
 
-`labels` replaces the text of each value, `labelAngle` turns category names, `format` writes every number.
+## Size and limits
 
-## The chart handle
+The one-file build holds everything in about 56 kB gzipped. In a bundler, take only what you draw: `import { createChart } from 'nervure/core'`, then `registerChart('pie', pie)` with `pie` from `nervure/charts/basic/pie`.
 
-| Method | Does |
-|---|---|
-| `update(spec, options?)` | draws another spec, animated |
-| `refresh(spec)` | draws new data at once |
-| `setColor`, `setPalette`, `resetColors` | changes colours |
-| `addAnnotation`, `addLine`, `clearNotes` | adds notes and lines (`xy`, `scatter`) |
-| `toSVG()` | standalone SVG text |
-| `toPNG(scale?, background?)` | PNG as a `Blob` |
-| `resize()`, `destroy()` | redraws, cleans up |
+Each mark is an SVG element: aim for a few thousand at most. PNG files use system fonts. Until 1.0, a minor version may change the spec; see the [changelog](CHANGELOG.md).
 
-Every field is described in [`src/types.ts`](https://github.com/BenMacha/nervure/blob/main/src/types.ts).
+## Contribute
 
-## Limits
-
-No zoom or pan. Meant for up to a few hundred marks per chart: each one is an SVG element. PNG export uses system fonts, not web fonts. Until 1.0, a minor version may change the spec; see the [changelog](CHANGELOG.md).
-
-## Develop
+Read [CONTRIBUTING](CONTRIBUTING.md) and the [roadmap](ROADMAP.md). Work happens on `dev`; `main` is what is released.
 
 ```bash
 npm install
-npm run dev        # demo page
+npm run check      # lint, types, tests, size
 npm run docs:dev   # documentation
-npm test
-npm run build
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). MIT © Ali Ben Macha.
+MIT © [Ali Ben Macha](https://benmacha.tn)

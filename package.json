@@ -1,7 +1,7 @@
 {
   "name": "nervure",
-  "version": "0.3.0",
-  "description": "Animated SVG charts for JavaScript, TypeScript and React. 12 chart types, no dependency, accessible, with SVG and PNG export.",
+  "version": "0.4.0",
+  "description": "Animated SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. 74 chart types, live data, SVG, PNG and CSV export, no dependency.",
   "keywords": [
     "chart",
     "charts",
@@ -29,7 +29,29 @@
     "waterfall-chart",
     "gantt",
     "timeline",
-    "sparkline"
+    "sparkline",
+    "vue",
+    "nextjs",
+    "svelte",
+    "web-components",
+    "realtime",
+    "live-data",
+    "map",
+    "choropleth",
+    "geojson",
+    "candlestick",
+    "sankey",
+    "sunburst",
+    "boxplot",
+    "symfony",
+    "laravel",
+    "stimulus",
+    "turbo",
+    "angular",
+    "flowchart",
+    "diagram",
+    "mindmap",
+    "orgchart"
   ],
   "license": "MIT",
   "author": "Ali Ben Macha <contact@benmacha.tn>",
@@ -41,6 +63,12 @@
   "bugs": "https://github.com/BenMacha/nervure/issues",
   "type": "module",
   "sideEffects": [
+    "./src/index.ts",
+    "./src/charts/**/index.ts",
+    "./src/element.ts",
+    "./src/global.ts",
+    "./dist/index.js",
+    "./dist/charts/**/index.js",
     "./dist/element.js",
     "./dist/global.js",
     "./cdn/*"
@@ -78,7 +106,32 @@
     "./server": {
       "types": "./dist/server.d.ts",
       "default": "./dist/server.js"
-    }
+    },
+    "./maps": {
+      "types": "./dist/maps.d.ts",
+      "default": "./dist/maps.js"
+    },
+    "./samples": {
+      "types": "./dist/samples.d.ts",
+      "default": "./dist/samples.js"
+    },
+    "./dashboard": {
+      "types": "./dist/dashboard.d.ts",
+      "default": "./dist/dashboard.js"
+    },
+    "./stimulus": {
+      "types": "./dist/stimulus.d.ts",
+      "default": "./dist/stimulus.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./charts/*": {
+      "types": "./dist/charts/*.d.ts",
+      "default": "./dist/charts/*.js"
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run cdn",
@@ -89,7 +142,11 @@
     "docs:dev": "npm run docs:api && vitepress dev docs",
     "docs:build": "npm run docs:api && npm run cdn && mkdir -p docs/public && cp cdn/nervure.min.js docs/public/nervure.min.js && vitepress build docs",
     "prepare": "npm run build",
-    "prepublishOnly": "npm test"
+    "prepublishOnly": "npm test",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write . && eslint --fix .",
+    "check": "npm run lint && npm run build && npm test && npm run size",
+    "size": "node scripts/size.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -104,19 +161,29 @@
     }
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.20.0",
     "jsdom": "^26.0.0",
+    "mapshaper": "^0.6.121",
+    "prettier": "^3.5.0",
     "react": "^19.0.0",
     "typescript": "^5.8.0",
+    "typescript-eslint": "^8.30.0",
     "vite": "^6.0.0",
+    "vitepress": "^1.6.0",
     "vitest": "^3.0.0",
     "vue": "^3.5.0",
-    "esbuild": "^0.25.0",
-    "vitepress": "^1.6.0"
+    "world-atlas": "^2.0.2"
   },
   "engines": {
     "node": ">=20"
   },
   "unpkg": "./cdn/nervure.min.js",
-  "jsdelivr": "./cdn/nervure.min.js"
+  "jsdelivr": "./cdn/nervure.min.js",
+  "funding": "https://github.com/sponsors/BenMacha",
+  "publishConfig": {
+    "access": "public"
+  }
 }

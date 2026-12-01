@@ -1,0 +1,610 @@
+import type { ChartSpec } from './types.ts';
+
+/** Made-up data for each chart type: the gallery, the editor and the tests use it. The same seed gives the same data. */
+export interface Rand {
+  (from: number, to: number): number;
+  pick: <T>(list: readonly T[]) => T;
+  some: <T>(list: readonly T[], count: number) => T[];
+  walk: (count: number, start: number, move: number, floor?: number) => number[];
+  normal: (count: number, mean: number, spread: number) => number[];
+}
+
+export function random(seed: number): Rand {
+  let state = (seed * 2654435761 + 1) >>> 0;
+  const next = (): number => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const r = ((from, to) => Math.round(from + next() * (to - from))) as Rand;
+  r.pick = (list) => list[Math.floor(next() * list.length)];
+  r.some = (list, count) =>
+    list
+      .map((v) => ({ v, k: next() }))
+      .sort((a, b) => a.k - b.k)
+      .slice(0, count)
+      .map((x) => x.v);
+  r.walk = (count, start, move, floor = 0) => {
+    let v = start;
+    return Array.from({ length: count }, () => {
+      v = Math.max(floor, v + (next() - 0.46) * move);
+      return Math.round(v * 10) / 10;
+    });
+  };
+  r.normal = (count, mean, spread) =>
+    Array.from(
+      { length: count },
+      () =>
+        Math.round((mean + spread * Math.sqrt(-2 * Math.log(1 - next())) * Math.cos(2 * Math.PI * next())) * 10) / 10,
+    );
+  return r;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const FOODS = [
+  'Bread',
+  'Fruit',
+  'Cheese',
+  'Coffee',
+  'Tea',
+  'Juice',
+  'Nuts',
+  'Honey',
+  'Rice',
+  'Olives',
+  'Dates',
+  'Soup',
+];
+const CITIES = ['Tunis', 'Sfax', 'Sousse', 'Bizerte', 'Gabes', 'Kairouan', 'Tozeur', 'Nabeul', 'Mahdia', 'Djerba'];
+const TEAMS = ['North', 'South', 'East', 'West', 'Centre'];
+const STAGES = ['Visitors', 'Sign-ups', 'Trials', 'Customers', 'Subscribers'];
+const DAY = 86400000;
+const items = (r: Rand, count: number, from = 8, to = 90, names = FOODS) =>
+  r.some(names, count).map((name) => ({ name, value: r(from, to) }));
+const falling = (r: Rand, count: number) => {
+  let v = r(4000, 9000);
+  return STAGES.slice(0, count).map((name) => {
+    const d = { name, value: v };
+    v = Math.round((v * r(35, 78)) / 100);
+    return d;
+  });
+};
+const candles = (r: Rand, count: number) => {
+  let last = r(80, 160);
+  return Array.from({ length: count }, (_, i) => {
+    const open = last;
+    const close = Math.max(5, open + r(-70, 78) / 10);
+    last = close;
+    return {
+      label: `${1 + (i % 28)} ${MONTHS[Math.floor(i / 28) % 12]}`,
+      open,
+      close,
+      high: Math.max(open, close) + r(2, 40) / 10,
+      low: Math.min(open, close) - r(2, 40) / 10,
+      volume: r(200, 1800),
+    };
+  });
+};
+const shops = (r: Rand) =>
+  TEAMS.slice(0, 4).map((name) => ({
+    name,
+    children: r.some(CITIES, r(2, 4)).map((city) => ({ name: city, value: r(6, 40) })),
+  }));
+const flows = (r: Rand) =>
+  [
+    ['Search', 'Home'],
+    ['Social', 'Home'],
+    ['E-mail', 'Product'],
+    ['Search', 'Product'],
+    ['Home', 'Product'],
+    ['Home', 'Exit'],
+    ['Product', 'Basket'],
+    ['Product', 'Exit'],
+    ['Basket', 'Order'],
+    ['Basket', 'Exit'],
+  ].map(([source, target]) => ({ source, target, value: r(8, 60) }));
+const tree = () => ({
+  name: 'Company',
+  children: [
+    ['Sales', 'Shops', 'Web', 'Export'],
+    ['Product', 'Design', 'Build', 'Test'],
+    ['Support', 'Phone', 'Chat'],
+    ['Finance', 'Buying', 'Payroll'],
+  ].map(([name, ...kids]) => ({ name, children: kids.map((k) => ({ name: k })) })),
+});
+const samples3 = (r: Rand, n = 4) =>
+  TEAMS.slice(0, n).map((name) => ({ name, values: r.normal(r(40, 80), r(30, 70), r(6, 16)) }));
+
+export const samples: Record<string, (r: Rand) => ChartSpec> = {
+  line: (r) => ({
+    type: 'xy',
+    categories: MONTHS,
+    legend: true,
+    zoom: true,
+    series: [
+      { name: 'This year', data: r.walk(12, r(50, 90), 22), curve: 'smooth' },
+      { name: 'Last year', data: r.walk(12, r(45, 80), 18), dashed: true, dots: false },
+    ],
+  }),
+  area: (r) => ({
+    type: 'xy',
+    categories: MONTHS,
+    series: [{ name: 'Revenue', kind: 'area', data: r.walk(12, r(400, 900), 180), curve: 'smooth', dots: false }],
+  }),
+  steps_line: (r) => ({
+    type: 'xy',
+    categories: MONTHS,
+    series: [{ name: 'Price', data: r.walk(12, 20, 6), curve: 'step', dots: false }],
+  }),
+  band: (r) => {
+    const mid = r.walk(12, 80, 18);
+    return {
+      type: 'xy',
+      categories: MONTHS,
+      legend: true,
+      series: [
+        { name: 'Range', kind: 'band', low: mid.map((v) => v - 14), data: mid.map((v) => v + 16), color: '#2a9d8f' },
+        { name: 'Median', data: mid, color: '#2a9d8f', dots: false },
+      ],
+    };
+  },
+  bar: (r) => ({
+    type: 'xy',
+    categories: MONTHS.slice(0, 8),
+    series: [{ name: 'Orders', kind: 'bar', data: Array.from({ length: 8 }, () => r(20, 90)), showLabel: true }],
+  }),
+  bar_horizontal: (r) => ({
+    type: 'xy',
+    horizontal: true,
+    categories: r.some(CITIES, 7),
+    series: [{ name: 'Visits', kind: 'bar', data: Array.from({ length: 7 }, () => r(12, 95)), showLabel: true }],
+  }),
+  bar_grouped: (r) => ({
+    type: 'xy',
+    categories: DAYS,
+    legend: true,
+    series: ['Shop', 'Web'].map((name) => ({ name, kind: 'bar' as const, data: DAYS.map(() => r(20, 80)) })),
+  }),
+  bar_stacked: (r) => ({
+    type: 'xy',
+    categories: DAYS,
+    legend: true,
+    stacked: true,
+    series: ['Coffee', 'Tea', 'Juice'].map((name) => ({
+      name,
+      kind: 'bar' as const,
+      data: DAYS.map(() => r(10, 40)),
+      showLabel: false,
+    })),
+  }),
+  mixed: (r) => ({
+    type: 'xy',
+    categories: MONTHS,
+    legend: true,
+    axes: [{ title: 'Revenue' }, { side: 'right', title: 'Margin' }],
+    series: [
+      { name: 'Revenue', kind: 'bar', data: MONTHS.map(() => r(400, 1200)) },
+      { name: 'Margin', axis: 1, data: r.walk(12, 20, 6), curve: 'smooth' },
+    ],
+  }),
+  log: (r) => ({
+    type: 'xy',
+    categories: MONTHS,
+    axes: [{ scale: 'log' }],
+    series: [
+      { name: 'Users', data: MONTHS.map((_, i) => Math.round(8 * 1.9 ** i * (1 + r(0, 40) / 100))), curve: 'smooth' },
+    ],
+  }),
+  sparkline: (r) => ({
+    type: 'xy',
+    bare: true,
+    categories: MONTHS,
+    series: [{ name: 'Trend', kind: 'area', data: r.walk(12, 40, 14), curve: 'smooth', dots: false }],
+  }),
+  pie: (r) => ({ type: 'pie', inner: 0, data: items(r, 5) }),
+  donut: (r) => {
+    const data = items(r, 5);
+    return { type: 'pie', center: String(data.reduce((t, d) => t + d.value, 0)), data };
+  },
+  radar: (r) => ({
+    type: 'radar',
+    indicators: ['Speed', 'Range', 'Comfort', 'Price', 'Safety', 'Design'].map((name) => ({ name, max: 100 })),
+    series: ['2025', '2026'].map((name) => ({ name, values: Array.from({ length: 6 }, () => r(35, 95)) })),
+  }),
+  gauge: (r) => ({ type: 'gauge', value: r(20, 95), target: 80, unit: ' %', name: 'Goal 80 %' }),
+  scatter: (r) => ({
+    type: 'scatter',
+    xLabel: 'Price',
+    yLabel: 'Sales',
+    legend: true,
+    data: Array.from({ length: 42 }, (_, i) => ({
+      x: r(5, 65),
+      y: r(10, 100),
+      r: r(0, 100),
+      label: `Item ${i + 1}`,
+      group: TEAMS[i % 3],
+    })),
+  }),
+  heatmap: (r) => ({
+    type: 'heatmap',
+    rows: DAYS.slice(0, 5),
+    columns: ['8 h', '10 h', '12 h', '14 h', '16 h', '18 h'],
+    labels: true,
+    color: '#2a9d8f',
+    values: Array.from({ length: 5 }, () => Array.from({ length: 6 }, () => r(1, 30))),
+  }),
+  timeline: (r) => {
+    const t = Date.UTC(2026, 0, 8);
+    return {
+      type: 'timeline',
+      rows: ['Design', 'Build', 'Test', 'Launch'],
+      now: t + 110 * DAY,
+      nowLabel: 'Today',
+      bars: ['Design', 'Build', 'Test', 'Launch'].map((row, i) => ({
+        row,
+        start: t + (i * 40 + r(0, 12)) * DAY,
+        end: t + (i * 40 + r(45, 75)) * DAY,
+      })),
+    };
+  },
+  treemap: (r) => ({ type: 'treemap', data: items(r, 9) }),
+  pack: (r) => ({ type: 'pack', data: items(r, 10) }),
+  funnel: (r) => ({ type: 'funnel', data: falling(r, 4) }),
+  waterfall: (r) => {
+    const a = r(90, 160);
+    const steps = [r(20, 60), r(10, 40), -r(10, 50), -r(5, 30)];
+    return {
+      type: 'waterfall',
+      data: [
+        { name: 'Start', value: a, total: true },
+        ...['New', 'Upsell', 'Lost', 'Refunds'].map((name, i) => ({ name, value: steps[i] })),
+        { name: 'End', value: a + steps.reduce((x, y) => x + y), total: true },
+      ],
+    };
+  },
+  tree: () => ({ type: 'tree', root: tree() }),
+  candlestick: (r) => ({ type: 'candlestick', data: candles(r, 48), averages: [5, 20], volume: true }),
+  ohlc: (r) => ({ type: 'ohlc', data: candles(r, 36) }),
+  heikinashi: (r) => ({ type: 'heikinashi', data: candles(r, 44) }),
+  renko: (r) => ({ type: 'renko', data: candles(r, 80).map((d) => ({ label: d.label, close: d.close })) }),
+  violin: (r) => ({ type: 'violin', data: samples3(r) }),
+  beeswarm: (r) => ({ type: 'beeswarm', data: samples3(r, 3) }),
+  ridgeline: (r) => ({ type: 'ridgeline', data: samples3(r, 5) }),
+  histogram: (r) => ({ type: 'histogram', values: r.normal(300, 50, 14), curve: true }),
+  errorbar: (r) => ({
+    type: 'errorbar',
+    data: r.some(CITIES, 6).map((name) => {
+      const value = r(30, 80);
+      return { name, value, low: value - r(4, 16), high: value + r(4, 16) };
+    }),
+  }),
+  boxplot: (r) => ({ type: 'boxplot', data: samples3(r) }),
+  hexbin: (r) => {
+    const a = r.normal(420, 40, 12);
+    const b = r.normal(420, 30, 8);
+    return { type: 'hexbin', xLabel: 'Width', yLabel: 'Height', data: a.map((x, i) => ({ x, y: b[i] + x * 0.4 })) };
+  },
+  lollipop: (r) => ({ type: 'lollipop', data: items(r, 8) }),
+  dumbbell: (r) => ({
+    type: 'dumbbell',
+    fromName: '2025',
+    toName: '2026',
+    data: r.some(CITIES, 6).map((name) => ({ name, from: r(20, 60), to: r(35, 95) })),
+  }),
+  bullet: (r) => ({
+    type: 'bullet',
+    data: ['Revenue', 'Margin', 'Orders', 'New clients'].map((name) => ({
+      name,
+      value: r(40, 95),
+      target: r(60, 92),
+      ranges: [40, 70, 100],
+    })),
+  }),
+  slope: (r) => ({
+    type: 'slope',
+    columns: ['2025', '2026'],
+    data: r.some(CITIES, 6).map((name) => ({ name, from: r(20, 90), to: r(20, 90) })),
+  }),
+  bump: (r) => {
+    const cols = [0, 1, 2, 3, 4, 5].map(() => r.some([1, 2, 3, 4, 5], 5));
+    return {
+      type: 'bump',
+      categories: MONTHS.slice(0, 6),
+      series: TEAMS.map((name, i) => ({ name, ranks: cols.map((x) => x[i]) })),
+    };
+  },
+  pareto: (r) => ({ type: 'pareto', data: items(r, 7) }),
+  likert: (r) => ({
+    type: 'likert',
+    answers: ['Never', 'Rarely', 'Sometimes', 'Often', 'Always'],
+    data: ['Easy to use', 'Fast', 'Good price', 'Would return'].map((name) => ({
+      name,
+      values: Array.from({ length: 5 }, () => r(4, 40)),
+    })),
+  }),
+  population: (r) => {
+    const ages = ['0-9', '10-19', '20-29', '30-39', '40-49', '50-59', '60-69', '70-79', '80+'];
+    return {
+      type: 'population',
+      categories: ages,
+      left: { name: 'Men', data: ages.map((_, i) => r(30, 44) - i * 2) },
+      right: { name: 'Women', data: ages.map((_, i) => r(30, 46) - i * 2) },
+    };
+  },
+  marimekko: (r) => ({
+    type: 'marimekko',
+    columns: TEAMS.slice(0, 4),
+    series: ['Shop', 'Web', 'Phone'].map((name) => ({ name, data: [0, 1, 2, 3].map(() => r(10, 60)) })),
+  }),
+  pictogram: (r) => ({
+    type: 'pictogram',
+    unit: 10,
+    shape: r.pick(['person', 'star', 'house'] as const),
+    data: items(r, 5, 25, 105, TEAMS),
+  }),
+  waffle: (r) => ({ type: 'waffle', data: items(r, 4) }),
+  progress: (r) => ({
+    type: 'progress',
+    unit: ' %',
+    data: ['Design', 'Build', 'Test', 'Launch'].map((name) => ({ name, value: r(15, 100) })),
+  }),
+  bars3d: (r) => ({
+    type: 'bars3d',
+    rows: ['2024', '2025', '2026'],
+    columns: ['Q1', 'Q2', 'Q3', 'Q4'],
+    values: [0, 1, 2].map(() => [0, 1, 2, 3].map(() => r(20, 100))),
+  }),
+  stream: (r) => ({
+    type: 'stream',
+    categories: MONTHS,
+    series: FOODS.slice(0, 5).map((name) => ({ name, data: r.walk(12, r(20, 50), 18, 4) })),
+  }),
+  horizon: (r) => ({
+    type: 'horizon',
+    categories: Array.from({ length: 48 }, (_, i) => `${i} h`),
+    series: TEAMS.map((name) => ({ name, data: r.walk(48, 0, 14, -60) })),
+  }),
+  parallel: (r) => ({
+    type: 'parallel',
+    axes: ['Price', 'Speed', 'Range', 'Weight', 'Score'],
+    data: Array.from({ length: 24 }, (_, i) => ({
+      name: `Model ${i + 1}`,
+      group: TEAMS[i % 3],
+      values: [r(10, 60), r(80, 220), r(150, 600), r(600, 1900), r(1, 10)],
+    })),
+  }),
+  kpi: (r) => ({
+    type: 'kpi',
+    label: 'Monthly revenue',
+    value: r(18000, 64000),
+    unit: ' €',
+    previous: r(18000, 60000),
+    trend: r.walk(14, 40, 12),
+  }),
+  rose: (r) => ({ type: 'rose', data: items(r, 8) }),
+  radialbar: (r) => ({
+    type: 'radialbar',
+    unit: ' %',
+    data: ['Design', 'Build', 'Test', 'Launch'].map((name) => ({ name, value: r(20, 98) })),
+  }),
+  polar: (r) => ({
+    type: 'polar',
+    categories: Array.from({ length: 24 }, (_, i) => `${i} h`),
+    series: ['Week', 'Week-end'].map((name) => ({ name, data: r.walk(24, 30, 20, 4) })),
+  }),
+  chord: (r) => ({ type: 'chord', names: TEAMS, matrix: TEAMS.map(() => TEAMS.map(() => r(2, 40))) }),
+  liquid: (r) => ({
+    type: 'liquid',
+    value: r(15, 92),
+    unit: ' %',
+    shape: r.pick(['circle', 'drop', 'square'] as const),
+  }),
+  thermometer: (r) => ({ type: 'thermometer', min: -10, max: 45, value: r(-5, 42), unit: ' °C' }),
+  speedometer: (r) => ({ type: 'speedometer', value: r(10, 180), max: 200, unit: ' km/h' }),
+  venn: (r) => ({
+    type: 'venn',
+    sets: [
+      { name: 'Readers', value: r(60, 100) },
+      { name: 'Buyers', value: r(40, 80) },
+      { name: 'Members', value: r(30, 60) },
+    ],
+    overlaps: [
+      { of: [0, 1], value: r(12, 30) },
+      { of: [0, 2], value: r(8, 22) },
+      { of: [1, 2], value: r(6, 18) },
+      { of: [0, 1, 2], value: r(2, 6) },
+    ],
+  }),
+  sankey: (r) => ({ type: 'sankey', links: flows(r) }),
+  arc: (r) => ({ type: 'arc', links: flows(r) }),
+  network: (r) => {
+    const nodes = Array.from({ length: 18 }, (_, i) => ({
+      id: `n${i}`,
+      label: i < 10 ? CITIES[i] : FOODS[i - 10],
+      value: r(4, 60),
+      group: TEAMS[i % 3],
+    }));
+    return {
+      type: 'network',
+      nodes,
+      links: nodes
+        .slice(1)
+        .flatMap((n, i) => [
+          { source: n.id, target: nodes[r(0, i)].id },
+          ...(i % 4 === 0 ? [{ source: n.id, target: nodes[r(0, 17)].id }] : []),
+        ]),
+    };
+  },
+  pipeline: (r) => ({ type: 'pipeline', flow: true, data: falling(r, 5) }),
+  tunnel: (r) => ({ type: 'tunnel', shape: r.pick(['round', 'square'] as const), data: falling(r, 5) }),
+  sunburst: (r) => ({ type: 'sunburst', data: shops(r) }),
+  icicle: (r) => ({ type: 'icicle', data: shops(r) }),
+  dendrogram: () => ({ type: 'dendrogram', root: tree() }),
+  flowchart: () => ({
+    type: 'flowchart',
+    nodes: [
+      { id: 'start', label: 'Order received', shape: 'round' },
+      { id: 'stock', label: 'In stock?', shape: 'diamond' },
+      { id: 'buy', label: 'Order from supplier' },
+      { id: 'pay', label: 'Payment', shape: 'data' },
+      { id: 'ok', label: 'Paid?', shape: 'diamond' },
+      { id: 'pack', label: 'Pack and send' },
+      { id: 'mail', label: 'Remind the client', shape: 'hexagon' },
+      { id: 'end', label: 'Delivered', shape: 'round' },
+    ],
+    links: [
+      { from: 'start', to: 'stock' },
+      { from: 'stock', to: 'pay', label: 'yes' },
+      { from: 'stock', to: 'buy', label: 'no' },
+      { from: 'buy', to: 'ok', dashed: true },
+      { from: 'pay', to: 'ok' },
+      { from: 'ok', to: 'pack', label: 'yes' },
+      { from: 'ok', to: 'mail', label: 'no' },
+      { from: 'mail', to: 'pay', dashed: true },
+      { from: 'pack', to: 'end' },
+    ],
+  }),
+  orgchart: (r) => ({
+    type: 'orgchart',
+    root: {
+      name: r.pick(['Amira', 'Youssef', 'Lina']),
+      role: 'Director',
+      children: [
+        {
+          name: 'Sami',
+          role: 'Sales',
+          children: [
+            { name: 'Nour', role: 'Shops' },
+            { name: 'Adam', role: 'Web' },
+          ],
+        },
+        {
+          name: 'Ines',
+          role: 'Product',
+          children: [
+            { name: 'Omar', role: 'Design' },
+            { name: 'Sara', role: 'Build' },
+          ],
+        },
+        { name: 'Karim', role: 'Finance' },
+      ],
+    },
+  }),
+  mindmap: () => ({ type: 'mindmap', root: tree() }),
+  sequence: () => ({
+    type: 'sequence',
+    actors: ['Browser', 'Server', 'Database'],
+    messages: [
+      { from: 'Browser', to: 'Server', text: 'Sign in' },
+      { from: 'Server', to: 'Database', text: 'Find the user' },
+      { from: 'Database', to: 'Server', text: 'User', dashed: true },
+      { from: 'Server', to: 'Server', text: 'Check the password' },
+      { from: 'Server', to: 'Browser', text: 'Token', dashed: true },
+    ],
+  }),
+  er: () => ({
+    type: 'er',
+    entities: [
+      { name: 'Client', fields: ['id', 'name', 'email'] },
+      { name: 'Order', fields: ['id', 'client_id', 'date', 'total'] },
+      { name: 'Line', fields: ['order_id', 'product_id', 'quantity'] },
+      { name: 'Product', fields: ['id', 'name', 'price'] },
+    ],
+    relations: [
+      { from: 'Client', to: 'Order', label: '1 to n' },
+      { from: 'Order', to: 'Line', label: '1 to n' },
+      { from: 'Line', to: 'Product', label: 'n to 1' },
+    ],
+  }),
+  quadrant: (r) => ({
+    type: 'quadrant',
+    zones: ['Plan', 'Do first', 'Delegate', 'Drop'],
+    xLabel: 'Urgency',
+    yLabel: 'Importance',
+    data: r.some(FOODS, 8).map((name) => ({ name, x: r(0, 100), y: r(0, 100) })),
+  }),
+  fishbone: () => ({
+    type: 'fishbone',
+    effect: 'Late delivery',
+    causes: [
+      { name: 'People', items: ['Training', 'Absences'] },
+      { name: 'Method', items: ['Planning', 'Priorities'] },
+      { name: 'Machines', items: ['Failures', 'Speed'] },
+      { name: 'Material', items: ['Stock', 'Quality'] },
+      { name: 'Place', items: ['Traffic', 'Space'] },
+      { name: 'Measure', items: ['Estimates', 'Alerts'] },
+    ],
+  }),
+  cycle: () => ({ type: 'cycle', center: 'Improve', steps: ['Plan', 'Do', 'Check', 'Act', 'Share'] }),
+  triangle: (r) => ({
+    type: 'triangle',
+    data: ['Vision', 'Goals', 'Projects', 'Tasks'].map((name, i) => ({ name, value: r(1, 4) * 4 ** i })),
+  }),
+  steps: (r) => ({
+    type: 'steps',
+    done: r(2, 4),
+    data: [
+      { name: 'Brief', text: 'Understand the need' },
+      { name: 'Design', text: 'Draw two ideas' },
+      { name: 'Build', text: 'Write and test' },
+      { name: 'Launch', text: 'Open to everyone' },
+    ],
+  }),
+  events: () => ({
+    type: 'events',
+    data: [
+      { date: '2019', text: 'First shop' },
+      { date: '2021', text: 'Online sales' },
+      { date: '2023', text: 'Second country' },
+      { date: '2024', text: 'New warehouse' },
+      { date: '2026', text: 'One million clients' },
+    ],
+  }),
+  hexmap: (r) => ({
+    type: 'hexmap',
+    color: '#2a9d8f',
+    data: Array.from({ length: 28 }, (_, i) => ({
+      name: `Z${i + 1}`,
+      column: i % 7,
+      row: Math.floor(i / 7),
+      value: r(4, 99),
+    })),
+  }),
+  ternary: (r) => ({
+    type: 'ternary',
+    axes: ['Sand', 'Clay', 'Silt'],
+    data: Array.from({ length: 22 }, (_, i) => ({
+      name: `Sample ${i + 1}`,
+      values: [r(8, 70), r(5, 60), r(5, 60)] as [number, number, number],
+    })),
+  }),
+  calendar: (r) => ({
+    type: 'calendar',
+    data: Array.from({ length: 240 }, (_, i) => ({
+      date: new Date(Date.UTC(2026, 0, 1) + i * DAY).toISOString().slice(0, 10),
+      value: Math.max(0, r(-4, 12)),
+    })),
+  }),
+  punchcard: (r) => ({
+    type: 'punchcard',
+    rows: DAYS,
+    columns: Array.from({ length: 12 }, (_, i) => `${i * 2} h`),
+    values: DAYS.map(() => Array.from({ length: 12 }, () => r(0, 40))),
+  }),
+  wordcloud: (r) => ({ type: 'wordcloud', data: [...FOODS, ...CITIES].map((name) => ({ name, value: r(2, 100) })) }),
+  triangles: (r) => ({
+    type: 'triangles',
+    color: '#7a5195',
+    data: Array.from({ length: 21 }, (_, i) => ({ name: `T${i + 1}`, value: r(5, 99) })),
+  }),
+};
+
+/** A spec of this kind, from made-up data. */
+export function sample(kind: string, seed = 1): ChartSpec {
+  const make = samples[kind];
+  if (!make) throw new Error(`nervure: no sample "${kind}"`);
+  return make(random(seed));
+}
