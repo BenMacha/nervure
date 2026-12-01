@@ -81,3 +81,31 @@ export function extent(features: GeoFeature[]): [number, number, number, number]
       }
   return Number.isFinite(box[0]) ? box : [-180, -90, 180, 90];
 }
+
+const EARTH = 6371.0088;
+/** Area of a place in square kilometres, on the sphere. */
+export function areaOf(f: GeoFeature): number {
+  const g = f.geometry;
+  const polygons =
+    g?.type === 'Polygon'
+      ? [g.coordinates as Position[][]]
+      : g?.type === 'MultiPolygon'
+        ? (g.coordinates as Position[][][])
+        : [];
+  const ring = (points: Position[]): number => {
+    let sum = 0;
+    points.forEach(([lon, lat], i) => {
+      const [next, nextLat] = points[(i + 1) % points.length];
+      sum +=
+        (((next - lon) * Math.PI) / 180) * (2 + Math.sin((lat * Math.PI) / 180) + Math.sin((nextLat * Math.PI) / 180));
+    });
+    return Math.abs((sum * EARTH * EARTH) / 2);
+  };
+  // The first ring is the outline, the others are its holes.
+  return polygons.reduce((t, p) => t + p.reduce((a, r, i) => (i ? a - ring(r) : a + ring(r)), 0), 0);
+}
+/** Middle of the extent of a place. */
+export function middleOf(f: GeoFeature): [number, number] {
+  const [w, s, e, n] = extent([f]);
+  return [(w + e) / 2, (s + n) / 2];
+}
