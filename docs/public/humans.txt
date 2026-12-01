@@ -1,0 +1,5 @@
+nervure, charts in plain SVG
+
+Author: Ali Ben Macha, contact@benmacha.tn, https://benmacha.tn
+Source: https://github.com/BenMacha/nervure
+Made with: TypeScript, VitePress, and nervure itself

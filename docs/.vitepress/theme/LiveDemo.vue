@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue';
+import Plot from './Plot.vue';
 import { append, live, poll, type Live, type LiveStatus } from '../../../src/live';
 import type { ChartHandle, XYSpec } from '../../../src/types';
 
@@ -24,6 +25,8 @@ onBeforeUnmount(() => feed?.stop());
 </script>
 
 <template>
-  <div class="nv-bar"><span>Status: <b>{{ status }}</b></span><button type="button" @click="status === 'paused' ? feed?.resume() : feed?.pause()">{{ status === 'paused' ? 'Resume' : 'Pause' }}</button></div>
-  <Demo :spec="start" @ready="ready" />
+  <div>
+  <div class="nv-form"><span>Status: <b>{{ status }}</b></span><button type="button" @click="status === 'paused' ? feed?.resume() : feed?.pause()">{{ status === 'paused' ? 'Resume' : 'Pause' }}</button></div>
+  <Plot :spec="start" @ready="ready" />
+  </div>
 </template>

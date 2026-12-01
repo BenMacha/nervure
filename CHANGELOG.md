@@ -2,6 +2,20 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.5.0 - 2026-12-01
+
+### Added
+
+- MCP server for AI assistants (`npx -y nervure`), a skill and a Claude Code plugin
+- Documentation site: a page for each chart with code that runs, a page for each map, an editor, comparisons, guides for Symfony and Laravel, brand page
+- The 24 governorates and the delegations of Tunisia, places without regions, ISO codes and subregions of every country
+- Sharing images for each page
+
+### Fixed
+
+- Steep ribbons of a sankey keep their width
+- The export button no longer covers the last tick of a right axis
+
 ## 0.4.0 - 2026-12-01
 
 ### Added

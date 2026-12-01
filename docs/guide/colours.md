@@ -20,12 +20,18 @@ chart.setColor('Last year', '#b8b4ad');  // a series, a slice, a group, an item
 chart.resetColors();
 ```
 
-Try it with the colour pickers of the [playground](/playground).
+Try it with the colour pickers of the [editor](/editor).
 
 ## One point
 
 ```ts
 { name: 'Change', kind: 'bar', data: [42, -8], colors: [undefined, '#d1495b'] }
+```
+
+## Named themes
+
+```ts
+createChart(host, spec, { theme: 'dark' });  // or 'light', or 'auto' to follow the system
 ```
 
 ## Theme
@@ -35,4 +41,4 @@ const dark = { strong: '#f3f4f6', label: '#d1d5db', muted: '#9ca3af', grid: '#33
 chart.update(spec, { theme: dark });
 ```
 
-CSS variables work (`color: 'var(--brand)'`) and are replaced by their value in exports.
+The stylesheet can set them too: see [CSS](/guide/css). CSS variables work (`color: 'var(--brand)'`) and are replaced by their value in exports.

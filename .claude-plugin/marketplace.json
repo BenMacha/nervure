@@ -1,0 +1,15 @@
+{
+  "name": "nervure",
+  "owner": { "name": "Ali Ben Macha", "email": "contact@benmacha.tn" },
+  "metadata": { "description": "Charts, maps and diagrams in SVG" },
+  "plugins": [
+    {
+      "name": "nervure",
+      "source": "./",
+      "description": "Skill and MCP server to draw charts, maps, diagrams and dashboards with nervure",
+      "version": "0.5.0",
+      "category": "development",
+      "keywords": ["charts", "svg", "dataviz"]
+    }
+  ]
+}

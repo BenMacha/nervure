@@ -76,14 +76,14 @@ const candles = (r: Rand, count: number) => {
   let last = r(80, 160);
   return Array.from({ length: count }, (_, i) => {
     const open = last;
-    const close = Math.max(5, open + r(-70, 78) / 10);
+    const close = Math.round(Math.max(5, open + r(-70, 78) / 10) * 10) / 10;
     last = close;
     return {
       label: `${1 + (i % 28)} ${MONTHS[Math.floor(i / 28) % 12]}`,
       open,
       close,
-      high: Math.max(open, close) + r(2, 40) / 10,
-      low: Math.min(open, close) - r(2, 40) / 10,
+      high: Math.round((Math.max(open, close) + r(2, 40) / 10) * 10) / 10,
+      low: Math.round((Math.min(open, close) - r(2, 40) / 10) * 10) / 10,
       volume: r(200, 1800),
     };
   });

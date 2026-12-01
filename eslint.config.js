@@ -1,7 +1,7 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'cdn', 'docs', 'demo', 'scripts', '*.config.*'] },
+  { ignores: ['dist', 'cdn', 'docs', 'demo', 'scripts', 'mcp', '*.config.*'] },
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
   {

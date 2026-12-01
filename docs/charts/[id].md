@@ -1,3 +1,7 @@
+---
+aside: false
+---
+
 # {{ $params.title }}
 
-<!-- @content -->
+<ChartPage :id="$params.id" :key="$params.id" />

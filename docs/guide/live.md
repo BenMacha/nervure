@@ -8,7 +8,7 @@ description: Real-time charts with nervure. Poll an API, listen to server-sent e
 
 ## Market price
 
-<LiveDemo kind="price" />
+<ClientOnly><LiveDemo kind="price" /></ClientOnly>
 
 ```ts
 import { append, live, poll } from 'nervure/live';
@@ -26,7 +26,7 @@ The figures on this page are made up in your browser.
 
 ## Processor and memory
 
-<LiveDemo kind="cpu" />
+<ClientOnly><LiveDemo kind="cpu" /></ClientOnly>
 
 ## Sources
 

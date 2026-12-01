@@ -4,7 +4,7 @@ description: Titles, value labels, number formats, reference lines and notes in 
 
 # Labels and notes
 
-<Demo :height="340" :spec="{ type: 'xy', heading: 'Orders', subheading: 'All shops', categories: ['Jan','Feb','Mar','Apr','May','Jun'], xTitle: 'Month', axes: [{ title: 'Orders' }], lines: [{ value: 75, label: 'Target' }], annotations: [{ at: 'Apr', value: 87, text: 'New shop' }], series: [{ name: 'Orders', data: [60, 73, 83, 87, 84, 76], curve: 'smooth', showLabel: true }] }" />
+<ClientOnly><Plot :height="340" :spec="{ type: 'xy', heading: 'Orders', subheading: 'All shops', categories: ['Jan','Feb','Mar','Apr','May','Jun'], xTitle: 'Month', axes: [{ title: 'Orders' }], lines: [{ value: 75, label: 'Target' }], annotations: [{ at: 'Apr', value: 87, text: 'New shop' }], series: [{ name: 'Orders', data: [60, 73, 83, 87, 84, 76], curve: 'smooth', showLabel: true }] }" /></ClientOnly>
 
 | Field | Writes |
 |---|---|

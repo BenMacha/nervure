@@ -1,8 +1,10 @@
 import { defineConfig } from 'vitepress';
-import { examples } from './theme/examples';
+import { groups } from './data/catalog';
 
-const description = 'Animated SVG charts for JavaScript, TypeScript, React, Next.js, Vue, Nuxt, Svelte, Angular and plain HTML. Open source, MIT.';
+const description = 'Open source SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. MIT.';
 const url = 'https://nervure.benmacha.tn';
+const person = { '@type': 'Person', name: 'Ali Ben Macha', url: 'https://benmacha.tn' };
+const clean = (path: string) => path.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
 
 export default defineConfig({
   title: 'nervure',
@@ -10,44 +12,52 @@ export default defineConfig({
   lang: 'en',
   cleanUrls: true,
   lastUpdated: true,
+  // Files of the repository, linked from the pages that include them
+  ignoreDeadLinks: [/AGENTS/, /CODE_OF_CONDUCT/, /SECURITY/, /LICENSE/],
   sitemap: { hostname: url },
+  vite: { build: { chunkSizeWarningLimit: 900 } },
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
-    ['meta', { name: 'theme-color', content: '#2a9d8f' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'nervure for AI assistants' }],
+    ['meta', { name: 'theme-color', content: '#0c3b34' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'nervure' }],
-    ['meta', { property: 'og:image', content: `${url}/preview.png` }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'author', content: 'Ali Ben Macha' }],
-    ['script', { type: 'application/ld+json' }, JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'nervure', description, url, codeRepository: 'https://github.com/BenMacha/nervure', programmingLanguage: 'TypeScript', license: 'https://opensource.org/licenses/MIT', image: `${url}/preview.png`, author: { '@type': 'Person', name: 'Ali Ben Macha', url: 'https://benmacha.tn' } })],
   ],
   transformPageData(page) {
-    if (page.params?.title) { page.title = `${page.params.title} chart`; page.description = `${page.params.text} Live examples and code.`; }
-    const path = page.relativePath.replace(/(index)?\.md$/, '');
-    const title = page.frontmatter.layout === 'home' ? 'nervure, animated SVG charts' : `${page.title} | nervure`;
-    page.frontmatter.head = [
-      ...(page.frontmatter.head ?? []),
-      ['link', { rel: 'canonical', href: `${url}/${path}` }],
-      ['meta', { property: 'og:url', content: `${url}/${path}` }],
-      ['meta', { property: 'og:title', content: title }],
-      ['meta', { property: 'og:description', content: page.description || description }],
+    const p = page.params;
+    if (p?.title) { page.title = page.relativePath.startsWith('maps/') ? `${p.title} in SVG` : p.title; page.description = p.description; }
+    const path = clean(page.relativePath);
+    const title = page.frontmatter.titleTemplate === false ? page.title : `${page.title} | nervure`;
+    const image = `${url}/og/${path.startsWith('charts/') && path !== 'charts/' ? `chart-${path.slice(7)}` : path.startsWith('maps/') ? 'maps' : 'nervure'}.png`;
+    const crumbs = path.split('/').filter(Boolean);
+    const data: object[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'nervure', item: `${url}/` }, ...crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: i === crumbs.length - 1 ? page.title : c, item: `${url}/${crumbs.slice(0, i + 1).join('/')}${i < crumbs.length - 1 ? '/' : ''}` }))] }];
+    if (!path) data.push({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'nervure', description, url, codeRepository: 'https://github.com/BenMacha/nervure', programmingLanguage: 'TypeScript', runtimePlatform: 'Web', license: 'https://opensource.org/licenses/MIT', image: `${url}/og/nervure.png`, author: person });
+    else if (p?.title && path.startsWith('charts/')) data.push({ '@context': 'https://schema.org', '@type': 'TechArticle', headline: page.title, description: page.description, image, author: person, isPartOf: { '@type': 'WebSite', name: 'nervure', url } });
+    page.frontmatter.head = [...(page.frontmatter.head ?? []),
+      ['link', { rel: 'canonical', href: `${url}/${path}` }], ['meta', { property: 'og:url', content: `${url}/${path}` }], ['meta', { property: 'og:title', content: title }], ['meta', { property: 'og:description', content: page.description || description }], ['meta', { property: 'og:image', content: image }], ['meta', { property: 'og:image:alt', content: title }], ['meta', { name: 'twitter:image', content: image }],
+      ...data.map((d): [string, Record<string, string>, string] => ['script', { type: 'application/ld+json' }, JSON.stringify(d)]),
     ];
   },
   themeConfig: {
-    logo: '/logo.svg',
-    search: { provider: 'local' },
-    nav: [
-      { text: 'Guide', link: '/guide/install' }, { text: 'Charts', link: '/charts/lines' }, { text: 'Live data', link: '/guide/live' },
-      { text: 'Playground', link: '/playground' }, { text: 'API', link: '/api' },
-    ],
-    sidebar: [
-      { text: 'Start', items: [{ text: 'Install', link: '/guide/install' }, { text: 'First chart', link: '/guide/start' }, { text: 'Frameworks', link: '/guide/frameworks' }, { text: 'CDN and plain HTML', link: '/guide/cdn' }] },
-      { text: 'Use', items: [{ text: 'Colours', link: '/guide/colours' }, { text: 'Labels and notes', link: '/guide/labels' }, { text: 'Live data', link: '/guide/live' }, { text: 'Server side', link: '/guide/server' }, { text: 'Export', link: '/guide/export' }, { text: 'Accessibility', link: '/guide/accessibility' }] },
-      { text: 'Charts', items: examples.map((e) => ({ text: e.title, link: `/charts/${e.id}` })) },
-      { text: 'More', items: [{ text: 'Playground', link: '/playground' }, { text: 'API', link: '/api' }, { text: 'Changelog', link: '/changelog' }] },
-    ],
-    socialLinks: [{ icon: 'github', link: 'https://github.com/BenMacha/nervure' }],
-    editLink: { pattern: 'https://github.com/BenMacha/nervure/edit/main/docs/:path' },
-    footer: { message: 'MIT License', copyright: '© Ali Ben Macha' },
+    logo: { light: '/wordmark.svg', dark: '/wordmark-dark.svg', alt: 'nervure' },
+    search: { provider: 'local', options: { _render(src, env, md) { const html = md.render(src, env); return env.relativePath?.startsWith('maps/') ? html.split('<h2')[0] : html; } } },
+    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Maps', link: '/maps/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' }],
+    sidebar: {
+      '/charts/': groups.map((g) => ({ text: g.name, collapsed: true, items: g.entries.map((e) => ({ text: e.title, link: `/charts/${e.id}` })) })),
+      '/maps/': [{ text: 'Maps', items: [{ text: 'Every map', link: '/maps/' }, { text: 'World', link: '/maps/world' }, { text: 'Continents', link: '/maps/continents' }, { text: 'French departments', link: '/maps/france-departments' }, { text: 'How maps work', link: '/guide/maps' }] }],
+      '/': [
+        { text: 'Start', items: [{ text: 'Install', link: '/guide/install' }, { text: 'First chart', link: '/guide/start' }, { text: 'Frameworks', link: '/guide/frameworks' }, { text: 'Symfony and Laravel', link: '/guide/symfony-laravel' }, { text: 'CDN and plain HTML', link: '/guide/cdn' }, { text: 'Size and lazy loading', link: '/guide/size' }] },
+        { text: 'Look', items: [{ text: 'Colours', link: '/guide/colours' }, { text: 'CSS', link: '/guide/css' }, { text: 'Labels and notes', link: '/guide/labels' }, { text: 'Animation', link: '/guide/animation' }, { text: 'Accessibility', link: '/guide/accessibility' }] },
+        { text: 'Data', items: [{ text: 'Live data', link: '/guide/live' }, { text: 'Server side', link: '/guide/server' }, { text: 'Maps', link: '/guide/maps' }, { text: 'Dashboards', link: '/guide/dashboards' }, { text: 'Export', link: '/guide/export' }, { text: 'Your own chart', link: '/guide/custom' }] },
+        { text: 'Project', items: [{ text: 'API', link: '/api' }, { text: 'Compare', link: '/compare/' }, { text: 'Roadmap', link: '/roadmap' }, { text: 'AI assistants', link: '/ai/' }, { text: 'Contribute', link: '/contribute' }, { text: 'Logo', link: '/logo' }, { text: 'Changelog', link: '/changelog' }] },
+      ],
+    },
+    socialLinks: [{ icon: 'github', link: 'https://github.com/BenMacha/nervure' }, { icon: 'npm', link: 'https://www.npmjs.com/package/nervure' }],
+    editLink: { pattern: ({ relativePath, params }) => `https://github.com/BenMacha/nervure/edit/dev/docs/${params ? relativePath.replace(/[^/]+$/, relativePath.startsWith('maps/') ? '[slug].md' : '[id].md') : relativePath}` },
+    footer: { message: 'MIT License. <a href="https://github.com/sponsors/BenMacha">Sponsor</a> <a href="/sitemap">Sitemap</a>', copyright: '© <a href="https://benmacha.tn">Ali Ben Macha</a>' },
   },
 });
