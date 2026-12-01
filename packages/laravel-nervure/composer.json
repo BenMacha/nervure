@@ -1,0 +1,52 @@
+{
+    "name": "benmacha/laravel-nervure",
+    "description": "Laravel integration for nervure: animated SVG charts, maps and dashboards in Blade and Livewire.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "blade", "livewire", "chart", "charts", "svg", "nervure"],
+    "homepage": "https://nervure.benmacha.tn/guide/symfony-laravel",
+    "authors": [
+        {
+            "name": "Ali Ben Macha",
+            "email": "contact@benmacha.tn"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/BenMacha/nervure/issues",
+        "docs": "https://nervure.benmacha.tn/guide/symfony-laravel",
+        "source": "https://github.com/BenMacha/nervure/tree/main/packages/laravel-nervure"
+    },
+    "require": {
+        "php": ">=8.2",
+        "illuminate/support": "^11.0|^12.0",
+        "illuminate/view": "^11.0|^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "BenMacha\\LaravelNervure\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BenMacha\\LaravelNervure\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "BenMacha\\LaravelNervure\\NervureServiceProvider"
+            ],
+            "aliases": {
+                "Nervure": "BenMacha\\LaravelNervure\\Facades\\Nervure"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
