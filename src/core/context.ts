@@ -181,13 +181,18 @@ export const said = (title: string, rows: Row[] = []): string =>
 
 export const isNum = (v: number | null | undefined): v is number => v != null && Number.isFinite(v);
 
+/** Where a pointer is, in drawing coordinates. */
+export function pointerAt(c: Ctx, e: Event): [number, number] {
+  const b = c.root.getBoundingClientRect();
+  const p = e as PointerEvent;
+  const { pan } = c.view;
+  return [(p.clientX - b.left - pan.x) / pan.k, (p.clientY - b.top - c.top - pan.y) / pan.k];
+}
+
 /** Mouse and touch on a zone, in drawing coordinates. */
 export function hover(c: Ctx, zone: Element, show: (x: number, y: number) => void, leave?: () => void): void {
   zone.addEventListener('pointermove', (e) => {
-    const b = c.root.getBoundingClientRect();
-    const p = e as PointerEvent;
-    const { pan } = c.view;
-    show((p.clientX - b.left - pan.x) / pan.k, (p.clientY - b.top - c.top - pan.y) / pan.k);
+    show(...pointerAt(c, e));
   });
   zone.addEventListener('pointerleave', () => {
     leave?.();

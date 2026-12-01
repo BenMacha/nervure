@@ -2,7 +2,7 @@ import { animator, looper, motion, whenVisible } from './animation.ts';
 import { newView, SIZE, text, type Ctx, type SyncKey } from './context.ts';
 import { count } from './count.ts';
 import { fit, htmlEl, svgEl } from './dom.ts';
-import { exportCSV, exportPNG, exportSVG, save } from './export.ts';
+import { exportCSV, exportMarkdown, exportPNG, exportSVG, save } from './export.ts';
 import { toFormatter } from './format.ts';
 import { readable, tableMarks } from './keyboard.ts';
 import { definitionOf } from './registry.ts';
@@ -205,8 +205,23 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   const download = async (format: ExportFormat, fileName = 'chart', o?: ExportOptions): Promise<void> => {
     settle();
     if (format === 'csv') save(`${fileName}.csv`, `\ufeff${exportCSV(spec)}`, 'text/csv;charset=utf-8');
-    else if (format === 'svg') save(`${fileName}.svg`, exportSVG(svg, theme(), exported(o)), 'image/svg+xml');
+    else if (format === 'md') save(`${fileName}.md`, exportMarkdown(spec, opts.locale), 'text/markdown;charset=utf-8');
+    else if (format === 'svg' || format === 'figma')
+      save(`${fileName}.svg`, exportSVG(svg, theme(), exported({ figma: format === 'figma', ...o })), 'image/svg+xml');
     else save(`${fileName}.png`, await exportPNG(svg, theme(), exported(o)), 'image/png');
+  };
+  const copyForFigma = async (o?: ExportOptions): Promise<void> => {
+    settle();
+    const text = exportSVG(svg, theme(), exported({ ...o, figma: true }));
+    const blob = (type: string) => new Blob([text], { type });
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({ 'image/svg+xml': blob('image/svg+xml'), 'text/plain': blob('text/plain') }),
+      ]);
+    } catch {
+      // Browsers without SVG in the clipboard: Figma reads the text of an SVG too.
+      await navigator.clipboard.writeText(text);
+    }
   };
   const setToolbar = (): void => {
     if (opts.toolbar === toolbarOf && opts.table === tableOf) return;
@@ -233,7 +248,10 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     if (!toolbarOf && mode !== 'toggle') return;
     const o = typeof toolbarOf === 'object' ? toolbarOf : toolbarOf ? {} : { formats: [] };
     toolbar = new Toolbar(host, o, (format) => {
-      void download(format, o.fileName).catch((e: unknown) => {
+      // Figma takes a paste: the file is saved only when the clipboard refuses.
+      void (
+        format === 'figma' ? copyForFigma().catch(() => download(format, o.fileName)) : download(format, o.fileName)
+      ).catch((e: unknown) => {
         console.error(e);
       });
     });
@@ -360,6 +378,8 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       return exportPNG(svg, theme(), exported(typeof o === 'number' ? { scale: o, background } : o));
     },
     toCSV: () => exportCSV(spec),
+    toMarkdown: () => exportMarkdown(spec, opts.locale),
+    copyForFigma,
     download,
   };
 }
