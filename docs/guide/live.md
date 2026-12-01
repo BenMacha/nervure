@@ -62,6 +62,16 @@ feed.status;     // connecting, live, paused, retrying or stopped
 | `pauseWhenHidden` | `true` | stops while the tab is hidden |
 | `onStatus`, `onError` | | follow what happens |
 
+## Long series
+
+A year of minutes is more points than pixels. `thin` keeps the lowest and the highest point of each stretch, so peaks and dips stay visible, and the chart stays quick to draw. The data is untouched: the table and the CSV export keep every point, and zooming in brings the detail back.
+
+```js
+createChart(el, { type: 'xy', categories, series, thin: true, zoom: true });
+// or the most points kept
+createChart(el, { type: 'xy', categories, series, thin: 500 });
+```
+
 ## In React
 
 ```tsx
