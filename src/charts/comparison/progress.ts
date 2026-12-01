@@ -6,7 +6,8 @@ import { counted, series, grow, tips } from '../shared.ts';
 
 function draw(c: Ctx, s: ProgressSpec): void {
   const n = Math.max(1, s.data.length);
-  const step = Math.min(64, c.h / n);
+  const details = s.data.some((d) => d.detail);
+  const step = Math.min(details ? 82 : 64, c.h / n);
   const top = (c.h - step * n) / 2;
   const g = series(c);
   const h = Math.max(4, Math.min(12, step * 0.28));
@@ -26,6 +27,15 @@ function draw(c: Ctx, s: ProgressSpec): void {
       g,
     );
     grow(c, e, 0, 0, 'X', i * 100, 800);
+    if (d.target !== undefined) {
+      const x = c.w * Math.max(0, Math.min(1, d.target / (max || 1)));
+      svgEl(
+        'rect',
+        { x: x - 1.5, y: y - 3, width: 3, height: h + 6, rx: 1.5, fill: c.theme.strong, 'data-part': 'target' },
+        g,
+      );
+    }
+    if (d.detail) text(c, 0, y + h + 15, fit(d.detail, c.w, 11, c.theme.font), g, { size: 11, fill: c.theme.muted });
     tips(c, e, d.name, [{ color, name: '', value }]);
   });
 }

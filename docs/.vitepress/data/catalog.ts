@@ -33,6 +33,7 @@ const families: [string, string, Row[]][] = [
     ['candlestick', 'Candlestick chart', 'Open, high, low and close of each period, with volume and moving averages.', 'Stock, currency and crypto prices.'],
     ['ohlc', 'OHLC bar chart', 'The four prices of a period on a thin bar.', 'Prices over many periods, with less ink than candles.'],
     ['heikinashi', 'Heikin-Ashi chart', 'Candles smoothed by the ones before them.', 'Reading a trend without its noise.'],
+    ['kagi', 'Kagi chart', 'A line that turns only when prices come back far enough; thick above the last high, thin below the last low.', 'Trends and reversals of a price, without the noise of small moves.'],
     ['renko', 'Renko chart', 'A brick each time the price moves by a fixed amount.', 'Price moves, whatever the time they take.'],
   ]],
   ['Distribution', 'distribution', [
@@ -98,6 +99,7 @@ const families: [string, string, Row[]][] = [
     ['fishbone', 'Fishbone diagram', 'Causes along the bones of a problem.', 'Finding why something went wrong.'],
     ['cycle', 'Cycle diagram', 'Steps that come back to the first.', 'Plan, do, check, act.'],
     ['triangle', 'Pyramid diagram', 'Levels of a triangle.', 'Needs, strategies, layers of a system.'],
+    ['kanban', 'Kanban board', 'Columns of cards, with the work allowed in each column.', 'Where the work stands, and where it piles up.'],
     ['steps', 'Step diagram', 'Arrows one after the other, done or to do.', 'Where you are in a process.'],
   ]],
   ['Grids', 'grids', [

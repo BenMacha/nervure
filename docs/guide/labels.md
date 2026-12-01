@@ -25,6 +25,21 @@ chart.addAnnotation({ at: 'Feb', value: 73, text: 'Holiday' });
 chart.clearNotes();
 ```
 
+## Zones
+
+A shaded zone marks a period (a forecast, a holiday) or a range of values (a target band), behind the series.
+
+```js
+zones: [
+  { from: 'Oct', to: 'Dec', label: 'Forecast' },
+  { min: 80, max: 100, label: 'Target', color: '#2a9d8f' },
+]
+```
+
+<ClientOnly><Plot :height="300" :spec="{ type: 'xy', categories: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], zones: [{ from: 'Oct', to: 'Dec', label: 'Forecast' }, { min: 80, max: 100, label: 'Target', color: '#2a9d8f' }], series: [{ name: 'Orders', data: [62, 70, 74, 81, 77, 86, 90, 84, 92, 95, 99, 104], curve: 'smooth' }] }" /></ClientOnly>
+
+Gauges take several marks (`target: [100, 90]`, the first one thicker) and progress bars a mark and a second line each (`target`, `detail`).
+
 ## Your own elements
 
 `decorate` receives the SVG: add a header or a watermark, which exports keep.

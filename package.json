@@ -1,7 +1,7 @@
 {
   "name": "nervure",
-  "version": "0.7.0",
-  "description": "Animated SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. 87 chart types, live data, SVG, PNG and CSV export, no dependency.",
+  "version": "0.8.0",
+  "description": "Animated SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. 89 chart types, live data, SVG, PNG and CSV export, no dependency.",
   "keywords": [
     "chart",
     "charts",

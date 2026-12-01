@@ -60,7 +60,7 @@ export function makeReadable(c: Ctx, plan: Plan): void {
       c,
       zone,
       { L, R, T, B },
-      (px) => Math.max(0, Math.min(n - 1, Math.floor((px - L) / band))),
+      (px) => plan.source(Math.max(0, Math.min(n - 1, Math.floor((px - L) / band)))),
       range?.[0] ?? 0,
     );
 }

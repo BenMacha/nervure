@@ -11,7 +11,7 @@ Chart.js is the most used open source chart library: MIT, well documented, with 
 
 | | nervure | Chart.js |
 |---|---|---|
-| Types | 87 | a core set, and community types |
+| Types | 89 | a core set, and community types |
 | Marks | SVG you can style with CSS | canvas, styled by options |
 | Maps, flows, diagrams | yes | plugins, or no |
 | Export | menu, SVG, PNG, CSV | PNG of the canvas |

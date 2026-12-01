@@ -73,7 +73,16 @@ export interface WaffleSpec extends Base {
 }
 export interface ProgressSpec extends Base {
   type: 'progress';
-  data: { name: string; value: number; max?: number; color?: string }[];
+  data: {
+    name: string;
+    value: number;
+    max?: number;
+    color?: string;
+    /** Second line, under the bar. */
+    detail?: string;
+    /** Mark on the bar: what was expected by now, a threshold. */
+    target?: number;
+  }[];
   unit?: string;
 }
 export interface Bars3DSpec extends Base {

@@ -102,8 +102,8 @@ export function exportSVG(svg: SVGSVGElement, theme: Theme, o: ExportOptions = {
     if (o.caption) write(H - pad - 8, o.caption, 11, theme.muted);
   }
   if (o.background) copy.prepend(svgEl('rect', { width: W, height: H, fill: o.background }));
+  // the serializer writes the namespace: setting `xmlns` too gives it twice in some engines, an invalid file
   for (const [name, value] of Object.entries({
-    xmlns: 'http://www.w3.org/2000/svg',
     width: W,
     height: H,
     viewBox: `0 0 ${W} ${H}`,

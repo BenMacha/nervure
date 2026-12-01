@@ -270,6 +270,7 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
   ohlc: (r) => ({ type: 'ohlc', data: candles(r, 36) }),
   heikinashi: (r) => ({ type: 'heikinashi', data: candles(r, 44) }),
   renko: (r) => ({ type: 'renko', data: candles(r, 80).map((d) => ({ label: d.label, close: d.close })) }),
+  kagi: (r) => ({ type: 'kagi', data: candles(r, 120).map((d) => ({ label: d.label, close: d.close })) }),
   violin: (r) => ({ type: 'violin', data: samples3(r) }),
   beeswarm: (r) => ({ type: 'beeswarm', data: samples3(r, 3) }),
   ridgeline: (r) => ({ type: 'ridgeline', data: samples3(r, 5) }),
@@ -546,6 +547,40 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     type: 'triangle',
     data: ['Vision', 'Goals', 'Projects', 'Tasks'].map((name, i) => ({ name, value: r(1, 4) * 4 ** i })),
   }),
+  kanban: (r) => {
+    const people = ['Amira Ben Ali', 'Omar Jaziri', 'Sara Mejri', 'Nour Ayari'];
+    const tags = ['Design', 'API', 'Docs', 'Bug'];
+    const tasks = [
+      'Sign-up page',
+      'Price export',
+      'Dark theme',
+      'Map legend',
+      'Search',
+      'Invoices',
+      'Onboarding',
+      'Release notes',
+      'Cache',
+      'Mobile menu',
+      'Alerts',
+      'Audit log',
+    ];
+    let t = 0;
+    const cards = (n: number) =>
+      Array.from({ length: n }, () => ({
+        title: tasks[t++ % tasks.length],
+        tag: tags[r(0, tags.length - 1)],
+        owner: people[r(0, people.length - 1)],
+      }));
+    return {
+      type: 'kanban',
+      columns: [
+        { name: 'To do', cards: cards(r(3, 4)) },
+        { name: 'Doing', limit: 3, cards: cards(r(2, 4)) },
+        { name: 'Review', limit: 2, cards: cards(r(1, 3)) },
+        { name: 'Done', cards: cards(r(2, 3)) },
+      ],
+    };
+  },
   steps: (r) => ({
     type: 'steps',
     done: r(2, 4),

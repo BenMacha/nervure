@@ -3,6 +3,7 @@ import { textWidth } from '../../../core/dom.ts';
 import { toFormatter } from '../../../core/format.ts';
 import { linear, logarithmic, logDomain, niceDomain, type Domain } from '../../../core/scale.ts';
 import type { XYSpec } from '../../../types.ts';
+import { pick, thinIndexes } from './thin.ts';
 
 /** The categories between two indexes, with their values. */
 function between(s: XYSpec, [from, to]: [number, number]): XYSpec {
@@ -23,7 +24,11 @@ function between(s: XYSpec, [from, to]: [number, number]): XYSpec {
 /** Everything the parts of the chart share: what is shown, the scales and the room left to the drawing. */
 export function makePlan(c: Ctx, whole: XYSpec) {
   const range = whole.zoom && c.view.range && c.view.range[1] < whole.categories.length ? c.view.range : null;
-  const input = range ? between(whole, range) : whole;
+  const visible = range ? between(whole, range) : whole;
+  // `thin: true` keeps about one point every 3 pixels; a number is the most points kept
+  const most = whole.thin === true ? Math.round(c.w / 3) : typeof whole.thin === 'number' ? whole.thin : 0;
+  const kept = most ? thinIndexes(visible, most) : [];
+  const input = kept.length ? pick(visible, kept) : visible;
   const all = input.series.map((x, i) => {
     const color = c.color(x.name, x.color, i);
     return { ...x, color, colors: x.colors?.map((v, k) => c.color(input.categories[k], v ?? color, i)) };
@@ -138,8 +143,11 @@ export function makePlan(c: Ctx, whole: XYSpec) {
   const zero = (d: Domain) => Math.min(d.max, Math.max(d.min, 0));
   const drawable = (v: number | null | undefined, k: number): v is number =>
     isNum(v) && (axes[k].scale !== 'log' || v > 0);
+  /** Index in the zoomed series of a drawn category (they differ once thinned). */
+  const source = (i: number) => kept[i] ?? i;
   return {
     range,
+    source,
     s,
     n,
     H,

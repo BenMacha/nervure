@@ -39,6 +39,18 @@ export interface ReferenceLine {
   color?: string;
   dashed?: boolean;
 }
+/** A shaded zone: a stretch of categories (`from`, `to`), or a range of values (`min`, `max`). */
+export interface Zone {
+  from?: string;
+  to?: string;
+  min?: number;
+  max?: number;
+  axis?: number;
+  label?: string;
+  color?: string;
+  /** 0.08 by default. */
+  opacity?: number;
+}
 /** A note pinned on the chart. `at` is a category (xy) or an x value (scatter). */
 export interface Annotation {
   at: string | number;
@@ -121,10 +133,17 @@ export interface XYSpec extends Base {
   labelAngle?: number;
   lines?: ReferenceLine[];
   annotations?: Annotation[];
+  /** Shaded zones behind the series: a period, a forecast, a range of values. */
+  zones?: Zone[];
   /** Drag on the chart to look closer, double click to come back (vertical charts). */
   zoom?: boolean;
   /** No axis, no legend, no margin: a sparkline. */
   bare?: boolean;
+  /**
+   * Long series: keeps the lowest and highest points of each stretch, so peaks stay.
+   * `true`: about one point every 3 pixels; a number: the most points kept. Zooming in brings the detail back.
+   */
+  thin?: boolean | number;
 }
 export interface PieSpec extends Base {
   type: 'pie';
@@ -145,7 +164,9 @@ export interface GaugeSpec extends Base {
   value: number;
   max?: number;
   color?: string;
-  /** Mark on the arc. */ target?: number;
+  /** Mark on the arc; several marks with a list (the first one is thicker). */ target?: number | number[];
+  /** Size of the figure in pixels; it follows the size of the gauge by default. */
+  figureSize?: number;
   name?: string;
   unit?: string;
 }

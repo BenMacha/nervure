@@ -2,6 +2,23 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.8.0 - 2026-12-01
+
+### Added
+
+- `thin` on lines, areas and bars: long series keep their peaks and dips with far fewer points
+- Kagi chart (`kagi`): a price line that turns only on a large enough move, thick above the last high, thin below the last low
+- Kanban board (`kanban`): columns of cards with tags, people and a limit of work per column
+- Shaded zones on lines and bars (`zones`): a period or a range of values
+- Progress bars: a mark (`target`) and a second line (`detail`) on each bar
+- Gauges: several marks (`target: [100, 90]`), and a figure that follows the size of the gauge (`figureSize` to set it)
+
+### Fixed
+
+- SVG export: the namespace was written twice in some engines, which gave a file other programs refused
+- Shares of pies, funnels and sunbursts no longer take the format of the values (no more "12,5 € %")
+- The marks of a gauge stay on its band and no longer cross the figure
+
 ## 0.7.0 - 2026-12-01
 
 ### Added
