@@ -1,6 +1,6 @@
 ---
 aside: false
-description: Save nervure charts as SVG, PNG, CSV or Markdown, with a menu or from code, and write a title and a caption in the file.
+description: Save nervure charts as SVG, PNG, CSV or Markdown, paste them in Figma, with a menu or from code, and write a title and a caption in the file.
 ---
 
 # Export
@@ -9,10 +9,10 @@ description: Save nervure charts as SVG, PNG, CSV or Markdown, with a menu or fr
 
 ## A menu
 
-`toolbar: true` adds a small button. It takes the formats, their labels, the name of the file, an icon, and what to write in the file. The formats are `svg`, `png` and `csv` by default; `md` is there when you ask for it:
+`toolbar: true` adds a small button. It takes the formats, their labels, the name of the file, an icon, and what to write in the file. The formats are `svg`, `png` and `csv` by default; `md` and `figma` are there when you ask for them:
 
 ```ts
-createChart(host, spec, { toolbar: { formats: ['svg', 'png', 'csv', 'md'] } });
+createChart(host, spec, { toolbar: { formats: ['svg', 'png', 'csv', 'md', 'figma'] } });
 ```
 
 ## From code
@@ -38,6 +38,15 @@ Headings, notes, what `decorate` adds and what your CSS changed are kept; toolti
 ## Markdown
 
 `chart.toMarkdown()` writes the data of the chart as a Markdown table, under the title of the chart as a heading: the same rows as the CSV, with the figures written as on the chart (its `format` and `locale`) and numbers aligned to the right. Paste it in a README, an issue, a wiki or a message to a language model. On a server, without a chart, `toMarkdown(spec)` from `nervure/render` does the same.
+
+## Figma
+
+`chart.toSVG({ figma: true })` writes an SVG made to be pasted in Figma, and `await chart.copyForFigma()` puts it on the clipboard (as `image/svg+xml` and as text): paste it in a Figma file and it becomes layers you can edit. In the menu, `figma` copies it, or saves the file when the browser refuses the clipboard.
+
+- Layers are named after the parts of the chart: `axes`, `series`, `legend`, `legend-item Sales`, `heading`… (`id` and `data-name`).
+- Text stays text, with its font family, size and weight written on it. A family Figma cannot know, such as `system-ui` or `sans-serif`, becomes Inter; set `font` in the theme to the font you use in Figma.
+- CSS variables and `currentColor` become the colours they stand for. Halos behind labels are dropped, as Figma draws them over the letters.
+- Nothing is in a `foreignObject`. Clip paths stay only where a chart needs them (liquid gauge, pictograms, avatars).
 
 ## Many points
 

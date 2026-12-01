@@ -325,8 +325,8 @@ export interface AnimationOptions {
   start?: 'load' | 'visible' | 'manual';
 }
 export type ThemeInput = Partial<Theme> | 'light' | 'dark' | 'auto';
-/** `md`: the data as a Markdown table. */
-export type ExportFormat = 'svg' | 'png' | 'csv' | 'md';
+/** `md`: the data as a Markdown table. `figma`: an SVG made for Figma; the menu copies it, `download` saves it. */
+export type ExportFormat = 'svg' | 'png' | 'csv' | 'md' | 'figma';
 export interface ExportOptions {
   /** Written in the file only. */
   title?: string;
@@ -336,6 +336,11 @@ export interface ExportOptions {
   padding?: number;
   /** PNG only. */
   scale?: number;
+  /**
+   * SVG made to be pasted in Figma: layers named after the parts of the chart, plain colours instead of CSS
+   * variables and `currentColor`, text with its font family, size and weight.
+   */
+  figma?: boolean;
 }
 export interface ToolbarOptions {
   formats?: readonly ExportFormat[];
@@ -389,6 +394,8 @@ export interface ChartHandle {
   toCSV(): string;
   /** The data as a Markdown table, under the title of the chart. */
   toMarkdown(): string;
+  /** Puts the Figma SVG on the clipboard, as `image/svg+xml` and as text: paste it in Figma. */
+  copyForFigma(options?: ExportOptions): Promise<void>;
   /** Saves a file on the reader's computer. */
   download(format: ExportFormat, fileName?: string, options?: ExportOptions): Promise<void>;
 }

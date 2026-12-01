@@ -149,8 +149,22 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     settle();
     if (format === 'csv') save(`${fileName}.csv`, `\ufeff${exportCSV(spec)}`, 'text/csv;charset=utf-8');
     else if (format === 'md') save(`${fileName}.md`, exportMarkdown(spec, opts.locale), 'text/markdown;charset=utf-8');
-    else if (format === 'svg') save(`${fileName}.svg`, exportSVG(svg, theme(), exported(o)), 'image/svg+xml');
+    else if (format === 'svg' || format === 'figma')
+      save(`${fileName}.svg`, exportSVG(svg, theme(), exported({ figma: format === 'figma', ...o })), 'image/svg+xml');
     else save(`${fileName}.png`, await exportPNG(svg, theme(), exported(o)), 'image/png');
+  };
+  const copyForFigma = async (o?: ExportOptions): Promise<void> => {
+    settle();
+    const text = exportSVG(svg, theme(), exported({ ...o, figma: true }));
+    const blob = (type: string) => new Blob([text], { type });
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({ 'image/svg+xml': blob('image/svg+xml'), 'text/plain': blob('text/plain') }),
+      ]);
+    } catch {
+      // Browsers without SVG in the clipboard: Figma reads the text of an SVG too.
+      await navigator.clipboard.writeText(text);
+    }
   };
   const setToolbar = (): void => {
     if (opts.toolbar === toolbarOf) return;
@@ -160,7 +174,10 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     if (!toolbarOf) return;
     const o = typeof toolbarOf === 'object' ? toolbarOf : {};
     toolbar = new Toolbar(host, o, (format) => {
-      void download(format, o.fileName).catch((e: unknown) => {
+      // Figma takes a paste: the file is saved only when the clipboard refuses.
+      void (
+        format === 'figma' ? copyForFigma().catch(() => download(format, o.fileName)) : download(format, o.fileName)
+      ).catch((e: unknown) => {
         console.error(e);
       });
     });
@@ -267,6 +284,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     },
     toCSV: () => exportCSV(spec),
     toMarkdown: () => exportMarkdown(spec, opts.locale),
+    copyForFigma,
     download,
   };
 }

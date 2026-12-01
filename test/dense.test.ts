@@ -68,18 +68,56 @@ describe('dense scatter', () => {
     expect(svg).toContain('<image');
     expect(svg).toContain('data:image/png;base64,AAAA');
     expect(svg).not.toMatch(/foreignObject|<canvas/);
+    expect(c.toSVG({ figma: true })).toContain('xlink:href="data:image/png');
   });
 });
 
 describe('exports', () => {
-  it('writes Markdown and offers it in the menu', () => {
+  it('writes Markdown and offers it in the menu with Figma', () => {
     const c = createChart(
       host(),
       { type: 'pie', title: 'Share', data: [{ name: 'A', value: 1 }] },
-      { animation: false, toolbar: { formats: ['svg', 'md'] } },
+      { animation: false, toolbar: { formats: ['svg', 'md', 'figma'] } },
     );
     expect(c.toMarkdown()).toBe('## Share\n\n| Name | Value |\n| --- | ---: |\n| A | 1 |');
     const items = [...document.querySelectorAll('.nervure-toolbar-item')].map((e) => e.textContent);
-    expect(items).toEqual(['SVG', 'Markdown']);
+    expect(items).toEqual(['SVG', 'Markdown', 'Figma']);
+  });
+  it('makes a Figma SVG with plain colours and named layers', () => {
+    const c = createChart(
+      host(),
+      {
+        type: 'xy',
+        categories: ['A', 'B'],
+        legend: true,
+        series: [{ name: 'Sales', kind: 'bar', data: [1, 2], color: 'var(--brand, #123456)' }],
+      },
+      { animation: false },
+    );
+    const svg = c.toSVG({ figma: true });
+    expect(svg).toContain('#123456');
+    expect(svg).not.toMatch(/var\(|currentColor|style="/);
+    expect(svg).toMatch(/data-name="axes"/);
+    expect(svg).toMatch(/data-name="legend-item Sales"/);
+    expect(c.toSVG()).toContain('var(--brand');
+  });
+  it('puts the Figma SVG on the clipboard', async () => {
+    const write = vi.fn(() => Promise.reject(new Error('no SVG here')));
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', { value: { write, writeText }, configurable: true });
+    vi.stubGlobal(
+      'ClipboardItem',
+      class {
+        items: object;
+        constructor(items: object) {
+          this.items = items;
+        }
+      },
+    );
+    const c = createChart(host(), { type: 'pie', data: [{ name: 'A', value: 1 }] }, { animation: false });
+    await c.copyForFigma();
+    expect(write).toHaveBeenCalled();
+    expect(writeText.mock.calls[0]).toEqual([expect.stringMatching(/^<svg/)]);
+    vi.unstubAllGlobals();
   });
 });

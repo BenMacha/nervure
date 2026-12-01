@@ -81,7 +81,7 @@ const table = toMarkdown(spec); // the data as a Markdown table, under the title
 | `theme` | `light` by default, `dark`, or your own colours |
 | `locale` | how numbers and dates are written |
 | `format` | how figures are written when the spec has no `format` |
-| `title`, `subtitle`, `caption`, `background`, `padding` | as in [Export](./export.md) |
+| `title`, `subtitle`, `caption`, `background`, `padding`, `figma` | as in [Export](./export.md) |
 
 Every chart type renders, maps included when you pass their GeoJSON or TopoJSON. Nothing moves and nothing reacts to the pointer. Text widths are estimated, since there is no font to measure: a long label may be cut a little sooner or later than in a page. A scatter plot with many points is drawn with SVG circles, as there is no canvas.
 

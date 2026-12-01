@@ -98,6 +98,16 @@ describe('renderToSVG', () => {
     expect(svg).toContain('#d1d5db');
     expect(svg).toContain('€');
   });
+  it('writes a Figma SVG', () => {
+    const svg = renderToSVG(sample('line', 1), { figma: true });
+    expect(svg).toMatch(/data-name="legend"/);
+    expect(svg).toMatch(/id="series/);
+    expect(svg).not.toMatch(/var\(|currentColor|foreignObject|style="/);
+    const texts = svg.match(/<text [^>]*>/g) ?? [];
+    expect(texts.length).toBeGreaterThan(5);
+    expect(texts[0]).toContain('font-family="Inter"');
+    for (const t of texts) for (const k of ['family', 'size', 'weight']) expect(t).toContain(` font-${k}="`);
+  });
   it('draws dense points as SVG where there is no canvas', () => {
     const data = Array.from({ length: 4000 }, (_, i) => ({ x: i % 97, y: (i * 7) % 89, label: `P${i}`, radius: 1 }));
     const svg = renderToSVG({ type: 'scatter', data });
