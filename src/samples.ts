@@ -1452,6 +1452,67 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       ],
     },
   }),
+  // Maps
+  choropleth: (r) => ({ type: 'map', geo: TUNISIA, values: byRegion(r, 20, 900), legend: true, zoom: true }),
+  flowmap: (r) => ({
+    type: 'flowmap',
+    geo: WORLD,
+    projection: 'naturalEarth',
+    places: BIG_CITIES.map(([label, lon, lat]) => ({ label, lon, lat })),
+    flows: ['Tunis', 'Dubai', 'New York'].flatMap((from) =>
+      r
+        .some(BIG_CITIES, 5)
+        .filter(([to]) => to !== from)
+        .slice(0, 4)
+        .map(([to]) => ({ from, to, value: r(10, 120) })),
+    ),
+  }),
+  spikemap: (r) => ({ type: 'spikemap', geo: TUNISIA, values: byRegion(r, 40, 1000), legend: true }),
+  dotdensity: (r) => ({
+    type: 'dotdensity',
+    geo: TUNISIA,
+    series: [
+      { name: 'Towns', values: byRegion(r, 40, 900, 1000) },
+      { name: 'Countryside', values: byRegion(r, 30, 400, 1000) },
+    ],
+  }),
+  hexbinmap: (r) => ({
+    type: 'hexbinmap',
+    geo: WORLD,
+    projection: 'naturalEarth',
+    legend: true,
+    points: BIG_CITIES.flatMap(([, lon, lat]) => {
+      const count = r(6, 40);
+      const ys = r.normal(count, lat, 4);
+      return r.normal(count, lon, 6).map((x, i) => ({ lon: x, lat: ys[i] }));
+    }),
+  }),
+  pinmap: (r) => ({
+    type: 'pinmap',
+    geo: WORLD,
+    projection: 'naturalEarth',
+    zoom: true,
+    points: BIG_CITIES.map(([label, lon, lat]) => ({ label, lon, lat, value: r(2, 90) })),
+  }),
+  piemap: (r) => ({
+    type: 'piemap',
+    geo: WORLD,
+    projection: 'naturalEarth',
+    names: ['Solar', 'Wind', 'Hydro', 'Gas'],
+    places: r
+      .some(
+        COUNTRIES.filter(([id]) =>
+          'US CA MX BR AR GB ES PL TN EG NG ZA KE SA IN CN JP ID AU RU'.split(' ').includes(id),
+        ),
+        12,
+      )
+      .map(([, label, lon, lat]) => ({
+        label,
+        lon,
+        lat,
+        values: [r(0, 40), r(0, 30), r(0, 25), r(5, 60)],
+      })),
+  }),
 };
 
 /** A spec of this kind, from made-up data. */
@@ -1460,3 +1521,55 @@ export function sample(kind: string, seed = 1): ChartSpec {
   if (!make) throw new Error(`nervure: no sample "${kind}"`);
   return make(random(seed));
 }
+
+// Maps
+/** Governorates of Tunisia drawn with a few points, from the map of nervure: enough for a sample, not for a real map. */
+const TN_ARCS =
+  '261 663 18 4 -4 7,275 674 10 -7 -7 -6,278 661 -2 0,276 661 -5 -3,271 658 -2 -6 -5 2 -5 -4,259 650 -9 9 12 1 -1 3,278 661 4 -6 10 -3,292 652 -9 -14 5 -1 -3 -8,285 629 -10 -4 2 5 -11 3 -2 7 -3 -2 -7 4,254 642 5 8,271 658 5 -1 0 4,88 615 28 7 15 -2 13 5,144 625 5 -10 -5 -4 10 -7 0 -9 12 -6 1 -7 -15 -18 3 -16 -4 2,151 550 -34 9 -5 -4 -1 -9 -18 1 -8 -5,85 542 1 5 -10 6 -1 16 10 21 -4 7 8 14 -1 4,268 594 8 3 0 6 12 1 -1 14,287 618 10 -3 4 4 2 -4,303 615 -6 -21 6 -16 -8 3 8 -3 15 -20,318 558 -6 -5 3 -7 -8 -1 -8 -12 1 -5 8 2 3 -3,311 527 -4 -7 -7 1 -5 7 -8 -1 -7 6 1 6,281 539 -15 22 10 17 -8 16,221 408 5 -1 -4 7 14 3 6 10 2 -2 12 8 -9 1 -10 7 19 41,256 482 0 4 9 8 7 1,272 495 21 -6 16 9 -3 5 7 3 8 -4 5 6 7 -13 8 4 5 -9 6 -1,352 489 2 -5 -12 -8 0 -9 -17 -15 -2 -7 -9 -2 -5 -9 -14 -4 -10 -10 -6 2 -2 -5 -8 -1 -17 -17,252 399 -9 2 -3 -4 -8 7 -7 -2 -4 6,347 446 15 0 -7 -5 -8 5,362 448 5 8 5 -2 3 9 7 -3 -5 -2 3 -5 -18 -5,88 615 3 7 -20 3 -6 5 30 12 4 8 -6 6 24 6 -5 3 2 9 14 1 10 6,138 681 4 -2 1 -7 7 -3 -9 -11 12 -3 -1 -8 6 -7 -1 -7 -5 -7,152 626 -8 -1,281 539 -10 -4 5 -5 -10 -14 4 -4 -3 -5 5 -12,256 482 -5 2 -4 16 -10 -3 -12 1 -11 8 -9 2 -2 6 -7 2 4 5 -4 8,196 529 -19 23 13 -3 14 5 -6 5 4 5 -3 6 27 21,226 591 5 0 2 -5 5 2 16 -8 2 11 8 -3 4 6,151 550 -5 -2 3 -5 18 -1 1 -6 9 -1 7 -7,184 528 -13 -9 -6 -10 12 -7 -3 -2 0 -6 8 -6 -5 -6 -24 -8 3 -7 -14 -6,142 461 -33 -18 -27 10,82 453 -8 19 7 3 5 15 12 14 -17 8 0 9 8 6 -4 15,311 527 13 2 7 -7 13 12 9 1,353 535 5 -4 -4 -18 13 -10 -5 -1 -10 -13,254 642 -2 4 -12 -11 -4 3,236 638 -8 7 -1 8 -3 -2 -10 5 -7 8,207 664 20 5 5 8 18 -5,250 672 -4 -8 11 3 4 -4,221 408 -16 -1,205 407 1 10 -5 1 -6 10 -14 2 4 6 -10 2 1 10 -10 4 -9 -4 -15 13,184 528 12 1,24 323 11 3 50 32 21 16 9 12,115 386 60 13,175 399 10 -8 -9 -5 -1 -13 10 -22 9 -3 2 -6 8 2 2 -5 6 0 -13 -9 13 -8 9 -14,221 308 8 -6 12 -1 0 -14,241 287 3 -7 7 -2 -8 -4 4 -8 -9 -12 8 -5 -1 -4 -24 15 -50 -15 -85 -15,86 230 -4 32 -20 23 0 5 -29 9 -8 14 -1 10,138 681 20 15,158 696 3 -11 8 0 6 -14 13 -6 -4 -8 6 -5 17 12,236 638 -12 -13,224 625 -9 -4 -22 5 -16 -12 -2 3 -14 0 -9 9,241 287 25 1 33 16 12 -4 -9 -5 4 -4 48 -1 -2 -7 9 -16 2 -15 -5 -4 6 -15 9 -15 11 1 -16 -8 -3 -6,365 205 -29 -14 -7 -11 -14 -3 -4 -5 2 -4 -10 -14 -14 0 -11 -7 -15 -19 16 -39 2 -19 -4 -10 -33 -42 -38 -15 -50 186 -70 41,252 399 2 -15 7 -15 17 -15 20 -9 -6 -1,292 344 -14 -21 -12 -2 -9 -8 -36 -5,175 399 27 4 3 4,158 696 14 8 3 -2 51 13 10 -2 3 -5 -11 -4 3 -10 11 3 1 6 -11 0 7 5 9 -3 9 2 21 -9 -13 -2 -1 -2 5 -3 3 4 0 -4,272 691 -13 -1 -9 -18,272 691 -4 -6 7 -11,292 652 12 4 7 12 15 3 15 10 0 4 12 4 11 -21 -17 -15 -16 -27 -23 -6 -5 -5,287 618 -2 11,318 558 15 1 0 -8 22 -8 -2 -8,224 625 1 -9 -16 -10 13 -6 4 -9,115 386 -30 -1 -2 11 -18 4 -11 13 10 20,64 433 8 5 6 8 -4 3 8 4,292 344 15 2 -2 -3 4 0 -2 2 15 6 2 -10 -6 -8 2 -4 8 -2 15 6 0 13 4 -4 3 3 11 -11 2 -6 -4 -4 5 -5 -4 -3 3 1 16 -9 -16 4 4 -11 27 -3 -11 9 23 -10 -8 -51 12 -14 -1 -7 -44 -20,323 356 1 13 19 -1 -4 3 17 -8 0 -4 -17 -16 -6 11 -7 -4 -3 6,24 323 -22 37 4 21 -3 6 8 4 4 9 8 -3 9 4 4 20 28 12';
+const TN: [string, string, string][] = [
+  ['11', 'Tunis', '0 1 2 3 4 5'],
+  ['13', 'Ben Arous', '-3 6 7 8 9 -5 10'],
+  ['33', 'El Kef', '11 12 13 14'],
+  ['51', 'Sousse', '15 16 17 18 19 20'],
+  ['61', 'Sfax', '21 22 23 24 25|26|27'],
+  ['32', 'Jendouba', '-12 28 29 30'],
+  ['41', 'Kairouan', '-21 31 -23 32 33 34'],
+  ['42', 'Kasserine', '-14 35 36 37 38'],
+  ['53', 'Mahdia', '-20 39 40 -24 -32'],
+  ['14', 'Manouba', '-6 -10 41 42 43 44'],
+  ['43', 'Sidi Bouzid', '-22 45 46 -37 47 -33'],
+  ['73', 'Kébili', '48 49 50 51 52 53'],
+  ['31', 'Béja', '-30 54 55 -43 56 57'],
+  ['83', 'Tataouine', '-53 58 59'],
+  ['81', 'Gabès', '-26 60 61 -51 62 -46'],
+  ['23', 'Bizerte', '-44 -56 63 64'],
+  ['12', 'Ariana', '-1 -45 -65 65'],
+  ['21', 'Nabeul', '-8 66 -17 67'],
+  ['52', 'Monastir', '-19 68 -40'],
+  ['34', 'Siliana', '-13 -31 -58 69 -34 -48 -36'],
+  ['22', 'Zaghouan', '-9 -68 -16 -35 -70 -57 -42'],
+  ['71', 'Gafsa', '-38 -47 -63 -50 70 71'],
+  ['82', 'Médenine', '-52 -62 72 -59|73'],
+  ['72', 'Tozeur', '-49 74 -71'],
+];
+const TUNISIA: Topology = {
+  type: 'Topology',
+  transform: { scale: [0.01, 0.01], translate: [7.5, 30.2] },
+  arcs: TN_ARCS.split(',').map((arc) => {
+    const n = arc.split(' ').map(Number);
+    return Array.from({ length: n.length / 2 }, (_, i) => [n[i * 2], n[i * 2 + 1]]);
+  }),
+  objects: {
+    governorates: {
+      type: 'GeometryCollection',
+      geometries: TN.map(([id, name, rings]) => ({
+        type: 'MultiPolygon',
+        id: `TN-${id}`,
+        properties: { name },
+        arcs: rings.split('|').map((ring) => [ring.split(' ').map(Number)]),
+      })),
+    },
+  },
+};
+const byRegion = (r: Rand, from: number, to: number, k = 1) =>
+  Object.fromEntries(TN.map(([id]) => [`TN-${id}`, r(from, to) * k]));
