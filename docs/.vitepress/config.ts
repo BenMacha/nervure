@@ -57,7 +57,13 @@ export default defineConfig({
       ],
     },
     socialLinks: [{ icon: 'github', link: 'https://github.com/BenMacha/nervure' }, { icon: 'npm', link: 'https://www.npmjs.com/package/nervure' }],
-    editLink: { pattern: ({ relativePath, params }) => `https://github.com/BenMacha/nervure/edit/dev/docs/${params ? relativePath.replace(/[^/]+$/, relativePath.startsWith('maps/') ? '[slug].md' : '[id].md') : relativePath}` },
+    // Pages made from a template open what they are made of: the code of the chart, the file of the map
+    editLink: {
+      pattern: ({ relativePath, params }) =>
+        params?.source
+          ? `https://github.com/BenMacha/nervure/${String(params.source).endsWith('.json') ? 'blob' : 'edit'}/dev/${params.source}`
+          : `https://github.com/BenMacha/nervure/edit/dev/docs/${relativePath}`,
+    },
     footer: { message: 'MIT License. <a href="https://github.com/sponsors/BenMacha">Sponsor</a> <a href="/sitemap">Sitemap</a>', copyright: '© <a href="https://benmacha.tn">Ali Ben Macha</a>' },
   },
 });
