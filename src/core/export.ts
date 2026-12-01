@@ -1,0 +1,155 @@
+import { finishAnimations } from './animation.ts';
+import { fit, svgEl } from './dom.ts';
+import { definitionOf, type Cell } from './registry.ts';
+import type { ChartSpec, ExportOptions, Theme } from '../types.ts';
+
+/** What a stylesheet may have changed, and a file must keep. */
+const STYLED = [
+  'fill',
+  'fill-opacity',
+  'stroke',
+  'stroke-opacity',
+  'stroke-width',
+  'stroke-dasharray',
+  'stroke-linecap',
+  'opacity',
+  'font-family',
+  'font-size',
+  'font-weight',
+  'font-style',
+  'letter-spacing',
+  'text-transform',
+  'stop-color',
+  'stop-opacity',
+  'paint-order',
+  'visibility',
+  'display',
+] as const;
+
+const viewBox = (svg: SVGSVGElement): [number, number] => {
+  const [, , w = 0, h = 0] = (svg.getAttribute('viewBox') ?? '').split(' ').map(Number);
+  return [w, h];
+};
+
+function inlineStyles(from: Element, to: Element): void {
+  const sources = from.querySelectorAll('*');
+  const copies = to.querySelectorAll('*');
+  sources.forEach((source, i) => {
+    const css = getComputedStyle(source);
+    const copy = copies[i];
+    if (!copy || (source.closest('defs') !== null && source.tagName !== 'stop')) return;
+    for (const name of STYLED) {
+      const value = css.getPropertyValue(name);
+      // Values equal to the attribute, or never set anywhere, would only make the file longer.
+      if (
+        (value && (copy.getAttribute(name) ?? '').includes('var(')) ||
+        (value && copy.hasAttribute(name) && value !== copy.getAttribute(name))
+      )
+        copy.setAttribute(name, value);
+      else if (value && !copy.hasAttribute(name) && value !== DEFAULTS[name]) copy.setAttribute(name, value);
+    }
+  });
+}
+const DEFAULTS: Record<string, string> = {
+  fill: 'rgb(0, 0, 0)',
+  'fill-opacity': '1',
+  stroke: 'none',
+  'stroke-opacity': '1',
+  'stroke-width': '1px',
+  'stroke-dasharray': 'none',
+  'stroke-linecap': 'butt',
+  opacity: '1',
+  'font-style': 'normal',
+  'letter-spacing': 'normal',
+  'text-transform': 'none',
+  'stop-color': 'rgb(0, 0, 0)',
+  'stop-opacity': '1',
+  'paint-order': 'normal',
+  visibility: 'visible',
+  display: 'inline',
+  'font-weight': '400',
+};
+
+/** Standalone SVG; `title`, `subtitle` and `caption` are written in the file only. */
+export function exportSVG(svg: SVGSVGElement, theme: Theme, o: ExportOptions = {}): string {
+  finishAnimations(svg);
+  const [w, h] = viewBox(svg);
+  const copy = svg.cloneNode(true) as SVGSVGElement;
+  inlineStyles(svg, copy);
+  copy.querySelectorAll('[data-part="hover"],[data-part="guide"],[data-part="controls"]').forEach((e) => {
+    e.remove();
+  });
+  for (const name of ['style', 'class', 'tabindex']) copy.removeAttribute(name);
+
+  const pad = o.padding ?? 0;
+  const top = (o.title ? 28 : 0) + (o.subtitle ? 20 : 0);
+  const bottom = o.caption ? 24 : 0;
+  const W = w + 2 * pad;
+  const H = h + top + bottom + 2 * pad;
+  if (top || bottom || pad) {
+    const g = svgEl('g', { transform: `translate(${pad} ${pad + top})` });
+    g.append(...copy.childNodes);
+    copy.appendChild(g);
+    const write = (y: number, value: string, size: number, fill: string, weight?: number) =>
+      svgEl(
+        'text',
+        { x: pad + 4, y, 'font-size': size, 'font-family': theme.font, 'font-weight': weight, fill },
+        copy,
+        fit(value, w - 8, size, theme.font),
+      );
+    if (o.title) write(pad + 20, o.title, 17, theme.strong, 700);
+    if (o.subtitle) write(pad + (o.title ? 42 : 15), o.subtitle, 13, theme.muted);
+    if (o.caption) write(H - pad - 8, o.caption, 11, theme.muted);
+  }
+  if (o.background) copy.prepend(svgEl('rect', { width: W, height: H, fill: o.background }));
+  for (const [name, value] of Object.entries({
+    xmlns: 'http://www.w3.org/2000/svg',
+    width: W,
+    height: H,
+    viewBox: `0 0 ${W} ${H}`,
+  }))
+    copy.setAttribute(name, String(value));
+  return new XMLSerializer().serializeToString(copy);
+}
+
+export async function exportPNG(svg: SVGSVGElement, theme: Theme, o: ExportOptions = {}): Promise<Blob> {
+  const scale = o.scale ?? 2;
+  const img = new Image();
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(exportSVG(svg, theme, { ...o, background: o.background ?? theme.surface }))}`;
+  await img.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = img.width * scale;
+  canvas.height = img.height * scale;
+  const g = canvas.getContext('2d');
+  if (!g) throw new Error('nervure: no canvas, PNG export is not possible here');
+  g.drawImage(img, 0, 0, canvas.width, canvas.height);
+  return new Promise((ok, ko) => {
+    canvas.toBlob((b) => {
+      if (b) ok(b);
+      else ko(new Error('nervure: PNG export failed'));
+    }, 'image/png');
+  });
+}
+
+/** A spreadsheet runs a cell that starts with these: the text gets a quote in front. */
+const cell = (v: Cell): string => {
+  if (v === null) return '';
+  if (typeof v === 'number') return String(v);
+  const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+  return /[",\n\r;]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+};
+export const exportCSV = (spec: ChartSpec): string =>
+  definitionOf(spec)
+    .table(spec)
+    .map((row) => row.map(cell).join(','))
+    .join('\r\n');
+
+export function save(name: string, content: Blob | string, type: string): void {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(typeof content === 'string' ? new Blob([content], { type }) : content);
+  a.download = name;
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+  }, 1000);
+}
