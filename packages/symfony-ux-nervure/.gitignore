@@ -4,3 +4,5 @@
 /.php-cs-fixer.cache
 /assets/node_modules/
 /assets/package-lock.json
+# The controller is shipped as written, without a build.
+!/assets/dist/
