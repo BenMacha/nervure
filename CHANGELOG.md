@@ -7,6 +7,12 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor v
 ### Added
 
 - `thin` on lines, areas and bars: long series keep their peaks and dips with far fewer points
+- Kagi chart (`kagi`): a price line that turns only on a large enough move, thick above the last high, thin below the last low
+- Kanban board (`kanban`): columns of cards with tags, people and a limit of work per column
+
+### Fixed
+
+- SVG export: the namespace was written twice in some engines, which gave a file other programs refused
 
 ## 0.7.0 - 2026-12-01
 
