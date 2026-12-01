@@ -1,5 +1,5 @@
 ---
-description: Linked cursors between nervure charts: the same category, date or x value under the pointer in every chart of a group.
+description: 'Linked cursors between nervure charts: the same category, date or x value under the pointer in every chart of a group.'
 ---
 
 # Linked charts

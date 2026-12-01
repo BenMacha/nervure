@@ -1,5 +1,5 @@
 ---
-description: Dates on the axis of nervure line and bar charts, placed to scale, with ticks in the reader's language.
+description: 'Dates on the axis of nervure line and bar charts, placed to scale, with ticks in the reader''s language.'
 ---
 
 # Time axis
