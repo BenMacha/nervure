@@ -1,0 +1,28 @@
+import { registerChart } from '../../core/registry.ts';
+import { barrace } from './barrace.ts';
+import { body } from './body.ts';
+import { bracket } from './bracket.ts';
+import { building } from './building.ts';
+import { circuit } from './circuit.ts';
+import { ecg } from './ecg.ts';
+import { floorplan } from './floorplan.ts';
+import { organ } from './organ.ts';
+import { parliament } from './parliament.ts';
+import { pitch } from './pitch.ts';
+import { podium } from './podium.ts';
+import { ranking } from './ranking.ts';
+import { tables } from './tables.ts';
+
+registerChart('barrace', barrace);
+registerChart('body', body);
+registerChart('bracket', bracket);
+registerChart('building', building);
+registerChart('circuit', circuit);
+registerChart('ecg', ecg);
+registerChart('floorplan', floorplan);
+registerChart('organ', organ);
+registerChart('parliament', parliament);
+registerChart('pitch', pitch);
+registerChart('podium', podium);
+registerChart('ranking', ranking);
+registerChart('tables', tables);
