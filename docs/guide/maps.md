@@ -33,7 +33,7 @@ Any GeoJSON or TopoJSON works: pass it as `geo`, with `key` for the property tha
 
 ## Projections
 
-`mercator` (default), `equirectangular`, `naturalEarth` for the world, `conic` for a country far from the equator, `orthographic` for a globe that can be turned.
+`mercator` (default), `equirectangular`, `naturalEarth` for the world, `equalEarth` and `gallPeters` for [true sizes](/maps/true-size), `conic` for a country far from the equator, `orthographic` for a globe that can be turned.
 
 ## Language
 

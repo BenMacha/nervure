@@ -14,6 +14,8 @@ interface Prices extends Base {
   down?: string;
   /** Moving averages to draw, in candles: [5, 20]. */ averages?: number[];
   /** Volume bars under the prices. */ volume?: boolean;
+  /** Drag on the chart to look closer, double click to come back. */
+  zoom?: boolean;
 }
 export interface CandlestickSpec extends Prices {
   type: 'candlestick';

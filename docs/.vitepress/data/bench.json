@@ -4,61 +4,61 @@
   "bundles": [
     {
       "name": "One chart: gauge",
-      "minified": 13492,
-      "gzip": 6028,
-      "brotli": 5423,
-      "build": 9
+      "minified": 18201,
+      "gzip": 7880,
+      "brotli": 7110,
+      "build": 16
     },
     {
       "name": "One chart: pie",
-      "minified": 16231,
-      "gzip": 7243,
-      "brotli": 6530,
-      "build": 9
+      "minified": 20635,
+      "gzip": 8969,
+      "brotli": 8132,
+      "build": 13
     },
     {
       "name": "Lines and bars",
-      "minified": 27849,
-      "gzip": 11671,
-      "brotli": 10543,
-      "build": 7
+      "minified": 32287,
+      "gzip": 13336,
+      "brotli": 12064,
+      "build": 15
     },
     {
       "name": "Candlestick",
-      "minified": 17263,
-      "gzip": 7712,
-      "brotli": 6953,
-      "build": 6
+      "minified": 23284,
+      "gzip": 9941,
+      "brotli": 8990,
+      "build": 17
     },
     {
       "name": "Map",
-      "minified": 22516,
-      "gzip": 9741,
-      "brotli": 8776,
-      "build": 6
+      "minified": 27669,
+      "gzip": 11612,
+      "brotli": 10467,
+      "build": 12
     },
     {
       "name": "Every chart",
-      "minified": 140866,
-      "gzip": 49176,
-      "brotli": 42301,
-      "build": 30
+      "minified": 174798,
+      "gzip": 61716,
+      "brotli": 52567,
+      "build": 53
     },
     {
       "name": "Live data only",
       "minified": 2395,
       "gzip": 1126,
       "brotli": 1019,
-      "build": 2
+      "build": 4
     }
   ],
   "lazy": {
-    "entry": 6866,
-    "files": 86
+    "entry": 8375,
+    "files": 104
   },
   "draw": {
-    "charts": 84,
-    "median": 0.5,
-    "slowest": 9.7
+    "charts": 97,
+    "median": 1,
+    "slowest": 23.8
   }
 }

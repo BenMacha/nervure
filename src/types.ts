@@ -1,3 +1,4 @@
+import type { DomainCharts } from './specs/domain.ts';
 import type { Format } from './core/format.ts';
 export type { Format, FormatOptions } from './core/format.ts';
 import type { MapCharts } from './specs/map.ts';
@@ -16,6 +17,7 @@ export type * from './specs/flow.ts';
 export type * from './specs/diagram.ts';
 export type * from './specs/grid.ts';
 export type * from './specs/map.ts';
+export type * from './specs/domain.ts';
 /** Colours and fonts. Every field is optional when passed by the caller. */
 export interface Theme {
   strong: string;
@@ -276,7 +278,8 @@ export type ChartSpec =
   | FlowCharts
   | DiagramCharts
   | GridCharts
-  | MapCharts /* families */
+  | MapCharts
+  | DomainCharts /* families */
   | CustomSpec;
 
 export interface AnimationOptions {
@@ -325,6 +328,8 @@ export interface RenderOptions {
   animate?: boolean;
   /** The reader shows or hides a series in the legend. */
   onToggle?: (name: string, visible: boolean) => void;
+  /** Zoom and drag of the whole drawing, for any chart. Lines, prices and maps also have `spec.zoom`. */
+  zoom?: boolean;
   /** Export button. */
   toolbar?: boolean | ToolbarOptions;
 }

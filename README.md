@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
-<p align="center"><b>Animated SVG charts, maps and diagrams for every framework.</b><br>74 chart types and maps, live data, dashboards, SVG, PNG and CSV export. No dependency. For every framework.</p>
+<p align="center"><b>Animated SVG charts, maps and diagrams for every framework.</b><br>87 chart types and maps, live data, dashboards, SVG, PNG and CSV export. No dependency. For every framework.</p>
 
 <p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/charts/">Charts</a> · <a href="https://nervure.benmacha.tn/editor">Editor</a> · <a href="https://nervure.benmacha.tn/ai/">AI assistants</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
 
@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2a9d8f.svg" alt="MIT license"></a>
 </p>
 
-![Charts drawn by nervure](https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/preview.png)
+![Charts drawn by nervure](https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/preview.svg)
 
 ## Why nervure
 
@@ -84,7 +84,8 @@ Guides: [frameworks](https://nervure.benmacha.tn/guide/frameworks), [Symfony and
 | Flow | `sankey`, `pipeline`, `funnel`, `tunnel`, `network`, `arc` |
 | Diagrams | `flowchart`, `orgchart`, `mindmap`, `sequence`, `er`, `tree`, `dendrogram`, `quadrant`, `fishbone`, `cycle`, `triangle`, `steps` |
 | Grids | `heatmap`, `punchcard`, `hexmap`, `triangles`, `ternary`, `wordcloud` |
-| Maps | `map`: choropleth, points and routes, five projections, globe |
+| Domains | `pitch`, `circuit`, `bracket`, `podium`, `ranking`, `barrace`, `body`, `organ`, `ecg`, `floorplan`, `building`, `tables`, `parliament` |
+| Maps | `map`: choropleth, points and routes, seven projections, true sizes, globe |
 
 [See them all, with live code](https://nervure.benmacha.tn/charts/). Missing one? `registerChart` adds your own.
 
@@ -98,6 +99,13 @@ createChart(host, spec, { animation: { speed: 2, effect: 'fade', easing: 'linear
 ```
 
 Charts do not move for people who ask for reduced motion.
+
+## Zoom
+
+```ts
+createChart(host, spec, { zoom: true });                        // any chart: buttons, ctrl + wheel, two fingers, drag
+createChart(host, { type: 'candlestick', zoom: true, data });   // drag to look closer, axes follow
+```
 
 ## Export
 
@@ -182,11 +190,11 @@ You only ship what you draw.
 
 | In your bundle | Gzipped |
 |---|---|
-| One chart (gauge, pie, candlestick) | 6 to 8 kB |
-| Lines, areas and bars | 12 kB |
-| Maps | 10 kB |
-| All 74 types | 49 kB |
-| The one-file build, with dashboards, maps and samples | 56 kB |
+| One chart (gauge, pie, candlestick) | 8 to 10 kB |
+| Lines, areas and bars | 13 kB |
+| Maps | 12 kB |
+| All 87 types | 62 kB |
+| The one-file build, with dashboards, maps, samples and templates | 73 kB |
 
 ```ts
 // Pick your charts
@@ -194,7 +202,7 @@ import { createChart, registerChart } from 'nervure/core';
 import { pie } from 'nervure/charts/basic/pie';
 registerChart('pie', pie);
 
-// Or fetch each type the first time it is drawn: 7 kB at the start
+// Or fetch each type the first time it is drawn: 8 kB at the start
 import { createChart } from 'nervure/lazy';
 const chart = await createChart(host, spec);
 ```

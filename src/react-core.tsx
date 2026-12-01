@@ -13,19 +13,30 @@ export interface ChartProps extends RenderOptions {
 }
 
 /** `spec` and `theme` should be memoised: a new object redraws the chart. */
-export function Chart({ spec, theme, locale, animate, animation, toolbar, className, style, onReady }: ChartProps) {
+export function Chart({
+  spec,
+  theme,
+  locale,
+  animate,
+  animation,
+  toolbar,
+  zoom,
+  className,
+  style,
+  onReady,
+}: ChartProps) {
   const host = useRef<HTMLDivElement>(null);
   const handle = useRef<ChartHandle | null>(null);
   const ready = useRef(onReady);
   ready.current = onReady;
   useEffect(() => {
-    const options = { theme, locale, animate, animation, toolbar };
+    const options = { theme, locale, animate, animation, toolbar, zoom };
     if (handle.current) handle.current.update(spec, options);
     else {
       handle.current = createChart(host.current!, spec, options);
       ready.current?.(handle.current);
     }
-  }, [spec, theme, locale, animate, animation, toolbar]);
+  }, [spec, theme, locale, animate, animation, toolbar, zoom]);
   useEffect(
     () => () => {
       handle.current?.destroy();

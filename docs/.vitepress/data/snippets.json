@@ -18,5 +18,10 @@
   "code": "const chart = createChart(host, sample('sankey', 3), {\n  toolbar: {\n    fileName: 'visitors',\n    formats: ['svg', 'png', 'csv'],\n    labels: { csv: 'Data (CSV)' },\n    options: { title: 'Visitors', caption: 'Made-up figures' },  // written in the file only\n  },\n});",
   "css": "",
   "height": 380
+ },
+ "zoom": {
+  "code": "// Try ctrl + wheel, the buttons, then drag.\ncreateChart(host, sample('network', 4), { zoom: true });",
+  "css": "",
+  "height": 440
  }
 }

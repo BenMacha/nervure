@@ -25,6 +25,33 @@ export const naturalEarth: Projection = (lon, lat) => {
   ];
 };
 
+/** Equal Earth (Savric, Patterson, Jenny, 2018): every country at its true size. */
+export const equalEarth: Projection = (lon, lat) => {
+  const t = Math.asin((Math.sqrt(3) / 2) * Math.sin(lat * RAD));
+  const t2 = t * t;
+  const t6 = t2 * t2 * t2;
+  const [a, b, c, d] = [1.340264, -0.081106, 0.000893, 0.003796];
+  const slope = a + 3 * b * t2 + t6 * (7 * c + 9 * d * t2);
+  return [(lon * RAD * Math.cos(t)) / ((Math.sqrt(3) / 2) * slope), -t * (a + b * t2 + t6 * (c + d * t2))];
+};
+
+/** Gall-Peters: true sizes on a rectangle; shapes are stretched. */
+export const gallPeters: Projection = (lon, lat) => [lon * RAD * Math.SQRT1_2, -Math.SQRT2 * Math.sin(lat * RAD)];
+
+/** Lambert azimuthal equal-area: one place at its true size and nearly its true shape. */
+export function azimuthalEqualArea([lon0, lat0]: [number, number]): Projection {
+  const s = Math.sin(lat0 * RAD);
+  const k = Math.cos(lat0 * RAD);
+  return (lon, lat) => {
+    const l = (lon - lon0) * RAD;
+    const p = lat * RAD;
+    const facing = 1 + s * Math.sin(p) + k * Math.cos(p) * Math.cos(l);
+    if (facing < 1e-6) return null;
+    const f = Math.sqrt(2 / facing);
+    return [f * Math.cos(p) * Math.sin(l), -f * (k * Math.sin(p) - s * Math.cos(p) * Math.cos(l))];
+  };
+}
+
 /** Lambert conformal conic; standard parallels and centre come from the extent of the map. */
 export function conic([west, south, east, north]: [number, number, number, number]): Projection {
   const [a, b] = [south + (north - south) / 6, north - (north - south) / 6].map((v) => clamp(v, 80) * RAD);

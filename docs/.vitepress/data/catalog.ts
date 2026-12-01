@@ -107,9 +107,28 @@ const families: [string, string, Row[]][] = [
     ['triangles', 'Triangle grid', 'Triangles up and down, as dark as their value.', 'Many small values, as a pattern.'],
     ['wordcloud', 'Word cloud', 'Words as large as their weight.', 'A first look at a text.'],
   ]],
+  ['Sport', 'sport', [
+    ['pitch', 'Football pitch and line-up', 'Two teams on a ground, by formation, and the path of the ball. Handball and basketball too.', 'Line-ups, tactics and match reports.'],
+    ['circuit', 'Race circuit', 'Runners that move along a track, with their gaps.', 'Motor races, running, cycling, sales contests.'],
+    ['bracket', 'Tournament bracket', 'Matches round after round, to the final.', 'Cups and knock-out games.'],
+    ['podium', 'Podium', 'First, second and third, with pictures.', 'Results and prizes.'],
+    ['ranking', 'Top 5, top 10', 'A ranking with pictures, figures and changes of rank.', 'Best players, products, advisers.'],
+    ['barrace', 'Bar chart race', 'Bars that overtake one another year after year.', 'How a ranking changed over time.'],
+  ]],
+  ['Health', 'health', [
+    ['body', 'Human body', 'Figures on the organs of a body.', 'Check-ups and lessons. It explains; it is not a medical tool.'],
+    ['organ', 'Organ', 'A heart that beats, lungs that breathe, with a figure.', 'Vital signs and lessons.'],
+    ['ecg', 'Heartbeat trace', 'A trace on paper, at the rate you give.', 'Heart rates, and live signals.'],
+  ]],
+  ['Places', 'places', [
+    ['floorplan', 'Floor plan', 'The rooms of a home, at scale, with their area.', 'Real estate, offices and shops.'],
+    ['building', 'Building', 'Floors and units, by state.', 'Homes for sale, hotel rooms, beds, parking.'],
+    ['tables', 'Table plan', 'Tables of a room and their seats, by state.', 'Restaurants, weddings, classrooms.'],
+    ['parliament', 'Parliament chart', 'Seats in half circles.', 'Elections, votes, boards.'],
+  ]],
 ];
 
 export const catalog: Entry[] = families.flatMap(([family, , rows]) => rows.map(([kind, title, what, when]) => ({ id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), kind, title, what, when, family })));
 export const groups = families.map(([name, id]) => ({ name, id, entries: catalog.filter((e) => e.family === name) }));
 /** A seed that shows each sample well. */
-export const seedOf = (kind: string): number => ({ scatter: 5, kpi: 6, horizon: 7, rose: 7, sankey: 3, bump: 3, pipeline: 5, line: 6, area: 9, quadrant: 5 })[kind] ?? 4;
+export const seedOf = (kind: string): number => ({ scatter: 5, kpi: 6, horizon: 7, rose: 7, sankey: 3, bump: 3, pipeline: 5, line: 6, organ: 4, pitch: 4, area: 9, quadrant: 5 })[kind] ?? 4;

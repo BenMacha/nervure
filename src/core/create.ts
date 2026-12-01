@@ -8,6 +8,7 @@ import { definitionOf } from './registry.ts';
 import { prefersDark, resolveTheme } from './theme.ts';
 import { Toolbar } from './toolbar.ts';
 import { Tooltip } from './tooltip.ts';
+import { makeZoomable } from './zoom.ts';
 import type {
   Annotation,
   ChartHandle,
@@ -43,6 +44,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   let toolbar: Toolbar | null = null;
   let toolbarOf: RenderOptions['toolbar'];
 
+  let detachZoom = (): void => undefined;
   // Figures that are counting; they end before another drawing, and before an export.
   let settling: (() => void)[] = [];
   const settle = (): void => {
@@ -83,12 +85,12 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       animate: animator(m),
       loop: looper(motion(opts)),
       fmt: spec.format ? toFormatter(spec.format, opts.locale) : (v) => nf.format(v),
-      count: (from, to, write) => {
-        const duration = m ? (m.duration ?? 1200) / (m.speed && m.speed > 0 ? m.speed : 1) : 0;
-        settling.push(count(from, to, duration, write, m?.delay ?? 0));
+      count: (from, to, write, o) => {
+        const duration = m ? (o?.duration ?? m.duration ?? 1200) / (m.speed && m.speed > 0 ? m.speed : 1) : 0;
+        settling.push(count(from, to, duration, write, m?.delay ?? 0, o?.linear));
       },
       tip: (x, y, title, rows) => {
-        tooltip.show(x, y + top, w, h, t, title, rows);
+        tooltip.show(x * view.pan.k + view.pan.x, y * view.pan.k + view.pan.y + top, w, h, t, title, rows);
       },
       hide: () => {
         tooltip.hide();
@@ -113,6 +115,10 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
         fill: t.muted,
       }).setAttribute('data-part', 'subheading');
     chart.draw(ctx, spec);
+    detachZoom();
+    // Lines and maps have a zoom of their own.
+    if (opts.zoom && !('zoom' in spec && spec.zoom)) detachZoom = makeZoomable(ctx, ctx.svg);
+    else detachZoom = () => undefined;
     spec.decorate?.({ svg, width: w, height: h, theme: t });
   };
 
@@ -242,6 +248,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     destroy() {
       stopWaiting();
       settle();
+      detachZoom();
       observer?.disconnect();
       cancelAnimationFrame(frame);
       scheme?.removeEventListener('change', onScheme);
