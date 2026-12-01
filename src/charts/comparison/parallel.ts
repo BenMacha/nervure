@@ -64,8 +64,8 @@ function draw(c: Ctx, s: ParallelSpec): void {
     );
     domains[i].ticks.forEach((t) => {
       text(c, x(i) - 6, y[i](t) + 3, c.fmt(t), g, { anchor: 'end', size: 9, fill: c.theme.muted }).setAttribute(
-        'pointer-events',
-        'none',
+        'style',
+        `pointer-events:none;paint-order:stroke;stroke:${c.theme.surface};stroke-width:3px`,
       );
     });
   });

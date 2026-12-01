@@ -12,7 +12,7 @@ function draw(c: Ctx, s: DumbbellSpec): void {
     c,
     names.map((name, i) => ({ name, color: colors[i] })),
   );
-  const inner = { ...c, h: c.h - bottom };
+  const inner = { ...c, h: Math.max(40, c.h - bottom) };
   const f = rowFrame(
     inner,
     s.data.map((d) => d.name),

@@ -37,7 +37,7 @@ function draw(c: Ctx, s: WaffleSpec): void {
     true,
   );
   const n = Math.max(2, Math.min(30, Math.round(s.size ?? 10)));
-  const cell = Math.min(c.w, c.h - bottom) / n;
+  const cell = Math.max(2.5, Math.min(c.w, c.h - bottom) / n);
   const x0 = (c.w - cell * n) / 2;
   const g = series(c);
   let at = 0;

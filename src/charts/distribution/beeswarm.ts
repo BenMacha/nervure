@@ -41,7 +41,12 @@ function draw(c: Ctx, s: BeeswarmSpec): void {
   );
   const g = series(c);
   const most = Math.max(1, ...data.map((d) => d.values.length));
-  const r = Math.max(1.5, Math.min(5, Math.sqrt(((f.R - f.L) * f.step) / most) / 3));
+  const wanted = Math.max(1.5, Math.min(5, Math.sqrt(((f.R - f.L) * f.step) / most) / 3));
+  // Smaller points when a crowd would not fit in its row.
+  const fits = (size: number) =>
+    data.every((d) => swarm(d.values.map(f.x), size).every((y) => Math.abs(y) + size <= f.step / 2));
+  let r = wanted;
+  while (r > 1 && !fits(r)) r *= 0.85;
   data.forEach((d, k) => {
     const offsets = swarm(d.values.map(f.x), r);
     d.values.forEach((v, i) => {

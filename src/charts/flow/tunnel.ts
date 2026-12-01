@@ -51,7 +51,7 @@ function draw(c: Ctx, s: TunnelSpec): void {
     svgEl(
       'path',
       {
-        d: `M${cx + (square ? rx * k * 0.6 : 0)} ${cy - h + 1}L${W + 2} ${y - 4}`,
+        d: `M${cx + rx * k} ${square ? cy - h + 12 : cy}L${W + 2} ${y - 4}`,
         stroke: c.theme.muted,
         'stroke-opacity': 0.6,
         fill: 'none',

@@ -1,4 +1,4 @@
-import { inkOn, text, type Ctx } from '../../core/context.ts';
+import { text, type Ctx } from '../../core/context.ts';
 import { svgEl, nextId } from '../../core/dom.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { LiquidSpec } from '../../specs/circular.ts';
@@ -43,8 +43,11 @@ function draw(c: Ctx, s: LiquidSpec): void {
     anchor: 'middle',
     size: Math.max(14, r * 0.36),
     weight: 700,
-    fill: share > 0.55 ? inkOn(color) : c.theme.strong,
-  });
+    fill: c.theme.strong,
+  }).setAttribute(
+    'style',
+    `paint-order:stroke;stroke:${c.theme.surface};stroke-width:${Math.max(3, r * 0.07)}px;stroke-linejoin:round`,
+  );
 }
 
 export const liquid: ChartDefinition<LiquidSpec> = {

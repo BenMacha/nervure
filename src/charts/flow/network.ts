@@ -28,7 +28,7 @@ function draw(c: Ctx, s: NetworkSpec): void {
     const g = s.nodes[i].group;
     return g !== undefined && c.hidden.has(g);
   };
-  const at = forceLayout(radii, links, c.w, c.h - bottom);
+  const at = forceLayout(radii, links, c.w, Math.max(20, c.h - bottom - 14));
   const heavy = Math.max(1, ...links.map((l) => l.value ?? 1));
   const back = svgEl('g', { 'data-part': 'links' }, c.svg);
   const g = series(c);
