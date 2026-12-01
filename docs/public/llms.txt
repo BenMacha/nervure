@@ -1,17 +1,23 @@
 # nervure
 
-> Animated SVG charts for JavaScript, TypeScript and every framework. No dependency. MIT license. By Ali Ben Macha.
+> Animated SVG charts, maps, diagrams and dashboards for every JavaScript framework. 74 chart types, no dependency, MIT license. By Ali Ben Macha.
 
-Install: `npm install nervure`. Use: `import { createChart } from 'nervure'; createChart(element, spec)`; the element must have a height.
+Install: `npm install nervure`. Use: `import { createChart } from 'nervure'; createChart(element, spec, options)`. The element must have a height.
 
-Spec types: xy (lines, areas, bands, bars, two axes, sparklines), pie, radar, gauge, scatter, treemap, pack, funnel, waterfall, heatmap, timeline, tree.
+A spec is one object with a `type`. Options: `theme`, `locale`, `animation` (false, or `{ speed, duration, delay, stagger, easing, effect, start }`), `toolbar` (export menu).
 
-- [Install](https://nervure.benmacha.tn/guide/install)
+Types: xy, pie, radar, gauge, scatter, heatmap, timeline, treemap, pack, funnel, waterfall, tree, candlestick, ohlc, heikinashi, renko, violin, beeswarm, ridgeline, histogram, errorbar, boxplot, hexbin, lollipop, dumbbell, bullet, slope, bump, pareto, likert, population, marimekko, pictogram, waffle, progress, bars3d, stream, horizon, parallel, kpi, rose, radialbar, polar, chord, liquid, thermometer, speedometer, venn, sankey, arc, network, pipeline, tunnel, sunburst, icicle, dendrogram, flowchart, orgchart, mindmap, sequence, er, quadrant, fishbone, cycle, triangle, steps, events, hexmap, ternary, calendar, punchcard, wordcloud, triangles, map.
+
+- [Everything in one file](https://nervure.benmacha.tn/llms-full.txt)
+- [Gallery with code](https://nervure.benmacha.tn/charts/)
 - [Frameworks](https://nervure.benmacha.tn/guide/frameworks): React, Next.js, Vue, Nuxt, Svelte, Angular, web component
+- [Symfony and Laravel](https://nervure.benmacha.tn/guide/symfony-laravel)
 - [CDN](https://nervure.benmacha.tn/guide/cdn)
-- [Colours](https://nervure.benmacha.tn/guide/colours)
-- [Labels and notes](https://nervure.benmacha.tn/guide/labels)
-- [Live data](https://nervure.benmacha.tn/guide/live): poll, server-sent events, WebSocket
-- [Server side](https://nervure.benmacha.tn/guide/server)
+- [Size and lazy loading](https://nervure.benmacha.tn/guide/size)
+- [CSS](https://nervure.benmacha.tn/guide/css), [colours](https://nervure.benmacha.tn/guide/colours), [animation](https://nervure.benmacha.tn/guide/animation), [export](https://nervure.benmacha.tn/guide/export)
+- [Live data](https://nervure.benmacha.tn/guide/live): polling, server-sent events, WebSocket; [server side](https://nervure.benmacha.tn/guide/server)
+- [Maps of every country](https://nervure.benmacha.tn/maps/), [dashboards](https://nervure.benmacha.tn/guide/dashboards)
 - [API, every field](https://nervure.benmacha.tn/api)
+- [Comparison with other libraries](https://nervure.benmacha.tn/compare/)
+- [MCP server, skill and plugin](https://nervure.benmacha.tn/ai/): `npx -y nervure`
 - [Source](https://github.com/BenMacha/nervure)

@@ -1,0 +1,33 @@
+/** Code shown on the pages, written from a spec. */
+export function literal(value: unknown, depth = 0): string {
+  const pad = '  '.repeat(depth + 1); const end = '  '.repeat(depth);
+  if (Array.isArray(value)) {
+    const flat = `[${value.map((v) => literal(v, depth + 1)).join(', ')}]`;
+    if (flat.length + depth * 2 < 100 && !flat.includes('\n')) return flat;
+    if (value.every((v) => typeof v !== 'object' || v === null)) { const lines: string[] = []; let line = ''; for (const v of value) { const t = `${literal(v)}, `; if (line.length + t.length > 92) { lines.push(line.trimEnd()); line = ''; } line += t; } lines.push(line.replace(/, $/, ',')); return `[\n${lines.map((l) => pad + l).join('\n')}\n${end}]`; }
+    return `[\n${value.map((v) => `${pad}${literal(v, depth + 1)},`).join('\n')}\n${end}]`;
+  }
+  if (value && typeof value === 'object') {
+    const pairs = Object.entries(value).filter(([, v]) => v !== undefined).map(([k, v]) => `${/^[a-z_$][\w$]*$/i.test(k) ? k : `'${k}'`}: ${literal(v, depth + 1)}`);
+    const flat = `{ ${pairs.join(', ')} }`; if (flat.length + depth * 2 < 130 && !flat.includes('\n')) return flat;
+    return `{\n${pairs.map((p) => `${pad}${p},`).join('\n')}\n${end}}`;
+  }
+  return typeof value === 'string' ? `'${value.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'` : String(value);
+}
+
+const indent = (text: string, by: number) => text.replace(/\n/g, `\n${' '.repeat(by)}`);
+const attribute = (spec: unknown) => JSON.stringify(spec).replace(/&/g, '&amp;').replace(/'/g, '&#39;');
+
+export interface Tab { name: string; lang: string; code: string }
+export function tabsFor(spec: object): Tab[] {
+  const s = literal(spec); const short = JSON.stringify(spec).length > 700 ? '{ … }' : null;
+  return [
+    { name: 'HTML', lang: 'html', code: `<script src="https://cdn.jsdelivr.net/npm/nervure"></` + `script>\n<nervure-chart style="height: 340px" spec='${short ?? attribute(spec)}'></nervure-chart>` },
+    { name: 'React', lang: 'tsx', code: `import { Chart } from 'nervure/react';\n\nconst spec = ${s};\n\nexport default function Example() {\n  return <Chart spec={spec} style={{ height: 340 }} />;\n}` },
+    { name: 'Vue', lang: 'vue', code: `<script setup>\nimport { NervureChart } from 'nervure/vue';\n\nconst spec = ${s};\n</` + `script>\n\n<template>\n  <div style="height: 340px"><NervureChart :spec="spec" /></div>\n</template>` },
+    { name: 'Svelte', lang: 'svelte', code: `<script>\n  import { chart } from 'nervure/svelte';\n\n  const spec = ${indent(s, 2)};\n</` + `script>\n\n<div use:chart={{ spec }} style="height: 340px"></div>` },
+    { name: 'Angular', lang: 'ts', code: `import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';\nimport 'nervure/element';\n\n@Component({\n  selector: 'app-example',\n  schemas: [CUSTOM_ELEMENTS_SCHEMA],\n  template: \`<nervure-chart [spec]="spec" style="height: 340px"></nervure-chart>\`,\n})\nexport class ExampleComponent {\n  spec = ${indent(s, 2)};\n}` },
+    { name: 'Symfony', lang: 'twig', code: `{# assets/app.js: import 'nervure/element'; #}\n<nervure-chart style="height: 340px" spec="{{ spec|json_encode|e('html_attr') }}"></nervure-chart>\n\n{# In the controller #}\n{# return $this->render('page.html.twig', ['spec' => ['type' => '${(spec as { type: string }).type}', …]]); #}` },
+    { name: 'Laravel', lang: 'blade', code: `{{-- resources/js/app.js: import 'nervure/element'; --}}\n<nervure-chart style="height: 340px" spec="{{ json_encode($spec) }}"></nervure-chart>` },
+  ];
+}

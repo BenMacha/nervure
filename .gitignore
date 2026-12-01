@@ -5,3 +5,7 @@ docs/.vitepress/dist/
 docs/api.md
 docs/public/nervure.min.js
 cdn/
+docs/public/maps/
+docs/public/og/
+docs/.vitepress/data/specs.json
+mcp/data.json

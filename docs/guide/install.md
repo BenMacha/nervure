@@ -32,7 +32,7 @@ npm install github:BenMacha/nervure
 
 :::
 
-Without a bundler, use [one script tag](/guide/cdn).
+yarn, pnpm, bun and Deno read the npm registry: the package is the same everywhere. Without a bundler, use [one script tag](/guide/cdn).
 
 React and Vue are optional: they are needed only by `nervure/react` and `nervure/vue`.
 
@@ -45,3 +45,8 @@ React and Vue are optional: they are needed only by `nervure/react` and `nervure
 | `nervure/element` | the `<nervure-chart>` web component, for Angular, Solid, Astro and plain HTML |
 | `nervure/live` | live data |
 | `nervure/server` | event streams on your server |
+| `nervure/stimulus` | Symfony UX, Rails, Laravel |
+| `nervure/dashboard` | dashboards |
+| `nervure/maps` | map files |
+| `nervure/lazy`, `nervure/core`, `nervure/charts/*` | [only what you draw](/guide/size) |
+| `nervure/samples` | made-up data for each chart |

@@ -1,15 +1,31 @@
 import DefaultTheme from 'vitepress/theme';
 import type { Theme } from 'vitepress';
-import Demo from './Demo.vue';
-import Example from './Example.vue';
-import LiveDemo from './LiveDemo.vue';
-import Playground from './Playground.vue';
-import Gallery from './Gallery.vue';
+import '@fontsource-variable/familjen-grotesk';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/atkinson-hyperlegible-mono/400.css';
+import '@fontsource/mynerve';
+import { defineAsyncComponent } from 'vue';
 import './style.css';
+import Home from './Home.vue';
+import Gallery from './Gallery.vue';
+import ChartPage from './ChartPage.vue';
+import MapsIndex from './MapsIndex.vue';
+import MapPage from './MapPage.vue';
+import CodeTabs from './CodeTabs.vue';
+import Note from './Note.vue';
+import Brand from './Brand.vue';
+import Bench from './Bench.vue';
+import Sample from './Sample.vue';
+import SiteMap from './SiteMap.vue';
+
+// What needs a browser is fetched there, when its page opens.
+const later = { Plot: () => import('./Plot.vue'), Try: () => import('./Try.vue'), LiveDemo: () => import('./LiveDemo.vue'), Editor: () => import('./Editor.vue'), AnimationBench: () => import('./AnimationBench.vue'), DashboardDemo: () => import('./DashboardDemo.vue') };
 
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
-    app.component('Demo', Demo).component('Example', Example).component('LiveDemo', LiveDemo).component('Playground', Playground).component('Gallery', Gallery);
+    for (const [name, component] of Object.entries({ Home, Gallery, ChartPage, MapsIndex, MapPage, CodeTabs, Note, Brand, Bench, Sample, SiteMap })) app.component(name, component);
+    for (const [name, loader] of Object.entries(later)) app.component(name, defineAsyncComponent(loader));
   },
 } satisfies Theme;
