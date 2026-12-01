@@ -1452,6 +1452,181 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       ],
     },
   }),
+  // Places
+  metro: (r) => {
+    const st = (id: string, name: string, x: number, y: number, side?: 'top' | 'bottom' | 'left' | 'right') => ({
+      id,
+      name,
+      x,
+      y,
+      side,
+      value: r(4, 60) * 1000,
+    });
+    return {
+      type: 'metro',
+      stations: [
+        st('bardo', 'Bardo', 0, 4),
+        st('saadoun', 'Bab Saadoun', 2, 4),
+        st('republique', 'République', 4, 4, 'bottom'),
+        st('barcelone', 'Barcelone', 6, 4, 'top'),
+        st('marine', 'Tunis Marine', 8.5, 4),
+        st('goulette', 'La Goulette', 11, 4, 'right'),
+        st('ariana', 'Ariana', 4, 0, 'left'),
+        st('manar', 'El Manar', 4, 2, 'left'),
+        st('montfleury', 'Montfleury', 4, 6, 'left'),
+        st('benarous', 'Ben Arous', 6, 8, 'bottom'),
+        st('jelloud', 'Jebel Jelloud', 6, 6, 'right'),
+        st('marsa', 'La Marsa', 11, 0, 'right'),
+        st('carthage', 'Carthage', 11, 2, 'right'),
+        st('rades', 'Radès', 11, 6, 'right'),
+        { ...st('ezzahra', 'Ezzahra', 11, 8, 'right'), closed: true },
+      ],
+      lines: [
+        { name: 'Line 1', stations: ['bardo', 'saadoun', 'republique', 'barcelone', 'marine', 'goulette'] },
+        { name: 'Line 2', stations: ['ariana', 'manar', 'republique', 'montfleury', 'benarous'] },
+        { name: 'Line 3', stations: ['marsa', 'carthage', 'goulette', 'rades', 'ezzahra'] },
+        { name: 'Line 4', stations: ['barcelone', 'jelloud', 'benarous'] },
+      ],
+    };
+  },
+  departures: (r) => {
+    const towns = ['Sousse', 'Sfax', 'Bizerte', 'Nabeul', 'Gabès', 'Monastir', 'Hammam-Lif', 'Borj Cédria'];
+    let t = 8 * 60 + r(0, 10);
+    return {
+      type: 'departures',
+      now: '08:04',
+      data: towns.map((destination, i) => {
+        t += r(4, 14);
+        const late = r(0, 9);
+        return {
+          time: `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`,
+          destination,
+          line: `${['G', 'A', 'B'][i % 3]} ${r(10, 99)}`,
+          platform: String(r(1, 6)),
+          delay: late > 5 && i !== 5 ? r(3, 25) : 0,
+          cancelled: i === 5 && late > 3,
+          status: i === 0 ? 'Boarding' : undefined,
+        };
+      }),
+    };
+  },
+  busline: (r) => {
+    let m = 0;
+    let on = 0;
+    const names = [
+      'Bab Jedid',
+      'Medina',
+      'Boujaafar',
+      'Khezama',
+      'Sahloul',
+      'Hammam Sousse',
+      'Kantaoui',
+      'Chott Meriem',
+    ];
+    return {
+      type: 'busline',
+      line: '12',
+      at: r(15, 45) / 10,
+      stops: names.map((name, i) => {
+        m += i ? r(2, 6) : 0;
+        const off = i ? Math.min(on, r(2, 14)) : 0;
+        const up = i === names.length - 1 ? 0 : r(3, 18);
+        on += up - off;
+        return {
+          name,
+          minutes: m,
+          on: up,
+          off: i === names.length - 1 ? on + off : off,
+          connections: i === 0 ? ['2', '7'] : i === 4 ? ['Train'] : undefined,
+        };
+      }),
+    };
+  },
+  isochrone: (r) => ({
+    type: 'isochrone',
+    origin: 'Tunis Marine',
+    mode: 'transit',
+    rings: [10, 20, 30, 45],
+    places: (
+      [
+        ['La Goulette', 90],
+        ['Carthage', 65],
+        ['La Marsa', 50],
+        ['Ariana', 345],
+        ['Bardo', 285],
+        ['Manouba', 270],
+        ['Ben Arous', 185],
+        ['Radès', 140],
+        ['Hammam-Lif', 160],
+      ] as const
+    ).map(([name, bearing], i) => ({ name, bearing, minutes: 13 + i * 4 + r(0, 6) })),
+  }),
+  wayfinding: (r) => ({
+    type: 'wayfinding',
+    current: r(1, 3),
+    steps: [
+      { turn: 'start', text: 'Leave the train at platform 2', landmark: 'Gare de Lyon-Part-Dieu' },
+      { turn: 'straight', text: 'Follow the signs to Hall B', distance: r(90, 140) },
+      { turn: 'lift', text: 'Take the lift to level 2', landmark: 'Lift 3' },
+      { turn: 'right', text: 'Turn right after the café', distance: r(30, 50) },
+      { turn: 'slight-left', text: 'Pass the shops', distance: r(60, 90) },
+      { turn: 'stairs-up', text: 'Go up to the gates', distance: 20 },
+      { turn: 'left', text: 'Turn left at the screens', distance: r(20, 40) },
+      { turn: 'arrive', text: 'Gate B12', landmark: 'On your right' },
+    ],
+  }),
+  train: (r) => ({
+    type: 'train',
+    sectors: ['A', 'B', 'C', 'D', 'E', 'F'],
+    cars: Array.from({ length: 8 }, (_, i) => ({
+      name: String(i + 1),
+      load: i < 2 ? r(20, 55) / 100 : r(35, 105) / 100,
+      tags: ([i === 0 && 'first', i === 1 && 'quiet', i === 3 && 'accessible', i === 7 && 'bike'] as const).filter(
+        (x) => x !== false,
+      ),
+    })),
+  }),
+  marey: (r) => {
+    const stations = [
+      { name: 'Tunis', km: 0 },
+      { name: 'Hammam-Lif', km: 17 },
+      { name: 'Borj Cédria', km: 25 },
+      { name: 'Grombalia', km: 40 },
+      { name: 'Bou Argoub', km: 50 },
+      { name: 'Bir Bou Rekba', km: 60 },
+      { name: 'Enfidha', km: 100 },
+      { name: 'Kalâa Kebira', km: 128 },
+      { name: 'Sousse', km: 142 },
+    ];
+    const run = (start: number, speed: number, stops: number[], back = false) => {
+      const order = back ? [...stations.keys()].reverse() : [...stations.keys()];
+      const times: (number | null)[] = stations.map(() => null);
+      let t = start;
+      order.forEach((i, k) => {
+        if (k) t += Math.abs(stations[i].km - stations[order[k - 1]].km) / speed + (stops.includes(i) ? 1.5 : 0);
+        times[i] = stops.includes(i) || k === 0 || k === order.length - 1 ? Math.round(t) : null;
+      });
+      return times;
+    };
+    const all = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    return {
+      type: 'marey',
+      stations,
+      trains: [
+        { name: 'Express 1', kind: 'Express', times: run(6 * 60 + r(0, 10), 1.6, [0, 6, 8]) },
+        { name: 'Local 11', kind: 'Local', times: run(6 * 60 + r(15, 25), 0.95, all) },
+        { name: 'Express 3', kind: 'Express', times: run(7 * 60 + r(0, 20), 1.6, [0, 3, 6, 8]) },
+        { name: 'Local 13', kind: 'Local', times: run(7 * 60 + r(30, 45), 0.95, all) },
+        { name: 'Express 2', kind: 'Express', times: run(6 * 60 + r(20, 40), 1.6, [0, 6, 8], true) },
+        { name: 'Local 12', kind: 'Local', times: run(6 * 60 + r(0, 10), 0.95, all, true) },
+      ].map((t) => ({
+        ...t,
+        times: t.times.map((m) =>
+          m === null ? null : `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`,
+        ),
+      })),
+    };
+  },
 };
 
 /** A spec of this kind, from made-up data. */

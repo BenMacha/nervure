@@ -191,6 +191,14 @@ const families: [string, string, Row[]][] = [
     // Batch E
     ['seatmap', 'Seat map', 'Seats of a plane, a cinema or a theatre, by state and price.', 'Booking seats and showing what is left.'],
     ['elevation', 'Elevation profile', 'The height of a route along its length, coloured by slope, with its peaks and passes.', 'Hikes, bike rides, races and roads.'],
+    // Places
+    ['metro', 'Transit map', 'Lines through their stations on a clean grid, with the interchanges where they meet.', 'Metro, tram and bus networks, and any map of lines and stops.'],
+    ['departures', 'Departures board', 'Times, destinations, platforms and delays, on a board that flips row by row.', 'Stations, airports, bus stops and any screen of what leaves next.'],
+    ['busline', 'Bus line strip', 'The stops of one line in a row, the load on board between them, and where the bus is.', 'Bus and tram lines, school runs and deliveries.'],
+    ['isochrone', 'Travel time rings', 'Rings of minutes around a starting point, and the places each one reaches.', 'Commutes, where to live, and the reach of a shop or a station.'],
+    ['wayfinding', 'Route steps', 'The steps of a way on foot, a turn and a distance each, and where you are.', 'Stations, airports, hospitals and campuses.'],
+    ['train', 'Train crowding', 'The cars of a train along its platform, by how full they are, and where to wait.', 'Station screens and travel apps.'],
+    ['marey', 'Train graph', 'Stations down the side and time across: one line for each train, steep when it is fast.', 'Timetables, and where trains meet or overtake.'],
   ]],
   // Batch E
   ['Maps', 'maps', [
