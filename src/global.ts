@@ -1,3 +1,4 @@
 export * from './index.ts';
 export * from './live.ts';
 export { defineElement } from './element.ts';
+export * from './maps.ts';
