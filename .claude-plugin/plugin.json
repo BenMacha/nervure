@@ -1,7 +1,7 @@
 {
   "name": "nervure",
   "version": "0.7.0",
-  "description": "Charts, maps, diagrams and dashboards in SVG: a skill that knows the 89 types, and an MCP server with every field, guide and map.",
+  "description": "Charts, maps, diagrams and dashboards in SVG: a skill that knows the 150 charts, and an MCP server with every field, guide and map.",
   "author": { "name": "Ali Ben Macha", "email": "contact@benmacha.tn", "url": "https://benmacha.tn" },
   "homepage": "https://nervure.benmacha.tn/ai/",
   "repository": "https://github.com/BenMacha/nervure",

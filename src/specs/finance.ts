@@ -45,4 +45,68 @@ export interface KagiSpec extends Base {
   up?: string;
   down?: string;
 }
-export type FinanceCharts = CandlestickSpec | OhlcSpec | HeikinAshiSpec | RenkoSpec | KagiSpec;
+export type FinanceCharts =
+  | CandlestickSpec
+  | OhlcSpec
+  | HeikinAshiSpec
+  | RenkoSpec
+  | KagiSpec
+  | PointFigureSpec
+  | DepthSpec
+  | VolumeProfileSpec
+  | DrawdownSpec
+  | ReturnsSpec;
+
+/** Point and figure: a column of X while prices rise by `box`, of O while they fall; a new column after a move back of `reversal` boxes. */
+export interface PointFigureSpec extends Base {
+  type: 'pointfigure';
+  data: { label: string; close: number }[];
+  /** Price of one box; about a twentieth of the range by default. */
+  box?: number;
+  /** Boxes the price must come back to start a new column; 3 by default. */
+  reversal?: number;
+  up?: string;
+  down?: string;
+}
+export interface DepthOrder {
+  price: number;
+  size: number;
+}
+/** Market depth: what buyers and sellers wait for, added up from the mid price outwards. */
+export interface DepthSpec extends Base {
+  type: 'depth';
+  bids: DepthOrder[];
+  asks: DepthOrder[];
+  up?: string;
+  down?: string;
+}
+/** Prices with the volume traded at each price level on the side; the busiest level is the point of control. */
+export interface VolumeProfileSpec extends Base {
+  type: 'volumeprofile';
+  data: Candle[];
+  /** Price levels of the profile; 24 by default. */
+  bins?: number;
+  /** Candles instead of a line of closes. */
+  candles?: boolean;
+  color?: string;
+  up?: string;
+  down?: string;
+}
+/** Underwater chart: how far a price or a portfolio stands below its last peak. */
+export interface DrawdownSpec extends Base {
+  type: 'drawdown';
+  data: { label: string; value: number }[];
+  color?: string;
+}
+export interface YearReturns {
+  year: string | number;
+  /** Twelve monthly returns in %, January first; null for a month without data. */
+  months: (number | null)[];
+}
+/** Monthly returns: years by months, green above zero, red below, and the return of each year. */
+export interface ReturnsSpec extends Base {
+  type: 'returns';
+  data: YearReturns[];
+  up?: string;
+  down?: string;
+}

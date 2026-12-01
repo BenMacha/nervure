@@ -10,6 +10,22 @@ export interface Row {
   name: string;
   value?: string;
 }
+/** What two linked charts share: a category name, or an x value (a date, a number). */
+export type SyncKey = string | number;
+/** A mark read with the keyboard. */
+export interface Mark {
+  /** Said by screen readers: `Series, category: value`. */
+  label: string;
+  /** The shape: it gets the focus ring, and Enter clicks it. */
+  el?: SVGElement;
+  /** Where the tooltip opens (and the ring, without a shape). */
+  x?: number;
+  y?: number;
+  title?: string;
+  rows?: Row[];
+  /** Shows the mark another way than the tooltip (a crosshair). */
+  show?: () => void;
+}
 /** What a chart type receives to draw itself. */
 export interface Ctx {
   svg: SVGGElement;
@@ -45,6 +61,12 @@ export interface Ctx {
   /** What the reader changed (zoom, folded nodes); kept between drawings. */
   view: View;
   redraw: () => void;
+  /** Marks read with the arrow keys, one list by series (`addMark`). Rows of the table when empty. */
+  marks: Mark[][];
+  /** Linked cursors: tells the charts of the same `sync` group what is pointed at (null: nothing). */
+  sync: (key: SyncKey | null) => void;
+  /** What to show when another chart of the group points at something. */
+  synced: (show: (key: SyncKey | null) => void) => void;
 }
 export interface View {
   folded: Set<unknown>;
@@ -148,15 +170,29 @@ export function gradient(c: Ctx, color: string, from: number, to: number, horizo
   return `url(#${id})`;
 }
 
+export const addMark = (c: Ctx, m: Mark, series = 0): void => {
+  (c.marks[series] ??= []).push(m);
+};
+/** Text of a tooltip, said by screen readers. */
+export const said = (title: string, rows: Row[] = []): string =>
+  [title, ...rows.map((r) => (r.value === undefined ? r.name : r.name ? `${r.name}: ${r.value}` : r.value))]
+    .filter(Boolean)
+    .join(', ');
+
 export const isNum = (v: number | null | undefined): v is number => v != null && Number.isFinite(v);
+
+/** Where a pointer is, in drawing coordinates. */
+export function pointerAt(c: Ctx, e: Event): [number, number] {
+  const b = c.root.getBoundingClientRect();
+  const p = e as PointerEvent;
+  const { pan } = c.view;
+  return [(p.clientX - b.left - pan.x) / pan.k, (p.clientY - b.top - c.top - pan.y) / pan.k];
+}
 
 /** Mouse and touch on a zone, in drawing coordinates. */
 export function hover(c: Ctx, zone: Element, show: (x: number, y: number) => void, leave?: () => void): void {
   zone.addEventListener('pointermove', (e) => {
-    const b = c.root.getBoundingClientRect();
-    const p = e as PointerEvent;
-    const { pan } = c.view;
-    show((p.clientX - b.left - pan.x) / pan.k, (p.clientY - b.top - c.top - pan.y) / pan.k);
+    show(...pointerAt(c, e));
   });
   zone.addEventListener('pointerleave', () => {
     leave?.();

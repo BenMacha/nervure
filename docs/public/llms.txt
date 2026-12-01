@@ -1,6 +1,6 @@
 # nervure
 
-> Animated SVG charts, maps, diagrams and dashboards for every JavaScript framework. 89 chart types, no dependency, MIT license. By Ali Ben Macha.
+> Animated SVG charts, maps, diagrams and dashboards for every JavaScript framework. 150 charts (136 types), no dependency, MIT license. By Ali Ben Macha.
 
 Install: `npm install nervure`. Use: `import { createChart } from 'nervure'; createChart(element, spec, options)`. The element must have a height.
 

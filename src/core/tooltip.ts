@@ -1,5 +1,5 @@
 import type { Row } from './context.ts';
-import { htmlEl } from './dom.ts';
+import { htmlEl, reducedMotion } from './dom.ts';
 import type { Theme } from '../types.ts';
 
 export class Tooltip {
@@ -11,6 +11,7 @@ export class Tooltip {
 
   constructor(host: Element) {
     this.element.setAttribute('role', 'tooltip');
+    if (reducedMotion()) this.element.style.transition = 'none';
     host.appendChild(this.element);
   }
 

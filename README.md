@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
-<p align="center"><b>Animated SVG charts, maps and diagrams for every framework.</b><br>89 chart types and maps, live data, dashboards, SVG, PNG and CSV export. No dependency. For every framework.</p>
+<p align="center"><b>Animated SVG charts, maps and diagrams for every framework.</b><br>150 charts and maps (136 types), live data, dashboards, SVG, PNG and CSV export. No dependency. For every framework.</p>
 
 <p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/charts/">Charts</a> · <a href="https://nervure.benmacha.tn/editor">Editor</a> · <a href="https://nervure.benmacha.tn/ai/">AI assistants</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
 
@@ -190,11 +190,11 @@ You only ship what you draw.
 
 | In your bundle | Gzipped |
 |---|---|
-| One chart (gauge, pie, candlestick) | 8 to 10 kB |
-| Lines, areas and bars | 13 kB |
-| Maps | 12 kB |
-| All 89 types | 63 kB |
-| The one-file build, with dashboards, maps, samples and templates | 75 kB |
+| One chart (gauge, pie, candlestick) | 11 to 13 kB |
+| Lines, areas and bars | 20 kB |
+| Maps | 15 kB |
+| All 136 types | 110 kB |
+| The one-file build, with dashboards, maps, samples and templates | 128 kB |
 
 ```ts
 // Pick your charts
@@ -202,7 +202,7 @@ import { createChart, registerChart } from 'nervure/core';
 import { pie } from 'nervure/charts/basic/pie';
 registerChart('pie', pie);
 
-// Or fetch each type the first time it is drawn: 8 kB at the start
+// Or fetch each type the first time it is drawn: 12 kB at the start
 import { createChart } from 'nervure/lazy';
 const chart = await createChart(host, spec);
 ```

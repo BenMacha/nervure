@@ -1,5 +1,6 @@
 import { finishAnimations } from './animation.ts';
 import { fit, svgEl } from './dom.ts';
+import { toFormatter } from './format.ts';
 import { definitionOf, type Cell } from './registry.ts';
 import type { ChartSpec, ExportOptions, Theme } from '../types.ts';
 
@@ -75,7 +76,26 @@ export function exportSVG(svg: SVGSVGElement, theme: Theme, o: ExportOptions = {
   finishAnimations(svg);
   const [w, h] = viewBox(svg);
   const copy = svg.cloneNode(true) as SVGSVGElement;
-  inlineStyles(svg, copy);
+  if (typeof getComputedStyle === 'function') inlineStyles(svg, copy);
+  // A layer drawn on a canvas (dense points) becomes a picture: a copy of a canvas has no pixels.
+  const layers = svg.querySelectorAll('[data-part="canvas"]');
+  copy.querySelectorAll('[data-part="canvas"]').forEach((holder, i) => {
+    const pixels = layers[i]?.querySelector('canvas');
+    const at = (k: string) => holder.getAttribute(k) ?? 0;
+    const image = svgEl('image', {
+      x: at('x'),
+      y: at('y'),
+      width: at('width'),
+      height: at('height'),
+      'data-part': 'canvas',
+    });
+    const url = pixels?.toDataURL('image/png');
+    if (url && o.figma) {
+      copy.setAttributeNS('http://www.w3.org/2000/xmlns/', 'xmlns:xlink', XLINK);
+      image.setAttributeNS(XLINK, 'xlink:href', url);
+    } else if (url) image.setAttribute('href', url);
+    holder.replaceWith(image);
+  });
   copy.querySelectorAll('[data-part="hover"],[data-part="guide"],[data-part="controls"]').forEach((e) => {
     e.remove();
   });
@@ -102,6 +122,7 @@ export function exportSVG(svg: SVGSVGElement, theme: Theme, o: ExportOptions = {
     if (o.caption) write(H - pad - 8, o.caption, 11, theme.muted);
   }
   if (o.background) copy.prepend(svgEl('rect', { width: W, height: H, fill: o.background }));
+  if (o.figma) forFigma(svg, copy, theme);
   // the serializer writes the namespace: setting `xmlns` too gives it twice in some engines, an invalid file
   for (const [name, value] of Object.entries({
     width: W,
@@ -110,6 +131,61 @@ export function exportSVG(svg: SVGSVGElement, theme: Theme, o: ExportOptions = {
   }))
     copy.setAttribute(name, String(value));
   return new XMLSerializer().serializeToString(copy);
+}
+
+const XLINK = 'http://www.w3.org/1999/xlink';
+/** What Figma reads well: named layers, plain colours, text with its font, nothing it would drop. */
+function forFigma(svg: SVGSVGElement, copy: SVGSVGElement, theme: Theme): void {
+  const css = typeof getComputedStyle === 'function' ? getComputedStyle(svg) : null;
+  let ink = theme.label;
+  if (css?.color) ink = css.color;
+  // `var(--a, #fff)` keeps its fallback, or takes the value of the page; `currentColor` the colour of the chart.
+  const plain = (v: string): string =>
+    v
+      .replace(
+        /var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\))?[^()]*))?\)/g,
+        (_, name: string, fallback?: string) => {
+          const found = css?.getPropertyValue(name).trim();
+          if (found) return found;
+          return fallback?.trim() ?? theme.label;
+        },
+      )
+      .replace(/currentColor/gi, ink);
+  const used = new Map<string, number>();
+  const all = [copy, ...copy.querySelectorAll('*')];
+  for (const e of all) {
+    if (e.tagName === 'foreignObject') {
+      e.remove();
+      continue;
+    }
+    for (const name of e.getAttributeNames()) {
+      const v = e.getAttribute(name) ?? '';
+      if (/var\(|currentcolor/i.test(v)) e.setAttribute(name, plain(v));
+    }
+    e.removeAttribute('style');
+    const part = e.getAttribute('data-part');
+    if (part) {
+      const name = [part, e.getAttribute('data-series')].filter(Boolean).join(' ');
+      const n = (used.get(name) ?? 0) + 1;
+      used.set(name, n);
+      e.setAttribute('data-name', n > 1 ? `${name} ${n}` : name);
+      if (!e.id) e.id = (n > 1 ? `${name}-${n}` : name).replace(/[^\w-]+/g, '-');
+    }
+    if (e.tagName === 'text') {
+      // Figma has no `paint-order`: the halo would cover the letters.
+      if (e.getAttribute('paint-order'))
+        for (const k of ['paint-order', 'stroke', 'stroke-width']) e.removeAttribute(k);
+      const inherited = (k: string, d: string) => e.closest(`[${k}]`)?.getAttribute(k) ?? d;
+      // Figma knows fonts by name: `system-ui` or `sans-serif` alone become Inter, the font Figma ships.
+      const named = inherited('font-family', theme.font)
+        .split(',')
+        .map((f) => f.trim().replace(/^["']|["']$/g, ''))
+        .find((f) => f && !/^(system-ui|-apple-system|ui-\w+|sans-serif|serif|monospace|cursive|fantasy)$/.test(f));
+      e.setAttribute('font-family', named ?? 'Inter');
+      e.setAttribute('font-size', inherited('font-size', '12'));
+      e.setAttribute('font-weight', inherited('font-weight', '400'));
+    }
+  }
 }
 
 export async function exportPNG(svg: SVGSVGElement, theme: Theme, o: ExportOptions = {}): Promise<Blob> {
@@ -143,6 +219,31 @@ export const exportCSV = (spec: ChartSpec): string =>
     .table(spec)
     .map((row) => row.map(cell).join(','))
     .join('\r\n');
+
+/** The data of the chart as a Markdown table, under its title. */
+export function exportMarkdown(spec: ChartSpec, locale?: string): string {
+  const [head = [], ...rows] = definitionOf(spec).table(spec);
+  const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const write = spec.format ? toFormatter(spec.format, locale) : (v: number) => nf.format(v);
+  const md = (v: Cell): string =>
+    v === null
+      ? ''
+      : typeof v === 'number'
+        ? write(v)
+        : v
+            .replace(/\\/g, '\\\\')
+            .replace(/\|/g, '\\|')
+            .replace(/\s*[\r\n]+\s*/g, ' ');
+  const numeric = head.map((_, i) => rows.length > 0 && rows.every((r) => r[i] == null || typeof r[i] === 'number'));
+  const line = (cells: string[]) => `| ${cells.join(' | ')} |`;
+  const title = spec.title ?? spec.heading;
+  return [
+    ...(title ? [`## ${md(title)}`, ''] : []),
+    line(head.map(md)),
+    line(numeric.map((n) => (n ? '---:' : '---'))),
+    ...rows.map((r) => line(head.map((_, i) => md(r[i] ?? null)))),
+  ].join('\n');
+}
 
 export function save(name: string, content: Blob | string, type: string): void {
   const a = document.createElement('a');

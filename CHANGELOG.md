@@ -2,6 +2,27 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.9.0 - 2026-12-02
+
+### Added
+
+- 47 new chart types and 4 new gallery entries: 150 charts and maps in all (136 types)
+  - Distribution: density, cumulative distribution (`ecdf`), Q-Q plot, raincloud, Wilkinson dot plot, strip plot, density contours, regression with its confidence band, forecast fan; bubble chart sample
+  - Comparison: diverging bars, range bars, barcode, Cleveland dot plot, circular bars, small multiples (`facet`), bubble matrix, scorecard, nested bars; 100 % stacked bars (`stacked: 'percent'` on `xy`)
+  - Finance and time: point and figure, market depth, volume profile, drawdown, monthly returns, time spiral, Gantt with dependencies, milestones, 24-hour clock (new `time` family)
+  - Flows and diagrams: alluvial, nested circle packing, adjacency matrix, tidy tree, swimlane, customer journey, pyramid, decision tree, roadmap, SWOT, work breakdown structure
+  - Domains and maps: activity rings, battery, weather forecast, league table, sleep stages, elevation profile, seat map, moon phases, Dorling cartogram; bubble map and globe samples
+- Reading: linked cursors between charts (`sync`, `syncZoom`, also for dashboards), time axis on `xy` (`xScale: 'time'`), keyboard reading of every mark with a live region, data table beside a chart (`table`)
+- Dense scatter plots painted on a canvas (`render: 'canvas' | 'auto'`), with hover, click and export
+- `nervure/render`: any chart as an SVG string on a server, without a browser; `toMarkdown(spec)`
+- Markdown export (`toMarkdown()`, toolbar `md`) and Figma export (`toSVG({ figma: true })`, `copyForFigma()`, toolbar `figma`)
+- PHP packages: `benmacha/ux-nervure` (Symfony UX: Twig component, Stimulus controller, chart builder) and `benmacha/laravel-nervure` (Blade component, `@nervureScripts`, Livewire support)
+- Home page: the leaf of the logo, animated
+
+### Changed
+
+- The one-file build grows to 128 kB gzipped (budget 132 kB); one chart alone is 11 to 13 kB, with the new reading features in the core
+
 ## 0.8.0 - 2026-12-01
 
 ### Added

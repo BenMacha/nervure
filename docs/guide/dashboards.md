@@ -32,6 +32,8 @@ board.destroy();
 | `columns` | 12 | columns of the grid |
 | `rowHeight`, `gap` | 110, 16 | pixels |
 | `stackUnder` | 640 | under this width, one card by line |
-| `theme`, `locale`, `animation`, `toolbar` | | given to every chart |
+| `sync` | | `true`: [linked cursors](/guide/linked) between the cards; a name: with charts outside too |
+| `syncZoom` | | with `sync`, zooming one `xy` card zooms the others |
+| `theme`, `locale`, `animation`, `toolbar`, `keyboard`, `table` | | given to every chart |
 
 Cards are plain HTML: style `.nervure-dashboard`, `.nervure-card` and `.nervure-card-title`.

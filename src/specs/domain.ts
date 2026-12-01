@@ -149,4 +149,93 @@ export type DomainCharts =
   | FloorPlanSpec
   | BuildingSpec
   | TablesSpec
-  | ParliamentSpec;
+  | ParliamentSpec
+  | RingsSpec
+  | BatterySpec
+  | WeatherSpec
+  | LeagueSpec
+  | HypnogramSpec
+  | ElevationSpec
+  | SeatMapSpec
+  | MoonSpec;
+
+/** Rings that close when a goal is reached; a second lap shows what goes beyond. */
+export interface RingsSpec extends Base {
+  type: 'rings';
+  /** From the outer ring to the inner one. */
+  data: { name: string; value: number; goal: number; unit?: string; color?: string }[];
+}
+/** One battery or several, with their charge. */
+export interface BatterySpec extends Base {
+  type: 'battery';
+  /** `level` from 0 to 100. */
+  data: { name: string; level: number; charging?: boolean; detail?: string; color?: string }[];
+}
+export type WeatherIcon = 'sun' | 'partly' | 'cloud' | 'rain' | 'snow' | 'storm' | 'fog';
+/** Days or hours of a forecast: sky, temperatures and the chance of rain. */
+export interface WeatherSpec extends Base {
+  type: 'weather';
+  data: { label: string; icon: WeatherIcon; max: number; min?: number; rain?: number }[];
+  /** After each temperature: ° by default. */
+  unit?: string;
+}
+/** A league table, sorted by points. */
+export interface LeagueSpec extends Base {
+  type: 'league';
+  teams: {
+    name: string;
+    won: number;
+    drawn: number;
+    lost: number;
+    /** Goals scored and let in. */
+    for?: number;
+    against?: number;
+    /** Counted from the results when missing: 3 for a win, 1 for a draw. */
+    points?: number;
+    /** The last results, the oldest first. */
+    form?: ('W' | 'D' | 'L')[];
+    color?: string;
+  }[];
+  /** Ranks from `from` to `to`: promotion, cups, relegation. */
+  zones?: { from: number; to: number; label: string; color?: string }[];
+  onTeamClick?: (name: string) => void;
+}
+export type SleepStage = 'awake' | 'rem' | 'light' | 'deep';
+/** The stages of a night of sleep. */
+export interface HypnogramSpec extends Base {
+  type: 'hypnogram';
+  /** In order; each stage lasts `minutes`. */
+  data: { stage: SleepStage; minutes: number }[];
+  /** Time of the first stage, "23:10". */
+  start?: string;
+  /** Name of each stage in another language. */
+  labels?: Partial<Record<SleepStage, string>>;
+}
+/** The profile of a route, coloured by its slope. */
+export interface ElevationSpec extends Base {
+  type: 'elevation';
+  /** `distance` in kilometres from the start, `elevation` in metres. `label` names a peak or a pass. */
+  data: { distance: number; elevation: number; label?: string }[];
+}
+export type SeatState = 'free' | 'taken' | 'selected' | 'accessible';
+/** A plane, a cinema or a theatre, seat by seat. */
+export interface SeatMapSpec extends Base {
+  type: 'seatmap';
+  layout?: 'plane' | 'theatre';
+  /** From the front. `null` is an aisle. */
+  rows: { name: string; seats: ({ id?: string; state?: SeatState; category?: string } | null)[] }[];
+  /** Price categories, by name. */
+  categories?: { name: string; price?: number; color?: string }[];
+  /** Called with the id of a seat; `row name` + `number` by default: "C4". */
+  onSeatClick?: (id: string) => void;
+}
+/** The phases of the moon over a month, computed from the dates. */
+export interface MoonSpec extends Base {
+  type: 'moon';
+  /** "2026-12". */
+  month: string;
+  /** The lit side is mirrored south of the equator. */
+  hemisphere?: 'north' | 'south';
+  /** 1 for Monday (default), 0 for Sunday. */
+  firstDay?: 0 | 1;
+}

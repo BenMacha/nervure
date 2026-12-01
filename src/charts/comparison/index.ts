@@ -17,6 +17,17 @@ import { slope } from './slope.ts';
 import { stream } from './stream.ts';
 import { waffle } from './waffle.ts';
 
+/* batch B */
+import { diverging } from './diverging.ts';
+import { range } from './range.ts';
+import { barcode } from './barcode.ts';
+import { cleveland } from './cleveland.ts';
+import { circularbar } from './circularbar.ts';
+import { facet } from './facet.ts';
+import { bubblematrix } from './bubblematrix.ts';
+import { scorecard } from './scorecard.ts';
+import { nested } from './nested.ts';
+
 registerChart('bars3d', bars3d);
 registerChart('bullet', bullet);
 registerChart('bump', bump);
@@ -34,3 +45,13 @@ registerChart('progress', progress);
 registerChart('slope', slope);
 registerChart('stream', stream);
 registerChart('waffle', waffle);
+/* batch B */
+registerChart('diverging', diverging);
+registerChart('range', range);
+registerChart('barcode', barcode);
+registerChart('cleveland', cleveland);
+registerChart('circularbar', circularbar);
+registerChart('facet', facet);
+registerChart('bubblematrix', bubblematrix);
+registerChart('scorecard', scorecard);
+registerChart('nested', nested);

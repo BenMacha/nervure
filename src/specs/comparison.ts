@@ -129,6 +129,98 @@ export interface KpiSpec extends Base {
   /** A fall is good news. */
   lowerIsBetter?: boolean;
 }
+/* batch B */
+/** Bars that go left or right of a middle. */
+export interface DivergingSpec extends Base {
+  type: 'diverging';
+  data: { name: string; value: number; color?: string }[];
+  /** Where the bars start, 0 by default. */
+  centre?: number;
+  /** Names of the two sides, shown in the legend. */
+  below?: string;
+  above?: string;
+  /** Colours of the two sides. */
+  colors?: [string, string];
+  /** From the largest to the smallest. */
+  sort?: boolean;
+}
+/** A bar from the lowest to the highest value of each row. */
+export interface RangeSpec extends Base {
+  type: 'range';
+  data: { name: string; min: number; max: number; /** The mark: today's figure. */ value?: number; color?: string }[];
+  color?: string;
+  /** Name of the mark, 'Now' by default. */
+  valueName?: string;
+}
+/** One thin tick for each value, a row for each group. */
+export interface BarcodeSpec extends Base {
+  type: 'barcode';
+  data: { name: string; values: number[]; color?: string }[];
+  /** A thicker tick on the median, true by default. */
+  median?: boolean;
+}
+/** One or two dots for each row, on a line. */
+export interface ClevelandSpec extends Base {
+  type: 'cleveland';
+  data: { name: string; value: number; /** Second dot: last year, before. */ before?: number }[];
+  valueName?: string;
+  beforeName?: string;
+  /** Rows from the largest value, true by default. */
+  sort?: boolean;
+}
+/** Bars that radiate from a ring. */
+export interface CircularBarSpec extends Base {
+  type: 'circularbar';
+  data: Item[];
+  color?: string;
+  /** Size of the hole, as a share of the radius: 0.3 by default. */
+  inner?: number;
+  sort?: boolean;
+  /** Text in the hole. */
+  center?: string;
+}
+/** The same small chart for each group, on the same scale. */
+export interface FacetSpec extends Base {
+  type: 'facet';
+  categories: string[];
+  panels: { name: string; data: (number | null)[]; color?: string }[];
+  kind?: 'line' | 'bar';
+  /** Panels on a row; chosen from the width by default. */
+  columns?: number;
+}
+/** Circles as large as their value, in rows and columns. */
+export interface BubbleMatrixSpec extends Base {
+  type: 'bubblematrix';
+  rows: string[];
+  columns: string[];
+  values: (number | null)[][];
+  color?: string;
+  /** Figures in the circles large enough. */
+  labels?: boolean;
+}
+/** A table of names, figures, bars and changes. */
+export interface ScorecardSpec extends Base {
+  type: 'scorecard';
+  data: { name: string; value: number; previous?: number; color?: string }[];
+  unit?: string;
+  color?: string;
+  /** A fall is good news. */
+  lowerIsBetter?: boolean;
+  up?: string;
+  down?: string;
+  /** Headings of the name, value and change columns. */
+  headings?: [string, string, string];
+  sort?: boolean;
+}
+/** A wide light bar for the target, a narrow one inside for the result. */
+export interface NestedSpec extends Base {
+  type: 'nested';
+  data: { name: string; value: number; target: number }[];
+  valueName?: string;
+  targetName?: string;
+  color?: string;
+  horizontal?: boolean;
+}
 export type ComparisonCharts =
   | LollipopSpec
   | DumbbellSpec
@@ -146,4 +238,14 @@ export type ComparisonCharts =
   | StreamSpec
   | HorizonSpec
   | ParallelSpec
-  | KpiSpec;
+  | KpiSpec
+  /* batch B */
+  | DivergingSpec
+  | RangeSpec
+  | BarcodeSpec
+  | ClevelandSpec
+  | CircularBarSpec
+  | FacetSpec
+  | BubbleMatrixSpec
+  | ScorecardSpec
+  | NestedSpec;
