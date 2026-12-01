@@ -9,3 +9,5 @@ import './grid/index.ts';
 import './map/index.ts';
 import './domain/index.ts';
 import './time/index.ts';
+// Places
+import './places/index.ts';

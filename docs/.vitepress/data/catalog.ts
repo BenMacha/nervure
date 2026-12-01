@@ -191,6 +191,26 @@ const families: [string, string, Row[]][] = [
     // Batch E
     ['seatmap', 'Seat map', 'Seats of a plane, a cinema or a theatre, by state and price.', 'Booking seats and showing what is left.'],
     ['elevation', 'Elevation profile', 'The height of a route along its length, coloured by slope, with its peaks and passes.', 'Hikes, bike rides, races and roads.'],
+    // Places
+    ['metro', 'Transit map', 'Lines through their stations on a clean grid, with the interchanges where they meet.', 'Metro, tram and bus networks, and any map of lines and stops.'],
+    ['departures', 'Departures board', 'Times, destinations, platforms and delays, on a board that flips row by row.', 'Stations, airports, bus stops and any screen of what leaves next.'],
+    ['arena', 'Stadium seating', 'The sections of a stadium around its field, coloured by the share of seats sold.', 'Ticket sales for matches, concerts and shows.'],
+    ['parking', 'Car park', 'Spaces seen from above, free or taken, with charging and accessible bays.', 'Car parks, garages and any count of free spaces.'],
+    ['warehouse', 'Warehouse racks', 'Racks seen from the aisle, each bin filled as much as it is.', 'Stock, storage space and picking.'],
+    ['rooms', 'Room bookings', 'Meeting rooms over a day: bookings, free time and the share of the day taken.', 'Offices, coworking spaces, schools and hospitals.'],
+    ['queue', 'Queues at counters', 'People waiting at each counter, and how long it will take.', 'Shops, banks, offices, airports and help desks.'],
+    ['lift', 'Lift traffic', 'The floors of a building, where each lift is, and the trips going up and down from each floor.', 'Office towers, hotels and hospitals.'],
+    ['property', 'Property card', 'A home with its price, area and rooms, and its price per m² against the places around.', 'Real estate listings, valuations and reports.'],
+    ['amenities', 'Neighbourhood flower', 'One petal for each kind of place nearby, as long as its score, with the walk to the nearest.', 'Comparing where to live, and real estate listings.'],
+    ['skyline', 'Skyline', 'Values drawn as the buildings of a city, each as tall as its value.', 'Rankings of towns, towers and districts, for a wide audience.'],
+    ['busline', 'Bus line strip', 'The stops of one line in a row, the load on board between them, and where the bus is.', 'Bus and tram lines, school runs and deliveries.'],
+    ['expo', 'Exhibition hall', 'The stands of a hall to scale, sold, free or reserved, with the doors.', 'Trade fairs, markets and events.'],
+    ['marina', 'Marina', 'Pontoons, berths and the boats moored in them, as long as they are.', 'Ports, marinas, and any count of free berths.'],
+    ['energy', 'Energy label', 'Classes A to G, where a home stands on them, and its greenhouse gas beside.', 'Real estate listings, building audits and renovation plans.'],
+    ['isochrone', 'Travel time rings', 'Rings of minutes around a starting point, and the places each one reaches.', 'Commutes, where to live, and the reach of a shop or a station.'],
+    ['wayfinding', 'Route steps', 'The steps of a way on foot, a turn and a distance each, and where you are.', 'Stations, airports, hospitals and campuses.'],
+    ['train', 'Train crowding', 'The cars of a train along its platform, by how full they are, and where to wait.', 'Station screens and travel apps.'],
+    ['marey', 'Train graph', 'Stations down the side and time across: one line for each train, steep when it is fast.', 'Timetables, and where trains meet or overtake.'],
   ]],
   // Batch E
   ['Maps', 'maps', [
