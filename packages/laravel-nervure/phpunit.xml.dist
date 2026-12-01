@@ -12,7 +12,8 @@
             <directory>tests</directory>
         </testsuite>
     </testsuites>
-    <source>
+    <!-- deprecations raised inside vendor/ (old dependencies at their lowest version) do not fail the build; ours do -->
+    <source ignoreIndirectDeprecations="true">
         <include>
             <directory>src</directory>
         </include>

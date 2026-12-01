@@ -21,9 +21,10 @@ jobs:
       - run: vendor/bin/phpunit
   style:
     runs-on: ubuntu-latest
-    container: ghcr.io/php-cs-fixer/php-cs-fixer:3-php8.3
     steps:
       - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', tools: php-cs-fixer, coverage: none }
       - run: cd packages/symfony-ux-nervure && php-cs-fixer fix --dry-run --diff
       - run: cd packages/laravel-nervure && php-cs-fixer fix --dry-run --diff
   stimulus:
