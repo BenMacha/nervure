@@ -1,3 +1,4 @@
+import type { DiagramCharts } from './specs/diagram.ts';
 import type { FlowCharts } from './specs/flow.ts';
 import type { CircularCharts } from './specs/circular.ts';
 import type { ComparisonCharts } from './specs/comparison.ts';
@@ -8,6 +9,7 @@ export type * from './specs/distribution.ts';
 export type * from './specs/comparison.ts';
 export type * from './specs/circular.ts';
 export type * from './specs/flow.ts';
+export type * from './specs/diagram.ts';
 /** Colours and fonts. Every field is optional when passed by the caller. */
 export interface Theme {
   strong: string;
@@ -263,7 +265,8 @@ export type ChartSpec =
   | DistributionCharts
   | ComparisonCharts
   | CircularCharts
-  | FlowCharts /* families */
+  | FlowCharts
+  | DiagramCharts /* families */
   | CustomSpec;
 
 export interface AnimationOptions {
