@@ -98,7 +98,10 @@ const loaders: Record<string, Loader> = {
   density: async () => (await import('./charts/distribution/density.ts')).density,
   ecdf: async () => (await import('./charts/distribution/ecdf.ts')).ecdf,
   qq: async () => (await import('./charts/distribution/qq.ts')).qq,
+  raincloud: async () => (await import('./charts/distribution/raincloud.ts')).raincloud,
   regression: async () => (await import('./charts/distribution/regression.ts')).regression,
+  strip: async () => (await import('./charts/distribution/strip.ts')).strip,
+  wilkinson: async () => (await import('./charts/distribution/wilkinson.ts')).wilkinson,
 };
 
 const ready = new Map<string, Promise<void>>();

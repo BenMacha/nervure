@@ -19,9 +19,15 @@ registerChart('violin', violin);
 import { density } from './density.ts';
 import { ecdf } from './ecdf.ts';
 import { qq } from './qq.ts';
+import { raincloud } from './raincloud.ts';
 import { regression } from './regression.ts';
+import { strip } from './strip.ts';
+import { wilkinson } from './wilkinson.ts';
 
 registerChart('density', density);
 registerChart('ecdf', ecdf);
 registerChart('qq', qq);
+registerChart('raincloud', raincloud);
 registerChart('regression', regression);
+registerChart('strip', strip);
+registerChart('wilkinson', wilkinson);
