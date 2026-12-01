@@ -1,0 +1,47 @@
+{
+    "name": "benmacha/ux-nervure",
+    "description": "Symfony UX integration for nervure: animated SVG charts, maps and dashboards in Twig, with a Twig component, a Twig function and a Stimulus controller.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": ["symfony-ux", "symfony", "twig", "stimulus", "turbo", "live-component", "chart", "charts", "svg", "nervure"],
+    "homepage": "https://nervure.benmacha.tn/guide/symfony-laravel",
+    "authors": [
+        {
+            "name": "Ali Ben Macha",
+            "email": "contact@benmacha.tn"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/BenMacha/nervure/issues",
+        "docs": "https://nervure.benmacha.tn/guide/symfony-laravel",
+        "source": "https://github.com/BenMacha/nervure/tree/main/packages/symfony-ux-nervure"
+    },
+    "require": {
+        "php": ">=8.2",
+        "symfony/config": "^6.4|^7.0|^8.0",
+        "symfony/dependency-injection": "^6.4|^7.0|^8.0",
+        "symfony/http-kernel": "^6.4|^7.0|^8.0",
+        "symfony/stimulus-bundle": "^2.13",
+        "symfony/ux-twig-component": "^2.13",
+        "twig/twig": "^3.8"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "symfony/framework-bundle": "^6.4|^7.0|^8.0",
+        "symfony/twig-bundle": "^6.4|^7.0|^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "BenMacha\\UxNervure\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BenMacha\\UxNervure\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
