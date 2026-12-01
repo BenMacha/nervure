@@ -1621,6 +1621,60 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       ],
     };
   },
+  property: (r) => {
+    const area = r(68, 92);
+    const town = r(38, 46) * 100;
+    return {
+      type: 'property',
+      format: { currency: 'EUR' },
+      name: 'Three-room flat with a balcony',
+      place: 'Lyon, Croix-Rousse',
+      price: Math.round((area * (town + r(-400, 900))) / 1000) * 1000,
+      area,
+      rooms: 3,
+      bedrooms: 2,
+      floor: '4 of 6',
+      energy: r.pick(['B', 'C', 'D']),
+      compare: [
+        { name: 'This street', value: town + r(200, 900) },
+        { name: 'Croix-Rousse', value: town + r(0, 500) },
+        { name: 'Lyon', value: town },
+        { name: 'Villeurbanne', value: town - r(600, 1100) },
+      ],
+    };
+  },
+  amenities: (r) => ({
+    type: 'amenities',
+    name: 'Sousse, Khezama',
+    data: (
+      [
+        ['Schools', 'school'],
+        ['Transport', 'transport'],
+        ['Shops', 'shop'],
+        ['Health', 'health'],
+        ['Parks', 'park'],
+        ['Restaurants', 'food'],
+        ['Sport', 'sport'],
+        ['Culture', 'culture'],
+      ] as const
+    ).map(([name, icon]) => ({ name, icon, score: r(30, 98) / 10, minutes: r(2, 18) })),
+  }),
+  skyline: (r) => ({
+    type: 'skyline',
+    data: (
+      [
+        ['Tunis', 'spire'],
+        ['Sfax', 'flat'],
+        ['Sousse', 'dome'],
+        ['Lyon', 'stepped'],
+        ['Marseille', 'gable'],
+        ['Nantes', 'flat'],
+        ['Bizerte', 'spire'],
+        ['Lille', 'stepped'],
+      ] as const
+    ).map(([name, roof]) => ({ name, roof, value: r(12, 95) * 10 })),
+    unit: ' homes',
+  }),
   busline: (r) => {
     let m = 0;
     let on = 0;
@@ -1653,6 +1707,57 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       }),
     };
   },
+  expo: (r) => {
+    const firms = [
+      'Atelier Nabeul',
+      'Céramique Djerba',
+      'Huiles de Sfax',
+      'Tapis Kairouan',
+      'Verre de Lyon',
+      'Bois du Jura',
+      'Savons de Marseille',
+      'Dattes Tozeur',
+      'Cuirs de Fès',
+      'Lin de Lille',
+    ];
+    const stands = [];
+    for (let bx = 0; bx < 4; bx++)
+      for (let by = 0; by < 2; by++)
+        for (let k = 0; k < 4; k++) {
+          const state = r.pick(['sold', 'sold', 'sold', 'free', 'reserved']);
+          stands.push({
+            id: `${'ABCD'[bx]}${by * 4 + k + 1}`,
+            x: 6 + bx * 13 + (k % 2) * 4.5,
+            y: 6 + by * 15 + Math.floor(k / 2) * 5,
+            width: 4.5,
+            depth: 5,
+            state,
+            exhibitor: state === 'sold' ? r.pick(firms) : undefined,
+          });
+        }
+    return {
+      type: 'expo',
+      width: 60,
+      depth: 38,
+      stands,
+      entrances: [
+        { side: 'bottom', at: 30, name: 'Main door' },
+        { side: 'left', at: 19, name: 'North door' },
+      ],
+    };
+  },
+  marina: (r) => ({
+    type: 'marina',
+    pontoons: ['A', 'B', 'C', 'D'].map((name, p) => ({
+      name: `Pontoon ${name}`,
+      berths: Array.from({ length: 10 - p }, (_, i) => {
+        const length = 8 + p * 2 + r(0, 3);
+        const k = r(0, 10);
+        return { id: `${name}${i + 1}`, length, boat: k < 7 ? length - r(0, 2) : undefined, reserved: k === 10 };
+      }),
+    })),
+  }),
+  energy: (r) => ({ type: 'energy', value: r(80, 300), gas: r(5, 60) }),
   isochrone: (r) => ({
     type: 'isochrone',
     origin: 'Tunis Marine',
