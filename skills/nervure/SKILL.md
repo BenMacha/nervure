@@ -52,6 +52,11 @@ import { loadMap } from 'nervure/maps';
 createChart(host, { type: 'map', geo: await loadMap('countries/tn'), values: { 'TN-11': 1056 }, legend: true });
 ```
 
+```ts
+import { createFigure } from 'nervure/figure';
+createFigure(host, { value: 1284500, format: { currency: 'EUR', compact: true }, compare: { value: 1100000, label: 'last year' } });
+```
+
 ## Good charts
 
 - One message for each chart. Say it in `heading`.
