@@ -85,3 +85,15 @@ it('is a Stimulus controller', () => {
   c.disconnect();
   expect(c.element.querySelector('svg')).toBeNull();
 });
+
+it('has templates that can all be drawn', async () => {
+  const { template, templates } = await import('../src/templates.ts');
+  for (const name of Object.keys(templates)) {
+    const h = host();
+    const d = createDashboard(h, { animation: false, items: template(name, 7) });
+    expect(h.querySelectorAll('svg.nervure').length).toBeGreaterThan(6);
+    expect(h.innerHTML).not.toMatch(/NaN|Infinity|undefined/);
+    d.destroy();
+  }
+  expect(() => template('nope')).toThrow(/nope/);
+});

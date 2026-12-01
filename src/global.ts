@@ -5,3 +5,4 @@ export * from './maps.ts';
 export * from './dashboard.ts';
 export * from './samples.ts';
 export { createFigure, defineFigure } from './figure.ts';
+export * from './templates.ts';

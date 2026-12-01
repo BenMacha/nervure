@@ -2,6 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.7.0 - 2026-12-01
+
+### Added
+
+- 13 charts by domain: pitch, circuit, tournament bracket, podium, ranking, bar race, body, organ, heartbeat, floor plan, building, table plan, parliament
+- Zoom and drag for any chart (`zoom` option), and for prices with axes drawn again
+- Dashboard templates by trade (`nervure/templates`): real estate, restaurant, sport, health, business, finance, education, logistics
+- True sizes on maps: `equalEarth` and `gallPeters` projections, `area`, `areaOf`
+- Animated picture in the readme
+
 ## 0.6.0 - 2026-12-01
 
 ### Added

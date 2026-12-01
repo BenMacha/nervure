@@ -20,7 +20,7 @@ import Sample from './Sample.vue';
 import SiteMap from './SiteMap.vue';
 
 // What needs a browser is fetched there, when its page opens.
-const later = { Plot: () => import('./Plot.vue'), Try: () => import('./Try.vue'), LiveDemo: () => import('./LiveDemo.vue'), Editor: () => import('./Editor.vue'), AnimationBench: () => import('./AnimationBench.vue'), FigureDemo: () => import('./FigureDemo.vue'), DashboardDemo: () => import('./DashboardDemo.vue') };
+const later = { Plot: () => import('./Plot.vue'), Try: () => import('./Try.vue'), LiveDemo: () => import('./LiveDemo.vue'), Editor: () => import('./Editor.vue'), AnimationBench: () => import('./AnimationBench.vue'), Templates: () => import('./Templates.vue'), TrueSize: () => import('./TrueSize.vue'), FigureDemo: () => import('./FigureDemo.vue'), DashboardDemo: () => import('./DashboardDemo.vue') };
 
 export default {
   extends: DefaultTheme,

@@ -1,10 +1,12 @@
 import { clickable, gradient, hover, isNum, text, type Ctx } from '../../core/context.ts';
 import { svgEl } from '../../core/dom.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
-import { extent, featuresOf, linesOf } from '../../geo/features.ts';
+import { areaOf, extent, featuresOf, linesOf } from '../../geo/features.ts';
 import {
   conic,
+  equalEarth,
   equirectangular,
+  gallPeters,
   greatCircle,
   mercator,
   naturalEarth,
@@ -27,6 +29,10 @@ function projectionOf(s: MapSpec, features: GeoFeature[], turned: [number, numbe
       return equirectangular;
     case 'naturalEarth':
       return naturalEarth;
+    case 'equalEarth':
+      return equalEarth;
+    case 'gallPeters':
+      return gallPeters;
     case 'conic':
       return conic(extent(features));
     case 'orthographic':
@@ -154,14 +160,12 @@ function draw(c: Ctx, s: MapSpec): void {
       e,
       (x, y) => {
         e.setAttribute('stroke', c.theme.strong);
-        c.tip(
-          x,
-          y,
-          nameOf(f, s),
-          s.values
+        c.tip(x, y, nameOf(f, s), [
+          ...(s.values
             ? [{ color: isNum(v) ? paint.fill : undefined, name: '', value: isNum(v) ? c.fmt(v) : '\u2013' }]
-            : [],
-        );
+            : []),
+          ...(s.area ? [{ name: '', value: `${c.fmt(Math.round(areaOf(f)))} km²` }] : []),
+        ]);
       },
       () => {
         e.setAttribute('stroke', filled ? c.theme.halo : c.theme.muted);

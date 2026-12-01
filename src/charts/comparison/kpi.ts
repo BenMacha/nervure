@@ -9,7 +9,7 @@ import { appear, counted, series, trace } from '../shared.ts';
 
 const comparisons = (s: KpiSpec): Comparison[] => [
   ...(s.previous !== undefined ? [{ value: s.previous, lowerIsBetter: s.lowerIsBetter }] : []),
-  ...[s.compare ?? []].flat(),
+  ...[s.compare ?? []].flat().map((k) => ({ lowerIsBetter: s.lowerIsBetter, ...k })),
 ];
 
 /** An arrow, how much, and compared with what. Returns the width used. */

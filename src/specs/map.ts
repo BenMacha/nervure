@@ -37,7 +37,10 @@ export interface MapSpec extends Base {
   geo: FeatureCollection | Topology;
   /** Object to read in a TopoJSON file; the first one by default. */
   object?: string;
-  projection?: 'mercator' | 'equirectangular' | 'naturalEarth' | 'conic' | 'orthographic';
+  /** `equalEarth` and `gallPeters` keep every place at its true size. */
+  projection?: 'mercator' | 'equirectangular' | 'naturalEarth' | 'equalEarth' | 'gallPeters' | 'conic' | 'orthographic';
+  /** Writes the area of a place in its tooltip. */
+  area?: boolean;
   /** Longitude and latitude at the centre (`orthographic`). */
   rotate?: [number, number];
   /** Value of each feature, by `key`. */

@@ -7,6 +7,7 @@ const Base = (typeof HTMLElement === 'undefined' ? Object : HTMLElement) as type
 function fromAttribute(name: string, value: string | null): RenderOptions {
   if (name === 'locale') return { locale: value ?? undefined };
   if (name === 'theme') return { theme: value === 'dark' || value === 'auto' ? value : 'light' };
+  if (name === 'zoom') return { zoom: value !== null && value !== 'false' };
   if (name === 'toolbar') return { toolbar: value !== null && value !== 'false' };
   return {
     animation:
@@ -23,7 +24,7 @@ function fromAttribute(name: string, value: string | null): RenderOptions {
  * Works in any framework and in plain HTML. Fires `ready` with the chart in `event.detail`.
  */
 export class NervureElement extends Base {
-  static observedAttributes = ['spec', 'locale', 'theme', 'animation', 'toolbar'];
+  static observedAttributes = ['spec', 'locale', 'theme', 'animation', 'toolbar', 'zoom'];
   chart: ChartHandle | null = null;
   #spec: ChartSpec | null = null;
   #options: RenderOptions = {};

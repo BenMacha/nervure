@@ -7,3 +7,4 @@ import './flow/index.ts';
 import './diagram/index.ts';
 import './grid/index.ts';
 import './map/index.ts';
+import './domain/index.ts';

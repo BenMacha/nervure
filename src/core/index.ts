@@ -9,3 +9,5 @@ export type * from '../types.ts';
 export { CURRENCIES, LETTERS, formatter } from './format.ts';
 export { compareFigures } from './compare.ts';
 export { count } from './count.ts';
+export { areaOf, featuresOf, linesOf, middleOf } from '../geo/features.ts';
+export { azimuthalEqualArea, equalEarth, gallPeters, mercator } from '../geo/projections.ts';

@@ -1,7 +1,17 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createChart } from '../src/index.ts';
 import { topoFeatures } from '../src/geo/features.ts';
-import { conic, greatCircle, mercator, naturalEarth, orthographic } from '../src/geo/projections.ts';
+import { areaOf } from '../src/geo/features.ts';
+import {
+  azimuthalEqualArea,
+  conic,
+  equalEarth,
+  gallPeters,
+  greatCircle,
+  mercator,
+  naturalEarth,
+  orthographic,
+} from '../src/geo/projections.ts';
 import type { ChartSpec, FeatureCollection, Topology } from '../src/types.ts';
 
 const host = () => {
@@ -95,7 +105,15 @@ describe('maps', () => {
 });
 
 it('draws finite numbers with every projection', () => {
-  for (const projection of ['mercator', 'equirectangular', 'naturalEarth', 'conic', 'orthographic'] as const)
+  for (const projection of [
+    'mercator',
+    'equirectangular',
+    'naturalEarth',
+    'equalEarth',
+    'gallPeters',
+    'conic',
+    'orthographic',
+  ] as const)
     expect(
       make({
         type: 'map',
@@ -108,4 +126,49 @@ it('draws finite numbers with every projection', () => {
         routes: [{ from: [0, 0], to: [30, 10], label: 'R' }],
       }).svg.outerHTML,
     ).not.toMatch(/NaN|Infinity|undefined/);
+});
+
+describe('true sizes', () => {
+  const cell = (lat: number): FeatureCollection['features'][number] => ({
+    type: 'Feature',
+    id: String(lat),
+    geometry: {
+      type: 'Polygon',
+      coordinates: [
+        [
+          [0, lat],
+          [2, lat],
+          [2, lat + 2],
+          [0, lat + 2],
+          [0, lat],
+        ],
+      ],
+    },
+  });
+  const drawn = (project: typeof equalEarth, lat: number) => {
+    const p = [
+      [0, lat],
+      [2, lat],
+      [2, lat + 2],
+      [0, lat + 2],
+    ].map(([x, y]) => project(x, y)!);
+    return (
+      Math.abs(
+        p.reduce((t, [x, y], i) => {
+          const [a, b] = p[(i + 1) % 4];
+          return t + x * b - a * y;
+        }, 0),
+      ) / 2
+    );
+  };
+  it('keeps areas in proportion on equal-area projections, and not on mercator', () => {
+    const truth = areaOf(cell(60)) / areaOf(cell(0));
+    for (const p of [equalEarth, gallPeters]) expect(drawn(p, 60) / drawn(p, 0)).toBeCloseTo(truth, 2);
+    expect(drawn(azimuthalEqualArea([1, 61]), 60) / drawn(azimuthalEqualArea([1, 1]), 0)).toBeCloseTo(truth, 2);
+    expect(drawn(mercator, 60) / drawn(mercator, 0)).toBeGreaterThan(truth * 3);
+  });
+  it('measures square kilometres', () => {
+    expect(areaOf(cell(0))).toBeGreaterThan(49000);
+    expect(areaOf(cell(0))).toBeLessThan(50000);
+  });
 });
