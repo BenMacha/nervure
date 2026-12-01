@@ -76,6 +76,22 @@ export function exportSVG(svg: SVGSVGElement, theme: Theme, o: ExportOptions = {
   const [w, h] = viewBox(svg);
   const copy = svg.cloneNode(true) as SVGSVGElement;
   inlineStyles(svg, copy);
+  // A layer drawn on a canvas (dense points) becomes a picture: a copy of a canvas has no pixels.
+  const layers = svg.querySelectorAll('[data-part="canvas"]');
+  copy.querySelectorAll('[data-part="canvas"]').forEach((holder, i) => {
+    const pixels = layers[i]?.querySelector('canvas');
+    const at = (k: string) => holder.getAttribute(k) ?? 0;
+    const image = svgEl('image', {
+      x: at('x'),
+      y: at('y'),
+      width: at('width'),
+      height: at('height'),
+      'data-part': 'canvas',
+    });
+    const url = pixels?.toDataURL('image/png');
+    if (url) image.setAttribute('href', url);
+    holder.replaceWith(image);
+  });
   copy.querySelectorAll('[data-part="hover"],[data-part="guide"],[data-part="controls"]').forEach((e) => {
     e.remove();
   });

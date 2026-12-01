@@ -194,6 +194,11 @@ export interface ScatterSpec extends Base {
   annotations?: Annotation[];
   tooltip?: (point: ScatterPoint, format: (v: number) => string) => string[];
   onPointClick?: (point: ScatterPoint) => void;
+  /**
+   * Points as SVG circles, or painted on one canvas: much faster with tens of thousands of points.
+   * `auto` (default) uses a canvas above 3000 points, where there is one. Axes, legend and labels stay SVG.
+   */
+  render?: 'svg' | 'canvas' | 'auto';
 }
 export interface Item {
   name: string;

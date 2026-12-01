@@ -3,6 +3,10 @@ import { svgEl, textWidth } from '../../core/dom.ts';
 import { linear, niceDomain } from '../../core/scale.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { ScatterSpec, ScatterPoint } from '../../types.ts';
+import { canvas2d, paintDots } from './dense.ts';
+
+/** Above this many points, `render: 'auto'` paints them on a canvas. */
+const DENSE = 3000;
 
 function draw(c: Ctx, s: ScatterSpec): void {
   const groups = [...new Set(s.data.map((p) => p.group).filter((g): g is string => !!g))];
@@ -46,40 +50,75 @@ function draw(c: Ctx, s: ScatterSpec): void {
       `translate(12 ${(T + B) / 2}) rotate(-90)`,
     );
   const marks = svgEl('g', { 'data-part': 'series' }, c.svg);
-  s.data
-    .filter((p) => !p.group || !c.hidden.has(p.group))
-    .sort((a, b) => (b.r ?? 0) - (a.r ?? 0))
-    .forEach((p, i) => {
-      const color = paint(p);
-      const active = !!s.onPointClick && p.id !== undefined;
-      const dot = svgEl(
-        'circle',
-        {
-          cx: x(p.x),
-          cy: y(p.y),
-          r: p.radius ?? 4 + (Math.max(0, Math.min(100, p.r ?? 0)) / 100) * 14,
-          fill: color,
-          'fill-opacity': p.color || p.group ? 0.6 : 0.35,
-          stroke: color,
-          'stroke-opacity': 0.8,
+  const shown = s.data.filter((p) => !p.group || !c.hidden.has(p.group)).sort((a, b) => (b.r ?? 0) - (a.r ?? 0));
+  const radius = (p: ScatterPoint) => p.radius ?? 4 + (Math.max(0, Math.min(100, p.r ?? 0)) / 100) * 14;
+  const lines = (p: ScatterPoint) => s.tooltip?.(p, (v) => c.fmt(v)) ?? [p.label, `${c.fmt(p.x)} · ${c.fmt(p.y)}`];
+  const tip = (p: ScatterPoint, px: number, py: number) => {
+    const l = lines(p);
+    c.tip(
+      px,
+      py,
+      l[0] ?? '',
+      l.slice(1).map((name) => ({ name })),
+    );
+  };
+  const mode = s.render ?? 'auto';
+  const canvas = mode === 'svg' || (mode === 'auto' && shown.length <= DENSE) ? null : canvas2d();
+  if (canvas) {
+    const onClick = s.onPointClick;
+    paintDots(
+      c,
+      canvas,
+      shown.map((p) => ({
+        x: x(p.x),
+        y: y(p.y),
+        r: radius(p),
+        color: paint(p),
+        alpha: p.color || p.group ? 0.6 : 0.35,
+        item: p,
+      })),
+      { L, R, T, B },
+      {
+        label: `${shown.length} points`,
+        tip: (d) => {
+          tip(d.item, d.x, d.y);
         },
-        marks,
-      );
-      if (active) clickable(dot, p.label, () => s.onPointClick!(p));
-      if (s.labels) text(c, x(p.x), y(p.y) - (p.radius ?? 6) - 4, p.label, marks, { anchor: 'middle', size: 10 });
-      hover(c, dot, (px, py) => {
-        const lines = s.tooltip?.(p, (v) => c.fmt(v)) ?? [p.label, `${c.fmt(p.x)} · ${c.fmt(p.y)}`];
-        c.tip(
-          px,
-          py,
-          lines[0] ?? '',
-          lines.slice(1).map((name) => ({ name })),
-        );
-      });
-      if (c.anim) {
-        dot.style.transformOrigin = `${x(p.x)}px ${y(p.y)}px`;
-        c.animate(dot, [{ transform: 'scale(0)' }, { transform: 'none' }], 500, Math.min(600, i * 12));
-      }
+        click:
+          onClick &&
+          ((d) => {
+            if (d.item.id !== undefined) onClick(d.item);
+          }),
+      },
+    );
+  }
+  (canvas ? [] : shown).forEach((p, i) => {
+    const color = paint(p);
+    const active = !!s.onPointClick && p.id !== undefined;
+    const dot = svgEl(
+      'circle',
+      {
+        cx: x(p.x),
+        cy: y(p.y),
+        r: radius(p),
+        fill: color,
+        'fill-opacity': p.color || p.group ? 0.6 : 0.35,
+        stroke: color,
+        'stroke-opacity': 0.8,
+      },
+      marks,
+    );
+    if (active) clickable(dot, p.label, () => s.onPointClick!(p));
+    hover(c, dot, (px, py) => {
+      tip(p, px, py);
+    });
+    if (c.anim) {
+      dot.style.transformOrigin = `${x(p.x)}px ${y(p.y)}px`;
+      c.animate(dot, [{ transform: 'scale(0)' }, { transform: 'none' }], 500, Math.min(600, i * 12));
+    }
+  });
+  if (s.labels)
+    shown.forEach((p) => {
+      text(c, x(p.x), y(p.y) - (p.radius ?? 6) - 4, p.label, marks, { anchor: 'middle', size: 10 });
     });
   c.lines.forEach((l) => {
     if (typeof l.at === 'number') refLine(c, l, x(l.at), true, { L, R, T, B });
