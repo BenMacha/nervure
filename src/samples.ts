@@ -1,4 +1,4 @@
-import type { ChartSpec } from './types.ts';
+import type { ChartSpec, Topology } from './types.ts';
 
 /** Made-up data for each chart type: the gallery, the editor and the tests use it. The same seed gives the same data. */
 export interface Rand {
@@ -117,6 +117,104 @@ const tree = () => ({
 });
 const samples3 = (r: Rand, n = 4) =>
   TEAMS.slice(0, n).map((name) => ({ name, values: r.normal(r(40, 80), r(30, 70), r(6, 16)) }));
+
+// Batch E: domains and maps.
+/** Continents drawn with a few points, from Natural Earth (public domain): enough for a sample, not for a real map. Shared borders are shared arcs. */
+const ARCS =
+  '141 -3 151 -10 141 -9,141 -9 141 -3,170 -44 174 -41 169 -47 167 -46 170 -44,126 -32 115 -34 114 -22 132 -11 136 -12 136 -15 140 -18 143 -11 154 -28 150 -37 146 -39 141 -38 138 -33 136 -35 131 -31 126 -32,39 -5 41 -15 35 -20 35 -24 28 -33 20 -35 12 -18 14 -11 9 4 4 6 -8 4 -18 15 -16 24 -6 36 10 37 10 34 19 30 22 33 34 31,34 31 35 30,35 30 33 29 43 12 51 12 39 -5,50 -12 45 -26 44 -17 50 -12,-123 49 -134 58 -147 61 -165 54 -157 59 -166 61 -161 65 -168 66 -162 66 -167 68 -157 71 -96 67 -94 72 -87 67 -86 70 -81 69 -93 62 -95 59 -92 57 -82 55 -80 51 -77 57 -78 62 -74 62 -68 58 -65 60 -56 54 -71 47 -65 49 -64 46 -60 46 -67 45 -76 39 -76 36 -81 31 -80 25 -86 30 -97 27 -96 19 -87 22 -89 16 -83 15 -82 9 -77 9,-77 9 -78 7,-78 7 -103 18 -114 32 -109 23 -112 25 -124 40 -123 49,-88 74 -97 77 -81 76 -88 74,-56 51 -53 47 -59 48 -56 51,-79 72 -62 67 -68 66 -66 62 -78 64 -73 68 -90 72 -79 72,-122 74 -116 73 -123 71 -126 72 -125 74 -122 74,-107 73 -102 69 -119 72 -107 73,-96 81 -86 79 -96 81,-92 82 -62 83 -81 76 -89 76 -85 78 -87 80 -82 80 -92 82,-47 83 -12 81 -20 80 -18 80 -22 77 -19 74 -26 70 -22 70 -40 65 -45 60 -52 64 -54 67 -51 70 -55 70 -51 71 -59 76 -73 78 -47 83,53 42 50 45 53 47 49 46,49 46 48 50 61 51 61 54 69 55 87 49 99 52 118 50 124 53 131 48 135 48 131 42,131 42 127 34 125 40 118 39 122 37 119 35 122 29 116 23 106 20 109 12 105 9 100 13 99 9 104 1 91 23 80 16 78 8 73 21 49 30 52 24 56 26 60 22 55 17 43 13 35 30,34 31 36 37 28 37 26 39 40 41 40 43,40 43 49 42,49 42 52 37 55 41 53 42,141 -9 131 -1 141 -3,118 4 116 -4 110 -3 110 2 117 7 118 4,123 1 120 -1 123 -1 123 -5 121 -3 120 -6 120 0 123 1,104 -1 105 -6 95 5 104 -1,142 39 140 35 131 34 130 31 140 41 142 39,-58 -34 -57 -37 -65 -41 -68 -52 -75 -52 -70 -20 -81 -6 -78 7,-77 9 -72 12 -72 9 -70 12 -62 11 -54 6,-54 6 -55 2 -52 4,-52 4 -50 0 -35 -7 -41 -22 -48 -25 -54 -34 -58 -34,49 46 47 45 49 42,40 43 37 45 39 47 34 44 32 47 28 42,26 42 28 42,26 41 26 42,26 41 23 40 22 36 13 46 18 40 16 38 9 44 3 43 -2 37 -9 37 -9 43 -1 44 -5 49 8 54 9 57 11 54 20 54 23 59 29 60 21 61 24 66 18 63 16 56 6 59 5 62 15 68 28 71 41 67 33 67 37 64 44 66 43 69 69 68 67 71 70 73 73 72 72 66 75 73 82 72 81 74 104 78 114 76 109 74 127 74 131 71 140 73 180 69 180 65 177 65 179 62 164 60 157 51 156 57 164 63 142 59 135 55 141 53 140 48 131 42,54 74 69 77 58 74 55 72 58 71 52 71 54 74,-175 67 -170 66 -173 64 -180 65 -180 69 -175 67,15 80 22 79 16 77 10 80 15 80,-3 53 -5 59 2 53 -5 50 -3 53,-15 66 -19 63 -24 66 -15 66';
+const CONTINENTS: [string, string, string][] = [
+  ['oceania', 'Oceania', '0 1|2|3'],
+  ['africa', 'Africa', '4 5 6|7'],
+  ['north-america', 'North America', '8 9 10|11|12|13|14|15|16|17|18'],
+  ['asia', 'Asia', '19 20 21 -6 22 23 24|-2 25|26|27|28|29'],
+  ['south-america', 'South America', '30 -10 31 32 33'],
+  ['europe', 'Europe', '-21 34 -24 35 -37 -38 38|39|40|41|42|43'],
+];
+const WORLD: Topology = {
+  type: 'Topology',
+  arcs: ARCS.split(',').map((arc) => {
+    const n = arc.split(' ').map(Number);
+    return Array.from({ length: n.length / 2 }, (_, i) => [n[i * 2], n[i * 2 + 1]]);
+  }),
+  objects: {
+    continents: {
+      type: 'GeometryCollection',
+      geometries: CONTINENTS.map(([id, name, rings]) => ({
+        type: 'MultiPolygon',
+        id,
+        properties: { name },
+        arcs: rings.split('|').map((ring) => [ring.split(' ').map(Number)]),
+      })),
+    },
+  },
+};
+const BIG_CITIES: [string, number, number][] = [
+  ['Tunis', 10.2, 36.8],
+  ['Cairo', 31.2, 30],
+  ['Lagos', 3.4, 6.5],
+  ['Nairobi', 36.8, -1.3],
+  ['Johannesburg', 28, -26.2],
+  ['Paris', 2.35, 48.86],
+  ['London', -0.1, 51.5],
+  ['Istanbul', 29, 41],
+  ['Moscow', 37.6, 55.8],
+  ['Dubai', 55.3, 25.3],
+  ['Mumbai', 72.9, 19.1],
+  ['Beijing', 116.4, 39.9],
+  ['Tokyo', 139.7, 35.7],
+  ['Jakarta', 106.8, -6.2],
+  ['Sydney', 151.2, -33.9],
+  ['New York', -74, 40.7],
+  ['Mexico City', -99.1, 19.4],
+  ['Los Angeles', -118.2, 34],
+  ['São Paulo', -46.6, -23.5],
+  ['Buenos Aires', -58.4, -34.6],
+];
+/** Middle of some countries, with their names as in the maps of nervure. */
+const COUNTRIES: [string, string, number, number, string][] = [
+  ['US', 'United States of America', -96, 37, 'Americas'],
+  ['CA', 'Canada', -98, 57, 'Americas'],
+  ['MX', 'Mexico', -102, 24, 'Americas'],
+  ['BR', 'Brazil', -54, -14, 'Americas'],
+  ['AR', 'Argentina', -64, -37, 'Americas'],
+  ['CO', 'Colombia', -73, 4, 'Americas'],
+  ['PE', 'Peru', -75, -9, 'Americas'],
+  ['CL', 'Chile', -71, -36, 'Americas'],
+  ['GB', 'United Kingdom', -2, 54, 'Europe'],
+  ['FR', 'France', 2, 47, 'Europe'],
+  ['DE', 'Germany', 11, 51, 'Europe'],
+  ['ES', 'Spain', -3, 40, 'Europe'],
+  ['IT', 'Italy', 13, 43, 'Europe'],
+  ['PL', 'Poland', 19, 52, 'Europe'],
+  ['SE', 'Sweden', 17, 62, 'Europe'],
+  ['UA', 'Ukraine', 31, 49, 'Europe'],
+  ['RU', 'Russia', 96, 60, 'Europe'],
+  ['TR', 'Turkey', 35, 39, 'Asia'],
+  ['EG', 'Egypt', 31, 27, 'Africa'],
+  ['NG', 'Nigeria', 9, 9, 'Africa'],
+  ['ZA', 'South Africa', 25, -28, 'Africa'],
+  ['KE', 'Kenya', 38, 0, 'Africa'],
+  ['ET', 'Ethiopia', 40, 9, 'Africa'],
+  ['DZ', 'Algeria', 2, 28, 'Africa'],
+  ['MA', 'Morocco', -7, 31, 'Africa'],
+  ['TN', 'Tunisia', 10, 34, 'Africa'],
+  ['CD', 'Democratic Republic of the Congo', 22, -4, 'Africa'],
+  ['SD', 'Sudan', 30, 15, 'Africa'],
+  ['PS', 'Palestine', 35, 31.5, 'Asia'],
+  ['SA', 'Saudi Arabia', 45, 24, 'Asia'],
+  ['IR', 'Iran', 54, 32, 'Asia'],
+  ['PK', 'Pakistan', 69, 30, 'Asia'],
+  ['IN', 'India', 79, 22, 'Asia'],
+  ['BD', 'Bangladesh', 90, 24, 'Asia'],
+  ['CN', "People's Republic of China", 104, 35, 'Asia'],
+  ['JP', 'Japan', 138, 36, 'Asia'],
+  ['KR', 'South Korea', 128, 37, 'Asia'],
+  ['VN', 'Vietnam', 106, 16, 'Asia'],
+  ['TH', 'Thailand', 101, 15, 'Asia'],
+  ['PH', 'Philippines', 122, 12, 'Asia'],
+  ['ID', 'Indonesia', 114, -1, 'Asia'],
+  ['AU', 'Australia', 133, -25, 'Oceania'],
+];
 
 export const samples: Record<string, (r: Rand) => ChartSpec> = {
   line: (r) => ({
@@ -766,6 +864,180 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
   parliament: (r) => ({
     type: 'parliament',
     data: ['Left', 'Greens', 'Centre', 'Right', 'Others'].map((name) => ({ name, seats: r(18, 70) })),
+  }), // Batch E: domains and maps.
+  rings: (r) => ({
+    type: 'rings',
+    data: [
+      { name: 'Move', value: r(240, 820), goal: 600, unit: ' kcal', color: '#d1495b' },
+      { name: 'Exercise', value: r(8, 52), goal: 30, unit: ' min', color: '#7cb342' },
+      { name: 'Stand', value: r(4, 12), goal: 12, unit: ' h', color: '#4f9dde' },
+    ],
+  }),
+  battery: (r) => ({
+    type: 'battery',
+    data: ['Phone', 'Laptop', 'Watch', 'Earbuds'].map((name, i) => ({
+      name,
+      level: i === 3 ? r(3, 18) : r(15, 100),
+      charging: i === 0,
+    })),
+  }),
+  weather: (r) => {
+    const icons = ['sun', 'partly', 'cloud', 'rain', 'storm', 'partly', 'sun', 'snow'] as const;
+    const highs = r.walk(7, r(12, 24), 6, -5);
+    return {
+      type: 'weather',
+      data: DAYS.map((label, i) => {
+        const icon = r.pick(icons.slice(0, highs[i] < 4 ? 8 : 7));
+        const wet = icon === 'rain' || icon === 'storm' || icon === 'snow';
+        return {
+          label,
+          icon,
+          max: Math.round(highs[i]),
+          min: Math.round(highs[i] - r(4, 10)),
+          rain: wet ? r(55, 95) : r(0, 30),
+        };
+      }),
+    };
+  },
+  league: (r) => ({
+    type: 'league',
+    teams: CITIES.map((name) => {
+      const won = r(2, 13);
+      const drawn = r(0, 18 - won);
+      return {
+        name,
+        won,
+        drawn,
+        lost: 18 - won - drawn,
+        for: won * 2 + r(2, 12),
+        against: (18 - won - drawn) * 2 + r(2, 10),
+        form: Array.from({ length: 5 }, () => r.pick(['W', 'D', 'L'] as const)),
+      };
+    }),
+    zones: [
+      { from: 1, to: 2, label: 'Promotion' },
+      { from: 3, to: 4, label: 'Play-offs' },
+      { from: 9, to: 10, label: 'Relegation' },
+    ],
+  }),
+  hypnogram: (r) => ({
+    type: 'hypnogram',
+    start: `23:${String(r(0, 5) * 10).padStart(2, '0')}`,
+    data: [0, 1, 2, 3, 4].flatMap((k) => [
+      { stage: 'light' as const, minutes: r(8, 22) },
+      { stage: 'deep' as const, minutes: Math.max(4, r(30, 45) - k * 9) },
+      { stage: 'light' as const, minutes: r(10, 25) },
+      { stage: 'rem' as const, minutes: r(8, 14) + k * 6 },
+      ...(r(0, 2) ? [] : [{ stage: 'awake' as const, minutes: r(2, 8) }]),
+    ]),
+  }),
+  elevation: (r) => {
+    const hills = [
+      [9, r(320, 460), 3.6, 'Col Blanc'],
+      [22, r(600, 820), 5, 'Pic Noir'],
+      [34, r(220, 380), 3, ''],
+    ] as const;
+    const data: { distance: number; elevation: number; label?: string }[] = Array.from({ length: 81 }, (_, i) => {
+      const km = i / 2;
+      const h = hills.reduce((t, [at, high, wide]) => t + high * Math.exp(-(((km - at) / wide) ** 2) / 2), 0);
+      return { distance: km, elevation: Math.round(420 + h + Math.sin(km * 0.9) * 12) };
+    });
+    // Each name goes on the top of its hill.
+    hills.forEach(([at, , , label]) => {
+      const near = data.slice(at * 2 - 6, at * 2 + 7);
+      const top = near.reduce((m, d) => (d.elevation > m.elevation ? d : m), near[0]);
+      if (label) top.label = label;
+    });
+    return { type: 'elevation', data };
+  },
+  seatmap: (r) => {
+    const plane = r(0, 1) === 0;
+    const state = () => r.pick(['free', 'taken', 'taken', 'free', 'free', 'taken'] as const);
+    if (plane)
+      return {
+        type: 'seatmap',
+        layout: 'plane',
+        categories: [
+          { name: 'Business', price: 420 },
+          { name: 'Comfort', price: 210 },
+          { name: 'Economy', price: 120 },
+        ],
+        rows: Array.from({ length: 14 }, (_, i) => ({
+          name: String(i + 1),
+          seats: [0, 1, 2, -1, 3, 4, 5].map((k) =>
+            k < 0
+              ? null
+              : {
+                  id: `${i + 1}${'ABCDEF'[k]}`,
+                  state:
+                    i === 5 && k === 2 ? ('selected' as const) : i === 12 && k < 2 ? ('accessible' as const) : state(),
+                  category: i < 3 ? 'Business' : i < 7 ? 'Comfort' : 'Economy',
+                },
+          ),
+        })),
+      };
+    return {
+      type: 'seatmap',
+      layout: 'theatre',
+      categories: [
+        { name: 'Front', price: 60 },
+        { name: 'Middle', price: 45 },
+        { name: 'Back', price: 30 },
+      ],
+      rows: 'ABCDEFGHIJ'.split('').map((name, i) => ({
+        name,
+        seats: Array.from({ length: 18 }, (_, k) =>
+          k === 4 || k === 13
+            ? null
+            : {
+                state:
+                  i === 4 && (k === 8 || k === 9)
+                    ? ('selected' as const)
+                    : i === 9 && k < 2
+                      ? ('accessible' as const)
+                      : state(),
+                category: i < 3 ? 'Front' : i < 7 ? 'Middle' : 'Back',
+              },
+        ),
+      })),
+    };
+  },
+  moon: (r) => ({ type: 'moon', month: `2026-${String(r(1, 12)).padStart(2, '0')}` }),
+  cartogram: (r) => ({
+    type: 'cartogram',
+    projection: 'naturalEarth',
+    geo: {
+      type: 'FeatureCollection',
+      features: COUNTRIES.map(([id, name, lon, lat]) => ({
+        type: 'Feature',
+        id,
+        properties: { name },
+        geometry: { type: 'Point', coordinates: [lon, lat] },
+      })),
+    },
+    values: Object.fromEntries(COUNTRIES.map(([id]) => [id, r(4, 140)])),
+    groups: Object.fromEntries(COUNTRIES.map(([id, , , , group]) => [id, group])),
+  }),
+  bubblemap: (r) => ({
+    type: 'map',
+    geo: WORLD,
+    projection: 'naturalEarth',
+    points: BIG_CITIES.map(([label, lon, lat]) => ({ label, lon, lat, value: r(5, 100) })),
+  }),
+  globe: (r) => ({
+    type: 'map',
+    geo: WORLD,
+    projection: 'orthographic',
+    rotate: [r(0, 40), r(10, 35)],
+    zoom: true,
+    color: ['#1d6a5e', '#2a9d8f', '#edb73b'],
+    values: Object.fromEntries(CONTINENTS.map(([id]) => [id, r(10, 99)])),
+    routes: BIG_CITIES.slice(5, 9).map(([label, lon, lat]) => ({
+      from: [10.2, 36.8] as [number, number],
+      to: [lon, lat] as [number, number],
+      label,
+    })),
+    points: [{ label: 'Tunis', lon: 10.2, lat: 36.8 }],
   }),
   /* batch B */
   diverging: (r) => ({

@@ -136,6 +136,16 @@ const loaders: Record<string, Loader> = {
   roadmap: async () => (await import('./charts/diagram/roadmap.ts')).roadmap,
   swot: async () => (await import('./charts/diagram/swot.ts')).swot,
   wbs: async () => (await import('./charts/diagram/wbs.ts')).wbs,
+  // Domains and maps, batch E.
+  rings: async () => (await import('./charts/domain/rings.ts')).rings,
+  battery: async () => (await import('./charts/domain/battery.ts')).battery,
+  weather: async () => (await import('./charts/domain/weather.ts')).weather,
+  league: async () => (await import('./charts/domain/league.ts')).league,
+  hypnogram: async () => (await import('./charts/domain/hypnogram.ts')).hypnogram,
+  elevation: async () => (await import('./charts/domain/elevation.ts')).elevation,
+  seatmap: async () => (await import('./charts/domain/seatmap.ts')).seatmap,
+  moon: async () => (await import('./charts/domain/moon.ts')).moon,
+  cartogram: async () => (await import('./charts/map/cartogram.ts')).cartogram,
 };
 
 const ready = new Map<string, Promise<void>>();
