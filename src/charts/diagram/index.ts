@@ -1,0 +1,24 @@
+import { registerChart } from '../../core/registry.ts';
+import { cycle } from './cycle.ts';
+import { er } from './er.ts';
+import { events } from './events.ts';
+import { fishbone } from './fishbone.ts';
+import { flowchart } from './flowchart.ts';
+import { mindmap } from './mindmap.ts';
+import { orgchart } from './orgchart.ts';
+import { quadrant } from './quadrant.ts';
+import { sequence } from './sequence.ts';
+import { steps } from './steps.ts';
+import { triangle } from './triangle.ts';
+
+registerChart('cycle', cycle);
+registerChart('er', er);
+registerChart('events', events);
+registerChart('fishbone', fishbone);
+registerChart('flowchart', flowchart);
+registerChart('mindmap', mindmap);
+registerChart('orgchart', orgchart);
+registerChart('quadrant', quadrant);
+registerChart('sequence', sequence);
+registerChart('steps', steps);
+registerChart('triangle', triangle);

@@ -443,6 +443,126 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
   sunburst: (r) => ({ type: 'sunburst', data: shops(r) }),
   icicle: (r) => ({ type: 'icicle', data: shops(r) }),
   dendrogram: () => ({ type: 'dendrogram', root: tree() }),
+  flowchart: () => ({
+    type: 'flowchart',
+    nodes: [
+      { id: 'start', label: 'Order received', shape: 'round' },
+      { id: 'stock', label: 'In stock?', shape: 'diamond' },
+      { id: 'buy', label: 'Order from supplier' },
+      { id: 'pay', label: 'Payment', shape: 'data' },
+      { id: 'ok', label: 'Paid?', shape: 'diamond' },
+      { id: 'pack', label: 'Pack and send' },
+      { id: 'mail', label: 'Remind the client', shape: 'hexagon' },
+      { id: 'end', label: 'Delivered', shape: 'round' },
+    ],
+    links: [
+      { from: 'start', to: 'stock' },
+      { from: 'stock', to: 'pay', label: 'yes' },
+      { from: 'stock', to: 'buy', label: 'no' },
+      { from: 'buy', to: 'ok', dashed: true },
+      { from: 'pay', to: 'ok' },
+      { from: 'ok', to: 'pack', label: 'yes' },
+      { from: 'ok', to: 'mail', label: 'no' },
+      { from: 'mail', to: 'pay', dashed: true },
+      { from: 'pack', to: 'end' },
+    ],
+  }),
+  orgchart: (r) => ({
+    type: 'orgchart',
+    root: {
+      name: r.pick(['Amira', 'Youssef', 'Lina']),
+      role: 'Director',
+      children: [
+        {
+          name: 'Sami',
+          role: 'Sales',
+          children: [
+            { name: 'Nour', role: 'Shops' },
+            { name: 'Adam', role: 'Web' },
+          ],
+        },
+        {
+          name: 'Ines',
+          role: 'Product',
+          children: [
+            { name: 'Omar', role: 'Design' },
+            { name: 'Sara', role: 'Build' },
+          ],
+        },
+        { name: 'Karim', role: 'Finance' },
+      ],
+    },
+  }),
+  mindmap: () => ({ type: 'mindmap', root: tree() }),
+  sequence: () => ({
+    type: 'sequence',
+    actors: ['Browser', 'Server', 'Database'],
+    messages: [
+      { from: 'Browser', to: 'Server', text: 'Sign in' },
+      { from: 'Server', to: 'Database', text: 'Find the user' },
+      { from: 'Database', to: 'Server', text: 'User', dashed: true },
+      { from: 'Server', to: 'Server', text: 'Check the password' },
+      { from: 'Server', to: 'Browser', text: 'Token', dashed: true },
+    ],
+  }),
+  er: () => ({
+    type: 'er',
+    entities: [
+      { name: 'Client', fields: ['id', 'name', 'email'] },
+      { name: 'Order', fields: ['id', 'client_id', 'date', 'total'] },
+      { name: 'Line', fields: ['order_id', 'product_id', 'quantity'] },
+      { name: 'Product', fields: ['id', 'name', 'price'] },
+    ],
+    relations: [
+      { from: 'Client', to: 'Order', label: '1 to n' },
+      { from: 'Order', to: 'Line', label: '1 to n' },
+      { from: 'Line', to: 'Product', label: 'n to 1' },
+    ],
+  }),
+  quadrant: (r) => ({
+    type: 'quadrant',
+    zones: ['Plan', 'Do first', 'Delegate', 'Drop'],
+    xLabel: 'Urgency',
+    yLabel: 'Importance',
+    data: r.some(FOODS, 8).map((name) => ({ name, x: r(0, 100), y: r(0, 100) })),
+  }),
+  fishbone: () => ({
+    type: 'fishbone',
+    effect: 'Late delivery',
+    causes: [
+      { name: 'People', items: ['Training', 'Absences'] },
+      { name: 'Method', items: ['Planning', 'Priorities'] },
+      { name: 'Machines', items: ['Failures', 'Speed'] },
+      { name: 'Material', items: ['Stock', 'Quality'] },
+      { name: 'Place', items: ['Traffic', 'Space'] },
+      { name: 'Measure', items: ['Estimates', 'Alerts'] },
+    ],
+  }),
+  cycle: () => ({ type: 'cycle', center: 'Improve', steps: ['Plan', 'Do', 'Check', 'Act', 'Share'] }),
+  triangle: (r) => ({
+    type: 'triangle',
+    data: ['Vision', 'Goals', 'Projects', 'Tasks'].map((name, i) => ({ name, value: r(1, 4) * 4 ** i })),
+  }),
+  steps: (r) => ({
+    type: 'steps',
+    done: r(2, 4),
+    data: [
+      { name: 'Brief', text: 'Understand the need' },
+      { name: 'Design', text: 'Draw two ideas' },
+      { name: 'Build', text: 'Write and test' },
+      { name: 'Launch', text: 'Open to everyone' },
+    ],
+  }),
+  events: () => ({
+    type: 'events',
+    data: [
+      { date: '2019', text: 'First shop' },
+      { date: '2021', text: 'Online sales' },
+      { date: '2023', text: 'Second country' },
+      { date: '2024', text: 'New warehouse' },
+      { date: '2026', text: 'One million clients' },
+    ],
+  }),
 };
 
 /** A spec of this kind, from made-up data. */
