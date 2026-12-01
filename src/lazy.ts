@@ -114,6 +114,16 @@ const loaders: Record<string, Loader> = {
   gantt: async () => (await import('./charts/time/gantt.ts')).gantt,
   milestones: async () => (await import('./charts/time/milestones.ts')).milestones,
   clock: async () => (await import('./charts/time/clock.ts')).clock,
+  // Batch A: distribution and statistics.
+  contour: async () => (await import('./charts/distribution/contour.ts')).contour,
+  density: async () => (await import('./charts/distribution/density.ts')).density,
+  ecdf: async () => (await import('./charts/distribution/ecdf.ts')).ecdf,
+  fan: async () => (await import('./charts/distribution/fan.ts')).fan,
+  qq: async () => (await import('./charts/distribution/qq.ts')).qq,
+  raincloud: async () => (await import('./charts/distribution/raincloud.ts')).raincloud,
+  regression: async () => (await import('./charts/distribution/regression.ts')).regression,
+  strip: async () => (await import('./charts/distribution/strip.ts')).strip,
+  wilkinson: async () => (await import('./charts/distribution/wilkinson.ts')).wilkinson,
 };
 
 const ready = new Map<string, Promise<void>>();

@@ -57,6 +57,17 @@ const families: [string, string, Row[]][] = [
     ['ternary', 'Ternary plot', 'Three shares of a whole, in a triangle.', 'Mixtures: soils, alloys, votes between three parties.'],
     // batch B
     ['barcode', 'Barcode plot', 'One thin tick for each value, a row for each group.', 'Where values gather and where they are rare, in little room.'],
+    // Batch A: distribution and statistics.
+    ['density', 'Density plot', 'Smooth curves of where the values gather, one per group.', 'Comparing the shape of two or three samples on one axis.'],
+    ['ecdf', 'Cumulative distribution', 'For each value, the share of the sample at or below it.', 'Reading medians and percentiles, and comparing samples without bins.'],
+    ['qq', 'Q-Q plot', 'Sorted values against those of a normal distribution, with the line they would follow.', 'Checking whether a sample is normal, skewed or has heavy tails.'],
+    ['raincloud', 'Raincloud plot', 'Half a violin, a box and every value, for each group.', 'Showing the shape, the summary and the raw data at once.'],
+    ['wilkinson', 'Dot plot', 'Each value as a dot, piled up in stacks.', 'Small samples, where people should count the values.'],
+    ['strip', 'Strip plot', 'Every value of each category, spread a little sideways, with the median.', 'Small samples per group, without hiding a single value.'],
+    ['contour', 'Density contours', 'Lines around the places where points crowd together.', 'Clouds of many points, and finding their centres.'],
+    ['regression', 'Regression line', 'Points with the line that fits them best, its band of confidence and R².', 'Showing how much one measure follows another.'],
+    ['fan', 'Fan chart', 'A history, then a forecast whose bands widen with time.', 'Forecasts of sales, prices or rates, with how sure they are.'],
+    ['bubble', 'Bubble chart', 'Points on two axes, sized by a third value, with names and groups.', 'Comparing a few items on three measures at once.'],
   ]],
   ['Comparison', 'comparison', [
     ['lollipop', 'Lollipop chart', 'A thin stem and a dot.', 'Many categories with close values.'],
