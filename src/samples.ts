@@ -767,6 +767,87 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     type: 'parliament',
     data: ['Left', 'Greens', 'Centre', 'Right', 'Others'].map((name) => ({ name, seats: r(18, 70) })),
   }),
+  // batch C: finance and time
+  pointfigure: (r) => ({
+    type: 'pointfigure',
+    data: candles(r, 160).map((d) => ({ label: d.label, close: d.close })),
+    reversal: 3,
+  }),
+  depth: (r) => {
+    const mid = r(980, 1020) / 10;
+    const side = (sign: number) =>
+      Array.from({ length: 24 }, (_, i) => ({
+        price: Math.round((mid + sign * (0.05 + i * 0.12 + r(0, 5) / 100)) * 100) / 100,
+        size: r(4, 40) + i * r(1, 6),
+      }));
+    return { type: 'depth', bids: side(-1), asks: side(1) };
+  },
+  volumeprofile: (r) => ({ type: 'volumeprofile', data: candles(r, 70), candles: true }),
+  drawdown: (r) => ({
+    type: 'drawdown',
+    data: r
+      .walk(120, 100, 6, 20)
+      .map((value, i) => ({ label: `${MONTHS[i % 12]} ${2016 + Math.floor(i / 12)}`, value })),
+  }),
+  returns: (r) => ({
+    type: 'returns',
+    data: [2020, 2021, 2022, 2023, 2024, 2025].map((year, k) => ({
+      year,
+      months: MONTHS.map((_, m) => (k === 5 && m > 9 ? null : r(-70, 85) / 10)),
+    })),
+  }),
+  spiral: (r) => ({
+    type: 'spiral',
+    period: 12,
+    steps: MONTHS,
+    turns: ['2021', '2022', '2023', '2024', '2025'],
+    data: Array.from({ length: 60 }, (_, i) => ({
+      label: `${MONTHS[i % 12]} ${2021 + Math.floor(i / 12)}`,
+      value: Math.round(50 + 30 * Math.sin(((i % 12) / 12) * Math.PI * 2 - 1.2) + i * 0.4 + r(-8, 8)),
+    })),
+  }),
+  gantt: (r) => {
+    const start = Date.UTC(2026, 0, 5);
+    const at = (days: number) => start + days * DAY;
+    const a = r(8, 14);
+    const b = a + r(10, 18);
+    return {
+      type: 'gantt',
+      today: at(b + 4),
+      tasks: [
+        { id: 'brief', name: 'Brief', start: at(0), end: at(a), progress: 1 },
+        { id: 'design', name: 'Design', start: at(a), end: at(b), progress: 1, after: ['brief'] },
+        { id: 'build', name: 'Build', start: at(b), end: at(b + 28), progress: 0.35, after: ['design'] },
+        { id: 'content', name: 'Content', start: at(b - 4), end: at(b + 18), progress: 0.6, after: ['brief'] },
+        { id: 'test', name: 'Test', start: at(b + 28), end: at(b + 40), progress: 0, after: ['build', 'content'] },
+        { id: 'launch', name: 'Launch', start: at(b + 42), after: ['test'] },
+      ],
+    };
+  },
+  milestones: () => ({
+    type: 'milestones',
+    data: [
+      { date: 'Jan 2024', title: 'First idea', text: 'A sketch on paper and three people around a table.', done: true },
+      { date: 'Jun 2024', title: 'Prototype', text: 'Ten testers use it every day for a month.', done: true },
+      { date: 'Feb 2025', title: 'Public launch', text: 'Open to everybody, free for small teams.', done: true },
+      { date: 'Oct 2025', title: 'Mobile app', text: 'The same tools in the pocket, offline too.', done: true },
+      { date: 'May 2026', title: 'Ten thousand users', text: 'And a team of twelve.' },
+      { date: '2027', title: 'Next steps', text: 'New languages and a plan for schools.' },
+    ],
+  }),
+  clock: (r) => {
+    const day = (peak: number, size: number) =>
+      Array.from({ length: 24 }, (_, h) =>
+        Math.max(0, Math.round(size * Math.exp(-(((h - peak) / 3.2) ** 2)) + r(0, size / 8))),
+      );
+    return {
+      type: 'clock',
+      series: [
+        { name: 'Weekdays', data: day(13, 80).map((v, h) => v + Math.round(40 * Math.exp(-(((h - 8.5) / 1.6) ** 2)))) },
+        { name: 'Weekend', data: day(16, 70) },
+      ],
+    };
+  },
 };
 
 /** A spec of this kind, from made-up data. */

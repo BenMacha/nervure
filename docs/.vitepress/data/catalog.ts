@@ -35,6 +35,12 @@ const families: [string, string, Row[]][] = [
     ['heikinashi', 'Heikin-Ashi chart', 'Candles smoothed by the ones before them.', 'Reading a trend without its noise.'],
     ['kagi', 'Kagi chart', 'A line that turns only when prices come back far enough; thick above the last high, thin below the last low.', 'Trends and reversals of a price, without the noise of small moves.'],
     ['renko', 'Renko chart', 'A brick each time the price moves by a fixed amount.', 'Price moves, whatever the time they take.'],
+    // batch C: finance
+    ['pointfigure', 'Point and figure chart', 'Columns of X while the price rises by a box, of O while it falls; a new column after a move back of several boxes.', 'Support, resistance and breakouts, without time or small moves.'],
+    ['depth', 'Market depth chart', 'Bids and asks added up from the mid price outwards, as two steps.', 'Order books: where buyers and sellers wait, and how thin the market is.'],
+    ['volumeprofile', 'Volume profile', 'Prices with the volume traded at each level on the side, and the busiest level marked.', 'Finding the prices where most of the trading happened.'],
+    ['drawdown', 'Drawdown chart', 'How far a price or a portfolio stands below its last peak, with the deepest fall marked.', 'The risk of a fund or a strategy, and how long it took to recover.'],
+    ['returns', 'Monthly returns', 'Years by months, green above zero and red below, with the return of each year.', 'Performance reports of a fund, a portfolio or a strategy.'],
   ]],
   ['Distribution', 'distribution', [
     ['histogram', 'Histogram', 'How many values fall in each interval, with their density.', 'The shape of a large sample.'],
@@ -67,6 +73,11 @@ const families: [string, string, Row[]][] = [
     ['calendar', 'Calendar heatmap', 'A square for each day.', 'Habits and activity over a year.'],
     ['timeline', 'Gantt chart', 'Bars on a calendar.', 'Plans, phases and bookings.'],
     ['events', 'Event timeline', 'Dates along a line.', 'A history in a few moments.'],
+    // batch C: time
+    ['spiral', 'Time spiral', 'One turn for each year, so that the same months line up.', 'Seasons and cycles over several years.'],
+    ['gantt', 'Gantt chart with dependencies', 'Tasks on a calendar, arrows to the tasks that wait for them, milestones, progress and today.', 'Project plans where the order of the work matters.'],
+    ['milestones', 'Milestone timeline', 'Dates down a line, with a card on one side then the other.', 'The story of a project or a company, in a few steps.'],
+    ['clock', '24-hour clock chart', 'A bar for each hour around a clock face, with a second series beside it.', 'When things happen in a day: visits, calls, energy use.'],
   ]],
   ['Circles and gauges', 'circles', [
     ['radar', 'Radar chart', 'Several criteria around a centre.', 'Profiles of two or three items.'],
