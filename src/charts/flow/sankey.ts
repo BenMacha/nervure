@@ -3,7 +3,7 @@ import { fit, svgEl, textWidth } from '../../core/dom.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import { sankeyLayout } from './sankey-layout.ts';
 import type { SankeySpec } from '../../specs/flow.ts';
-import { series } from '../shared.ts';
+import { grow, series } from '../shared.ts';
 
 const WIDTH = 14;
 
@@ -26,42 +26,26 @@ function draw(c: Ctx, s: SankeySpec): void {
     const m = (x0 + x1) / 2;
     const y0 = 4 + l.y0 + l.h / 2;
     const y1 = 4 + l.y1 + l.h / 2;
+    const top = `C${m} ${y0 - l.h / 2} ${m} ${y1 - l.h / 2} ${x1} ${y1 - l.h / 2}`;
+    const bottom = `C${m} ${y1 + l.h / 2} ${m} ${y0 + l.h / 2} ${x0} ${y0 + l.h / 2}`;
+    const d = `M${x0} ${y0 - l.h / 2}${top}V${y1 + l.h / 2}${bottom}Z`;
     const e = svgEl(
       'path',
-      {
-        d: `M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}`,
-        fill: 'none',
-        stroke: color.get(l.source),
-        'stroke-width': l.h,
-        'stroke-opacity': 0.35,
-        'data-series': l.source,
-        'data-target': l.target,
-      },
+      { d, fill: color.get(l.source), 'fill-opacity': 0.35, 'data-series': l.source, 'data-target': l.target },
       g,
     );
-    if (c.anim) {
-      e.setAttribute('pathLength', '1');
-      c.animate(
-        e,
-        [
-          { strokeDasharray: '1', strokeDashoffset: '1' },
-          { strokeDasharray: '1', strokeDashoffset: '0' },
-        ],
-        800,
-        (layer.get(l.source) ?? 0) * 250 + i * 20,
-      );
-    }
+    grow(c, e, x0, 0, 'X', (layer.get(l.source) ?? 0) * 250 + i * 20, 700);
     hover(
       c,
       e,
       (px, py) => {
-        e.setAttribute('stroke-opacity', '0.6');
+        e.setAttribute('fill-opacity', '0.6');
         c.tip(px, py, `${l.source} \u2192 ${l.target}`, [
           { color: color.get(l.source), name: '', value: c.fmt(l.value) },
         ]);
       },
       () => {
-        e.setAttribute('stroke-opacity', '0.35');
+        e.setAttribute('fill-opacity', '0.35');
       },
     );
   });
