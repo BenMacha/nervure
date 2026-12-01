@@ -75,7 +75,7 @@ export function exportSVG(svg: SVGSVGElement, theme: Theme, o: ExportOptions = {
   finishAnimations(svg);
   const [w, h] = viewBox(svg);
   const copy = svg.cloneNode(true) as SVGSVGElement;
-  inlineStyles(svg, copy);
+  if (typeof getComputedStyle === 'function') inlineStyles(svg, copy);
   // A layer drawn on a canvas (dense points) becomes a picture: a copy of a canvas has no pixels.
   const layers = svg.querySelectorAll('[data-part="canvas"]');
   copy.querySelectorAll('[data-part="canvas"]').forEach((holder, i) => {

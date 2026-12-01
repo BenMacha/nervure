@@ -122,6 +122,10 @@
       "types": "./dist/server.d.ts",
       "default": "./dist/server.js"
     },
+    "./render": {
+      "types": "./dist/render.d.ts",
+      "default": "./dist/render.js"
+    },
     "./maps": {
       "types": "./dist/maps.d.ts",
       "default": "./dist/maps.js"
