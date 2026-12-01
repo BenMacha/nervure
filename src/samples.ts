@@ -767,6 +767,78 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     type: 'parliament',
     data: ['Left', 'Greens', 'Centre', 'Right', 'Others'].map((name) => ({ name, seats: r(18, 70) })),
   }),
+  // Batch A: distribution and statistics.
+  density: (r) => ({ type: 'density', rug: true, xLabel: 'Minutes', data: samples3(r, 3) }),
+  ecdf: (r) => ({ type: 'ecdf', xLabel: 'Delivery time (days)', data: samples3(r, 3) }),
+  qq: (r) => ({
+    type: 'qq',
+    yLabel: 'Sample',
+    data: [
+      { name: 'Heights', values: r.normal(80, 170, 8) },
+      { name: 'Waiting times', values: r.normal(80, 0, 1).map((v) => Math.round(Math.exp(v / 1.6) * 40 + 120)) },
+    ],
+  }),
+  raincloud: (r) => ({ type: 'raincloud', data: samples3(r, 3) }),
+  wilkinson: (r) => ({ type: 'wilkinson', xLabel: 'Score', values: r.normal(70, 60, 12) }),
+  strip: (r) => ({ type: 'strip', data: samples3(r, 4).map((d) => ({ ...d, values: d.values.slice(0, r(20, 40)) })) }),
+  contour: (r) => {
+    const a = r.normal(160, 40, 9);
+    const b = r.normal(160, 25, 7);
+    const c = r.normal(120, 70, 7);
+    const d = r.normal(120, 60, 6);
+    return {
+      type: 'contour',
+      xLabel: 'Duration',
+      yLabel: 'Wait',
+      data: [...a.map((x, i) => ({ x, y: b[i] + x * 0.3 })), ...c.map((x, i) => ({ x, y: d[i] }))],
+    };
+  },
+  regression: (r) => {
+    const xs = Array.from({ length: 40 }, () => r(10, 90));
+    const noise = r.normal(40, 0, 9);
+    return {
+      type: 'regression',
+      xLabel: 'Hours of study',
+      yLabel: 'Score',
+      data: xs.map((x, i) => ({ x, y: Math.round(20 + x * 0.7 + noise[i]), label: `Student ${i + 1}` })),
+    };
+  },
+  fan: (r) => {
+    const history = r.walk(30, 100, 8, 40);
+    const end = history[history.length - 1];
+    const slope = r(-5, 15) / 10;
+    const labels = Array.from({ length: 42 }, (_, i) => `${MONTHS[i % 12]} ${String(24 + Math.floor(i / 12))}`);
+    return {
+      type: 'fan',
+      labels,
+      history,
+      forecast: Array.from({ length: 12 }, (_, i) => {
+        const value = Math.round((end + slope * (i + 1)) * 10) / 10;
+        const spread = 3 * Math.sqrt(i + 1);
+        return {
+          value,
+          ranges: [0.67, 1.28, 1.96].map((z): [number, number] => [
+            Math.round((value - z * spread) * 10) / 10,
+            Math.round((value + z * spread) * 10) / 10,
+          ]),
+        };
+      }),
+    };
+  },
+  bubble: (r) => ({
+    type: 'scatter',
+    xLabel: 'Price',
+    yLabel: 'Rating',
+    labels: true,
+    legend: true,
+    data: r.some(CITIES, 9).map((label, i) => ({
+      x: r(10, 90),
+      y: r(20, 95),
+      radius: r(7, 24),
+      label,
+      group: TEAMS[i % 3],
+    })),
+  }),
 };
 
 /** A spec of this kind, from made-up data. */
