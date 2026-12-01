@@ -767,6 +767,77 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     type: 'parliament',
     data: ['Left', 'Greens', 'Centre', 'Right', 'Others'].map((name) => ({ name, seats: r(18, 70) })),
   }),
+  /* batch B */
+  diverging: (r) => ({
+    type: 'diverging',
+    below: 'Fewer',
+    above: 'More',
+    sort: true,
+    data: r.some(CITIES, 8).map((name) => ({ name, value: r(-40, 55) })),
+  }),
+  range: (r) => ({
+    type: 'range',
+    valueName: 'Today',
+    data: r.some(CITIES, 6).map((name) => {
+      const min = r(-4, 12);
+      const max = min + r(8, 22);
+      return { name, min, max, value: r(min, max) };
+    }),
+    format: { unit: '°C' },
+  }),
+  barcode: (r) => ({
+    type: 'barcode',
+    data: TEAMS.map((name) => ({ name, values: r.normal(r(18, 40), r(40, 70), r(6, 16)) })),
+  }),
+  cleveland: (r) => ({
+    type: 'cleveland',
+    valueName: 'This year',
+    beforeName: 'Last year',
+    data: r.some(CITIES, 8).map((name) => ({ name, value: r(30, 90), before: r(30, 90) })),
+  }),
+  circularbar: (r) => ({
+    type: 'circularbar',
+    sort: true,
+    center: 'Sales',
+    data: items(r, 12, 20, 100),
+  }),
+  facet: (r) => ({
+    type: 'facet',
+    categories: MONTHS,
+    panels: TEAMS.slice(0, 4).map((name) => ({ name, data: r.walk(12, r(30, 60), 14) })),
+  }),
+  bubblematrix: (r) => ({
+    type: 'bubblematrix',
+    rows: TEAMS,
+    columns: DAYS,
+    values: TEAMS.map(() => DAYS.map(() => r(0, 100))),
+  }),
+  scorecard: (r) => ({
+    type: 'scorecard',
+    headings: ['Shop', 'Sales', 'vs last month'],
+    sort: true,
+    data: r.some(CITIES, 6).map((name) => {
+      const value = r(200, 900);
+      return { name, value, previous: Math.round((value * r(80, 125)) / 100) };
+    }),
+  }),
+  nested: (r) => ({
+    type: 'nested',
+    valueName: 'Sales',
+    targetName: 'Target',
+    data: MONTHS.slice(0, 6).map((name) => ({ name, value: r(40, 100), target: r(70, 95) })),
+  }),
+  bar_stacked100: (r) => ({
+    type: 'xy',
+    categories: DAYS,
+    legend: true,
+    stacked: 'percent',
+    series: ['Coffee', 'Tea', 'Juice'].map((name) => ({
+      name,
+      kind: 'bar' as const,
+      data: DAYS.map(() => r(10, 40)),
+    })),
+  }),
 };
 
 /** A spec of this kind, from made-up data. */
