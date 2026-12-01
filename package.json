@@ -1,6 +1,6 @@
 {
   "name": "nervure",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Animated SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. 74 chart types, live data, SVG, PNG and CSV export, no dependency.",
   "keywords": [
     "chart",
@@ -51,7 +51,12 @@
     "flowchart",
     "diagram",
     "mindmap",
-    "orgchart"
+    "orgchart",
+    "mcp",
+    "mcp-server",
+    "claude",
+    "skill",
+    "ai"
   ],
   "license": "MIT",
   "author": "Ali Ben Macha <contact@benmacha.tn>",
@@ -82,6 +87,8 @@
   "files": [
     "dist",
     "cdn",
+    "mcp",
+    "skills",
     "CHANGELOG.md"
   ],
   "exports": {
@@ -156,20 +163,20 @@
     }
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run cdn",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run cdn && node scripts/api.mjs && node scripts/mcp-data.mjs",
     "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.min.js",
     "test": "vitest run",
     "dev": "vite demo --open",
-    "docs:api": "node scripts/api.mjs",
-    "docs:dev": "npm run docs:api && vitepress dev docs",
-    "docs:build": "npm run docs:api && npm run cdn && mkdir -p docs/public && cp cdn/nervure.min.js docs/public/nervure.min.js && vitepress build docs",
+    "docs:dev": "npm run docs:prepare && vitepress dev docs",
+    "docs:build": "npm run docs:prepare && vitepress build docs && node scripts/after-docs.mjs",
     "prepare": "npm run build",
     "prepublishOnly": "npm test",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write . && eslint --fix .",
     "check": "npm run lint && npm run build && npm test && npm run size",
     "size": "node scripts/size.mjs",
-    "bench": "node scripts/bench.mjs"
+    "bench": "node scripts/bench.mjs",
+    "docs:prepare": "npm run build && mkdir -p docs/public/maps && cp cdn/nervure.min.js docs/public/ && cp -R maps/. docs/public/maps/ && node scripts/og.mjs"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -214,5 +221,9 @@
   "funding": "https://github.com/sponsors/BenMacha",
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "bin": {
+    "nervure": "./mcp/server.mjs"
+  },
+  "mcpName": "io.github.BenMacha/nervure"
 }
