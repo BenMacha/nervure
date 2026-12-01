@@ -1,5 +1,6 @@
 import { afterEach, expect, it } from 'vitest';
 import { createChart } from '../src/index.ts';
+import { createDashboard } from '../src/dashboard.ts';
 import type { ChartSpec, RenderOptions } from '../src/types.ts';
 
 const host = () => {
@@ -135,4 +136,76 @@ it('draws the data as a table: below, beside, or behind a button', () => {
   expect(button.textContent).toBe('Chart');
   button.click();
   expect(panel.hidden).toBe(true);
+});
+
+it('links the cursors of the charts of a group, by name or by date', () => {
+  const a = make(sales, { sync: 'g' });
+  const b = make({ ...sales, categories: ['Mar', 'Feb', 'Jan'] }, { sync: 'g' });
+  const other = make(sales, { sync: 'elsewhere' });
+  const guide = (c: typeof a) => c.c.svg.querySelector('[data-part="guide"]')!;
+  a.c.svg
+    .querySelector('[data-part="hover"]')!
+    .dispatchEvent(new MouseEvent('pointermove', { clientX: 500, clientY: 100 }));
+  expect(tip(a.d).textContent).toContain('Mar');
+  expect(guide(b).getAttribute('visibility')).toBe('visible');
+  expect(tip(b.d).textContent).toContain('Mar');
+  expect(Number(guide(b).getAttribute('x1'))).toBeLessThan(Number(guide(a).getAttribute('x1')));
+  expect(guide(other).getAttribute('visibility')).toBe('hidden');
+  a.c.svg.querySelector('[data-part="hover"]')!.dispatchEvent(new MouseEvent('pointerleave'));
+  expect(guide(b).getAttribute('visibility')).toBe('hidden');
+
+  // dates: the nearest one in a chart of other dates, and an x value in a scatter
+  const days = {
+    type: 'xy',
+    categories: ['2024-01-01', '2024-01-02', '2024-01-03'],
+    series: [{ name: 'A', data: [1, 2, 3] }],
+  } as ChartSpec;
+  const t1 = make(days, { sync: 't' });
+  const t2 = make({ ...days, categories: ['2024-01-01T00:00', '2024-01-03T06:00'] } as ChartSpec, {
+    sync: 't',
+    locale: 'en-GB',
+  });
+  t1.c.svg
+    .querySelector('[data-part="hover"]')!
+    .dispatchEvent(new MouseEvent('pointermove', { clientX: 590, clientY: 100 }));
+  expect(tip(t2.d).textContent).toContain('3 Jan');
+  // destroyed charts leave the group
+  b.c.destroy();
+  expect(() =>
+    a.c.svg
+      .querySelector('[data-part="hover"]')!
+      .dispatchEvent(new MouseEvent('pointermove', { clientX: 100, clientY: 100 })),
+  ).not.toThrow();
+});
+
+it('zooms the charts of a group together, and links a dashboard', () => {
+  const zoomed = {
+    ...sales,
+    zoom: true,
+    categories: ['a', 'b', 'c', 'd', 'e'],
+    series: [{ name: 'S', data: [1, 2, 3, 4, 5] }],
+  } as ChartSpec;
+  const a = make(zoomed, { sync: 'z', syncZoom: true });
+  const b = make(zoomed, { sync: 'z', syncZoom: true });
+  a.c.zoom(1, 3);
+  const names = (c: typeof a) => c.c.svg.querySelectorAll('[data-part="series"] circle').length;
+  expect(names(b)).toBe(3);
+  a.c.resetZoom();
+  expect(names(b)).toBe(5);
+
+  const d = host();
+  const board = createDashboard(d, {
+    sync: true,
+    animation: false,
+    items: [
+      { id: 'one', spec: sales },
+      { id: 'two', spec: sales },
+    ],
+  });
+  board
+    .chart('one')!
+    .svg.querySelector('[data-part="hover"]')!
+    .dispatchEvent(new MouseEvent('pointermove', { clientX: 300, clientY: 100 }));
+  expect(board.chart('two')!.svg.querySelector('[data-part="guide"]')!.getAttribute('visibility')).toBe('visible');
+  board.destroy();
 });

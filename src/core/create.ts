@@ -1,15 +1,17 @@
 import { animator, looper, motion, whenVisible } from './animation.ts';
-import { newView, SIZE, text, type Ctx } from './context.ts';
+import { newView, SIZE, text, type Ctx, type SyncKey } from './context.ts';
 import { count } from './count.ts';
 import { fit, htmlEl, svgEl } from './dom.ts';
 import { exportCSV, exportPNG, exportSVG, save } from './export.ts';
 import { toFormatter } from './format.ts';
 import { readable, tableMarks } from './keyboard.ts';
 import { definitionOf } from './registry.ts';
+import { joinGroup, tell, type SyncMessage } from './sync.ts';
 import { dataTable } from './table.ts';
 import { prefersDark, resolveTheme } from './theme.ts';
 import { Toolbar } from './toolbar.ts';
 import { Tooltip } from './tooltip.ts';
+import { locate, timesOf } from './time.ts';
 import { makeZoomable } from './zoom.ts';
 import type {
   Annotation,
@@ -35,6 +37,8 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   const hidden = new Set<string>();
   let view = newView();
   let drawn: Ctx | null = null;
+  let follow: ((key: SyncKey | null) => void) | null = null;
+  let sent = '';
 
   if (typeof getComputedStyle === 'function' && getComputedStyle(host).position === 'static')
     host.style.position = 'relative';
@@ -58,6 +62,40 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   };
   const theme = () => ({ ...resolveTheme(host, opts.theme), ...(palette ? { palette } : {}) });
 
+  /** Categories of the spec, and their dates when they are dates: what linked zooms share. */
+  const categories = () => {
+    const list = 'categories' in spec && Array.isArray(spec.categories) ? (spec.categories as unknown[]) : null;
+    return list && { list, times: timesOf(list, 'xScale' in spec && spec.xScale === 'time') };
+  };
+  const listener = (m: SyncMessage): void => {
+    if ('hover' in m) follow?.(m.hover);
+    else if (opts.syncZoom) {
+      const cats = categories();
+      if (!cats) return;
+      const [a, b] = m.range ? m.range.map((k) => locate(cats.list, k, cats.times, true)) : [0, 0];
+      if (m.range && (a < 0 || b < 0)) return;
+      view.range = m.range ? [Math.min(a, b), Math.max(a, b)] : null;
+      sent = String(view.range);
+      draw();
+    }
+  };
+  let leaveGroup = (): void => undefined;
+  let groupOf: string | undefined;
+  const setGroup = (): void => {
+    if (opts.sync === groupOf) return;
+    leaveGroup();
+    groupOf = opts.sync;
+    leaveGroup = groupOf ? joinGroup(groupOf, listener) : () => undefined;
+  };
+  const share = (): void => {
+    const cats = categories();
+    if (String(view.range) === sent || !cats) return;
+    sent = String(view.range);
+    const key = (i: number) => cats.times?.[i] ?? String(cats.list[i]);
+    if (opts.sync && opts.syncZoom)
+      tell(opts.sync, listener, { range: view.range ? [key(view.range[0]), key(view.range[1])] : null });
+  };
+
   const draw = (): void => {
     const beside = opts.table === 'beside';
     svg.style.width = beside ? '60%' : '100%';
@@ -74,6 +112,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     svg.setAttribute('aria-label', spec.title ? `${spec.title}. ${said}` : said);
     tooltip.paint(t);
     tooltip.hide();
+    follow = null;
     toolbar?.paint(t);
 
     const inset = spec.insetTop ?? 0;
@@ -110,6 +149,12 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       view,
       redraw: draw,
       marks: [],
+      sync: (key) => {
+        if (opts.sync) tell(opts.sync, listener, { hover: key });
+      },
+      synced: (show) => {
+        follow = show;
+      },
     };
     moving = false;
     if (spec.heading)
@@ -131,6 +176,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     drawn = ctx;
     reader?.refresh();
     if (panel) panel.replaceChildren(dataTable(chart.table(spec), ctx.fmt, t, spec.title));
+    share();
   };
 
   const play = (): void => {
@@ -209,6 +255,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
           const own = drawn.marks.filter((l) => l?.length);
           return { c: drawn, marks: own.length ? own : [tableMarks(definitionOf(spec).table(spec), drawn.fmt)] };
         });
+  setGroup();
   setToolbar();
   enter();
 
@@ -238,6 +285,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       spec = next;
       if (o) opts = { ...opts, ...o };
       view = newView();
+      setGroup();
       setToolbar();
       enter();
     },
@@ -299,6 +347,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       toolbar?.remove();
       panel?.remove();
       reader?.remove();
+      leaveGroup();
       tooltip.element.remove();
       svg.remove();
     },

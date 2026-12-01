@@ -1,11 +1,12 @@
 import { addMark, hover, isNum, type Ctx, type Row } from '../../../core/context.ts';
 import { svgEl } from '../../../core/dom.ts';
+import { locate } from '../../../core/time.ts';
 import { dragToZoom } from '../../drag-zoom.ts';
 import type { Plan } from './plan.ts';
 
-/** Tooltip of the nearest category, keyboard and zoom. */
+/** Tooltip of the nearest category, linked cursors, keyboard and zoom. */
 export function makeReadable(c: Ctx, plan: Plan): void {
-  const { range, s, n, H, sum, L, R, T, B, band, centre, whole, value, bars, indexAt } = plan;
+  const { range, s, n, H, sum, L, R, T, B, band, centre, whole, value, bars, indexAt, times } = plan;
   const guide = svgEl(
     H ? 'rect' : 'line',
     {
@@ -67,15 +68,25 @@ export function makeReadable(c: Ctx, plan: Plan): void {
   const off = () => {
     guide.setAttribute('visibility', 'hidden');
   };
+  const key = (i: number) => times?.[i] ?? s.categories[i];
   hover(
     c,
     zone,
     (px, py) => {
       const i = indexAt(px, py);
       point(i, H ? px : py);
+      c.sync(key(i));
     },
-    off,
+    () => {
+      off();
+      c.sync(null);
+    },
   );
+  c.synced((k) => {
+    off();
+    c.hide();
+    if (k !== null) point(locate(s.categories, k, times));
+  });
   s.series.forEach((x, k) =>
     x.data.forEach((v, i) => {
       const p = level(k, i);

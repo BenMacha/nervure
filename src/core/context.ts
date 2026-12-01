@@ -10,6 +10,8 @@ export interface Row {
   name: string;
   value?: string;
 }
+/** What two linked charts share: a category name, or an x value (a date, a number). */
+export type SyncKey = string | number;
 /** A mark read with the keyboard. */
 export interface Mark {
   /** Said by screen readers: `Series, category: value`. */
@@ -61,6 +63,10 @@ export interface Ctx {
   redraw: () => void;
   /** Marks read with the arrow keys, one list by series (`addMark`). Rows of the table when empty. */
   marks: Mark[][];
+  /** Linked cursors: tells the charts of the same `sync` group what is pointed at (null: nothing). */
+  sync: (key: SyncKey | null) => void;
+  /** What to show when another chart of the group points at something. */
+  synced: (show: (key: SyncKey | null) => void) => void;
 }
 export interface View {
   folded: Set<unknown>;

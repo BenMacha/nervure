@@ -360,6 +360,13 @@ export interface RenderOptions {
   zoom?: boolean;
   /** Export button. */
   toolbar?: boolean | ToolbarOptions;
+  /**
+   * Linked cursors: charts of the same group show the same category (or x value) under the pointer.
+   * Any name; leave the group with `destroy`.
+   */
+  sync?: string;
+  /** With `sync`: zooming an `xy` chart with `zoom` shows the same categories in the others. */
+  syncZoom?: boolean;
   /** Reading with the keyboard (default `true`): Tab reaches the chart, arrows go from mark to mark. Read once. */
   keyboard?: boolean;
   /**

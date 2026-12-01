@@ -1,5 +1,5 @@
 import { createChart } from './index.ts';
-import { htmlEl } from './core/dom.ts';
+import { htmlEl, nextId } from './core/dom.ts';
 import { resolveTheme } from './core/theme.ts';
 import type { ChartHandle, ChartSpec, RenderOptions } from './types.ts';
 
@@ -13,7 +13,7 @@ export interface DashboardItem {
   height?: number;
   options?: RenderOptions;
 }
-export interface DashboardOptions extends RenderOptions {
+export interface DashboardOptions extends Omit<RenderOptions, 'sync'> {
   items: DashboardItem[];
   columns?: number;
   /** Height of a row and space between cards, in pixels. */
@@ -23,6 +23,8 @@ export interface DashboardOptions extends RenderOptions {
   stackUnder?: number;
   /** A series hidden in one chart is hidden in all of them. */
   link?: boolean;
+  /** Linked cursors: every chart shows the category under the pointer; a name joins charts outside too. */
+  sync?: boolean | string;
   /** Cards can be moved, with the mouse or the arrow keys on their title. */
   editable?: boolean;
   onMove?: (ids: string[]) => void;
@@ -51,7 +53,8 @@ interface Card {
 export function createDashboard(host: HTMLElement, o: DashboardOptions): Dashboard {
   const columns = o.columns ?? 12;
   const gap = o.gap ?? 16;
-  const { items, theme, locale, animation, animate, toolbar } = o;
+  const { items, theme, locale, animation, animate, toolbar, syncZoom, keyboard, table } = o;
+  const sync = o.sync === true ? `nervure-dashboard-${nextId()}` : typeof o.sync === 'string' ? o.sync : undefined;
   const element = htmlEl(
     'div',
     'nervure-dashboard',
@@ -150,6 +153,10 @@ export function createDashboard(host: HTMLElement, o: DashboardOptions): Dashboa
       animate,
       toolbar,
       onToggle,
+      sync,
+      syncZoom,
+      keyboard,
+      table,
       ...item.options,
     });
     return { item, element: card, chart };

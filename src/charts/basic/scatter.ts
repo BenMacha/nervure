@@ -58,6 +58,11 @@ function draw(c: Ctx, s: ScatterSpec): void {
       `translate(12 ${(T + B) / 2}) rotate(-90)`,
     );
   const marks = svgEl('g', { 'data-part': 'series' }, c.svg);
+  const guide = svgEl(
+    'line',
+    { y1: T, y2: B, stroke: c.theme.muted, 'stroke-dasharray': '3 3', visibility: 'hidden', 'data-part': 'guide' },
+    c.svg,
+  );
   const visible = s.data.filter((p) => !p.group || !c.hidden.has(p.group));
   const linesOf = (p: ScatterPoint) => s.tooltip?.(p, (v) => c.fmt(v)) ?? [p.label, `${c.fmt(p.x)} · ${c.fmt(p.y)}`];
   const tip = (p: ScatterPoint, px = x(p.x), py = y(p.y)) => {
@@ -69,6 +74,16 @@ function draw(c: Ctx, s: ScatterSpec): void {
       lines.slice(1).map((name) => ({ name })),
     );
   };
+  c.synced((k) => {
+    guide.setAttribute('visibility', 'hidden');
+    c.hide();
+    const at = typeof k === 'number' ? k : Number(k);
+    if (k === null || !Number.isFinite(at) || at < X.min || at > X.max || !visible.length) return;
+    const near = visible.reduce((a, b) => (Math.abs(b.x - at) < Math.abs(a.x - at) ? b : a));
+    for (const end of ['x1', 'x2']) guide.setAttribute(end, String(x(at)));
+    guide.setAttribute('visibility', 'visible');
+    tip(near);
+  });
   const dots = new Map<ScatterPoint, SVGCircleElement>();
   [...visible]
     .sort((a, b) => (b.r ?? 0) - (a.r ?? 0))
@@ -91,9 +106,17 @@ function draw(c: Ctx, s: ScatterSpec): void {
       dots.set(p, dot);
       if (active) clickable(dot, p.label, () => s.onPointClick!(p));
       if (s.labels) text(c, x(p.x), y(p.y) - (p.radius ?? 6) - 4, p.label, marks, { anchor: 'middle', size: 10 });
-      hover(c, dot, (px, py) => {
-        tip(p, px, py);
-      });
+      hover(
+        c,
+        dot,
+        (px, py) => {
+          tip(p, px, py);
+          c.sync(p.x);
+        },
+        () => {
+          c.sync(null);
+        },
+      );
       if (c.anim) {
         dot.style.transformOrigin = `${x(p.x)}px ${y(p.y)}px`;
         c.animate(dot, [{ transform: 'scale(0)' }, { transform: 'none' }], 500, Math.min(600, i * 12));
