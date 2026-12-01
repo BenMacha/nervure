@@ -5,6 +5,8 @@ import type { ChartHandle, ChartSpec, RenderOptions } from './types.ts';
 type Loader = () => Promise<ChartDefinition<never>>;
 // One import for each type: a bundler makes a small file of each, fetched when the type is first drawn.
 const loaders: Record<string, Loader> = {
+  kagi: async () => (await import('./charts/finance/kagi.ts')).kagi,
+  kanban: async () => (await import('./charts/diagram/kanban.ts')).kanban,
   parliament: async () => (await import('./charts/domain/parliament.ts')).parliament,
   tables: async () => (await import('./charts/domain/tables.ts')).tables,
   building: async () => (await import('./charts/domain/building.ts')).building,
