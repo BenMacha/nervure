@@ -1,5 +1,6 @@
 import { finishAnimations } from './animation.ts';
 import { fit, svgEl } from './dom.ts';
+import { toFormatter } from './format.ts';
 import { definitionOf, type Cell } from './registry.ts';
 import type { ChartSpec, ExportOptions, Theme } from '../types.ts';
 
@@ -159,6 +160,31 @@ export const exportCSV = (spec: ChartSpec): string =>
     .table(spec)
     .map((row) => row.map(cell).join(','))
     .join('\r\n');
+
+/** The data of the chart as a Markdown table, under its title. */
+export function exportMarkdown(spec: ChartSpec, locale?: string): string {
+  const [head = [], ...rows] = definitionOf(spec).table(spec);
+  const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const write = spec.format ? toFormatter(spec.format, locale) : (v: number) => nf.format(v);
+  const md = (v: Cell): string =>
+    v === null
+      ? ''
+      : typeof v === 'number'
+        ? write(v)
+        : v
+            .replace(/\\/g, '\\\\')
+            .replace(/\|/g, '\\|')
+            .replace(/\s*[\r\n]+\s*/g, ' ');
+  const numeric = head.map((_, i) => rows.length > 0 && rows.every((r) => r[i] == null || typeof r[i] === 'number'));
+  const line = (cells: string[]) => `| ${cells.join(' | ')} |`;
+  const title = spec.title ?? spec.heading;
+  return [
+    ...(title ? [`## ${md(title)}`, ''] : []),
+    line(head.map(md)),
+    line(numeric.map((n) => (n ? '---:' : '---'))),
+    ...rows.map((r) => line(head.map((_, i) => md(r[i] ?? null)))),
+  ].join('\n');
+}
 
 export function save(name: string, content: Blob | string, type: string): void {
   const a = document.createElement('a');

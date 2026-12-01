@@ -70,3 +70,16 @@ describe('dense scatter', () => {
     expect(svg).not.toMatch(/foreignObject|<canvas/);
   });
 });
+
+describe('exports', () => {
+  it('writes Markdown and offers it in the menu', () => {
+    const c = createChart(
+      host(),
+      { type: 'pie', title: 'Share', data: [{ name: 'A', value: 1 }] },
+      { animation: false, toolbar: { formats: ['svg', 'md'] } },
+    );
+    expect(c.toMarkdown()).toBe('## Share\n\n| Name | Value |\n| --- | ---: |\n| A | 1 |');
+    const items = [...document.querySelectorAll('.nervure-toolbar-item')].map((e) => e.textContent);
+    expect(items).toEqual(['SVG', 'Markdown']);
+  });
+});

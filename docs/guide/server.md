@@ -66,12 +66,13 @@ PHP, Python, Go or any other language: send `text/event-stream` with one `data: 
 `nervure/render` draws a chart without a browser and returns a standalone SVG string. It runs in Node, Deno, Bun and edge workers, with no dependency: a small document of its own stands in for the DOM while the chart is drawn, then goes away.
 
 ```ts
-import { renderToSVG } from 'nervure/render';
+import { renderToSVG, toMarkdown } from 'nervure/render';
 
 const svg = renderToSVG(
   { type: 'xy', title: 'Orders', categories: ['Jan', 'Feb', 'Mar'], series: [{ name: 'Orders', kind: 'bar', data: [120, 180, 150] }] },
   { width: 640, height: 320, theme: 'light', locale: 'en-GB', format: { compact: true } },
 );
+const table = toMarkdown(spec); // the data as a Markdown table, under the title
 ```
 
 | Option | Does |

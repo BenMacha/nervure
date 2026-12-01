@@ -1,5 +1,6 @@
 import './charts/index.ts';
 import { createChart } from './core/create.ts';
+import { exportMarkdown } from './core/export.ts';
 import { ShimElement, withDocument } from './render/shim.ts';
 import type { ChartSpec, ExportOptions, Format, ThemeInput } from './types.ts';
 
@@ -35,5 +36,9 @@ export function renderToSVG(spec: ChartSpec, options: RenderToSVGOptions = {}): 
     return svg;
   });
 }
+
+/** The data of a chart as a Markdown table, under its title; no document needed. */
+export const toMarkdown = (spec: ChartSpec, options: { locale?: string } = {}): string =>
+  exportMarkdown(spec, options.locale);
 
 export type { ChartSpec, ExportOptions, Format, ThemeInput } from './types.ts';

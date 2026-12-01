@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { renderToSVG } from '../src/render.ts';
+import { renderToSVG, toMarkdown } from '../src/render.ts';
 import { ShimDocument, serialize } from '../src/render/shim.ts';
 import { sample, samples } from '../src/samples.ts';
 import type { ChartSpec, FeatureCollection } from '../src/types.ts';
@@ -102,5 +102,30 @@ describe('renderToSVG', () => {
     const data = Array.from({ length: 4000 }, (_, i) => ({ x: i % 97, y: (i * 7) % 89, label: `P${i}`, radius: 1 }));
     const svg = renderToSVG({ type: 'scatter', data });
     expect(svg.match(/<circle/g)?.length).toBe(4000);
+  });
+});
+
+describe('toMarkdown', () => {
+  it('writes a table under the title, figures formatted and aligned', () => {
+    const md = toMarkdown(
+      {
+        type: 'pie',
+        title: 'Sales | 2026',
+        format: { currency: 'EUR' },
+        data: [
+          { name: 'North', value: 1200.5 },
+          { name: 'South\nEast', value: 30 },
+        ],
+      },
+      { locale: 'en-GB' },
+    );
+    expect(md.split('\n')).toEqual([
+      '## Sales \\| 2026',
+      '',
+      expect.stringMatching(/^\| Name \| Value/) as string,
+      expect.stringMatching(/^\| --- \| ---: /) as string,
+      expect.stringMatching(/^\| North \| €1,200\.50? /) as string,
+      expect.stringMatching(/^\| South East \| €30/) as string,
+    ]);
   });
 });

@@ -1,7 +1,7 @@
 import { htmlEl } from './dom.ts';
 import type { ExportFormat, Theme, ToolbarOptions } from '../types.ts';
 
-const LABELS: Record<ExportFormat, string> = { svg: 'SVG', png: 'PNG', csv: 'CSV' };
+const LABELS: Record<ExportFormat, string> = { svg: 'SVG', png: 'PNG', csv: 'CSV', md: 'Markdown' };
 
 /** The export button and its menu, in plain HTML: style `.nervure-toolbar` as you wish. */
 export class Toolbar {

@@ -325,7 +325,8 @@ export interface AnimationOptions {
   start?: 'load' | 'visible' | 'manual';
 }
 export type ThemeInput = Partial<Theme> | 'light' | 'dark' | 'auto';
-export type ExportFormat = 'svg' | 'png' | 'csv';
+/** `md`: the data as a Markdown table. */
+export type ExportFormat = 'svg' | 'png' | 'csv' | 'md';
 export interface ExportOptions {
   /** Written in the file only. */
   title?: string;
@@ -386,6 +387,8 @@ export interface ChartHandle {
   toSVG(options?: ExportOptions): string;
   toPNG(options?: ExportOptions | number, background?: string): Promise<Blob>;
   toCSV(): string;
+  /** The data as a Markdown table, under the title of the chart. */
+  toMarkdown(): string;
   /** Saves a file on the reader's computer. */
   download(format: ExportFormat, fileName?: string, options?: ExportOptions): Promise<void>;
 }

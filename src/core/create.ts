@@ -2,7 +2,7 @@ import { animator, looper, motion, whenVisible } from './animation.ts';
 import { newView, SIZE, text, type Ctx } from './context.ts';
 import { count } from './count.ts';
 import { fit, svgEl } from './dom.ts';
-import { exportCSV, exportPNG, exportSVG, save } from './export.ts';
+import { exportCSV, exportMarkdown, exportPNG, exportSVG, save } from './export.ts';
 import { toFormatter } from './format.ts';
 import { definitionOf } from './registry.ts';
 import { prefersDark, resolveTheme } from './theme.ts';
@@ -148,6 +148,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   const download = async (format: ExportFormat, fileName = 'chart', o?: ExportOptions): Promise<void> => {
     settle();
     if (format === 'csv') save(`${fileName}.csv`, `\ufeff${exportCSV(spec)}`, 'text/csv;charset=utf-8');
+    else if (format === 'md') save(`${fileName}.md`, exportMarkdown(spec, opts.locale), 'text/markdown;charset=utf-8');
     else if (format === 'svg') save(`${fileName}.svg`, exportSVG(svg, theme(), exported(o)), 'image/svg+xml');
     else save(`${fileName}.png`, await exportPNG(svg, theme(), exported(o)), 'image/png');
   };
@@ -265,6 +266,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       return exportPNG(svg, theme(), exported(typeof o === 'number' ? { scale: o, background } : o));
     },
     toCSV: () => exportCSV(spec),
+    toMarkdown: () => exportMarkdown(spec, opts.locale),
     download,
   };
 }
