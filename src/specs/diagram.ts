@@ -62,6 +62,17 @@ export interface EventsSpec extends Base {
   type: 'events';
   data: { date: string; text: string; color?: string }[];
 }
+/** A board of columns and cards; `limit` marks a column holding too much work. */
+export interface KanbanSpec extends Base {
+  type: 'kanban';
+  columns: {
+    name: string;
+    color?: string;
+    /** Most cards wanted in the column: the count turns red beyond. */
+    limit?: number;
+    cards: { title: string; tag?: string; owner?: string; color?: string }[];
+  }[];
+}
 export type DiagramCharts =
   | FlowchartSpec
   | OrgChartSpec
@@ -73,4 +84,5 @@ export type DiagramCharts =
   | CycleSpec
   | TriangleSpec
   | StepsSpec
-  | EventsSpec;
+  | EventsSpec
+  | KanbanSpec;
