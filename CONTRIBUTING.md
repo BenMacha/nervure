@@ -65,8 +65,8 @@ It is welcome, under the same rules as any other code, and with these:
 4. **Keep it small.** One theme, no sweeping rewrite.
 5. **Nothing private, nothing copied.** No data from a company, no code from another library.
 
-Agents read [AGENTS.md](AGENTS.md) first. A pull request that hides its agent is closed.
+Agents read [AGENTS.md](https://github.com/BenMacha/nervure/blob/main/AGENTS.md) first. A pull request that hides its agent is closed.
 
 ## Conduct and license
 
-Be kind: [code of conduct](CODE_OF_CONDUCT.md). By contributing you agree that your work is released under the MIT license. Questions: contact@benmacha.tn.
+Be kind: [code of conduct](https://github.com/BenMacha/nervure/blob/main/CODE_OF_CONDUCT.md). By contributing you agree that your work is released under the MIT license. Questions: contact@benmacha.tn.

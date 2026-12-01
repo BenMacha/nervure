@@ -2,10 +2,11 @@
 
 <p align="center"><b>Animated SVG charts, maps and diagrams for every framework.</b><br>74 chart types and maps, live data, dashboards, SVG, PNG and CSV export. No dependency. For every framework.</p>
 
-<p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/playground">Playground</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
+<p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/charts/">Charts</a> · <a href="https://nervure.benmacha.tn/editor">Editor</a> · <a href="https://nervure.benmacha.tn/ai/">AI assistants</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
 
 <p align="center">
   <a href="https://github.com/BenMacha/nervure/actions/workflows/ci.yml"><img src="https://github.com/BenMacha/nervure/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/nervure"><img src="https://img.shields.io/npm/v/nervure.svg?color=2a9d8f" alt="npm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2a9d8f.svg" alt="MIT license"></a>
 </p>
 
@@ -150,6 +151,16 @@ createDashboard(host, { link: true, editable: true, items: [
   { id: 'goal', title: 'Goal', width: 4, spec: goal },
 ] });
 ```
+
+## AI assistants
+
+```bash
+npx -y nervure                                  # MCP server, for any assistant
+claude mcp add nervure -- npx -y nervure        # Claude Code
+/plugin marketplace add BenMacha/nervure        # Claude Code plugin: skill and server
+```
+
+Pages for [Claude](https://nervure.benmacha.tn/ai/claude), [ChatGPT and Codex](https://nervure.benmacha.tn/ai/chatgpt), [Perplexity](https://nervure.benmacha.tn/ai/perplexity), [Cursor, Windsurf, Zed and JetBrains](https://nervure.benmacha.tn/ai/editors), [Copilot](https://nervure.benmacha.tn/ai/copilot), [Gemini](https://nervure.benmacha.tn/ai/gemini), [OpenCode, OpenClaw, Hermes and others](https://nervure.benmacha.tn/ai/open). Also a [skill](skills/nervure/SKILL.md) and [llms-full.txt](https://nervure.benmacha.tn/llms-full.txt).
 
 ## Size
 
