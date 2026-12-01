@@ -21,6 +21,28 @@ function between(s: XYSpec, [from, to]: [number, number]): XYSpec {
   };
 }
 
+/** `stacked: 'percent'`: bars become shares of their category, the figure stays in the tooltip. */
+function shares(s: XYSpec, c: Ctx): XYSpec {
+  if (s.stacked !== 'percent') return s;
+  const bars = s.series.filter((x) => x.kind === 'bar' && !c.hidden.has(x.name));
+  const totals = s.categories.map((_, i) => bars.reduce((t, b) => t + Math.abs(b.data[i] ?? 0), 0));
+  const share = (v: number | null, i: number) => (isNum(v) && totals[i] ? (Math.abs(v) / totals[i]) * 100 : null);
+  const write = toFormatter({ percent: true, decimals: [0, 1] }, c.locale);
+  return {
+    ...s,
+    axes: [{ min: 0, max: 100, format: { percent: true, decimals: 0 }, ...s.axes?.[0] }, ...(s.axes?.slice(1) ?? [])],
+    series: s.series.map((x) =>
+      x.kind === 'bar'
+        ? {
+            ...x,
+            data: x.data.map(share),
+            labels: x.data.map((v, i) => (isNum(v) ? `${write(share(v, i) ?? 0)} (${c.fmt(v, x.name)})` : undefined)),
+          }
+        : x,
+    ),
+  };
+}
+
 /** Everything the parts of the chart share: what is shown, the scales and the room left to the drawing. */
 export function makePlan(c: Ctx, whole: XYSpec) {
   const range = whole.zoom && c.view.range && c.view.range[1] < whole.categories.length ? c.view.range : null;
@@ -28,7 +50,7 @@ export function makePlan(c: Ctx, whole: XYSpec) {
   // `thin: true` keeps about one point every 3 pixels; a number is the most points kept
   const most = whole.thin === true ? Math.round(c.w / 3) : typeof whole.thin === 'number' ? whole.thin : 0;
   const kept = most ? thinIndexes(visible, most) : [];
-  const input = kept.length ? pick(visible, kept) : visible;
+  const input = shares(kept.length ? pick(visible, kept) : visible, c);
   const all = input.series.map((x, i) => {
     const color = c.color(x.name, x.color, i);
     return { ...x, color, colors: x.colors?.map((v, k) => c.color(input.categories[k], v ?? color, i)) };
