@@ -3,7 +3,7 @@ import { fit, svgEl, textWidth } from '../../core/dom.ts';
 import { polar, ringPath } from '../../core/path.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { SunburstNode, SunburstSpec } from '../../specs/flow.ts';
-import { series } from '../shared.ts';
+import { percent, series } from '../shared.ts';
 
 const total = (n: SunburstNode): number =>
   n.children?.length ? n.children.reduce((t, k) => t + total(k), 0) : Math.max(0, n.value ?? 0);
@@ -60,9 +60,7 @@ function draw(c: Ctx, s: SunburstSpec): void {
       e,
       (x, y) => {
         e.setAttribute('opacity', '0.8');
-        c.tip(x, y, name, [
-          { color: fill, name: '', value: `${c.fmt(value)} (${c.fmt(Math.round((value / all) * 1000) / 10)} %)` },
-        ]);
+        c.tip(x, y, name, [{ color: fill, name: '', value: `${c.fmt(value)} (${percent(c, value, all)})` }]);
       },
       () => {
         e.removeAttribute('opacity');

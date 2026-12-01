@@ -1,6 +1,6 @@
 import { inkOn, SIZE, text, type Ctx } from '../../core/context.ts';
 import { fit, svgEl, textWidth } from '../../core/dom.ts';
-import { series, shown, item } from '../shared.ts';
+import { series, shown, item, percent } from '../shared.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { FunnelSpec } from '../../types.ts';
 
@@ -40,7 +40,7 @@ function draw(c: Ctx, s: FunnelSpec): void {
     t.setAttribute('pointer-events', 'none');
     const base = s.rate === 'previous' ? data[i - 1]?.value : data[0].value;
     if (s.rate !== false && i > 0 && base)
-      text(c, c.w - 2, y + h / 2 + 4, `${c.fmt(Math.round((d.value / base) * 1000) / 10)} %`, g, {
+      text(c, c.w - 2, y + h / 2 + 4, percent(c, d.value, base), g, {
         anchor: 'end',
         size: 11,
         fill: c.theme.muted,

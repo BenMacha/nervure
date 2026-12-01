@@ -6,12 +6,14 @@ import { drawAxes } from './axes.ts';
 import { drawBars } from './bars.ts';
 import { drawLines } from './lines.ts';
 import { drawNotes } from './notes.ts';
+import { drawZones } from './zones.ts';
 import { makePlan } from './plan.ts';
 import { makeReadable } from './reading.ts';
 
 function draw(c: Ctx, spec: XYSpec): void {
   const plan = makePlan(c, spec);
   drawAxes(c, plan);
+  drawZones(c, plan);
   const marks = svgEl('g', { 'data-part': 'series' }, c.svg);
   drawBars(c, plan, marks);
   drawLines(c, plan, marks);
