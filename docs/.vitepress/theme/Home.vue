@@ -9,6 +9,7 @@ import Note from './Note.vue';
 import Sample from './Sample.vue';
 import Signature from './Signature.vue';
 import Squares from './Squares.vue';
+import HeroLeaf from './HeroLeaf.vue';
 import { ref } from 'vue';
 
 const wall: [kind: string, w: number, h: number][] = [['candlestick', 7, 2], ['sunburst', 5, 2], ['pipeline', 5, 2], ['stream', 7, 2], ['chord', 4, 2], ['bars3d', 4, 2], ['flowchart', 4, 2], ['bump', 6, 2], ['hexmap', 6, 2]];
@@ -23,6 +24,7 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
   <div class="home">
     <section class="hero">
       <Squares />
+      <HeroLeaf />
       <div class="hero-in">
         <Signature class="hero-name" />
         <h1>Charts, maps and diagrams in plain SVG</h1>
