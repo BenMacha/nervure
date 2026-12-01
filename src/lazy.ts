@@ -104,6 +104,16 @@ const loaders: Record<string, Loader> = {
   bubblematrix: async () => (await import('./charts/comparison/bubblematrix.ts')).bubblematrix,
   scorecard: async () => (await import('./charts/comparison/scorecard.ts')).scorecard,
   nested: async () => (await import('./charts/comparison/nested.ts')).nested,
+  // batch C: finance and time
+  pointfigure: async () => (await import('./charts/finance/pointfigure.ts')).pointfigure,
+  depth: async () => (await import('./charts/finance/depth.ts')).depth,
+  volumeprofile: async () => (await import('./charts/finance/volumeprofile.ts')).volumeprofile,
+  drawdown: async () => (await import('./charts/finance/drawdown.ts')).drawdown,
+  returns: async () => (await import('./charts/finance/returns.ts')).returns,
+  spiral: async () => (await import('./charts/time/spiral.ts')).spiral,
+  gantt: async () => (await import('./charts/time/gantt.ts')).gantt,
+  milestones: async () => (await import('./charts/time/milestones.ts')).milestones,
+  clock: async () => (await import('./charts/time/clock.ts')).clock,
 };
 
 const ready = new Map<string, Promise<void>>();
