@@ -16,6 +16,18 @@ const charts: [string, ChartSpec][] = [
   ['Gauge', { type: 'gauge', value: 57.3, color: V, unit: ' %', name: 'Target 60 %' }],
   ['Scatter', { type: 'scatter', color: R, xLabel: 'Shops', yLabel: 'Visits per shop', data: Array.from({ length: 34 }, (_, i) => ({ x: 5 + ((i * 37) % 60), y: 20 + ((i * 53) % 80), r: (i * 29) % 100, label: `Zone ${i}`, color: i % 5 ? undefined : N })) }],
   ['Gaps and a single point', { type: 'xy', categories: M, series: [{ name: 'Series', data: [3, 4, null, 5, null, null, 6, 7, 6.5, null, 8, 9], color: N }] }],
+  ['Target, note, axis titles', { type: 'xy', categories: M, heading: 'Orders', subheading: 'smooth line, reference line and note', xTitle: 'Month', axes: [{ title: 'Orders' }], lines: [{ value: 75, label: 'Target 75', color: V }], annotations: [{ at: 'May', value: w(60, 20)[4], text: 'New shop' }], series: [{ name: 'Orders', data: w(60, 20), curve: 'smooth', dots: false }] }],
+  ['Steps and labels', { type: 'xy', categories: M.slice(0, 6), series: [{ name: 'Price', data: [10, 10, 12, 15, 14, 18], curve: 'step', showLabel: true, color: R }] }],
+  ['Rotated labels', { type: 'xy', labelAngle: -45, categories: ['North coast', 'South coast', 'Old harbour', 'Green valley', 'Upper town', 'Lakeside', 'West hills', 'Central station'], series: [{ name: 'Visits', kind: 'bar', data: [32, 28, 25, 21, 18, 14, 9, 6], showLabel: true }] }],
+  ['Treemap', { type: 'treemap', data: [['Bread', 48], ['Fruit', 36], ['Cheese', 27], ['Coffee', 22], ['Tea', 17], ['Juice', 12], ['Nuts', 8], ['Honey', 6], ['Salt', 3]].map(([name, value]) => ({ name: String(name), value: Number(value) })) }],
+  ['Packed circles', { type: 'pack', data: [['Bread', 48], ['Fruit', 36], ['Cheese', 27], ['Coffee', 22], ['Tea', 17], ['Juice', 12], ['Nuts', 8], ['Honey', 6], ['Salt', 3]].map(([name, value]) => ({ name: String(name), value: Number(value) })) }],
+  ['Funnel', { type: 'funnel', data: [{ name: 'Visitors', value: 5200 }, { name: 'Sign-ups', value: 1850 }, { name: 'Trials', value: 940 }, { name: 'Customers', value: 310 }] }],
+  ['Waterfall', { type: 'waterfall', data: [{ name: 'Start', value: 120, total: true }, { name: 'New', value: 45 }, { name: 'Upsell', value: 18 }, { name: 'Lost', value: -32 }, { name: 'End', value: 151, total: true }] }],
+  ['Heatmap', { type: 'heatmap', rows: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], columns: ['8 h', '10 h', '12 h', '14 h', '16 h', '18 h'], labels: true, color: V, values: [[2, 5, 9, 7, 4, 1], [3, 6, 11, 8, 5, 2], [2, 7, 14, 9, 6, null], [4, 8, 12, 10, 7, 3], [5, 9, 10, 6, 3, 1]] }],
+  ['Timeline', { type: 'timeline', rows: ['Reviews', 'Design', 'Build', 'Launch'], now: Date.UTC(2026, 4, 20), nowLabel: 'Today', marks: [{ row: 'Reviews', at: Date.UTC(2026, 1, 10), label: 'First review' }, { row: 'Reviews', at: Date.UTC(2026, 4, 2), label: 'Second review' }], bars: [{ row: 'Design', start: Date.UTC(2026, 0, 12), end: Date.UTC(2026, 2, 5) }, { row: 'Build', start: Date.UTC(2026, 1, 20), end: Date.UTC(2026, 5, 15) }, { row: 'Launch', start: Date.UTC(2026, 5, 10), end: Date.UTC(2026, 6, 30) }] }],
+  ['Radial tree', { type: 'tree', root: { name: 'Company', children: ['Sales', 'Product', 'Support', 'Finance'].map((name, i) => ({ name, children: Array.from({ length: 4 + i * 2 }, (_, k) => ({ name: `${name} ${k + 1}` })) })) } }],
+  ['Sparkline', { type: 'xy', bare: true, categories: M, series: [{ name: 'Trend', kind: 'area', data: w(30, 12), curve: 'smooth', dots: false }] }],
+  ['Gauge with a target', { type: 'gauge', value: 64, target: 80, unit: ' %', name: 'Goal 80 %' }],
 ];
 for (const [t, spec] of charts) {
   const s = document.createElement('section'); s.innerHTML = '<h2></h2><div class="c"></div>'; s.querySelector('h2')!.textContent = t;

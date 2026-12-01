@@ -1,17 +1,22 @@
-# nervure
+<p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/wordmark.svg" alt="nervure" width="360"></p>
 
-Animated SVG charts in about 8 kB gzipped. No dependency, framework-free, with a React wrapper.
+<p align="center"><b>Animated SVG charts for JavaScript, TypeScript and React.</b><br>12 chart types, about 14 kB gzipped, no dependency.</p>
 
-Lines, areas, bands, bars (grouped, stacked, horizontal), two axes, donut, radar, gauge and scatter.
+<p align="center">
+  <a href="https://github.com/BenMacha/nervure/actions/workflows/ci.yml"><img src="https://github.com/BenMacha/nervure/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2a9d8f.svg" alt="MIT license"></a>
+</p>
 
-- Entrance animations that respect `prefers-reduced-motion`
-- Tooltips, legends, labels that skip or shorten instead of overlapping
-- Light and dark themes, CSS variables as colours
-- SVG and PNG export, with your own header or watermark
-- Gaps in the data, negative values, empty data
-- Data is never parsed as HTML
+![Charts drawn by nervure](https://raw.githubusercontent.com/BenMacha/nervure/main/docs/preview.png)
 
-![Twelve charts drawn by nervure](docs/preview.png)
+## Why nervure
+
+- **Plain SVG.** No canvas, no virtual DOM, nothing to install beside it. Style it, inspect it, print it.
+- **Animated.** Charts draw themselves once, and stay still for people who ask for reduced motion.
+- **Yours to change.** Palette, colours by name, titles, labels, reference lines and notes, from the spec or later from code.
+- **Careful with labels.** They skip, shorten, turn or move apart instead of overlapping.
+- **Safe and accessible.** Data is never parsed as HTML. Charts are described to screen readers, and clickable marks work with the keyboard.
+- **Exports.** SVG and PNG, including your own header or watermark.
 
 ## Install
 
@@ -19,50 +24,107 @@ Lines, areas, bands, bars (grouped, stacked, horizontal), two axes, donut, radar
 npm install nervure
 ```
 
-## Use
+## Quick start
 
 ```ts
 import { createChart } from 'nervure';
 
 const chart = createChart(document.querySelector('#chart')!, {
   type: 'xy',
-  categories: ['Jan', 'Feb', 'Mar'],
+  categories: ['Jan', 'Feb', 'Mar', 'Apr'],
   legend: true,
   series: [
-    { name: 'This year', data: [12, 18, 25], color: '#d1495b' },
-    { name: 'Last year', data: [10, 14, 20], color: '#2a9d8f', dashed: true },
+    { name: 'This year', data: [12, 18, 25, 31] },
+    { name: 'Last year', data: [10, 14, 20, 24], dashed: true },
   ],
 });
-
-chart.update(nextSpec);
-const png = await chart.toPNG();
-chart.destroy();
 ```
 
-The host element must have a size; the chart follows it.
+The host element must have a size. The chart follows it.
+
+### React
 
 ```tsx
 import { Chart } from 'nervure/react';
 
-<Chart spec={spec} locale="en-GB" style={{ height: 300 }} />
+<Chart spec={spec} locale="en-GB" style={{ height: 300 }} onReady={(chart) => { ref.current = chart; }} />
 ```
 
 Keep `spec` and `theme` memoised: a new object redraws the chart.
 
-## Specs
+## Charts
 
-| `type` | For |
+| `type` | Draws |
 |---|---|
-| `xy` | `kind: 'line' \| 'area' \| 'band' \| 'bar'` per series; `horizontal`, `stacked`, `totals`, two `axes` |
-| `pie` | pie (`inner: 0`) or donut |
-| `radar`, `gauge`, `scatter` | `scatter` points with an `id` can be clicked and focused |
+| `xy` | lines (straight, smooth, steps), areas, bands, bars (grouped, stacked, horizontal), two axes, sparklines (`bare`) |
+| `pie` | pie and donut, with outside labels |
+| `radar` | radar |
+| `gauge` | half-circle gauge, with a target |
+| `scatter` | scatter and bubbles, groups, quadrants |
+| `treemap`, `pack` | proportions as rectangles or circles |
+| `funnel` | steps and conversion rates |
+| `waterfall` | gains and losses between two totals |
+| `heatmap` | a value per row and column |
+| `timeline` | Gantt bars and milestones |
+| `tree` | radial tree, branches fold on click |
 
-Every field is documented in [`src/types.ts`](src/types.ts). Try them all with `npm run dev`.
+## Colours
 
-## Status
+```ts
+// A palette for everything that has no colour of its own
+createChart(host, spec, { theme: { palette: ['#30466b', '#d1495b', '#2a9d8f'] } });
 
-0.x: the spec may still change between minor versions.
+// Later, from a colour picker for example
+chart.setPalette(['#264653', '#e76f51', '#2a9d8f']);
+chart.setColor('Last year', '#b8b4ad');
+chart.resetColors();
+```
 
-## License
+`theme` also sets text, grid and background colours and the font. CSS variables work, and are resolved in exports.
 
-MIT © Ali Ben Macha. Written from scratch; please do not contribute code copied from another chart library.
+## Labels and notes
+
+```ts
+const spec = {
+  type: 'xy',
+  heading: 'Orders', subheading: 'All shops',
+  xTitle: 'Month', axes: [{ title: 'Orders', format: (v) => `${v} k` }],
+  categories, series: [{ name: 'Orders', data, showLabel: true }],
+  lines: [{ value: 75, label: 'Target' }],
+  annotations: [{ at: 'May', value: 84, text: 'New shop' }],
+};
+
+chart.addLine({ value: 60, label: 'Average' });
+chart.addAnnotation({ at: 'Sep', value: 59, text: 'Holiday' });
+chart.clearNotes();
+```
+
+`labels` replaces the text of each value, `labelAngle` turns category names, `format` writes every number.
+
+## The chart handle
+
+| Method | Does |
+|---|---|
+| `update(spec, options?)` | draws another spec |
+| `setColor`, `setPalette`, `resetColors` | changes colours |
+| `addAnnotation`, `addLine`, `clearNotes` | adds notes and lines (`xy`, `scatter`) |
+| `toSVG()` | standalone SVG text |
+| `toPNG(scale?, background?)` | PNG as a `Blob` |
+| `resize()`, `destroy()` | redraws, cleans up |
+
+Every field is described in [`src/types.ts`](https://github.com/BenMacha/nervure/blob/main/src/types.ts).
+
+## Limits
+
+No zoom or pan. Meant for up to a few hundred marks per chart: each one is an SVG element. PNG export uses system fonts, not web fonts. Until 1.0, a minor version may change the spec; see the [changelog](CHANGELOG.md).
+
+## Develop
+
+```bash
+npm install
+npm run dev   # demo page
+npm test
+npm run build
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). MIT © Ali Ben Macha.

@@ -1,0 +1,7 @@
+name: Idea
+description: A chart or an option that is missing
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: What you want to show, description: The data and the question it answers }
+    validations: { required: true }

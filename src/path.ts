@@ -9,10 +9,10 @@ export function linePath(points: (P | null)[]): string {
 }
 
 /** Area between an upper and a lower line, one closed shape per run without gap. */
-export function areaPath(top: (P | null)[], bottom: (P | null)[]): string {
+export function areaPath(top: (P | null)[], bottom: (P | null)[], curve: Curve = 'linear'): string {
   let d = ''; let run: number[] = [];
   const close = () => {
-    if (run.length > 1) d += `M${run.map((i) => `${n(top[i]![0])} ${n(top[i]![1])}`).join('L')}L${run.slice().reverse().map((i) => `${n(bottom[i]![0])} ${n(bottom[i]![1])}`).join('L')}Z`;
+    if (run.length > 1) d += `${curvePath(run.map((i) => top[i]), curve)}L${curvePath(run.slice().reverse().map((i) => bottom[i]), curve).slice(1)}Z`;
     run = [];
   };
   top.forEach((p, i) => { if (p && bottom[i]) run.push(i); else close(); });
@@ -35,4 +35,35 @@ export function ringPath(cx: number, cy: number, r0: number, r1: number, a0: num
   const big = a1 - a0 > Math.PI ? 1 : 0;
   const [A, B, C, D] = [polar(cx, cy, r1, a0), polar(cx, cy, r1, a1), polar(cx, cy, r0, a1), polar(cx, cy, r0, a0)];
   return `M${n(A[0])} ${n(A[1])}A${n(r1)} ${n(r1)} 0 ${big} 1 ${n(B[0])} ${n(B[1])}L${n(C[0])} ${n(C[1])}${r0 > 0 ? `A${n(r0)} ${n(r0)} 0 ${big} 0 ${n(D[0])} ${n(D[1])}` : ''}Z`;
+}
+
+export type Curve = 'linear' | 'smooth' | 'step';
+
+/** Slopes of a monotone cubic (Fritsch-Carlson): smooth, without going past the points. */
+function slopes(p: P[]): number[] {
+  const n = p.length; const d = p.slice(1).map((b, i) => (b[1] - p[i][1]) / (b[0] - p[i][0] || 1));
+  return p.map((_, i) => {
+    if (i === 0) return d[0]; if (i === n - 1) return d[n - 2];
+    if (d[i - 1] * d[i] <= 0) return 0;
+    const a = p[i][0] - p[i - 1][0]; const b = p[i + 1][0] - p[i][0];
+    return (3 * (a + b)) / ((2 * b + a) / d[i - 1] + (b + 2 * a) / d[i]);
+  });
+}
+
+/** Line with the requested curve; gaps cut it. */
+export function curvePath(points: (P | null)[], curve: Curve = 'linear'): string {
+  if (curve === 'linear') return linePath(points);
+  let d = ''; let run: P[] = [];
+  const close = () => {
+    if (run.length) d += `M${n(run[0][0])} ${n(run[0][1])}`;
+    const m = curve === 'smooth' && run.length > 1 ? slopes(run) : [];
+    run.slice(1).forEach((b, i) => {
+      const a = run[i]; const t = (b[0] - a[0]) / 3;
+      d += curve === 'step' ? `H${n((a[0] + b[0]) / 2)}V${n(b[1])}H${n(b[0])}` : `C${n(a[0] + t)} ${n(a[1] + m[i] * t)} ${n(b[0] - t)} ${n(b[1] - m[i + 1] * t)} ${n(b[0])} ${n(b[1])}`;
+    });
+    run = [];
+  };
+  for (const p of points) { if (p) run.push(p); else close(); }
+  close();
+  return d;
 }

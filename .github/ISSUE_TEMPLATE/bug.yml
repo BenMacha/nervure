@@ -1,0 +1,12 @@
+name: Bug
+description: Something is drawn wrong or throws an error
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happens, description: A screenshot helps }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Chart spec, description: The smallest spec that shows the problem, render: ts }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version and browser }

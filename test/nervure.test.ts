@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createChart, labelStride, niceDomain } from '../src/index.ts';
+import { createChart, labelStride, niceDomain, packCircles, squarify } from '../src/index.ts';
 import { areaPath, linePath, ringPath } from '../src/path.ts';
 import type { ChartSpec } from '../src/types.ts';
 
@@ -31,7 +31,15 @@ const specs: Record<string, ChartSpec> = {
   pie: { type: 'pie', data: [{ name: 'a', value: 1, color: '#111' }, { name: 'b', value: 3, color: '#222' }] },
   radar: { type: 'radar', indicators: [{ name: 'a' }, { name: 'b' }, { name: 'c' }], series: [{ name: 's', values: [1, 2, 3], color: '#111' }] },
   gauge: { type: 'gauge', value: 40, color: '#111', unit: '%', name: 'g' },
-  scatter: { type: 'scatter', color: '#111', data: [{ x: 1, y: 2, label: 'p' }] },
+  scatter: { type: 'scatter', color: '#111', data: [{ x: 1, y: 2, label: 'p', group: 'a' }, { x: 3, y: 1, label: 'q', group: 'b' }], legend: true, labels: true, lines: [{ at: 2 }, { value: 1.5, label: 'median' }] },
+  notes: { type: 'xy', heading: 'H', subheading: 'S', xTitle: 'X', labelAngle: -45, categories: ['a', 'b'], axes: [{ title: 'Y' }], lines: [{ value: 9, label: 'Target' }, { at: 'b' }], annotations: [{ at: 'a', value: 2, text: 'Note' }], series: [{ name: 's', data: [1, 2], curve: 'smooth', showLabel: true, labels: ['one'] }] },
+  treemap: { type: 'treemap', data: [{ name: 'a', value: 5 }, { name: 'b', value: 2 }, { name: 'z', value: 0 }] },
+  pack: { type: 'pack', data: [{ name: 'a', value: 5 }, { name: 'b', value: 2 }, { name: 'c', value: 2 }] },
+  funnel: { type: 'funnel', data: [{ name: 'a', value: 10 }, { name: 'b', value: 4 }] },
+  waterfall: { type: 'waterfall', data: [{ name: 'a', value: 10, total: true }, { name: 'b', value: -4 }] },
+  heatmap: { type: 'heatmap', rows: ['r'], columns: ['c', 'd'], values: [[1, null]], labels: true },
+  timeline: { type: 'timeline', rows: ['r'], now: 3e9, bars: [{ row: 'r', start: 0, end: 5e9 }], marks: [{ row: 'r', at: 1e9, label: 'm' }, { row: 'unknown', at: 1e9 }] },
+  tree: { type: 'tree', root: { name: 'root', children: [{ name: 'k', children: [{ name: 'leaf' }] }] } },
 };
 
 describe('charts', () => {
@@ -46,6 +54,8 @@ describe('charts', () => {
   it.each([
     ['xy', { type: 'xy', categories: [], series: [] }], ['pie', { type: 'pie', data: [] }], ['radar', { type: 'radar', indicators: [], series: [] }],
     ['scatter', { type: 'scatter', data: [], color: '#111' }], ['gauge', { type: 'gauge', value: 0, max: 0, color: '#111' }],
+    ['treemap', { type: 'treemap', data: [] }], ['pack', { type: 'pack', data: [] }], ['funnel', { type: 'funnel', data: [] }], ['waterfall', { type: 'waterfall', data: [] }],
+    ['heatmap', { type: 'heatmap', rows: [], columns: [], values: [] }], ['timeline', { type: 'timeline', rows: ['r'] }], ['tree', { type: 'tree', root: { name: 'x' } }],
   ] as [string, ChartSpec][])('empty %s does not throw', (_, spec) => { expect(createChart(host(), spec).svg.outerHTML).not.toMatch(/NaN/); });
 
   it('stacks segments end to end and writes totals', () => {
@@ -72,5 +82,42 @@ describe('charts', () => {
     const h = host(); const c = createChart(h, specs.pie, { animate: false });
     c.update(specs.gauge); expect(c.svg.textContent).toContain('40');
     c.destroy(); expect(h.children).toHaveLength(0);
+  });
+  it('takes colours from the palette, then from setColor, and gives them back', () => {
+    const c = createChart(host(), { type: 'xy', categories: ['a'], series: [{ name: 's', data: [1], kind: 'bar' }] }, { animate: false, theme: { palette: ['#123456'] } });
+    const fill = () => series(c.svg).querySelector('path')!.getAttribute('fill');
+    expect(fill()).toBe('#123456');
+    c.setPalette(['#abcdef']); expect(fill()).toBe('#abcdef');
+    c.setColor('s', '#ff0000'); expect(fill()).toBe('#ff0000');
+    c.resetColors(); expect(fill()).toBe('#123456');
+  });
+  it('keeps the series colour for a point without its own', () => {
+    const c = createChart(host(), { type: 'xy', categories: ['a', 'b'], series: [{ name: 's', data: [1, 2], kind: 'bar', color: '#111111', colors: [undefined, '#222222'] }] }, { animate: false });
+    expect([...series(c.svg).querySelectorAll('path')].map((p) => p.getAttribute('fill'))).toEqual(['#111111', '#222222']);
+  });
+  it('adds and clears notes and lines, which widen the scale', () => {
+    const c = createChart(host(), { type: 'xy', categories: ['a'], series: [{ name: 's', data: [1] }] }, { animate: false });
+    c.addAnnotation({ at: 'a', value: 50, text: 'Peak' }); c.addLine({ value: 80, label: 'Goal' });
+    expect(c.svg.querySelectorAll('[data-part=note],[data-part=line]')).toHaveLength(2);
+    expect(c.svg.textContent).toContain('Goal');
+    c.clearNotes(); expect(c.svg.querySelectorAll('[data-part=note],[data-part=line]')).toHaveLength(0);
+  });
+  it('folds a node of a tree', () => {
+    const c = createChart(host(), specs.tree, { animate: false });
+    expect(c.svg.querySelectorAll('circle')).toHaveLength(3);
+    c.svg.querySelectorAll('circle')[1].dispatchEvent(new MouseEvent('click'));
+    expect(c.svg.querySelectorAll('circle')).toHaveLength(2);
+  });
+});
+
+describe('layouts', () => {
+  it('fills the treemap exactly, without overlap', () => {
+    const boxes = squarify([6, 6, 4, 3, 2, 2, 1], { x: 0, y: 0, w: 600, h: 400 });
+    expect(boxes.reduce((t, b) => t + b.w * b.h, 0)).toBeCloseTo(240000, 3);
+    boxes.forEach((a, i) => boxes.slice(i + 1).forEach((b) => expect(Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1e-6 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1e-6).toBe(false)));
+  });
+  it('never overlaps packed circles', () => {
+    const p = packCircles(Array.from({ length: 46 }, (_, i) => 20 - i * 0.4));
+    p.forEach((a, i) => p.slice(i + 1).forEach((b) => expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(a.r + b.r - 1e-4)));
   });
 });

@@ -1,15 +1,35 @@
 {
   "name": "nervure",
-  "version": "0.1.0",
-  "description": "Animated SVG charts. No dependency, framework-free, with a React wrapper.",
+  "version": "0.2.0",
+  "description": "Animated SVG charts for JavaScript, TypeScript and React. 12 chart types, no dependency, accessible, with SVG and PNG export.",
   "keywords": [
     "chart",
     "charts",
+    "charting-library",
     "svg",
+    "svg-charts",
     "animation",
-    "react",
+    "data-visualization",
     "dataviz",
-    "accessible"
+    "typescript",
+    "react",
+    "react-charts",
+    "zero-dependency",
+    "accessible",
+    "dashboard",
+    "line-chart",
+    "bar-chart",
+    "pie-chart",
+    "donut-chart",
+    "radar-chart",
+    "gauge",
+    "treemap",
+    "heatmap",
+    "funnel-chart",
+    "waterfall-chart",
+    "gantt",
+    "timeline",
+    "sparkline"
   ],
   "license": "MIT",
   "author": "Ali Ben Macha <contact@benmacha.tn>",
@@ -22,7 +42,8 @@
   "type": "module",
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {
@@ -55,5 +76,8 @@
     "typescript": "^5.8.0",
     "vite": "^6.0.0",
     "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
