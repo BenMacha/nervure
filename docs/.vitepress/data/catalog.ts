@@ -28,6 +28,8 @@ const families: [string, string, Row[]][] = [
     ['icicle', 'Icicle chart', 'A hierarchy in columns of blocks.', 'Deep hierarchies, with names that can be read.'],
     ['venn', 'Venn diagram', 'Circles that overlap as much as their sets.', 'What two or three groups have in common.'],
     ['pictogram', 'Pictogram', 'Small figures, each worth the same amount.', 'Numbers of people or things, for a wide audience.'],
+    // batch D
+    ['circlepack', 'Circle packing', 'Circles inside circles; a click zooms into a group.', 'A hierarchy of sizes, explored level by level.'],
   ]],
   ['Finance', 'finance', [
     ['candlestick', 'Candlestick chart', 'Open, high, low and close of each period, with volume and moving averages.', 'Stock, currency and crypto prices.'],
@@ -86,6 +88,9 @@ const families: [string, string, Row[]][] = [
     ['tunnel', 'Tunnel chart', 'Steps seen one inside the other.', 'A funnel in little height.'],
     ['network', 'Network graph', 'Nodes spread by forces, and their links.', 'Who is linked to whom.'],
     ['arc', 'Arc diagram', 'Names on a line, joined by arcs.', 'Links between things that have an order.'],
+    // batch D
+    ['alluvial', 'Alluvial diagram', 'Stages in columns, and ribbons that show how the same items change category.', 'Customers moving between plans, voters between parties, from year to year.'],
+    ['adjacency', 'Adjacency matrix', 'A network as a grid: a coloured cell for each link.', 'Dense networks, where lines would tangle.'],
   ]],
   ['Diagrams', 'diagrams', [
     ['flowchart', 'Flowchart', 'Boxes and arrows, laid out for you.', 'Processes and decisions.'],
@@ -101,6 +106,15 @@ const families: [string, string, Row[]][] = [
     ['triangle', 'Pyramid diagram', 'Levels of a triangle.', 'Needs, strategies, layers of a system.'],
     ['kanban', 'Kanban board', 'Columns of cards, with the work allowed in each column.', 'Where the work stands, and where it piles up.'],
     ['steps', 'Step diagram', 'Arrows one after the other, done or to do.', 'Where you are in a process.'],
+    // batch D
+    ['tidytree', 'Tidy tree', 'A hierarchy from left to right, packed close; branches fold.', 'Large trees, opened one branch at a time.'],
+    ['swimlane', 'Swimlane diagram', 'Steps in the band of the person who does them, joined by arrows.', 'Who does what, and when the work changes hands.'],
+    ['journey', 'Customer journey map', 'Stages, what the customer meets, and how they feel at each step.', 'Finding where customers are let down.'],
+    ['pyramid', 'Pyramid of levels', 'Levels from a narrow top to a wide base, with their value and share.', 'Customer levels, sales stages, needs.'],
+    ['decision', 'Decision tree', 'Choices, chances and outcomes, with the best path in bold.', 'Comparing options whose result is uncertain.'],
+    ['roadmap', 'Product roadmap', 'Work on periods, by theme and by status, with today marked.', 'Sharing what is done, under way and planned.'],
+    ['swot', 'SWOT analysis', 'Strengths, weaknesses, opportunities and threats in four boxes.', 'A strategy meeting, a plan, a pitch.'],
+    ['wbs', 'Work breakdown structure', 'A project cut into parts and sub-parts, with their codes.', 'Planning a project and sharing out the work.'],
   ]],
   ['Grids', 'grids', [
     ['heatmap', 'Heatmap', 'A colour for each row and column.', 'Days and hours, products and regions.'],
