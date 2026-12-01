@@ -4,7 +4,11 @@ import ChartController from '../dist/controller.js';
 
 const NAME = 'benmacha--ux-nervure--chart';
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
-const spec = { type: 'xy', categories: ['Jan', 'Feb', 'Mar'], series: [{ name: 'Orders', kind: 'bar', data: [3, 5, 4] }] };
+const spec = {
+  type: 'xy',
+  categories: ['Jan', 'Feb', 'Mar'],
+  series: [{ name: 'Orders', kind: 'bar', data: [3, 5, 4] }],
+};
 
 let application;
 
