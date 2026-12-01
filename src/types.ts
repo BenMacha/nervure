@@ -1,3 +1,5 @@
+import type { FinanceCharts } from './specs/finance.ts';
+export type * from './specs/finance.ts';
 /** Colours and fonts. Every field is optional when passed by the caller. */
 export interface Theme {
   strong: string;
@@ -247,7 +249,7 @@ export type BasicCharts =
   | HeatmapSpec
   | TimelineSpec
   | TreeSpec;
-export type ChartSpec = BasicCharts /* families */ | CustomSpec;
+export type ChartSpec = BasicCharts | FinanceCharts /* families */ | CustomSpec;
 
 export interface AnimationOptions {
   /** 2 is twice as fast. */
