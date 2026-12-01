@@ -3,12 +3,13 @@ import { fit, svgEl, textWidth } from '../../core/dom.ts';
 import { polar, ringPath } from '../../core/path.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { PieSpec } from '../../types.ts';
+import { percent } from '../shared.ts';
 
 function draw(c: Ctx, s: PieSpec): void {
   const all = s.data.filter((d) => d.value > 0).map((d, i) => ({ ...d, color: c.color(d.name, d.color, i) }));
   const data = all.filter((d) => !c.hidden.has(d.name));
   const total = data.reduce((t, d) => t + d.value, 0);
-  const pct = (v: number) => `${c.fmt(Math.round((v / total) * 1000) / 10)} %`;
+  const pct = (v: number) => percent(c, v, total);
   const outside = (d: { name: string; value: number }) =>
     s.label?.(d.name, d.value, (d.value / total) * 100) ?? `${d.name} : ${pct(d.value)}`;
   const wide = (s.labels ?? true) && c.w >= 420;

@@ -94,8 +94,9 @@ export const row = (c: Ctx, color: string | undefined, name: string, v: number):
   name,
   value: c.fmt(v),
 });
+/** A share, written with the locale only: the format of the values (a currency, a unit) does not apply to it. */
 export const percent = (c: Ctx, v: number, all: number): string =>
-  `${c.fmt(Math.round((v / (all || 1)) * 1000) / 10)} %`;
+  `${new Intl.NumberFormat(c.locale, { maximumFractionDigits: 1 }).format(Math.round((v / (all || 1)) * 1000) / 10)} %`;
 
 /** Text in the middle of a shape, on several lines if needed. */
 export function centred(
