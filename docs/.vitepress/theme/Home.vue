@@ -1,0 +1,101 @@
+<script setup lang="ts">
+import { withBase } from 'vitepress';
+import { catalog, groups } from '../data/catalog';
+import bench from '../data/bench.json';
+import AnimationBench from './AnimationBench.vue';
+import Globe from './Globe.vue';
+import LiveDemo from './LiveDemo.vue';
+import Note from './Note.vue';
+import Sample from './Sample.vue';
+import Signature from './Signature.vue';
+import Squares from './Squares.vue';
+import { ref } from 'vue';
+
+const wall: [kind: string, w: number, h: number][] = [['candlestick', 7, 2], ['sunburst', 5, 2], ['pipeline', 5, 2], ['stream', 7, 2], ['chord', 4, 2], ['bars3d', 4, 2], ['flowchart', 4, 2], ['bump', 6, 2], ['hexmap', 6, 2]];
+const titleOf = (kind: string) => catalog.find((e) => e.kind === kind)!;
+const copied = ref(false); const command = 'npm install nervure';
+async function copy() { await navigator.clipboard.writeText(command); copied.value = true; setTimeout(() => { copied.value = false; }, 1500); }
+const frameworks = ['React', 'Next.js', 'Vue', 'Nuxt', 'Svelte', 'SvelteKit', 'Angular', 'Solid', 'Astro', 'Remix', 'Symfony UX', 'Turbo', 'Laravel', 'Livewire', 'Rails', 'plain HTML'];
+const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === name)!.gzip / 1024);
+</script>
+
+<template>
+  <div class="home">
+    <section class="hero">
+      <Squares />
+      <div class="hero-in">
+        <Signature class="hero-name" />
+        <h1>Charts, maps and diagrams in plain SVG</h1>
+        <p>Give it an object, it draws. {{ catalog.length }} kinds of charts, live data, dashboards and exports, without any dependency.</p>
+        <div class="hero-go">
+          <a class="nv-button" :href="withBase('/charts/')">See the charts</a>
+          <a class="nv-button nv-button-plain" :href="withBase('/editor')">Open the editor</a>
+          <button type="button" class="hero-npm" @click="copy"><code>{{ command }}</code> <span>{{ copied ? 'copied' : 'copy' }}</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nv-wide wall" aria-labelledby="wall">
+      <div class="wall-head"><h2 id="wall">Drawn on this page, right now</h2><Note to="down">hover, click the legends</Note></div>
+      <div class="wall-grid">
+        <a v-for="[kind, w, h] in wall" :key="kind" class="wall-cell" :style="{ '--w': w, '--h': h }" :href="withBase(`/charts/${titleOf(kind).id}`)"><Sample :kind="kind" :height="250" /><span>{{ titleOf(kind).title }}</span></a>
+      </div>
+      <p class="wall-more"><template v-for="(g, i) in groups" :key="g.id"><a :href="withBase(`/charts/#${g.id}`)">{{ g.name }} <sup>{{ g.entries.length }}</sup></a>{{ i < groups.length - 1 ? ', ' : '' }}</template></p>
+    </section>
+
+    <section class="live"><div class="nv-wide live-in">
+      <div><h2>Follows your data</h2><p>Call an API every second, or listen to a stream. When the server goes away nervure waits, tries again, and draws only the last message.</p><p><a :href="withBase('/guide/live')">Live data guide</a></p><Note to="right">made up in your browser</Note></div>
+      <LiveDemo kind="price" />
+    </div></section>
+
+    <section class="nv-wide split" aria-labelledby="anim"><div><h2 id="anim">Moves as you say, or not at all</h2><p>Speed, easing, order, and when to start. Off for people who ask for less motion.</p></div><AnimationBench /></section>
+
+    <section class="earth"><div class="nv-wide split earth-in"><div><h2>Every country, down to its regions</h2><p>World, continents, {{ 239 }} countries, French municipalities. Put figures on them, zoom, turn the globe.</p><p><a :href="withBase('/maps/')">All the maps</a></p><Note to="right">drag me</Note></div><Globe /></div></section>
+
+    <section class="nv-wide words" aria-labelledby="fw"><h2 id="fw">At home in your framework</h2><p class="words-list"><template v-for="(f, i) in frameworks" :key="f"><a :href="withBase('/guide/frameworks')">{{ f }}</a>{{ i < frameworks.length - 1 ? ', ' : '' }}</template></p></section>
+
+    <section class="nv-wide split weight" aria-labelledby="w"><div><h2 id="w">You ship what you draw</h2><p>Import one chart and the rest stays out of your bundle. Or let nervure fetch each type the first time it is drawn.</p><p><a :href="withBase('/guide/size')">Measures</a></p></div>
+      <dl><div><dt>One chart</dt><dd><b>{{ size('One chart: gauge') }} kB</b></dd></div><div><dt>Lines and bars</dt><dd><b>{{ size('Lines and bars') }} kB</b></dd></div><div><dt>All of them</dt><dd><b>{{ size('Every chart') }} kB</b></dd></div></dl>
+    </section>
+
+    <section class="nv-wide end"><Note to="none">free, MIT, open to your ideas</Note><p><a class="nv-button" :href="withBase('/guide/install')">Get started</a> <a href="https://github.com/BenMacha/nervure">Source on GitHub</a> <a :href="withBase('/compare/')">Compare with other libraries</a></p></section>
+  </div>
+</template>
+
+<style scoped>
+.home h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; font-weight: 700; margin: 0 0 12px; }
+.home p { max-width: 54ch; line-height: 1.55; }
+.home section a:not(.nv-button):not(.wall-cell) { color: var(--sap-ink); text-decoration: underline; text-underline-offset: 3px; }
+.hero { position: relative; background: var(--leaf); color: #3fb8a8; overflow: hidden; }
+.hero-in { position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(40px, 7vw, 92px) 24px clamp(48px, 7vw, 88px); color: #fff; pointer-events: none; }
+.hero-in > * { pointer-events: auto; }
+.hero-name { max-width: 1040px; color: #fff; pointer-events: none; }
+.hero h1 { margin: clamp(22px, 4vw, 44px) 0 12px; max-width: 18ch; font-size: clamp(34px, 5.2vw, 62px); line-height: 1.02; font-weight: 700; }
+.hero p { font-size: 19px; color: #d4ebe5; }
+.hero-go { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 28px; }
+.hero .nv-button:not(.nv-button-plain) { background: var(--pollen); color: #1c1a10 !important; }
+.hero-npm { display: inline-flex; gap: 14px; padding: 10px 16px; border-radius: 6px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 14px; }
+.hero-npm span { color: var(--pollen); font-family: 'Mynerve', cursive; font-size: 17px; }
+.wall { padding-top: 72px; padding-bottom: 72px; }
+.wall-head { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: flex-end; margin-bottom: 26px; }
+.wall-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 34px; }
+.wall-cell { grid-column: span var(--w); min-width: 0; color: inherit; text-decoration: none; }
+.wall-cell span { display: inline-block; margin-top: 6px; font-family: 'Mynerve', cursive; font-size: 19px; color: var(--sap-ink); }
+.wall-cell:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.home .wall-more { max-width: none; margin-top: 44px; font-size: 18px; }
+.live { background: var(--dew); }
+.live-in, .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.earth { background: var(--leaf); color: #e6f3f0; }
+.home .earth a:not(.nv-button) { color: #9be3d8; }
+.earth :deep(.note) { color: var(--pollen); }
+.earth-in { --nervure-grid: #1d574d; --nervure-halo: #0c3b34; --nervure-surface: #0c3b34; --nervure-strong: #fff; --nervure-label: #d4ebe5; --nervure-muted: #8fc2b7; }
+.words { padding-top: 72px; }
+.home .words-list { max-width: none; font-family: 'Familjen Grotesk Variable', sans-serif; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.3; }
+.home .words-list a:not(.nv-button) { color: inherit; text-decoration-thickness: 1px; text-decoration-color: var(--sap); }
+.weight dl { margin: 0; }
+.weight dl div { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding: 12px 0; font-size: 18px; }
+.weight dd { margin: 0; font-size: 30px; font-family: 'Familjen Grotesk Variable', sans-serif; }
+.end { padding-top: 24px; padding-bottom: 88px; }
+.end p { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 16px; max-width: none; }
+@media (max-width: 860px) { .wall-cell { grid-column: span 12; } .live-in, .split { grid-template-columns: minmax(0, 1fr); } }
+</style>
