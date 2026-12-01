@@ -1,3 +1,4 @@
+import type { MapCharts } from './specs/map.ts';
 import type { GridCharts } from './specs/grid.ts';
 import type { DiagramCharts } from './specs/diagram.ts';
 import type { FlowCharts } from './specs/flow.ts';
@@ -12,6 +13,7 @@ export type * from './specs/circular.ts';
 export type * from './specs/flow.ts';
 export type * from './specs/diagram.ts';
 export type * from './specs/grid.ts';
+export type * from './specs/map.ts';
 /** Colours and fonts. Every field is optional when passed by the caller. */
 export interface Theme {
   strong: string;
@@ -269,7 +271,8 @@ export type ChartSpec =
   | CircularCharts
   | FlowCharts
   | DiagramCharts
-  | GridCharts /* families */
+  | GridCharts
+  | MapCharts /* families */
   | CustomSpec;
 
 export interface AnimationOptions {
