@@ -103,6 +103,7 @@ const loaders: Record<string, Loader> = {
   elevation: async () => (await import('./charts/domain/elevation.ts')).elevation,
   seatmap: async () => (await import('./charts/domain/seatmap.ts')).seatmap,
   moon: async () => (await import('./charts/domain/moon.ts')).moon,
+  cartogram: async () => (await import('./charts/map/cartogram.ts')).cartogram,
 };
 
 const ready = new Map<string, Promise<void>>();
