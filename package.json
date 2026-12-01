@@ -1,6 +1,6 @@
 {
   "name": "nervure",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Animated SVG charts for JavaScript, TypeScript and React. 12 chart types, no dependency, accessible, with SVG and PNG export.",
   "keywords": [
     "chart",
@@ -37,12 +37,17 @@
     "type": "git",
     "url": "git+https://github.com/BenMacha/nervure.git"
   },
-  "homepage": "https://github.com/BenMacha/nervure#readme",
+  "homepage": "https://nervure.benmacha.tn",
   "bugs": "https://github.com/BenMacha/nervure/issues",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/global.js",
+    "./cdn/*"
+  ],
   "files": [
     "dist",
+    "cdn",
     "CHANGELOG.md"
   ],
   "exports": {
@@ -53,19 +58,48 @@
     "./react": {
       "types": "./dist/react.d.ts",
       "default": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "default": "./dist/svelte.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./live": {
+      "types": "./dist/live.d.ts",
+      "default": "./dist/live.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
     }
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run cdn",
+    "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.min.js",
     "test": "vitest run",
     "dev": "vite demo --open",
-    "prepublishOnly": "npm test && npm run build"
+    "docs:api": "node scripts/api.mjs",
+    "docs:dev": "npm run docs:api && vitepress dev docs",
+    "docs:build": "npm run docs:api && npm run cdn && mkdir -p docs/public && cp cdn/nervure.min.js docs/public/nervure.min.js && vitepress build docs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test"
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": ">=18",
+    "vue": ">=3.3"
   },
   "peerDependenciesMeta": {
     "react": {
+      "optional": true
+    },
+    "vue": {
       "optional": true
     }
   },
@@ -75,9 +109,14 @@
     "react": "^19.0.0",
     "typescript": "^5.8.0",
     "vite": "^6.0.0",
-    "vitest": "^3.0.0"
+    "vitest": "^3.0.0",
+    "vue": "^3.5.0",
+    "esbuild": "^0.25.0",
+    "vitepress": "^1.6.0"
   },
   "engines": {
     "node": ">=20"
-  }
+  },
+  "unpkg": "./cdn/nervure.min.js",
+  "jsdelivr": "./cdn/nervure.min.js"
 }

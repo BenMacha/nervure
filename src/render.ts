@@ -345,7 +345,8 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   };
   return {
     svg,
-    update(next, o) { spec = next; if (o) opts = o; played = false; draw(); },
+    update(next, o) { spec = next; if (o) opts = { ...opts, ...o }; played = false; draw(); },
+    refresh(next) { spec = next; played = true; draw(); },
     resize: draw,
     setColor(name, color) { chosen.set(name, color); draw(); },
     setPalette(colors) { palette = colors; draw(); },

@@ -1,0 +1,17 @@
+# nervure
+
+> Animated SVG charts for JavaScript, TypeScript and every framework. No dependency. MIT license. By Ali Ben Macha.
+
+Install: `npm install nervure`. Use: `import { createChart } from 'nervure'; createChart(element, spec)`; the element must have a height.
+
+Spec types: xy (lines, areas, bands, bars, two axes, sparklines), pie, radar, gauge, scatter, treemap, pack, funnel, waterfall, heatmap, timeline, tree.
+
+- [Install](https://nervure.benmacha.tn/guide/install)
+- [Frameworks](https://nervure.benmacha.tn/guide/frameworks): React, Next.js, Vue, Nuxt, Svelte, Angular, web component
+- [CDN](https://nervure.benmacha.tn/guide/cdn)
+- [Colours](https://nervure.benmacha.tn/guide/colours)
+- [Labels and notes](https://nervure.benmacha.tn/guide/labels)
+- [Live data](https://nervure.benmacha.tn/guide/live): poll, server-sent events, WebSocket
+- [Server side](https://nervure.benmacha.tn/guide/server)
+- [API, every field](https://nervure.benmacha.tn/api)
+- [Source](https://github.com/BenMacha/nervure)

@@ -2,6 +2,21 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.3.0 - 2026-12-01
+
+### Added
+
+- Vue component, Svelte action, `<nervure-chart>` web component; the React component is ready for Next.js
+- Live data: `live`, `poll`, `events`, `socket`, `append`, with retries, pause in hidden tabs and throttling
+- `eventStream` for servers that speak Web `Response` objects
+- One-file build for CDNs (`cdn/nervure.min.js`)
+- `refresh`, to draw new data without animation
+- Documentation site, playground and `llms.txt`
+
+### Changed
+
+- `update` merges its options with the previous ones
+
 ## 0.2.0 - 2026-12-01
 
 ### Added

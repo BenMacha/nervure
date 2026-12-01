@@ -1,2 +1,6 @@
 node_modules/
 dist/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/api.md
+docs/public/nervure.min.js

@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { createChart } from './render.ts';
 import type { ChartHandle, ChartSpec, RenderOptions } from './types.ts';

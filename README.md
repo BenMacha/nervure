@@ -1,13 +1,15 @@
-<p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/wordmark.svg" alt="nervure" width="360"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
-<p align="center"><b>Animated SVG charts for JavaScript, TypeScript and React.</b><br>12 chart types, about 14 kB gzipped, no dependency.</p>
+<p align="center"><b>Animated SVG charts for JavaScript, TypeScript and React.</b><br>12 chart types, about 14 kB gzipped, no dependency, for every framework.</p>
+
+<p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/playground">Playground</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
 
 <p align="center">
   <a href="https://github.com/BenMacha/nervure/actions/workflows/ci.yml"><img src="https://github.com/BenMacha/nervure/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2a9d8f.svg" alt="MIT license"></a>
 </p>
 
-![Charts drawn by nervure](https://raw.githubusercontent.com/BenMacha/nervure/main/docs/preview.png)
+![Charts drawn by nervure](https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/preview.png)
 
 ## Why nervure
 
@@ -21,7 +23,13 @@
 ## Install
 
 ```bash
-npm install nervure
+npm install nervure      # or pnpm add, yarn add, bun add
+```
+
+Or one script tag:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/BenMacha/nervure@v0.3.0/cdn/nervure.min.js"></script>
 ```
 
 ## Quick start
@@ -51,6 +59,20 @@ import { Chart } from 'nervure/react';
 ```
 
 Keep `spec` and `theme` memoised: a new object redraws the chart.
+
+Also `nervure/vue`, `nervure/svelte` and the `<nervure-chart>` web component (`nervure/element`) for Angular, Solid, Astro and plain HTML. See [frameworks](https://nervure.benmacha.tn/guide/frameworks).
+
+### Live data
+
+```ts
+import { append, live, poll } from 'nervure/live';
+
+live(chart, spec, poll('/api/price', { every: 1000 }), {
+  apply: (data, previous) => append(previous, data.time, { Price: data.price }, 60),
+});
+```
+
+`events` reads server-sent events and `socket` a WebSocket; `nervure/server` streams from your own server. See [live data](https://nervure.benmacha.tn/guide/live).
 
 ## Charts
 
@@ -105,7 +127,8 @@ chart.clearNotes();
 
 | Method | Does |
 |---|---|
-| `update(spec, options?)` | draws another spec |
+| `update(spec, options?)` | draws another spec, animated |
+| `refresh(spec)` | draws new data at once |
 | `setColor`, `setPalette`, `resetColors` | changes colours |
 | `addAnnotation`, `addLine`, `clearNotes` | adds notes and lines (`xy`, `scatter`) |
 | `toSVG()` | standalone SVG text |
@@ -122,7 +145,8 @@ No zoom or pan. Meant for up to a few hundred marks per chart: each one is an SV
 
 ```bash
 npm install
-npm run dev   # demo page
+npm run dev        # demo page
+npm run docs:dev   # documentation
 npm test
 npm run build
 ```

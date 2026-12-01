@@ -87,7 +87,10 @@ export type ChartSpec = XYSpec | PieSpec | RadarSpec | GaugeSpec | ScatterSpec |
 export interface RenderOptions { theme?: Partial<Theme>; locale?: string; animate?: boolean }
 export interface ChartHandle {
   readonly svg: SVGSVGElement;
+  /** Draws another spec, with its entrance animation. */
   update(spec: ChartSpec, options?: RenderOptions): void;
+  /** Draws new data at once, without animation (live charts). */
+  refresh(spec: ChartSpec): void;
   resize(): void;
   /** Colour of a series or of an item, by name. Kept until `resetColors`. */
   setColor(name: string, color: string): void;

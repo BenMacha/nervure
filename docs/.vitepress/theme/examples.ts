@@ -1,0 +1,40 @@
+import type { ChartSpec } from '../../../src/types';
+
+export interface Example { id: string; title: string; text: string; variants: { title?: string; spec: ChartSpec; height?: number }[] }
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FOOD = [['Bread', 48], ['Fruit', 36], ['Cheese', 27], ['Coffee', 22], ['Tea', 17], ['Juice', 12], ['Nuts', 8], ['Honey', 6], ['Salt', 3]].map(([name, value]) => ({ name: String(name), value: Number(value) }));
+const day = (m: number, d: number) => Date.UTC(2026, m - 1, d);
+
+export const examples: Example[] = [
+  { id: 'lines', title: 'Lines', text: 'Straight, smooth or stepped lines. A `null` leaves a gap, and a dashed series recalls last year.', variants: [
+    { spec: { type: 'xy', categories: M, legend: true, series: [{ name: '2026', data: [80, 95, 106, 110, 106, 98, 88, 80, 79, 85, 98, 113] }, { name: '2025', data: [70, 82, 91, 94, 91, 84, 76, 70, 69, 74, 85, 97], dashed: true }] } },
+    { title: 'Smooth, with a target and a note', spec: { type: 'xy', categories: M, xTitle: 'Month', axes: [{ title: 'Orders' }], lines: [{ value: 75, label: 'Target 75' }], annotations: [{ at: 'May', value: 84, text: 'New shop' }], series: [{ name: 'Orders', data: [60, 73, 83, 87, 84, 76, 67, 60, 59, 65, 76, 90], curve: 'smooth', dots: false }] } },
+    { title: 'Steps and gaps', spec: { type: 'xy', categories: M.slice(0, 8), series: [{ name: 'Price', data: [10, 10, 12, null, 14, 18, 18, 20], curve: 'step', showLabel: true }] } },
+  ] },
+  { id: 'areas', title: 'Areas and ranges', text: 'An area fills the space down to zero. A band fills the space between two series.', variants: [
+    { spec: { type: 'xy', categories: M, series: [{ name: 'Revenue', kind: 'area', data: [800, 935, 1035, 1070, 1040, 960, 870, 800, 790, 850, 965, 1105], curve: 'smooth', dots: false }] } },
+    { title: 'Range', spec: { type: 'xy', categories: M, legend: true, grid: 'dashed', series: [{ name: 'Range', kind: 'band', low: [60, 70, 77, 80, 78, 72, 65, 60, 59, 63, 72, 83], data: [100, 115, 126, 130, 126, 117, 108, 100, 99, 105, 118, 133], color: '#2a9d8f' }, { name: 'Median', data: [80, 92, 101, 104, 102, 94, 86, 80, 79, 84, 95, 107], color: '#2a9d8f', dots: false, width: 2.5 }] } },
+    { title: 'Sparkline', height: 80, spec: { type: 'xy', bare: true, categories: M, series: [{ name: 'Trend', kind: 'area', data: [30, 38, 44, 46, 44, 40, 35, 31, 31, 34, 41, 48], curve: 'smooth', dots: false }] } },
+  ] },
+  { id: 'bars', title: 'Bars', text: 'Grouped, stacked, horizontal, with negative values and labels.', variants: [
+    { spec: { type: 'xy', categories: M, series: [{ name: 'Orders', kind: 'bar', data: [40, 49, 56, 59, 57, 51, 45, 40, 39, 43, 51, 61], showLabel: true }] } },
+    { title: 'Horizontal, negative values', spec: { type: 'xy', horizontal: true, categories: ['A very long name that will be shortened', 'Area B', 'Area C', 'Area D', 'Area E'], series: [{ name: 'Change', kind: 'bar', data: [42, 31, 12, -8, -21], showLabel: true }] } },
+    { title: 'Stacked, with totals', spec: { type: 'xy', horizontal: true, stacked: true, totals: true, legend: true, categories: ['Area A', 'Area B', 'Area C'], series: [{ name: 'Coffee', kind: 'bar', data: [40, 25, 12] }, { name: 'Tea', kind: 'bar', data: [18, 0, 9] }, { name: 'Juice', kind: 'bar', data: [6, 4, 2] }] } },
+    { title: 'Turned names', spec: { type: 'xy', labelAngle: -45, categories: ['North coast', 'South coast', 'Old harbour', 'Green valley', 'Upper town', 'Lakeside', 'West hills'], series: [{ name: 'Visits', kind: 'bar', data: [32, 28, 25, 21, 18, 14, 9], showLabel: true }] } },
+  ] },
+  { id: 'two-axes', title: 'Two axes', text: 'Bars on the left axis and lines on the right one, each with its own scale.', variants: [{ spec: { type: 'xy', legend: true, categories: M, axes: [{ side: 'left', title: 'Revenue' }, { side: 'right', title: 'People' }], series: [{ name: 'Revenue', kind: 'bar', data: [900, 1035, 1135, 1170, 1140, 1060, 970, 900, 890, 950, 1065, 1205], color: '#b8b4ad' }, { name: 'Visits', data: [40, 47, 52, 53, 52, 48, 43, 40, 40, 42, 48, 55], axis: 1, dots: false }, { name: 'Sign-ups', data: [22, 26, 29, 30, 29, 27, 24, 22, 22, 23, 27, 31], axis: 1, dots: false }] } }] },
+  { id: 'pie', title: 'Pie and donut', text: 'Labels are written outside and moved apart. On a narrow screen they become a legend.', variants: [
+    { spec: { type: 'pie', center: '99', data: [{ name: 'Search', value: 42 }, { name: 'Direct', value: 31 }, { name: 'Social', value: 18 }, { name: 'E-mail', value: 5 }, { name: 'Print', value: 2 }, { name: 'Events', value: 1 }] } },
+    { title: 'Pie', spec: { type: 'pie', inner: 0, data: [{ name: 'Yes', value: 64 }, { name: 'No', value: 27 }, { name: 'Unsure', value: 9 }] } },
+  ] },
+  { id: 'radar', title: 'Radar', text: 'Compares a few series on several criteria.', variants: [{ spec: { type: 'radar', indicators: ['Speed', 'Range', 'Comfort', 'Price', 'Safety', 'Design'].map((name) => ({ name, max: 100 })), series: [{ name: '2025', values: [60, 70, 55, 80, 40, 65], color: '#b8b4ad' }, { name: '2026', values: [75, 72, 68, 85, 62, 70], color: '#d1495b' }] } }] },
+  { id: 'gauge', title: 'Gauge', text: 'One value on a half circle, with an optional target.', variants: [{ spec: { type: 'gauge', value: 64, target: 80, unit: ' %', name: 'Goal 80 %' } }] },
+  { id: 'scatter', title: 'Scatter and bubbles', text: 'Groups, sizes, names and quadrants. Points with an `id` can be clicked and reached with the keyboard.', variants: [{ height: 380, spec: { type: 'scatter', xLabel: 'Shops', yLabel: 'Visits per shop', legend: true, lines: [{ at: 35 }, { value: 60 }], data: Array.from({ length: 30 }, (_, i) => ({ x: 5 + ((i * 37) % 60), y: 20 + ((i * 53) % 80), r: (i * 29) % 100, label: `Area ${i + 1}`, group: ['North', 'South', 'East'][i % 3] })) } }] },
+  { id: 'treemap', title: 'Treemap', text: 'Proportions as rectangles, close to squares.', variants: [{ spec: { type: 'treemap', data: FOOD } }] },
+  { id: 'pack', title: 'Packed circles', text: 'Proportions as circles, gathered around the largest.', variants: [{ spec: { type: 'pack', data: FOOD } }] },
+  { id: 'funnel', title: 'Funnel', text: 'Steps, with the share that remains.', variants: [{ spec: { type: 'funnel', data: [{ name: 'Visitors', value: 5200 }, { name: 'Sign-ups', value: 1850 }, { name: 'Trials', value: 940 }, { name: 'Customers', value: 310 }] } }] },
+  { id: 'waterfall', title: 'Waterfall', text: 'How a total becomes another one.', variants: [{ spec: { type: 'waterfall', data: [{ name: 'Start', value: 120, total: true }, { name: 'New', value: 45 }, { name: 'Upsell', value: 18 }, { name: 'Lost', value: -32 }, { name: 'End', value: 151, total: true }] } }] },
+  { id: 'heatmap', title: 'Heatmap', text: 'One value for each row and column.', variants: [{ spec: { type: 'heatmap', rows: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], columns: ['8 h', '10 h', '12 h', '14 h', '16 h', '18 h'], labels: true, color: '#2a9d8f', values: [[2, 5, 9, 7, 4, 1], [3, 6, 11, 8, 5, 2], [2, 7, 14, 9, 6, null], [4, 8, 12, 10, 7, 3], [5, 9, 10, 6, 3, 1]] } }] },
+  { id: 'timeline', title: 'Timeline', text: 'Gantt bars and milestones. Dates are timestamps.', variants: [{ spec: { type: 'timeline', rows: ['Reviews', 'Design', 'Build', 'Launch'], now: day(5, 20), nowLabel: 'Today', marks: [{ row: 'Reviews', at: day(2, 10), label: 'First review' }, { row: 'Reviews', at: day(5, 2), label: 'Second review' }], bars: [{ row: 'Design', start: day(1, 12), end: day(3, 5) }, { row: 'Build', start: day(2, 20), end: day(6, 15) }, { row: 'Launch', start: day(6, 10), end: day(7, 30) }] } }] },
+  { id: 'tree', title: 'Radial tree', text: 'A hierarchy around its root. Click a node to fold it.', variants: [{ height: 420, spec: { type: 'tree', root: { name: 'Company', children: ['Sales', 'Product', 'Support', 'Finance'].map((name, i) => ({ name, children: Array.from({ length: 4 + i * 2 }, (_, k) => ({ name: `${name} ${k + 1}` })) })) } } }] },
+];
