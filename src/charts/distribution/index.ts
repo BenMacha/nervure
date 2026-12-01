@@ -18,6 +18,10 @@ registerChart('violin', violin);
 // Batch A: distribution and statistics.
 import { density } from './density.ts';
 import { ecdf } from './ecdf.ts';
+import { qq } from './qq.ts';
+import { regression } from './regression.ts';
 
 registerChart('density', density);
 registerChart('ecdf', ecdf);
+registerChart('qq', qq);
+registerChart('regression', regression);

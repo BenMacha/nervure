@@ -97,6 +97,8 @@ const loaders: Record<string, Loader> = {
   // Batch A: distribution and statistics.
   density: async () => (await import('./charts/distribution/density.ts')).density,
   ecdf: async () => (await import('./charts/distribution/ecdf.ts')).ecdf,
+  qq: async () => (await import('./charts/distribution/qq.ts')).qq,
+  regression: async () => (await import('./charts/distribution/regression.ts')).regression,
 };
 
 const ready = new Map<string, Promise<void>>();
