@@ -1,22 +1,35 @@
 import { defineComponent, h, onBeforeUnmount, onMounted, shallowRef, watch, type PropType } from 'vue';
-import { createChart } from './render.ts';
-import type { ChartHandle, ChartSpec, Theme } from './types.ts';
+import { createChart } from './index.ts';
+import type { AnimationOptions, ChartHandle, ChartSpec, ThemeInput, ToolbarOptions } from './types.ts';
 
 /** `<NervureChart :spec="spec" @ready="(chart) => …" />` for Vue 3 and Nuxt. */
 export const NervureChart = defineComponent({
   name: 'NervureChart',
   props: {
     spec: { type: Object as PropType<ChartSpec>, required: true },
-    theme: { type: Object as PropType<Partial<Theme>>, default: undefined },
+    theme: { type: [Object, String] as PropType<ThemeInput>, default: undefined },
     locale: { type: String, default: undefined },
-    animate: { type: Boolean, default: true },
+    animation: { type: [Boolean, Object] as PropType<boolean | AnimationOptions>, default: true },
+    toolbar: { type: [Boolean, Object] as PropType<boolean | ToolbarOptions>, default: false },
   },
   emits: { ready: (_chart: ChartHandle) => true },
   setup(props, { emit, expose }) {
-    const host = shallowRef<HTMLElement>(); const chart = shallowRef<ChartHandle>();
-    const options = () => ({ theme: props.theme, locale: props.locale, animate: props.animate });
-    onMounted(() => { chart.value = createChart(host.value!, props.spec, options()); emit('ready', chart.value); });
-    watch(() => [props.spec, props.theme, props.locale, props.animate], () => chart.value?.update(props.spec, options()));
+    const host = shallowRef<HTMLElement>();
+    const chart = shallowRef<ChartHandle>();
+    const options = () => ({
+      theme: props.theme,
+      locale: props.locale,
+      animation: props.animation,
+      toolbar: props.toolbar,
+    });
+    onMounted(() => {
+      chart.value = createChart(host.value!, props.spec, options());
+      emit('ready', chart.value);
+    });
+    watch(
+      () => [props.spec, props.theme, props.locale, props.animation, props.toolbar],
+      () => chart.value?.update(props.spec, options()),
+    );
     onBeforeUnmount(() => chart.value?.destroy());
     expose({ chart });
     return () => h('div', { ref: host, style: { width: '100%', height: '100%' } });
