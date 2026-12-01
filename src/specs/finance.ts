@@ -35,4 +35,14 @@ export interface RenkoSpec extends Base {
   up?: string;
   down?: string;
 }
-export type FinanceCharts = CandlestickSpec | OhlcSpec | HeikinAshiSpec | RenkoSpec;
+/** Kagi: a line that turns only when prices come back by `reversal`; thick above the last shoulder, thin below the last waist. */
+export interface KagiSpec extends Base {
+  type: 'kagi';
+  data: { label: string; close: number }[];
+  /** Move that turns the line: a price, or a share (0.04 = 4 %) with `percent`. */
+  reversal?: number;
+  percent?: boolean;
+  up?: string;
+  down?: string;
+}
+export type FinanceCharts = CandlestickSpec | OhlcSpec | HeikinAshiSpec | RenkoSpec | KagiSpec;
