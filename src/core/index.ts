@@ -6,3 +6,6 @@ export { svgEl, fit, textWidth } from './dom.ts';
 export { boxStats, niceDomain, niceStep, labelStride, linear, logDomain, logarithmic } from './scale.ts';
 export { packCircles, squarify } from './layout.ts';
 export type * from '../types.ts';
+export { CURRENCIES, LETTERS, formatter } from './format.ts';
+export { compareFigures } from './compare.ts';
+export { count } from './count.ts';

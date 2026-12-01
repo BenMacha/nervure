@@ -168,6 +168,7 @@ describe('element', () => {
     const ready = vi.fn();
     const e = document.createElement('nervure-chart') as NervureElement;
     e.addEventListener('ready', ready);
+    e.setAttribute('animation', 'false');
     e.setAttribute('spec', '{"type":"gauge","value":60}');
     document.body.appendChild(e);
     expect(ready).toHaveBeenCalledTimes(1);

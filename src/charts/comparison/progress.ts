@@ -2,7 +2,7 @@ import { text, type Ctx } from '../../core/context.ts';
 import { fit, svgEl, textWidth } from '../../core/dom.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { ProgressSpec } from '../../specs/comparison.ts';
-import { series, grow, tips } from '../shared.ts';
+import { counted, series, grow, tips } from '../shared.ts';
 
 function draw(c: Ctx, s: ProgressSpec): void {
   const n = Math.max(1, s.data.length);
@@ -17,7 +17,8 @@ function draw(c: Ctx, s: ProgressSpec): void {
     const share = Math.max(0, Math.min(1, d.value / (max || 1)));
     const value = `${c.fmt(d.value)}${s.unit ?? ''}`;
     text(c, 0, y - 6, fit(d.name, c.w - textWidth(value, 12, c.theme.font) - 12, 12, c.theme.font), g);
-    text(c, c.w, y - 6, value, g, { anchor: 'end', weight: 700, fill: c.theme.strong });
+    const figure = text(c, c.w, y - 6, '', g, { anchor: 'end', weight: 700, fill: c.theme.strong });
+    counted(c, figure, d.value, s.unit);
     svgEl('rect', { x: 0, y, width: c.w, height: h, rx: h / 2, fill: c.theme.grid }, g);
     const e = svgEl(
       'rect',

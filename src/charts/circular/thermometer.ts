@@ -3,7 +3,7 @@ import { svgEl } from '../../core/dom.ts';
 import { linear, niceDomain } from '../../core/scale.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { ThermometerSpec } from '../../specs/circular.ts';
-import { series, grow, tips } from '../shared.ts';
+import { series, grow, tips, counted } from '../shared.ts';
 
 function draw(c: Ctx, s: ThermometerSpec): void {
   const domain = niceDomain([s.min ?? 0, s.max ?? 100, s.value], {
@@ -48,12 +48,14 @@ function draw(c: Ctx, s: ThermometerSpec): void {
     svgEl('line', { x1: cx + tube + 4, x2: cx + tube + 10, y1: y(t), y2: y(t), stroke: c.theme.muted }, g);
     text(c, cx + tube + 14, y(t) + 4, c.fmt(t), g, { size: 11 });
   });
-  text(c, cx - tube - 10, y(v) + 6, `${c.fmt(s.value)}${s.unit ?? ''}`, g, {
+  const figure = text(c, cx - tube - 10, y(v) + 6, '', g, {
     anchor: 'end',
     size: 18,
     weight: 700,
     fill: c.theme.strong,
   });
+  counted(c, figure, s.value, s.unit, s.min);
+
   tips(c, e, `${c.fmt(s.value)}${s.unit ?? ''}`);
 }
 

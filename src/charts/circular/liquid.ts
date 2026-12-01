@@ -2,7 +2,7 @@ import { text, type Ctx } from '../../core/context.ts';
 import { svgEl, nextId } from '../../core/dom.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { LiquidSpec } from '../../specs/circular.ts';
-import { series } from '../shared.ts';
+import { series, counted } from '../shared.ts';
 
 function draw(c: Ctx, s: LiquidSpec): void {
   const max = s.max ?? 100;
@@ -39,12 +39,14 @@ function draw(c: Ctx, s: LiquidSpec): void {
     );
   });
   if (c.anim) c.animate(water, [{ transform: `translateY(${2 * r * share}px)` }, { transform: 'none' }], 1200);
-  text(c, cx, cy + r * 0.13, `${c.fmt(s.value)}${s.unit ?? ''}`, g, {
+  const figure = text(c, cx, cy + r * 0.13, '', g, {
     anchor: 'middle',
     size: Math.max(14, r * 0.36),
     weight: 700,
     fill: c.theme.strong,
-  }).setAttribute(
+  });
+  counted(c, figure, s.value, s.unit);
+  figure.setAttribute(
     'style',
     `paint-order:stroke;stroke:${c.theme.surface};stroke-width:${Math.max(3, r * 0.07)}px;stroke-linejoin:round`,
   );
