@@ -9,6 +9,7 @@ import type { CircularCharts } from './specs/circular.ts';
 import type { ComparisonCharts } from './specs/comparison.ts';
 import type { DistributionCharts } from './specs/distribution.ts';
 import type { FinanceCharts } from './specs/finance.ts';
+import type { TimeCharts } from './specs/time.ts';
 export type * from './specs/finance.ts';
 export type * from './specs/distribution.ts';
 export type * from './specs/comparison.ts';
@@ -18,6 +19,7 @@ export type * from './specs/diagram.ts';
 export type * from './specs/grid.ts';
 export type * from './specs/map.ts';
 export type * from './specs/domain.ts';
+export type * from './specs/time.ts';
 /** Colours and fonts. Every field is optional when passed by the caller. */
 export interface Theme {
   strong: string;
@@ -301,6 +303,7 @@ export type ChartSpec =
   | GridCharts
   | MapCharts
   | DomainCharts /* families */
+  | TimeCharts
   | CustomSpec;
 
 export interface AnimationOptions {
