@@ -1,0 +1,26 @@
+import { registerChart } from '../../core/registry.ts';
+import { funnel } from './funnel.ts';
+import { gauge } from './gauge.ts';
+import { heatmap } from './heatmap.ts';
+import { pack } from './pack.ts';
+import { pie } from './pie.ts';
+import { radar } from './radar.ts';
+import { scatter } from './scatter.ts';
+import { timeline } from './timeline.ts';
+import { tree } from './tree.ts';
+import { treemap } from './treemap.ts';
+import { waterfall } from './waterfall.ts';
+import { xy } from './xy/index.ts';
+
+registerChart('funnel', funnel);
+registerChart('gauge', gauge);
+registerChart('heatmap', heatmap);
+registerChart('pack', pack);
+registerChart('pie', pie);
+registerChart('radar', radar);
+registerChart('scatter', scatter);
+registerChart('timeline', timeline);
+registerChart('tree', tree);
+registerChart('treemap', treemap);
+registerChart('waterfall', waterfall);
+registerChart('xy', xy);
