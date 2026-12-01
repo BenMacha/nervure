@@ -1,0 +1,12 @@
+{
+  "name": "nervure",
+  "version": "0.5.0",
+  "description": "Charts, maps, diagrams and dashboards in SVG: a skill that knows the 74 types, and an MCP server with every field, guide and map.",
+  "author": { "name": "Ali Ben Macha", "email": "contact@benmacha.tn", "url": "https://benmacha.tn" },
+  "homepage": "https://nervure.benmacha.tn/ai/",
+  "repository": "https://github.com/BenMacha/nervure",
+  "license": "MIT",
+  "keywords": ["charts", "svg", "dataviz", "maps", "diagrams", "dashboard"],
+  "skills": ["./skills/nervure"],
+  "mcpServers": { "nervure": { "command": "npx", "args": ["-y", "nervure"] } }
+}
