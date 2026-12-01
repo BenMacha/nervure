@@ -2,6 +2,25 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.4.0 - 2026-12-01
+
+### Added
+
+- 62 chart types: finance, distribution, comparison, circular, flow, diagrams, grids and maps
+- Map files: world, continents, regions of every country, French departments and municipalities (`nervure/maps`)
+- Dashboards with linked legends and movable cards (`nervure/dashboard`)
+- Stimulus controller for Symfony UX, Rails and Laravel (`nervure/stimulus`)
+- Animation options: speed, duration, delay, stagger, easing, effect, and when to start; `play()`
+- Export menu, CSV, and a title, a subtitle and a caption written in the file only
+- Themes by name, `--nervure-*` CSS variables; styles of the page are kept in exports
+- Legend that shows and hides series, zoom by dragging, log scale
+- `registerChart` for your own chart types, and sample data for each type (`nervure/samples`)
+
+### Changed
+
+- One file for each chart; strict lint, types and a size budget
+- The CDN file is built for each release and no longer kept in the repository
+
 ## 0.3.0 - 2026-12-01
 
 ### Added
