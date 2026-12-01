@@ -5,6 +5,19 @@ import type { ChartHandle, ChartSpec, RenderOptions } from './types.ts';
 type Loader = () => Promise<ChartDefinition<never>>;
 // One import for each type: a bundler makes a small file of each, fetched when the type is first drawn.
 const loaders: Record<string, Loader> = {
+  parliament: async () => (await import('./charts/domain/parliament.ts')).parliament,
+  tables: async () => (await import('./charts/domain/tables.ts')).tables,
+  building: async () => (await import('./charts/domain/building.ts')).building,
+  floorplan: async () => (await import('./charts/domain/floorplan.ts')).floorplan,
+  ecg: async () => (await import('./charts/domain/ecg.ts')).ecg,
+  organ: async () => (await import('./charts/domain/organ.ts')).organ,
+  body: async () => (await import('./charts/domain/body.ts')).body,
+  bracket: async () => (await import('./charts/domain/bracket.ts')).bracket,
+  podium: async () => (await import('./charts/domain/podium.ts')).podium,
+  ranking: async () => (await import('./charts/domain/ranking.ts')).ranking,
+  barrace: async () => (await import('./charts/domain/barrace.ts')).barrace,
+  circuit: async () => (await import('./charts/domain/circuit.ts')).circuit,
+  pitch: async () => (await import('./charts/domain/pitch.ts')).pitch,
   arc: async () => (await import('./charts/flow/arc.ts')).arc,
   bars3d: async () => (await import('./charts/comparison/bars3d.ts')).bars3d,
   beeswarm: async () => (await import('./charts/distribution/beeswarm.ts')).beeswarm,

@@ -266,7 +266,7 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     };
   },
   tree: () => ({ type: 'tree', root: tree() }),
-  candlestick: (r) => ({ type: 'candlestick', data: candles(r, 48), averages: [5, 20], volume: true }),
+  candlestick: (r) => ({ type: 'candlestick', data: candles(r, 60), averages: [5, 20], volume: true, zoom: true }),
   ohlc: (r) => ({ type: 'ohlc', data: candles(r, 36) }),
   heikinashi: (r) => ({ type: 'heikinashi', data: candles(r, 44) }),
   renko: (r) => ({ type: 'renko', data: candles(r, 80).map((d) => ({ label: d.label, close: d.close })) }),
@@ -602,6 +602,135 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     type: 'triangles',
     color: '#7a5195',
     data: Array.from({ length: 21 }, (_, i) => ({ name: `T${i + 1}`, value: r(5, 99) })),
+  }),
+  pitch: (r) => {
+    const names = ['Amine', 'Rami', 'Salim', 'Hedi', 'Nader', 'Karim', 'Yassin', 'Omar', 'Bilel', 'Adel', 'Sami'];
+    const team = (name: string, formation: string, color: string) => ({
+      color,
+      name,
+      formation,
+      players: r.some(names, 11).map((n, i) => ({ name: n, number: i + 1 })),
+    });
+    return {
+      type: 'pitch',
+      teams: [
+        team('Reds', r.pick(['4-3-3', '4-4-2', '3-5-2']), '#c8384f'),
+        team('Blues', r.pick(['4-2-3-1', '5-3-2', '4-3-3']), '#2f5fae'),
+      ],
+      path: [
+        [50, 50],
+        [38, 30],
+        [58, 22],
+        [74, 48],
+        [96, 50],
+      ],
+    };
+  },
+  circuit: (r) => ({
+    type: 'circuit',
+    track: r.pick(['city', 'oval', 'mountain'] as const),
+    total: 12,
+    runners: ['Lina', 'Sami', 'Nour', 'Adam', 'Ines', 'Omar'].map((name) => ({ name, laps: 6 + r(0, 190) / 100 })),
+  }),
+  barrace: (r) => ({
+    type: 'barrace',
+    top: 6,
+    steps: Array.from({ length: 10 }, (_, i) => String(2017 + i)),
+    series: r.some(CITIES, 9).map((name) => ({ name, values: r.walk(10, r(20, 60), 34, 2) })),
+  }),
+  ranking: (r) => ({
+    type: 'ranking',
+    top: 5,
+    unit: ' pts',
+    data: ['Amira Ben Ali', 'Youssef Trabelsi', 'Lina Gharbi', 'Omar Jaziri', 'Sara Mejri', 'Nour Ayari'].map(
+      (name) => ({ name, value: r(120, 980), previousRank: r(1, 6) }),
+    ),
+  }),
+  podium: (r) => {
+    const names = r.some(['Lina', 'Adam', 'Nour', 'Sami', 'Ines'], 3);
+    return {
+      type: 'podium',
+      unit: ' s',
+      data: [58, 60, 63].map((v, i) => ({ name: names[i], value: v + r(0, 9) / 10 })),
+    };
+  },
+  bracket: (r) => {
+    const t = r.some(CITIES, 8);
+    const play = (a: string, b: string) => {
+      const x = r(0, 4);
+      const y = (x + r(1, 3)) % 5;
+      return { home: a, away: b, score: [x, y === x ? x + 1 : y] as [number, number] };
+    };
+    const won = (m: { home: string; away: string; score: [number, number] }) =>
+      m.score[0] > m.score[1] ? m.home : m.away;
+    const q = [0, 2, 4, 6].map((i) => play(t[i], t[i + 1]));
+    const h = [0, 2].map((i) => play(won(q[i]), won(q[i + 1])));
+    const f = play(won(h[0]), won(h[1]));
+    return {
+      type: 'bracket',
+      rounds: [
+        { name: 'Quarter-finals', matches: q },
+        { name: 'Semi-finals', matches: h },
+        { name: 'Final', matches: [f] },
+      ],
+    };
+  },
+  body: (r) => ({
+    type: 'body',
+    format: { percent: true },
+    max: 100,
+    values: {
+      brain: r(30, 99),
+      lungs: r(30, 99),
+      heart: r(30, 99),
+      liver: r(30, 99),
+      stomach: r(30, 99),
+      kidneys: r(30, 99),
+    },
+  }),
+  organ: (r) => {
+    const organ = r.pick(['heart', 'lungs', 'heart', 'brain', 'kidneys'] as const);
+    return organ === 'heart'
+      ? { type: 'organ', organ, value: r(58, 98), rate: r(58, 98), unit: ' bpm' }
+      : { type: 'organ', organ, value: r(40, 99), unit: ' %' };
+  },
+  ecg: (r) => ({ type: 'ecg', rate: r(58, 110) }),
+  floorplan: (r) => ({
+    type: 'floorplan',
+    unit: ' €/m²',
+    rooms: [
+      { name: 'Living room', x: 0, y: 0, width: 6, depth: 4.6 },
+      { name: 'Kitchen', x: 6, y: 0, width: 3.4, depth: 3 },
+      { name: 'Hall', x: 6, y: 3, width: 3.4, depth: 1.6 },
+      { name: 'Bedroom', x: 0, y: 4.6, width: 4.2, depth: 3.8 },
+      { name: 'Bathroom', x: 4.2, y: 4.6, width: 2.2, depth: 3.8 },
+      { name: 'Office', x: 6.4, y: 4.6, width: 3, depth: 3.8 },
+    ].map((x) => ({ ...x, value: r(28, 60) * 100 })),
+  }),
+  building: (r) => ({
+    type: 'building',
+    floors: ['5', '4', '3', '2', '1', '0'].map((f) => ({
+      name: `Floor ${f}`,
+      units: ['A', 'B', 'C', 'D'].map((u) => ({
+        name: `${f}${u}`,
+        state: r.pick(['free', 'let', 'sold', 'reserved']),
+      })),
+    })),
+  }),
+  tables: (r) => ({
+    type: 'tables',
+    tables: Array.from({ length: 12 }, (_, i) => ({
+      name: `T${i + 1}`,
+      x: (i % 4) * 33,
+      y: Math.floor(i / 4) * 50,
+      seats: r.pick([2, 4, 4, 6, 8]),
+      state: r.pick(['free', 'busy', 'reserved', 'busy']),
+      round: i % 3 !== 0,
+    })),
+  }),
+  parliament: (r) => ({
+    type: 'parliament',
+    data: ['Left', 'Greens', 'Centre', 'Right', 'Others'].map((name) => ({ name, seats: r(18, 70) })),
   }),
 };
 
