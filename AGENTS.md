@@ -14,7 +14,6 @@ npx vitest run test/samples.test.ts -t "sankey"
 ## Do
 
 - Work from `dev`, on a branch by theme, and open the pull request against `dev`.
-- Name yourself in the pull request: agent and model.
 - Read a chart close to yours before you write one. `src/charts/basic/gauge.ts` is the shortest.
 - Use `svgEl`, `text`, `tips`, `grow`, `trace`, `appear` and `categoryFrame`: do not write them again.
 - Run the tests, then look at the chart at 640, 300 and 90 px wide.

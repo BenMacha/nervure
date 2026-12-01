@@ -223,4 +223,45 @@ npm run check      # lint, types, tests, size
 npm run docs:dev   # documentation
 ```
 
+## Sponsors
+
+nervure is free and stays free. These companies pay for the time it takes, and use it in their products.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/Kerkonia"><img src=".github/sponsors/kerkonia.png" height="64" alt="Kerkonia"></a><br>
+      <b><a href="https://github.com/Kerkonia">Kerkonia</a></b><br>
+      <sub>The company behind Pepprio and Pignelle</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/pepprio"><img src=".github/sponsors/pepprio.svg" height="64" alt="Pepprio"></a><br>
+      <b><a href="https://github.com/pepprio">Pepprio</a></b> · <a href="https://pepprio.com">pepprio.com</a><br>
+      <sub>Every delivery order on one tablet, for restaurants</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/Pignelle">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset=".github/sponsors/pignelle-clair.svg">
+          <img src=".github/sponsors/pignelle.svg" height="64" alt="Pignelle">
+        </picture>
+      </a><br>
+      <b><a href="https://github.com/Pignelle">Pignelle</a></b> · <a href="https://pignelle.com">pignelle.com</a><br>
+      <sub>Tools for real estate agencies</sub>
+    </td>
+  </tr>
+</table>
+
+To support nervure yourself: [GitHub Sponsors](https://github.com/sponsors/BenMacha).
+
+## Maintainer
+
+<a href="https://github.com/BenMacha"><img src="https://github.com/BenMacha.png?size=160" width="80" height="80" alt="Ali Ben Macha" align="left"></a>
+
+**[Ali Ben Macha](https://github.com/BenMacha)**, IT and generative AI project manager, full-stack developer (Symfony, React). Contributor to [Symfony](https://github.com/symfony/symfony/pulls?q=is%3Apr+author%3ABenMacha), [API Platform](https://github.com/api-platform/core/pulls?q=is%3Apr+author%3ABenMacha) and [Caddy](https://github.com/caddyserver/caddy/pulls?q=is%3Apr+author%3ABenMacha). [benmacha.tn](https://benmacha.tn) · contact@benmacha.tn
+
+<br clear="left">
+
+[![Ali Ben Macha: IT and AI project manager, nervure, Pepprio and open source contributions](https://raw.githubusercontent.com/BenMacha/BenMacha/main/profile-contrib/cover.svg)](https://github.com/BenMacha)
+
 MIT © [Ali Ben Macha](https://benmacha.tn)

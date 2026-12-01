@@ -55,17 +55,16 @@ Node 20 or later.
 - Write your own code. Do not copy code or examples from another chart library.
 - Map files keep one country named Palestine (`PS`); a test checks it.
 
-## Code written with an AI agent
+## Whatever tools you use
 
-It is welcome, under the same rules as any other code, and with these:
+The same rules hold for every pull request, however the code was written:
 
-1. **Say it.** The pull request names the agent and the model, for example `Agent: Claude Opus 5.5 (Claude Code)`.
-2. **Answer for it.** The person who opens the pull request has read every line and can explain it.
-3. **Prove it.** The tests were run, and the chart was looked at on a screen.
-4. **Keep it small.** One theme, no sweeping rewrite.
-5. **Nothing private, nothing copied.** No data from a company, no code from another library.
+1. **Answer for it.** The person who opens the pull request has read every line and can explain it.
+2. **Prove it.** The tests were run, and the chart was looked at on a screen.
+3. **Keep it small.** One theme, no sweeping rewrite.
+4. **Nothing private, nothing copied.** No data from a company, no code from another library.
 
-Agents read [AGENTS.md](https://github.com/BenMacha/nervure/blob/main/AGENTS.md) first. A pull request that hides its agent is closed.
+Coding assistants read [AGENTS.md](https://github.com/BenMacha/nervure/blob/main/AGENTS.md) first.
 
 ## Conduct and license
 
