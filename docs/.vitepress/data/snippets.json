@@ -1,0 +1,22 @@
+{
+ "css": {
+  "code": "createChart(host, sample('bar_grouped', 4), { toolbar: true });",
+  "css": "/* The web series is hatched by its outline. */\n[data-series='Web'] { fill-opacity: .25; stroke: #d1495b; stroke-width: 2px; }\n[data-part='axes'] line { stroke-dasharray: 2 5; }\n[data-part='series'] path { transition: transform .2s; transform-box: fill-box; transform-origin: bottom; }\n[data-part='series'] path:hover { transform: scaleY(1.04); }",
+  "height": 380
+ },
+ "custom": {
+  "code": "registerChart('custom:staircase', {\n  draw(c, spec) {\n    const most = Math.max(...spec.data);\n    const w = c.w / spec.data.length;\n    spec.data.forEach((v, i) => {\n      const h = (v / most) * c.h;\n      const color = c.color(String(i), undefined, i);\n      const bar = svgEl('rect', { x: i * w + 2, y: c.h - h, width: w - 4, height: h, fill: color, 'data-series': i }, c.svg);\n      c.animate(bar, [{ opacity: 0 }, { opacity: 1 }], 400, i * 80);\n      bar.addEventListener('pointermove', () => c.tip(i * w + w / 2, c.h - h, `Step ${i + 1}`, [{ color, name: '', value: c.fmt(v) }]));\n      bar.addEventListener('pointerleave', c.hide);\n    });\n  },\n  describe: (spec) => `Steps: ${spec.data.join(', ')}`,   // read by screen readers\n  table: (spec) => [['Step', 'Value'], ...spec.data.map((v, i) => [i + 1, v])],   // the CSV\n});\n\ncreateChart(host, { type: 'custom:staircase', data: [3, 5, 8, 13, 21, 34] }, { toolbar: true });",
+  "css": "",
+  "height": 440
+ },
+ "maps": {
+  "code": "const geo = await loadMap('continents/africa');\n\ncreateChart(host, {\n  type: 'map',\n  geo,\n  values: { TN: 92, DZ: 78, MA: 64, EG: 88, SN: 51, NG: 73, KE: 47, ZA: 69 },\n  color: ['#dcefe9', '#2a9d8f', '#0c3b34'],\n  points: [{ lon: 10.18, lat: 36.8, label: 'Tunis', value: 12 }, { lon: 31.24, lat: 30.04, label: 'Cairo', value: 8 }],\n  routes: [{ from: [10.18, 36.8], to: [31.24, 30.04], label: 'Tunis to Cairo' }],\n  legend: true,\n  zoom: true,\n});",
+  "css": "",
+  "height": 440
+ },
+ "export": {
+  "code": "const chart = createChart(host, sample('sankey', 3), {\n  toolbar: {\n    fileName: 'visitors',\n    formats: ['svg', 'png', 'csv'],\n    labels: { csv: 'Data (CSV)' },\n    options: { title: 'Visitors', caption: 'Made-up figures' },  // written in the file only\n  },\n});",
+  "css": "",
+  "height": 380
+ }
+}

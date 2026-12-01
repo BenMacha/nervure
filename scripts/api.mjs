@@ -1,8 +1,38 @@
-// Writes docs/api.md from the comments of src/types.ts, so that the page always matches the code.
-import { readFileSync, writeFileSync } from 'node:fs';
+// Writes docs/api.md and the fields of each chart from the comments of the types, so that the pages always match the code.
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
-const block = (file) => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8').trim();
-const live = block('live.ts')
+const read = (file) => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8').trim();
+const types = read('types.ts').replace(/^(import|export) type .*\n/gm, '');
+const files = readdirSync(new URL('../src/specs/', import.meta.url)).map((f) => read(`specs/${f}`));
+const specs = {};
+for (const source of [types, ...files]) {
+  for (const m of source.matchAll(/(?:\/\*\*[^\n]*\*\/\n)?export interface (\w+Spec) extends [\s\S]*?\n\}/g)) {
+    const type = /type: '(\w+)'/.exec(m[0])?.[1];
+    // The names used by the spec (a point, a node) come with it.
+    const uses = [...new Set([...m[0].matchAll(/: ([A-Z]\w+)(?:\[\])?;/g)].map((x) => x[1]))].flatMap(
+      (name) =>
+        source.match(
+          new RegExp(
+            `(?:\\/\\*\\*[^\\n]*\\*\\/\\n)?export (?:interface ${name} |type ${name} =)[\\s\\S]*?(?:\\n\\}|;)`,
+          ),
+        )?.[0] ?? [],
+    );
+    const parent = /extends (\w+)/.exec(m[0])?.[1];
+    if (parent !== 'Base')
+      uses.unshift(
+        source.match(new RegExp(`(?:export )?interface ${parent} [\\s\\S]*?\\n\\}`))?.[0] ?? '',
+        source.match(/export interface Candle [\s\S]*?\n\}/)?.[0] ?? '',
+      );
+    if (type)
+      specs[type] = [m[0], ...new Set(uses)]
+        .filter(Boolean)
+        .join('\n\n')
+        .replace(/^export /gm, '');
+  }
+}
+mkdirSync(new URL('../docs/.vitepress/data/', import.meta.url), { recursive: true });
+writeFileSync(new URL('../docs/.vitepress/data/specs.json', import.meta.url), JSON.stringify(specs, null, 1));
+const live = read('live.ts')
   .split('\n')
   .filter((l) => /^export (interface|type|function)|^\/\*\* /.test(l))
   .map((l) => l.replace(/ \{$/, ' { … }'))
@@ -10,29 +40,35 @@ const live = block('live.ts')
 writeFileSync(
   new URL('../docs/api.md', import.meta.url),
   `---
-description: Every field of the nervure specs, options and methods.
+description: Every function, option and field of nervure.
 ---
 
 # API
 
-Written from the source at each release.
+Written from the source at each release. The fields of each chart are on [its page](/charts/).
 
 ## Functions
 
 | Function | From | Does |
 |---|---|---|
 | \`createChart(host, spec, options?)\` | \`nervure\` | draws a chart and returns its handle |
+| \`registerChart(type, definition)\` | \`nervure\` | adds [your own type](/guide/custom) |
+| \`createChart\`, \`load\` | \`nervure/lazy\` | [fetches each type when drawn](/guide/size) |
 | \`Chart\` | \`nervure/react\` | React component |
 | \`NervureChart\` | \`nervure/vue\` | Vue component |
 | \`chart\` | \`nervure/svelte\` | Svelte action |
 | \`<nervure-chart>\` | \`nervure/element\` | web component |
-| \`live\`, \`poll\`, \`events\`, \`socket\`, \`append\` | \`nervure/live\` | live data |
+| \`chartController\` | \`nervure/stimulus\` | Stimulus controller |
+| \`live\`, \`poll\`, \`events\`, \`socket\`, \`append\` | \`nervure/live\` | [live data](/guide/live) |
 | \`eventStream\` | \`nervure/server\` | event stream for your server |
+| \`createDashboard\` | \`nervure/dashboard\` | [dashboards](/guide/dashboards) |
+| \`loadMap\`, \`listMaps\` | \`nervure/maps\` | [map files](/guide/maps) |
+| \`sample\`, \`samples\` | \`nervure/samples\` | made-up data |
 
-## Specs, options and handle
+## Options, handle and basic charts
 
 \`\`\`ts
-${block('types.ts')}
+${types}
 \`\`\`
 
 ## Live data
@@ -42,3 +78,4 @@ ${live}
 \`\`\`
 `,
 );
+console.log(`${Object.keys(specs).length} specs`);
