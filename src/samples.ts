@@ -1510,6 +1510,117 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       }),
     };
   },
+  arena: (r) => ({
+    type: 'arena',
+    field: 'pitch',
+    sections: [
+      ...Array.from({ length: 16 }, (_, i) => {
+        const capacity = r(8, 15) * 100;
+        return {
+          name: String(101 + i),
+          capacity,
+          sold: Math.min(capacity, Math.round(capacity * (r(35, 110) / 100))),
+          price: r(2, 6) * 10,
+        };
+      }),
+      ...Array.from({ length: 12 }, (_, i) => {
+        const capacity = r(12, 20) * 100;
+        return {
+          name: String(201 + i),
+          tier: 1,
+          capacity,
+          sold: Math.round(capacity * (r(10, 95) / 100)),
+          price: r(1, 3) * 10,
+        };
+      }),
+    ],
+  }),
+  parking: (r) => ({
+    type: 'parking',
+    rows: ['A', 'B', 'C', 'D'].map((name, k) => ({
+      name,
+      spaces: Array.from({ length: 14 }, (_, i) => {
+        if (i === 7) return null;
+        const kind =
+          k === 0 && i < 2 ? 'ev' : k === 3 && i < 2 ? 'accessible' : k === 1 && i > 11 ? 'reserved' : undefined;
+        return { id: `${name}${i + 1}`, kind, taken: r(0, 100) < (kind ? 40 : 68) } as const;
+      }),
+    })),
+  }),
+  warehouse: (r) => ({
+    type: 'warehouse',
+    racks: ['A', 'B', 'C', 'D'].map((name) => ({
+      name: `Rack ${name}`,
+      levels: Array.from({ length: 4 }, (_, l) =>
+        Array.from({ length: 5 }, () => (r(0, 30) === 0 ? null : Math.min(1, r(0, 100 - l * 12) / 90))),
+      ),
+    })),
+  }),
+  rooms: (r) => {
+    const rooms = [
+      { name: 'Carthage', seats: 12 },
+      { name: 'Dougga', seats: 8 },
+      { name: 'Kerkouane', seats: 6 },
+      { name: 'El Jem', seats: 4 },
+      { name: 'Sbeitla', seats: 20 },
+    ];
+    const titles = [
+      'Weekly team',
+      'Client call',
+      'Interview',
+      'Budget review',
+      'Training',
+      'Design review',
+      'Lunch talk',
+    ];
+    return {
+      type: 'rooms',
+      now: '14:20',
+      rooms,
+      bookings: rooms.flatMap((room) => {
+        const out: { room: string; from: number; to: number; title: string; people: number }[] = [];
+        let t = 8 + r(0, 4) / 2;
+        while (t < 18) {
+          const long = r(1, 4) / 2;
+          if (r(0, 3) > 0)
+            out.push({
+              room: room.name,
+              from: t,
+              to: Math.min(19, t + long),
+              title: r.pick(titles),
+              people: r(2, room.seats),
+            });
+          t += long + r(0, 3) / 2;
+        }
+        return out;
+      }),
+    };
+  },
+  queue: (r) => ({
+    type: 'queue',
+    counters: Array.from({ length: 6 }, (_, i) => ({
+      name: `Desk ${i + 1}`,
+      waiting: i === 4 ? 0 : r(0, 11),
+      open: i !== 4,
+      minutes: r(2, 4),
+    })),
+  }),
+  lift: (r) => {
+    const floors = ['11', '10', '9', '8', '7', '6', '5', '4', '3', '2', '1', 'G', 'B1'];
+    return {
+      type: 'lift',
+      floors: floors.map((name) => ({
+        name,
+        up: name === 'G' ? r(140, 220) : name === 'B1' ? r(30, 60) : r(2, 25),
+        down: name === 'G' || name === 'B1' ? r(0, 8) : r(15, 60),
+      })),
+      cars: [
+        { name: 'A', floor: 'G', going: 'up', load: r(40, 90) / 100 },
+        { name: 'B', floor: floors[r(1, 6)], going: 'down', load: r(10, 50) / 100 },
+        { name: 'C', floor: floors[r(0, 3)], load: 0 },
+      ],
+    };
+  },
   busline: (r) => {
     let m = 0;
     let on = 0;

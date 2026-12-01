@@ -194,6 +194,12 @@ const families: [string, string, Row[]][] = [
     // Places
     ['metro', 'Transit map', 'Lines through their stations on a clean grid, with the interchanges where they meet.', 'Metro, tram and bus networks, and any map of lines and stops.'],
     ['departures', 'Departures board', 'Times, destinations, platforms and delays, on a board that flips row by row.', 'Stations, airports, bus stops and any screen of what leaves next.'],
+    ['arena', 'Stadium seating', 'The sections of a stadium around its field, coloured by the share of seats sold.', 'Ticket sales for matches, concerts and shows.'],
+    ['parking', 'Car park', 'Spaces seen from above, free or taken, with charging and accessible bays.', 'Car parks, garages and any count of free spaces.'],
+    ['warehouse', 'Warehouse racks', 'Racks seen from the aisle, each bin filled as much as it is.', 'Stock, storage space and picking.'],
+    ['rooms', 'Room bookings', 'Meeting rooms over a day: bookings, free time and the share of the day taken.', 'Offices, coworking spaces, schools and hospitals.'],
+    ['queue', 'Queues at counters', 'People waiting at each counter, and how long it will take.', 'Shops, banks, offices, airports and help desks.'],
+    ['lift', 'Lift traffic', 'The floors of a building, where each lift is, and the trips going up and down from each floor.', 'Office towers, hotels and hospitals.'],
     ['busline', 'Bus line strip', 'The stops of one line in a row, the load on board between them, and where the bus is.', 'Bus and tram lines, school runs and deliveries.'],
     ['isochrone', 'Travel time rings', 'Rings of minutes around a starting point, and the places each one reaches.', 'Commutes, where to live, and the reach of a shop or a station.'],
     ['wayfinding', 'Route steps', 'The steps of a way on foot, a turn and a distance each, and where you are.', 'Stations, airports, hospitals and campuses.'],

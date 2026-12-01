@@ -1,6 +1,12 @@
 import { registerChart } from '../../core/registry.ts';
 import { metro } from './metro.ts';
 import { departures } from './departures.ts';
+import { arena } from './arena.ts';
+import { parking } from './parking.ts';
+import { warehouse } from './warehouse.ts';
+import { rooms } from './rooms.ts';
+import { queue } from './queue.ts';
+import { lift } from './lift.ts';
 import { busline } from './busline.ts';
 import { isochrone } from './isochrone.ts';
 import { wayfinding } from './wayfinding.ts';
@@ -9,6 +15,12 @@ import { marey } from './marey.ts';
 
 registerChart('metro', metro);
 registerChart('departures', departures);
+registerChart('arena', arena);
+registerChart('parking', parking);
+registerChart('warehouse', warehouse);
+registerChart('rooms', rooms);
+registerChart('queue', queue);
+registerChart('lift', lift);
 registerChart('busline', busline);
 registerChart('isochrone', isochrone);
 registerChart('wayfinding', wayfinding);

@@ -149,6 +149,12 @@ const loaders: Record<string, Loader> = {
   // Places
   metro: async () => (await import('./charts/places/metro.ts')).metro,
   departures: async () => (await import('./charts/places/departures.ts')).departures,
+  arena: async () => (await import('./charts/places/arena.ts')).arena,
+  parking: async () => (await import('./charts/places/parking.ts')).parking,
+  warehouse: async () => (await import('./charts/places/warehouse.ts')).warehouse,
+  rooms: async () => (await import('./charts/places/rooms.ts')).rooms,
+  queue: async () => (await import('./charts/places/queue.ts')).queue,
+  lift: async () => (await import('./charts/places/lift.ts')).lift,
   busline: async () => (await import('./charts/places/busline.ts')).busline,
   isochrone: async () => (await import('./charts/places/isochrone.ts')).isochrone,
   wayfinding: async () => (await import('./charts/places/wayfinding.ts')).wayfinding,
