@@ -14,7 +14,7 @@ ApexCharts draws interactive SVG charts with a toolbar, zoom and selection, and 
 | License | MIT for everything | see their site |
 | Maps, flows, diagrams | yes | other products, or no |
 | Zoom and selection | drag to zoom | more complete |
-| One chart alone | 8 to 10 kB | see their documentation |
+| One chart alone | 11 to 13 kB | see their documentation |
 | Server events and WebSocket | helpers | your code |
 
 ## Moving

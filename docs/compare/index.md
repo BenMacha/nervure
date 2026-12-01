@@ -36,7 +36,7 @@ There are good chart libraries already. This page says what each is made for, so
 
 - you want marks that your own CSS can reach, print and inspect;
 - charts, maps and diagrams should look like one family;
-- your bundle matters: [one chart is 8 to 10 kB](/guide/size);
+- your bundle matters: [one chart is 11 to 13 kB](/guide/size);
 - you want nothing between you and the license: MIT, for everything.
 
 ## One by one
