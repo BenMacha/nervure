@@ -26,6 +26,9 @@ export type * from './specs/places.ts';
 // Health
 import type { HealthCharts } from './specs/health.ts';
 export type * from './specs/health.ts';
+// Sport
+import type { SportCharts } from './specs/sport.ts';
+export type * from './specs/sport.ts';
 /** Colours and fonts. Every field is optional when passed by the caller. */
 export interface Theme {
   strong: string;
@@ -327,6 +330,7 @@ export type ChartSpec =
   | PlacesCharts
   // Health
   | HealthCharts
+  | SportCharts
   | CustomSpec;
 
 export interface AnimationOptions {

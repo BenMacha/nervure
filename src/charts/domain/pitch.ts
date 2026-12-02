@@ -23,7 +23,8 @@ export function places(formation: string): [number, number][] {
   ];
 }
 
-function ground(c: Ctx, sport: string, x: number, y: number, w: number, h: number): void {
+/** The ground of a sport, its lines in white. */
+export function ground(c: Ctx, sport: string, x: number, y: number, w: number, h: number): void {
   const g = svgEl('g', { 'data-part': 'ground' }, c.svg);
   const line = { fill: 'none', stroke: '#ffffff', 'stroke-opacity': 0.75, 'stroke-width': 1.5 };
   const base =

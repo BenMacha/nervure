@@ -194,6 +194,25 @@ const loaders: Record<string, Loader> = {
   dental: async () => (await import('./charts/health/dental.ts')).dental,
   audiogram: async () => (await import('./charts/health/audiogram.ts')).audiogram,
   labpanel: async () => (await import('./charts/health/labpanel.ts')).labpanel,
+  // Sport
+  shotmap: async () => (await import('./charts/sport/shotmap.ts')).shotmap,
+  passmap: async () => (await import('./charts/sport/passmap.ts')).passmap,
+  touchmap: async () => (await import('./charts/sport/touchmap.ts')).touchmap,
+  shotchart: async () => (await import('./charts/sport/shotchart.ts')).shotchart,
+  tennis: async () => (await import('./charts/sport/tennis.ts')).tennis,
+  serve: async () => (await import('./charts/sport/serve.ts')).serve,
+  swimrace: async () => (await import('./charts/sport/swimrace.ts')).swimrace,
+  trackrace: async () => (await import('./charts/sport/trackrace.ts')).trackrace,
+  stageprofile: async () => (await import('./charts/sport/stageprofile.ts')).stageprofile,
+  golf: async () => (await import('./charts/sport/golf.ts')).golf,
+  splits: async () => (await import('./charts/sport/splits.ts')).splits,
+  matchline: async () => (await import('./charts/sport/matchline.ts')).matchline,
+  pizza: async () => (await import('./charts/sport/pizza.ts')).pizza,
+  faceoff: async () => (await import('./charts/sport/faceoff.ts')).faceoff,
+  winprob: async () => (await import('./charts/sport/winprob.ts')).winprob,
+  fightcard: async () => (await import('./charts/sport/fightcard.ts')).fightcard,
+  chesseval: async () => (await import('./charts/sport/chesseval.ts')).chesseval,
+  medals: async () => (await import('./charts/sport/medals.ts')).medals,
 };
 
 const ready = new Map<string, Promise<void>>();

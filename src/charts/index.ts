@@ -13,3 +13,5 @@ import './time/index.ts';
 import './places/index.ts';
 // Health
 import './health/index.ts';
+// Sport
+import './sport/index.ts';

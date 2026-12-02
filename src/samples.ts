@@ -62,6 +62,20 @@ const CITIES = ['Tunis', 'Sfax', 'Sousse', 'Bizerte', 'Gabes', 'Kairouan', 'Toze
 const TEAMS = ['North', 'South', 'East', 'West', 'Centre'];
 const STAGES = ['Visitors', 'Sign-ups', 'Trials', 'Customers', 'Subscribers'];
 const DAY = 86400000;
+// Sport
+const PLAYERS = [
+  'Amine Gharbi',
+  'Rami Jaziri',
+  'Salim Ayari',
+  'Hedi Mansour',
+  'Nader Ferchichi',
+  'Karim Ben Ali',
+  'Yassin Khelifi',
+  'Omar Saidi',
+  'Bilel Trabelsi',
+  'Adel Haddad',
+  'Sami Mejri',
+];
 const items = (r: Rand, count: number, from = 8, to = 90, names = FOODS) =>
   r.some(names, count).map((name) => ({ name, value: r(from, to) }));
 const falling = (r: Rand, count: number) => {
@@ -2183,6 +2197,375 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       { name: 'Creatinine', value: r(55, 120), low: 60, high: 110, unit: 'µmol/L' },
       { name: 'Vitamin D', value: r(30, 95), low: 50, high: 125, unit: 'nmol/L' },
     ],
+  }),
+  // Sport
+  shotmap: (r) => ({
+    type: 'shotmap',
+    team: 'Sfax Lions',
+    color: '#c8384f',
+    shots: Array.from({ length: 17 }, (_, i) => {
+      const close = i < 2;
+      const x = close ? r(44, 56) : r(20, 80);
+      const y = close ? r(4, 10) : r(5, 32);
+      const xg = Math.max(0.02, Math.round(0.85 * Math.exp(-Math.hypot((x - 50) * 0.68, y * 1.05) / 7) * 100) / 100);
+      const result =
+        close || r(0, 100) / 100 < xg ? ('goal' as const) : r.pick(['saved', 'missed', 'blocked'] as const);
+      return { x, y, xg, result, minute: r(1, 90), player: r.pick(PLAYERS), id: `shot-${i}` };
+    }),
+  }),
+  passmap: (r) => {
+    const spots: [number, number][] = [
+      [8, 50],
+      [30, 86],
+      [24, 62],
+      [24, 38],
+      [30, 14],
+      [42, 50],
+      [54, 70],
+      [54, 30],
+      [72, 84],
+      [78, 50],
+      [72, 16],
+    ];
+    const players = spots.map(([x, y], i) => ({
+      id: `p${i + 1}`,
+      name: PLAYERS[i],
+      number: i + 1,
+      x: x + r(-3, 3),
+      y: y + r(-3, 3),
+      touches: r(30, 95),
+    }));
+    return {
+      type: 'passmap',
+      team: 'Sfax Lions',
+      color: '#c8384f',
+      players,
+      passes: players.flatMap((a, i) =>
+        players
+          .filter((b, j) => j !== i && Math.hypot(a.x - b.x, a.y - b.y) < 42)
+          .map((b) => ({
+            from: a.id,
+            to: b.id,
+            count: Math.max(0, Math.round(r(0, 14) * (1 - Math.hypot(a.x - b.x, a.y - b.y) / 50))),
+          })),
+      ),
+    };
+  },
+  touchmap: (r) => {
+    const along = r.normal(90, 64, 16);
+    const across = r.normal(90, 20, 12);
+    return {
+      type: 'touchmap',
+      player: 'Rami Jaziri',
+      touches: along.map((a, i): [number, number] => [a, Math.abs(across[i])]),
+    };
+  },
+  shotchart: (r) => ({
+    type: 'shotchart',
+    color: '#30466b',
+    shots: Array.from({ length: 64 }, (_, i) => {
+      const a = (r(-75, 75) * Math.PI) / 180;
+      const d = r.pick([0.6, 1.2, 2, 3.5, 5, 6, 7.2, 7.4, 7.6]) + r(0, 5) / 10;
+      return {
+        x: Math.round(50 + (d * Math.sin(a)) / 0.15),
+        y: Math.round((1.575 + d * Math.cos(a)) / 0.14),
+        made: r(0, 100) < 68 - d * 5,
+        player: r.pick(PLAYERS.slice(0, 5)),
+        id: `b${i}`,
+      };
+    }),
+  }),
+  tennis: (r) => ({
+    type: 'tennis',
+    players: [
+      { name: 'Yasmine Haddad', seed: 3 },
+      { name: 'Clara Morel', seed: 8 },
+    ],
+    sets: [
+      [6, r(2, 4)],
+      [6, 7],
+      [7, 6],
+    ],
+    tiebreaks: [null, r(3, 5), r(3, 5)],
+    stats: [
+      { name: 'Aces', values: [r(4, 9), r(1, 5)] },
+      { name: 'Double faults', values: [r(1, 4), r(2, 6)], lowerIsBetter: true },
+      { name: 'First serves in', values: [r(58, 70), r(52, 66)], unit: ' %' },
+      { name: 'Break points won', values: [r(3, 5), r(1, 3)] },
+      { name: 'Winners', values: [r(24, 36), r(18, 30)] },
+      { name: 'Unforced errors', values: [r(16, 26), r(20, 34)], lowerIsBetter: true },
+    ],
+  }),
+  serve: (r) => ({
+    type: 'serve',
+    player: 'Yasmine Haddad',
+    serves: Array.from({ length: 72 }, (_, i) => {
+      const deuce = i % 2 === 0;
+      const roll = r(0, 100);
+      const fault = roll < 28;
+      const target = r.pick([0.08, 0.5, 0.92]);
+      const inBox = (deuce ? target : 1 - target) * 48 + r(-4, 4);
+      return {
+        x: Math.max(1, Math.min(99, deuce ? inBox : 100 - inBox)) + (fault && roll < 10 ? (deuce ? -6 : 6) : 0),
+        y: fault && roll >= 10 ? r(55, 64) : r(30, 52),
+        result: fault
+          ? ('fault' as const)
+          : roll >= 88
+            ? ('ace' as const)
+            : roll < 68
+              ? ('won' as const)
+              : ('lost' as const),
+        speed: r(158, 204),
+      };
+    }),
+  }),
+  swimrace: (r) => ({
+    type: 'swimrace',
+    pool: 50,
+    swimmers: [
+      'Ines Ayari',
+      'Léa Martin',
+      'Salma Ben Amor',
+      'Chloé Bernard',
+      'Nour Khelifi',
+      'Emma Petit',
+      'Rim Saidi',
+      'Julie Robert',
+    ].map((name, i) => {
+      let t = 0;
+      return {
+        name,
+        lane: i + 1,
+        splits: [26.2, 28.4, 28.9, 28.3].map((s) => Math.round((t += s + r(0, 120) / 100) * 100) / 100),
+      };
+    }),
+  }),
+  trackrace: (r) => ({
+    type: 'trackrace',
+    distance: 400,
+    runners: [
+      'Youssef Trabelsi',
+      'Hugo Lefèvre',
+      'Omar Jaziri',
+      'Lucas Moreau',
+      'Aziz Gharbi',
+      'Théo Garnier',
+      'Malek Ferchichi',
+      'Nathan Roux',
+    ].map((name, i) => ({ name, lane: i + 1, time: Math.round((44.4 + r(0, 220) / 100) * 100) / 100 })),
+  }),
+  stageprofile: (r) => {
+    const hills = [
+      [52, 380, 6],
+      [95, 210, 4],
+      [138, 1050, 9],
+      [174, 720, 6],
+    ];
+    return {
+      type: 'stageprofile',
+      start: 'Bizerte',
+      finish: 'Kesra',
+      color: '#e9b44c',
+      data: Array.from({ length: 89 }, (_, i) => {
+        const km = i * 2;
+        const h = hills.reduce((t, [at, high, wide]) => t + high * Math.exp(-(((km - at) / wide) ** 2)), 60 + km * 1.6);
+        return { distance: km, elevation: Math.round(h + r(0, 25)) };
+      }),
+      climbs: [
+        { name: 'Col de Zaghouan', at: 52, category: 3 as const, length: 5.2, grade: 5.1 },
+        { name: 'Côte de Testour', at: 95, category: 4 as const, length: 2.4, grade: 4.6 },
+        { name: 'Mont Chambi', at: 138, category: 'HC' as const, length: 14.8, grade: 7.2 },
+        { name: 'Montée de Kesra', at: 174, category: 1 as const, length: 9.6, grade: 6.9 },
+      ],
+      sprints: [{ at: 78, name: 'Testour' }],
+      feeds: [{ at: 112, length: 3 }],
+    };
+  },
+  golf: (r) => {
+    const par = [4, 4, 3, 5, 4, 4, 3, 4, 5, 4, 3, 5, 4, 4, 3, 4, 5, 4];
+    return {
+      type: 'golf',
+      par,
+      players: ['Sami Ayari', 'Paul Girard', 'Hedi Mansour'].map((name) => ({
+        name,
+        strokes: par.map((p) => p + r.pick(p === 5 ? [-2, -1, -1, 0, 0, 0, 1] : [-1, 0, 0, 0, 0, 0, 0, 1, 1, 2])),
+      })),
+    };
+  },
+  splits: (r) => ({
+    type: 'splits',
+    target: 255,
+    splits: Array.from({ length: 21 }, (_, i) => 252 + r(-8, 8) + (i > 14 ? (i - 14) * 2 : 0)),
+  }),
+  matchline: (r) => ({
+    type: 'matchline',
+    home: { name: 'Sfax Lions', color: '#c8384f' },
+    away: { name: 'Bizerte Port', color: '#2f5fae' },
+    events: [
+      { minute: r(8, 20), team: 'home' as const, kind: 'goal' as const, player: 'Rami Jaziri' },
+      { minute: r(25, 35), team: 'away' as const, kind: 'yellow' as const, player: 'Hugo Lefèvre' },
+      { minute: r(38, 44), team: 'away' as const, kind: 'goal' as const, player: 'Lucas Moreau' },
+      { minute: 46, team: 'home' as const, kind: 'sub' as const, player: 'Omar Gharbi', detail: 'for Adel Saidi' },
+      { minute: r(55, 62), team: 'home' as const, kind: 'penalty' as const, player: 'Karim Ben Ali' },
+      {
+        minute: r(63, 70),
+        team: 'away' as const,
+        kind: 'sub' as const,
+        player: 'Théo Garnier',
+        detail: 'for Nathan Roux',
+      },
+      { minute: r(71, 76), team: 'home' as const, kind: 'yellow' as const, player: 'Nader Ferchichi' },
+      {
+        minute: r(80, 84),
+        team: 'away' as const,
+        kind: 'red' as const,
+        player: 'Hugo Lefèvre',
+        detail: 'second yellow',
+      },
+      { minute: r(86, 90), team: 'home' as const, kind: 'goal' as const, player: 'Omar Gharbi' },
+    ],
+  }),
+  pizza: (r) => ({
+    type: 'pizza',
+    player: 'Rami Jaziri, winger',
+    colors: { Attack: '#d1495b', Possession: '#2a9d8f', Defence: '#30466b' },
+    data: [
+      ['Goals', 'Attack'],
+      ['Shots', 'Attack'],
+      ['Expected goals', 'Attack'],
+      ['Dribbles', 'Attack'],
+      ['Passes', 'Possession'],
+      ['Key passes', 'Possession'],
+      ['Carries', 'Possession'],
+      ['Crosses', 'Possession'],
+      ['Tackles', 'Defence'],
+      ['Interceptions', 'Defence'],
+      ['Duels won', 'Defence'],
+      ['Pressures', 'Defence'],
+    ].map(([name, group]) => ({
+      name,
+      group,
+      value: r(group === 'Defence' ? 15 : 45, 99),
+      raw: `${(r(5, 60) / 10).toFixed(1)} per 90 min`,
+    })),
+  }),
+  faceoff: (r) => {
+    const own = r(48, 64);
+    return {
+      type: 'faceoff',
+      home: { name: 'Sfax Lions', color: '#c8384f' },
+      away: { name: 'Bizerte Port', color: '#2f5fae' },
+      stats: [
+        { name: 'Possession', home: own, away: 100 - own, unit: ' %' },
+        { name: 'Shots', home: r(10, 18), away: r(5, 13) },
+        { name: 'Shots on target', home: r(4, 8), away: r(2, 6) },
+        { name: 'Expected goals', home: r(120, 240) / 100, away: r(50, 140) / 100 },
+        { name: 'Corners', home: r(3, 9), away: r(1, 6) },
+        { name: 'Passes', home: r(420, 560), away: r(300, 440) },
+        { name: 'Fouls', home: r(8, 14), away: r(10, 17), lowerIsBetter: true },
+        { name: 'Yellow cards', home: r(0, 2), away: r(1, 4), lowerIsBetter: true },
+      ],
+    };
+  },
+  winprob: (r) => {
+    const goals = [
+      { minute: r(14, 26), team: 'home' as const, label: 'Jaziri' },
+      { minute: r(48, 58), team: 'away' as const, label: 'Moreau' },
+      { minute: r(76, 86), team: 'home' as const, label: 'Gharbi' },
+    ];
+    const sig = (v: number) => 1 / (1 + Math.exp(-v));
+    return {
+      type: 'winprob',
+      home: { name: 'Sfax Lions', color: '#c8384f' },
+      away: { name: 'Bizerte Port', color: '#2f5fae' },
+      events: goals,
+      data: Array.from({ length: 91 }, (_, m) => {
+        const d = goals.filter((g) => g.minute <= m).reduce((t, g) => t + (g.team === 'home' ? 1 : -1), 0);
+        const t = (90 - m) / 90 + 0.3;
+        const wobble = r(-3, 3) / 100;
+        return {
+          minute: m,
+          home: Math.round((sig((1.4 * d - 0.45) / t) + wobble) * 1000) / 1000,
+          away: Math.round(sig((-1.4 * d - 0.75) / t) * 1000) / 1000,
+        };
+      }),
+    };
+  },
+  fightcard: (r) => ({
+    type: 'fightcard',
+    fighters: [
+      { name: 'Karim Mansour', color: '#c8384f' },
+      { name: 'Hugo Lefèvre', color: '#2f5fae' },
+    ],
+    judges: ['Judge A', 'Judge B', 'Judge C'].map((name) => ({
+      name,
+      rounds: Array.from({ length: 10 }, (_, k): [number, number] => {
+        const roll = r(0, 100);
+        return roll < 6 ? [10, 10] : roll < 10 && k > 5 ? [10, 8] : roll < 58 ? [10, 9] : [9, 10];
+      }),
+    })),
+  }),
+  chesseval: (r) => {
+    const opening = [
+      'e4',
+      'e5',
+      'Nf3',
+      'Nc6',
+      'Bb5',
+      'a6',
+      'Ba4',
+      'Nf6',
+      'O-O',
+      'Be7',
+      'Re1',
+      'b5',
+      'Bb3',
+      'd6',
+      'c3',
+      'O-O',
+    ];
+    const pool = [
+      'h3',
+      'Na5',
+      'Bc2',
+      'c5',
+      'd4',
+      'Qc7',
+      'Nbd2',
+      'Bd7',
+      'Nf1',
+      'Rfe8',
+      'Ng3',
+      'g6',
+      'Bg5',
+      'Bf8',
+      'Qd2',
+      'Nc4',
+      'Qe2',
+      'Bg7',
+      'Rad1',
+      'Rad8',
+    ];
+    let v = 0.3;
+    const evals = Array.from({ length: 64 }, (_, i) => {
+      v += r(-30, 30) / 100;
+      if (i === 23) v += 2.6;
+      if (i === 38) v -= 1.7;
+      if (i > 44) v += 0.25;
+      return Math.round(v * 10) / 10;
+    });
+    return {
+      type: 'chesseval',
+      white: 'Amira Ben Ali',
+      black: 'Louise Fontaine',
+      evals,
+      moves: evals.map((_, i) => opening[i] ?? pool[i % pool.length]),
+    };
+  },
+  medals: (r) => ({
+    type: 'medals',
+    data: CITIES.map((name) => ({ name, gold: r(0, 9), silver: r(0, 9), bronze: r(0, 10) })),
+    top: 8,
   }),
 };
 
