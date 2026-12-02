@@ -10,8 +10,14 @@ function draw(c: Ctx, s: QuadrantSpec): void {
   const B = c.h - (s.xLabel ? 22 : 2);
   const T = 2;
   const R = c.w - 2;
-  const X = niceDomain(s.data.map((d) => d.x));
-  const Y = niceDomain(s.data.map((d) => d.y));
+  const X = niceDomain(
+    s.data.map((d) => d.x),
+    { min: s.xRange?.[0], max: s.xRange?.[1] },
+  );
+  const Y = niceDomain(
+    s.data.map((d) => d.y),
+    { min: s.yRange?.[0], max: s.yRange?.[1] },
+  );
   const x = linear(X, L + 20, R - 20);
   const y = linear(Y, B - 20, T + 20);
   const mx = (L + R) / 2;
