@@ -28,9 +28,9 @@ export function zoomAt(p: Pan, factor: number, px: number, py: number, w: number
  */
 export function makeZoomable(c: Ctx, chart: SVGGElement): () => void {
   const p = c.view.pan;
-  const { root, w, h, top } = c;
+  const { root, w, h, top, left } = c;
   const apply = (): void => {
-    chart.setAttribute('transform', `translate(${p.x} ${p.y + top}) scale(${p.k})`);
+    chart.setAttribute('transform', `translate(${p.x + left} ${p.y + top}) scale(${p.k})`);
     root.style.cursor = p.k > 1 ? 'grab' : '';
     root.style.touchAction = p.k > 1 ? 'none' : 'pan-x pan-y';
     root.style.overflow = p.k > 1 ? 'hidden' : 'visible';
@@ -38,7 +38,7 @@ export function makeZoomable(c: Ctx, chart: SVGGElement): () => void {
   };
   const at = (e: { clientX: number; clientY: number }): [number, number] => {
     const b = root.getBoundingClientRect();
-    return [e.clientX - b.left, e.clientY - b.top - top];
+    return [e.clientX - b.left - left, e.clientY - b.top - top];
   };
   const by = (factor: number, x = w / 2, y = h / 2): void => {
     zoomAt(p, factor, x, y, w, h);
@@ -55,7 +55,7 @@ export function makeZoomable(c: Ctx, chart: SVGGElement): () => void {
     ['↺', 'Reset', reset],
   ];
   buttons.forEach(([sign, label, action], i) => {
-    const b = svgEl('g', { transform: `translate(${w - 28} ${top + h - 88 + i * 29})` }, controls);
+    const b = svgEl('g', { transform: `translate(${left + w - 28} ${top + h - 88 + i * 29})` }, controls);
     svgEl(
       'rect',
       { width: 25, height: 25, rx: 6, fill: c.theme.surface, 'fill-opacity': 0.9, stroke: c.theme.grid },

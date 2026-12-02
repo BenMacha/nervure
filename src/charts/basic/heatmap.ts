@@ -1,4 +1,4 @@
-import { hover, inkOn, isNum, SIZE, text, type Ctx } from '../../core/context.ts';
+import { addMark, hover, inkOn, isNum, said, SIZE, text, type Ctx } from '../../core/context.ts';
 import { fit, svgEl, textWidth } from '../../core/dom.ts';
 import { labelStride } from '../../core/scale.ts';
 import { series } from '../shared.ts';
@@ -12,6 +12,7 @@ function draw(c: Ctx, s: HeatmapSpec): void {
   const B = c.h - 24;
   const W = (c.w - L) / Math.max(1, s.columns.length);
   const H = B / Math.max(1, s.rows.length);
+  c.area = { x: L, y: 0, width: c.w - L, height: B };
   const all = s.values.flat().filter(isNum);
   const lo = Math.min(...all, Infinity);
   const hi = Math.max(...all, -Infinity);
@@ -49,7 +50,11 @@ function draw(c: Ctx, s: HeatmapSpec): void {
         g,
       );
       if (c.anim) c.animate(e, [{ opacity: 0 }, { opacity: 1 }], 350, Math.min(600, (i + j) * 18));
-      hover(c, e, (px, py) => c.tip(px, py, `${r} · ${x}`, [{ name: '', value: isNum(v) ? c.fmt(v) : '–' }]));
+      const title = `${r} · ${x}`;
+      const rows = [{ name: '', value: isNum(v) ? c.fmt(v) : '–' }];
+      const point = { series: r, label: x, value: v ?? undefined, index: j };
+      addMark(c, { el: e, title, rows, label: said(title, rows), point }, i);
+      hover(c, e, (px, py) => c.tip(px, py, title, rows, point));
       if (s.labels && isNum(v) && W > textWidth(c.fmt(v), 11, F) + 4 && H > 15) {
         const t = text(c, L + (j + 0.5) * W, (i + 0.5) * H + 4, c.fmt(v), g, {
           anchor: 'middle',

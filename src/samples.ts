@@ -1113,6 +1113,34 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     targetName: 'Target',
     data: MONTHS.slice(0, 6).map((name) => ({ name, value: r(40, 100), target: r(70, 95) })),
   }),
+  bar_stack_groups: (r) => ({
+    type: 'xy',
+    categories: ['Q1', 'Q2', 'Q3', 'Q4'],
+    legend: true,
+    stacked: true,
+    series: [
+      ['Coffee', 'Shop'],
+      ['Tea', 'Shop'],
+      ['Coffee', 'Web'],
+      ['Tea', 'Web'],
+    ].map(([drink, stack]) => ({
+      name: `${drink} (${stack})`,
+      kind: 'bar' as const,
+      stack,
+      color: drink === 'Coffee' ? (stack === 'Shop' ? '#7c5cff' : '#b9a8ff') : stack === 'Shop' ? '#2a9d8f' : '#8fd3c9',
+      data: [0, 1, 2, 3].map(() => r(10, 45)),
+    })),
+  }),
+  line_points: (r) => ({
+    type: 'xy',
+    categories: MONTHS.slice(0, 8),
+    legend: true,
+    series: (['circle', 'square', 'triangle', 'star'] as const).map((shape, k) => ({
+      name: ['North', 'South', 'East', 'West'][k],
+      data: r.walk(8, r(30, 70), 12),
+      dots: { shape, size: 5 },
+    })),
+  }),
   bar_stacked100: (r) => ({
     type: 'xy',
     categories: DAYS,

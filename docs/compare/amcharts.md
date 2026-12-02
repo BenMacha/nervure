@@ -1,5 +1,5 @@
 ---
-title: nervure or amCharts
+title: nervure vs amCharts, JavaScript chart libraries compared
 description: An open source alternative to amCharts? What nervure and amCharts share, what each does better, and how to move from one to the other.
 ---
 

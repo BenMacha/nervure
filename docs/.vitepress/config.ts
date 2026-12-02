@@ -9,6 +9,7 @@ const clean = (path: string) => path.replace(/(^|\/)index\.md$/, '$1').replace(/
 
 export default defineConfig({
   title: 'nervure',
+  titleTemplate: ':title | nervure charts',
   description,
   lang: 'en',
   cleanUrls: true,
@@ -32,7 +33,7 @@ export default defineConfig({
     const p = page.params;
     if (p?.title) { page.title = page.relativePath.startsWith('maps/') ? `${p.title} in SVG` : p.title; page.description = p.description; }
     const path = clean(page.relativePath);
-    const title = page.frontmatter.titleTemplate === false ? page.title : `${page.title} | nervure`;
+    const title = page.frontmatter.titleTemplate === false ? page.title : `${page.title} | nervure charts`;
     const image = `${url}/og/${path.startsWith('charts/') && path !== 'charts/' ? `chart-${path.slice(7)}` : path.startsWith('maps/') ? 'maps' : 'nervure'}.png`;
     const crumbs = path.split('/').filter(Boolean);
     const data: object[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'nervure', item: `${url}/` }, ...crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: i === crumbs.length - 1 ? page.title : c, item: `${url}/${crumbs.slice(0, i + 1).join('/')}${i < crumbs.length - 1 ? '/' : ''}` }))] }];
@@ -62,8 +63,8 @@ export default defineConfig({
       '/maps/': [{ text: 'Maps', items: [{ text: 'Every map', link: '/maps/' }, { text: 'World', link: '/maps/world' }, { text: 'Continents', link: '/maps/continents' }, { text: 'True size', link: '/maps/true-size' }, { text: 'French departments', link: '/maps/france-departments' }, { text: 'How maps work', link: '/guide/maps' }] }],
       '/': [
         { text: 'Start', items: [{ text: 'Install', link: '/guide/install' }, { text: 'First chart', link: '/guide/start' }, { text: 'Frameworks', link: '/guide/frameworks' }, { text: 'Symfony and Laravel', link: '/guide/symfony-laravel' }, { text: 'CDN and plain HTML', link: '/guide/cdn' }, { text: 'Size and lazy loading', link: '/guide/size' }] },
-        { text: 'Look', items: [{ text: 'Colours', link: '/guide/colours' }, { text: 'CSS', link: '/guide/css' }, { text: 'Figures', link: '/guide/figures' }, { text: 'Zoom', link: '/guide/zoom' }, { text: 'Labels and notes', link: '/guide/labels' }, { text: 'Animation', link: '/guide/animation' }, { text: 'Accessibility', link: '/guide/accessibility' }] },
-        { text: 'Data', items: [{ text: 'Live data', link: '/guide/live' }, { text: 'Time axis', link: '/guide/time' }, { text: 'Linked charts', link: '/guide/linked' }, { text: 'Server side', link: '/guide/server' }, { text: 'Mermaid', link: '/guide/mermaid' }, { text: 'Maps', link: '/guide/maps' }, { text: 'Dashboards', link: '/guide/dashboards' }, { text: 'Dashboard templates', link: '/dashboards/' }, { text: 'Export', link: '/guide/export' }, { text: 'Your own chart', link: '/guide/custom' }] },
+        { text: 'Look', items: [{ text: 'Colours', link: '/guide/colours' }, { text: 'CSS', link: '/guide/css' }, { text: 'Figures', link: '/guide/figures' }, { text: 'Zoom', link: '/guide/zoom' }, { text: 'Labels and notes', link: '/guide/labels' }, { text: 'Series and bars', link: '/guide/series' }, { text: 'Axes', link: '/guide/axes' }, { text: 'Lines, gaps and segments', link: '/guide/lines' }, { text: 'Animation', link: '/guide/animation' }, { text: 'Accessibility', link: '/guide/accessibility' }] },
+        { text: 'Data', items: [{ text: 'Live data', link: '/guide/live' }, { text: 'Time axis', link: '/guide/time' }, { text: 'Linked charts', link: '/guide/linked' }, { text: 'Events', link: '/guide/events' }, { text: 'Tooltip', link: '/guide/tooltip' }, { text: 'Legend', link: '/guide/legend' }, { text: 'Plugins', link: '/guide/plugins' }, { text: 'Server side', link: '/guide/server' }, { text: 'Mermaid', link: '/guide/mermaid' }, { text: 'Maps', link: '/guide/maps' }, { text: 'Dashboards', link: '/guide/dashboards' }, { text: 'Dashboard templates', link: '/dashboards/' }, { text: 'Export', link: '/guide/export' }, { text: 'Your own chart', link: '/guide/custom' }] },
         { text: 'Project', items: [{ text: 'API', link: '/api' }, { text: 'Compare', link: '/compare/' }, { text: 'Roadmap', link: '/roadmap' }, { text: 'AI assistants', link: '/ai/' }, { text: 'Contribute', link: '/contribute' }, { text: 'Logo', link: '/logo' }, { text: 'Changelog', link: '/changelog' }] },
       ],
     },

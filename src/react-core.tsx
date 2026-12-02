@@ -12,7 +12,10 @@ export interface ChartProps extends RenderOptions {
   onReady?: (handle: ChartHandle | null) => void;
 }
 
-/** `spec` and `theme` should be memoised: a new object redraws the chart. */
+/**
+ * `spec`, `theme`, `tooltip` and `plugins` should be memoised: a new object redraws the chart.
+ * `onClick` and `onHover` may change at each render: the latest ones are called.
+ */
 export function Chart({
   spec,
   theme,
@@ -21,6 +24,10 @@ export function Chart({
   animation,
   toolbar,
   zoom,
+  tooltip,
+  plugins,
+  onClick,
+  onHover,
   className,
   style,
   onReady,
@@ -29,14 +36,29 @@ export function Chart({
   const handle = useRef<ChartHandle | null>(null);
   const ready = useRef(onReady);
   ready.current = onReady;
+  const events = useRef({ onClick, onHover });
+  events.current = { onClick, onHover };
+  const clicks = !!onClick;
+  const hovers = !!onHover;
   useEffect(() => {
-    const options = { theme, locale, animate, animation, toolbar, zoom };
+    const options: RenderOptions = {
+      theme,
+      locale,
+      animate,
+      animation,
+      toolbar,
+      zoom,
+      tooltip,
+      plugins,
+      onClick: clicks ? (p) => events.current.onClick?.(p) : undefined,
+      onHover: hovers ? (p) => events.current.onHover?.(p) : undefined,
+    };
     if (handle.current) handle.current.update(spec, options);
     else {
       handle.current = createChart(host.current!, spec, options);
       ready.current?.(handle.current);
     }
-  }, [spec, theme, locale, animate, animation, toolbar, zoom]);
+  }, [spec, theme, locale, animate, animation, toolbar, zoom, tooltip, plugins, clicks, hovers]);
   useEffect(
     () => () => {
       handle.current?.destroy();

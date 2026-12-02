@@ -9,6 +9,7 @@ What is planned, in order. Open an issue before you start on one of these, so th
 - 0.9: 150 charts and maps (136 types)
 - 0.10: 214 charts and maps (199 types): Health, Places and Sport families, seven more maps
 - 0.11: Mermaid import (`nervure/mermaid`): flowcharts, sequence, Gantt, timeline, mindmap, pie, journey, quadrant, ER, Kanban, XY and Sankey diagrams as specs
+- 0.12: what Chart.js has: events on marks, tooltip control, legend options, plugins, stack groups, colours from values, point shapes, axis options, line segments and gaps, easings and looping
 
 ### 0.9: reading
 

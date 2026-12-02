@@ -1,4 +1,4 @@
-import { addMark, hover, isNum, type Ctx, type Row } from '../../../core/context.ts';
+import { addMark, hover, isNum, type Ctx, type Point, type Row } from '../../../core/context.ts';
 import { svgEl } from '../../../core/dom.ts';
 import { locate } from '../../../core/time.ts';
 import { dragToZoom } from '../../drag-zoom.ts';
@@ -6,7 +6,13 @@ import type { Plan } from './plan.ts';
 
 /** Tooltip of the nearest category, linked cursors, keyboard and zoom. */
 export function makeReadable(c: Ctx, plan: Plan): void {
-  const { range, s, n, H, sum, L, R, T, B, band, centre, whole, value, bars, indexAt, times } = plan;
+  const { range, s, n, H, sum, L, R, T, B, band, centre, whole, value, bars, indexAt, times, segmentAt } = plan;
+  /** Name of a series at a point: with the label of its segment, such as `Sales (forecast)`. */
+  const nameAt = (x: (typeof s.series)[number], i: number) => {
+    const label = segmentAt(x, i)?.label;
+    return label ? `${x.name} (${label})` : x.name;
+  };
+  const { stacks, slotOf, piles, barStart, thick } = plan;
   const guide = svgEl(
     H ? 'rect' : 'line',
     {
@@ -32,8 +38,8 @@ export function makeReadable(c: Ctx, plan: Plan): void {
       return isNum(v)
         ? [
             {
-              color: x.colors?.[i] ?? x.color,
-              name: x.name,
+              color: x.colors?.[i] ?? segmentAt(x, i)?.color ?? x.color,
+              name: nameAt(x, i),
               value:
                 x.labels?.[i] ??
                 (x.kind === 'band' && isNum(lo) ? `${c.fmt(lo, x.name)} – ${c.fmt(v, x.name)}` : c.fmt(v, x.name)),
@@ -41,7 +47,12 @@ export function makeReadable(c: Ctx, plan: Plan): void {
           ]
         : [];
     });
-    if (s.totals) rows.push({ name: 'Total', value: c.fmt(sum(i, 1)) });
+    if (s.totals)
+      for (const k of piles)
+        rows.push({
+          name: k === undefined ? 'Total' : `Total ${stacks[k]}`.trim(),
+          value: c.fmt(sum(i, 1, bars.length, k)),
+        });
     return rows;
   };
   /** Where a value of a series is drawn, across the categories. */
@@ -51,7 +62,40 @@ export function makeReadable(c: Ctx, plan: Plan): void {
     if (!isNum(v)) return null;
     const scale = value[x.axis ?? 0];
     const b = bars.indexOf(x);
-    return s.stacked && b >= 0 ? scale(sum(i, v >= 0 ? 1 : -1, b) + v / 2) : scale(v);
+    return s.stacked && b >= 0 ? scale(sum(i, v >= 0 ? 1 : -1, b, slotOf[b]) + v / 2) : scale(v);
+  };
+  /** Middle of a bar across its category, or of the category for the other series. */
+  const across = (k: number, i: number): number => {
+    const b = bars.indexOf(s.series[k]);
+    return b >= 0 ? barStart(i, b) + thick / 2 : centre(i);
+  };
+  /** The stack of a series, said with its name when there are several. */
+  const named = (k: number, i: number): string => {
+    const x = s.series[k];
+    return stacks.length > 1 && x.kind === 'bar' && x.stack ? `${x.name} (${x.stack})` : nameAt(x, i);
+  };
+  /** What a category stands for: the series nearest to the pointer, and its value. */
+  const at0 = range?.[0] ?? 0;
+  const pointOf = (i: number, across?: number): Point => {
+    let k = -1;
+    let best = Infinity;
+    s.series.forEach((_, j) => {
+      const p = level(j, i);
+      const d = p === null ? Infinity : across === undefined ? 0 : Math.abs(p - across);
+      if (d < best) [k, best] = [j, d];
+    });
+    const x = s.series[k] as (typeof s.series)[number] | undefined;
+    const index = at0 + plan.source(i);
+    return {
+      series: x?.name,
+      stack: x?.kind === 'bar' ? x.stack : undefined,
+      segment: x && segmentAt(x, i)?.label,
+      label: s.categories[i],
+      value: x?.data[i] ?? undefined,
+      index,
+      item: whole.categories[index],
+      color: x?.colors?.[i] ?? (x && segmentAt(x, i)?.color) ?? x?.color,
+    };
   };
   const point = (i: number, across?: number) => {
     if (!n || i < 0) return;
@@ -63,7 +107,7 @@ export function makeReadable(c: Ctx, plan: Plan): void {
     guide.setAttribute('visibility', 'visible');
     const first = s.series.map((_, k) => level(k, i)).find((p) => p !== null);
     const other = across ?? first ?? (H ? (L + R) / 2 : (T + B) / 2);
-    c.tip(H ? other : at, H ? at : other, s.categories[i], rowsAt(i));
+    c.tip(H ? other : at, H ? at : other, s.categories[i], rowsAt(i), pointOf(i, across));
   };
   const off = () => {
     guide.setAttribute('visibility', 'hidden');
@@ -91,13 +135,24 @@ export function makeReadable(c: Ctx, plan: Plan): void {
     x.data.forEach((v, i) => {
       const p = level(k, i);
       if (!isNum(v) || p === null) return;
+      const index = at0 + plan.source(i);
       addMark(
         c,
         {
-          label: `${x.name}, ${s.categories[i]}: ${x.labels?.[i] ?? c.fmt(v, x.name)}`,
+          point: {
+            series: x.name,
+            stack: x.kind === 'bar' ? x.stack : undefined,
+            segment: segmentAt(x, i)?.label,
+            label: s.categories[i],
+            value: v,
+            index,
+            item: whole.categories[index],
+            color: x.colors?.[i] ?? segmentAt(x, i)?.color ?? x.color,
+          },
+          label: `${named(k, i)}, ${s.categories[i]}: ${x.labels?.[i] ?? c.fmt(v, x.name)}`,
           el: x.kind === 'bar' ? plan.shapes.get(`${bars.indexOf(x)}:${i}`) : undefined,
-          x: H ? p : centre(i),
-          y: H ? centre(i) : p,
+          x: H ? p : across(k, i),
+          y: H ? across(k, i) : p,
           show: () => {
             point(i, p);
           },

@@ -6,15 +6,20 @@ import type { PieSpec } from '../../types.ts';
 import { percent } from '../shared.ts';
 
 function draw(c: Ctx, s: PieSpec): void {
-  const all = s.data.filter((d) => d.value > 0).map((d, i) => ({ ...d, color: c.color(d.name, d.color, i) }));
+  const kept = s.data.filter((d) => d.value > 0);
+  const all = kept.map((d, i) => ({
+    ...d,
+    color: c.color(d.name, d.color ?? (typeof s.color === 'function' ? s.color(d.value, i, d.name) : undefined), i),
+  }));
   const data = all.filter((d) => !c.hidden.has(d.name));
+  const source = kept.filter((d) => !c.hidden.has(d.name));
   const total = data.reduce((t, d) => t + d.value, 0);
   const pct = (v: number) => percent(c, v, total);
   const outside = (d: { name: string; value: number }) =>
     s.label?.(d.name, d.value, (d.value / total) * 100) ?? `${d.name} : ${pct(d.value)}`;
-  const wide = (s.labels ?? true) && c.w >= 420;
+  const wide = (s.labels ?? true) && c.w >= 420 && !s.legend;
   const bottom =
-    (s.labels ?? true) && !wide
+    s.legend !== false && (s.legend || ((s.labels ?? true) && !wide))
       ? legend(
           c,
           all.map((d) => ({ name: d.name, color: d.color, value: c.hidden.has(d.name) ? undefined : pct(d.value) })),
@@ -27,6 +32,8 @@ function draw(c: Ctx, s: PieSpec): void {
   const r0 = r1 * ((s.inner ?? 0.6) / (s.outer ?? 0.9));
   const cx = c.w / 2;
   const cy = h / 2;
+  c.area = { x: cx - r1, y: cy - r1, width: 2 * r1, height: 2 * r1 };
+  c.hole = { x: cx, y: cy, r: r0 };
   if (!total) {
     text(c, cx, cy, '–', c.svg, { anchor: 'middle', fill: c.theme.muted });
     return;
@@ -62,13 +69,14 @@ function draw(c: Ctx, s: PieSpec): void {
     }
     const rows = [{ color: d.color, name: s.title ?? '', value: `${c.fmt(d.value)} (${pct(d.value)})` }];
     const [mx, my] = polar(cx, cy, (r0 + r1) / 2, mid);
-    addMark(c, { el: p, x: mx, y: my, title: d.name, rows, label: said(d.name, rows) });
+    const point = { label: d.name, value: d.value, index: s.data.indexOf(source[i]), item: source[i], color: d.color };
+    addMark(c, { el: p, x: mx, y: my, title: d.name, rows, label: said(d.name, rows), point });
     hover(
       c,
       p,
       (x, y) => {
         p.setAttribute('opacity', '0.82');
-        c.tip(x, y, d.name, rows);
+        c.tip(x, y, d.name, rows, point);
       },
       () => p.removeAttribute('opacity'),
     );

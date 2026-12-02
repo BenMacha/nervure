@@ -72,18 +72,37 @@ export interface Annotation {
   axis?: number;
 }
 
+/**
+ * Colour worked out from a value: `(value, index, category) => colour`, for example red below zero.
+ * Only from code: a JSON spec (the editor, the MCP server) keeps plain colour texts.
+ */
+export type ColorFn = (value: number, index: number, category: string) => string;
+/** Shape of a point: on lines, areas, scatter and radar charts, and in the legend. */
+export type PointShape = 'circle' | 'square' | 'triangle' | 'diamond' | 'cross' | 'star' | 'rect-rot';
+/** How the points of a series are drawn. */
+export interface PointStyle {
+  /** `circle` by default. */
+  shape?: PointShape;
+  /** Radius in pixels, 4 by default. */
+  size?: number;
+}
+
 export interface Series {
   name: string;
   data: (number | null)[];
-  color?: string;
+  /** A colour, or a function of each value (`(value, index, category) => colour`, from code only). */
+  color?: string | ColorFn;
   kind?: 'line' | 'bar' | 'area' | 'band';
   /** Lower bound of a `band` (`data` is the upper one). */
   low?: (number | null)[];
-  /** Colour of one point or bar, when it differs from the series. */
-  colors?: (string | undefined)[];
+  /** Colour of one point or bar, when it differs from the series; or a function of each value (from code only). */
+  colors?: (string | undefined)[] | ColorFn;
+  /** With `stacked`: bars of the same `stack` pile up, other stacks stand beside them in the category. */
+  stack?: string;
   dashed?: boolean;
   gradient?: boolean;
-  dots?: boolean;
+  /** Points on a line or an area: `false` hides them, `{ shape, size }` changes them. */
+  dots?: boolean | PointStyle;
   showLabel?: boolean;
   /** Text of each label, instead of the formatted value. */
   labels?: (string | undefined)[];
@@ -94,15 +113,141 @@ export interface Series {
   legend?: boolean;
   width?: number;
   opacity?: number;
+  /**
+   * Missing values (`null`) of a line or an area: `break` cuts the line (default),
+   * `join` links the points on each side, `zero` draws them at 0.
+   */
+  gaps?: 'break' | 'join' | 'zero';
+  /** Stretches of the line drawn another way, by index: a forecast in dashes from index 9. */
+  segments?: Segment[];
 }
-export interface Axis {
-  side?: 'left' | 'right';
+/** A stretch of a line or an area, from the point at index `from` to the one at `to` (the last by default). */
+export interface Segment {
+  from: number;
+  to?: number;
+  dashed?: boolean;
+  color?: string;
+  /** Opacity of the line, and of the area under it. */
+  opacity?: number;
+  /** Said after the value, in the tooltip and to screen readers: `forecast`. */
+  label?: string;
+}
+/** Range, ticks and grid of a value axis. */
+export interface AxisScale {
   /** `log` ignores zero and negative values. */ scale?: 'linear' | 'log';
+  /** Fixed ends: the data cannot move them. */
   min?: number;
   max?: number;
-  title?: string;
+  /** Ends the axis reaches at least; data beyond them still widens it. */
+  suggestedMin?: number;
+  suggestedMax?: number;
+  /** Gap between two ticks, such as 5 (linear scale). */
+  step?: number;
+  /** About how many ticks (linear scale). */
+  ticks?: number;
   /** A function, or options: { currency: 'EUR', compact: true }. */
   format?: Format;
+  /** Text of each tick, before `format`: (value, index) => string. */
+  tickFormat?: (value: number, index: number) => string;
+  /** Grid lines of this axis: `false` hides them; `dashed` and `color` change them. */
+  grid?: boolean | { dashed?: boolean; color?: string };
+  title?: string;
+}
+export interface Axis extends AxisScale {
+  side?: 'left' | 'right';
+}
+
+/** Where the legend goes, and what a click on a name does. */
+export interface LegendOptions {
+  /** `bottom` by default. `left` and `right` fall back to `bottom` on narrow charts. */
+  position?: 'top' | 'bottom' | 'left' | 'right';
+  align?: 'start' | 'center' | 'end';
+  /** Called with the name and the state it is about to take; return `false` to keep it as it is. */
+  onClick?: (name: string, visible: boolean) => unknown;
+}
+/** A name of the legend, for a legend written outside the chart. */
+export interface LegendItem {
+  name: string;
+  color: string;
+  visible: boolean;
+}
+
+/** What a mark stands for: given to `onClick`, `onHover` and the tooltip options. */
+export interface ChartPoint {
+  /** Type of the chart: `xy`, `pie`… */
+  type: string;
+  /** Series or group of the mark, when the chart has several. */
+  series?: string;
+  /** Stack of a bar (`xy` with `stack` on its series). */
+  stack?: string;
+  /** Label of the segment of a line the mark is on (`xy` with `segments`). */
+  segment?: string;
+  /** Category, name or label of the mark. */
+  label: string;
+  value?: number;
+  /** Place of the mark in its series (or among the categories); -1 when the chart does not say. */
+  index: number;
+  /** The item of the spec the mark comes from, when there is one. */
+  item?: unknown;
+  color?: string;
+  /** What the tooltip writes by default: a title, then lines. */
+  title: string;
+  rows: { name: string; value?: string; color?: string }[];
+}
+export interface ChartPointEvent extends ChartPoint {
+  /** The pointer or keyboard event behind it. */
+  event: Event;
+}
+export interface TooltipOptions {
+  /** Lines of the tooltip: the first is its title. Written as text. */
+  format?: (point: ChartPoint) => string | string[];
+  /**
+   * HTML of the tooltip, trusted as it is: escape every value that comes from data with `escape`.
+   * Scripts and event attributes are removed.
+   */
+  html?: (point: ChartPoint, escape: (text: string) => string) => string;
+  /** Side of the pointer where the tooltip opens; `auto` keeps it inside the chart. */
+  position?: 'auto' | 'top' | 'bottom' | 'left' | 'right';
+}
+
+/** Rectangle in the coordinates of the SVG. */
+export interface Area {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+/** What a plugin receives at each drawing. */
+export interface PluginContext {
+  svg: SVGSVGElement;
+  width: number;
+  height: number;
+  /** Where the data is drawn (inside the axes); the whole drawing for charts that do not say. */
+  area: Area;
+  /** Middle and radius of the hole of a donut, a pie or a gauge. */
+  hole?: { x: number; y: number; r: number };
+  spec: ChartSpec;
+  theme: Theme;
+  /** True when the spec has no value to show. */
+  empty: boolean;
+  /** Layers of the plugins: under the chart (grid and marks), and above it. Emptied at each drawing. */
+  below: SVGGElement;
+  above: SVGGElement;
+  /** Adds an SVG element to a layer (`above` by default); `text` is written as text. */
+  add: (
+    tag: string,
+    attributes: Record<string, string | number | undefined>,
+    layer?: 'below' | 'above',
+    text?: string,
+  ) => SVGElement;
+}
+/** Draws something more on every chart it is given to. See `nervure/plugins`. */
+export interface NervurePlugin {
+  /** Name, unique: a plugin registered twice runs once. */
+  id: string;
+  beforeDraw?: (context: PluginContext) => void;
+  afterDraw?: (context: PluginContext) => void;
+  onDestroy?: (context: PluginContext) => void;
 }
 
 export interface DecorateContext {
@@ -138,12 +283,16 @@ export interface XYSpec extends Base {
   series: Series[];
   axes?: Axis[];
   horizontal?: boolean;
-  /** `percent`: each category fills the axis, its bars as shares of 100 %. */
+  /** `percent`: each category fills the axis, its bars as shares of 100 %. Series with a `stack` pile up by group. */
   stacked?: boolean | 'percent';
+  /** Rounded corners of the bars, in pixels: 4 by default, 0 for square bars. */
+  radius?: number;
+  /** Share of a category taken by its bars, from 0 to 1: 0.72 by default. */
+  barWidth?: number;
   /** Horizontal bars: first category at the top (default) or at the bottom. */
   reverse?: boolean;
   totals?: boolean;
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
   labelWidth?: number;
   grid?: boolean | 'dashed';
   /** Title under the horizontal axis. */
@@ -172,11 +321,22 @@ export interface PieSpec extends Base {
   labels?: boolean;
   /** Outside label of a slice. */ label?: (name: string, value: number, percent: number) => string;
   /** Text in the hole of a donut. */ center?: string;
+  /** Colour of each slice from its value, `(value, index, name) => colour` (from code only); a slice's own `color` wins. */
+  color?: ColorFn;
+  /** Drawn instead of the labels around the pie when they have no room; `true` or options: always; `false`: never. */
+  legend?: boolean | LegendOptions;
 }
 export interface RadarSpec extends Base {
   type: 'radar';
   indicators: { name: string; max?: number }[];
-  series: { name: string; values: number[]; color?: string }[];
+  series: {
+    name: string;
+    values: number[];
+    color?: string;
+    /** Points on the corners: `true`, or `{ shape, size }`. */ dots?: boolean | PointStyle;
+  }[];
+  /** Drawn with two series or more; `false` hides it. */
+  legend?: boolean | LegendOptions;
 }
 export interface GaugeSpec extends Base {
   type: 'gauge';
@@ -198,19 +358,28 @@ export interface ScatterPoint {
   id?: string;
   /** Radius in pixels, instead of `r`. */ radius?: number;
   group?: string;
+  /** Shape of this point, instead of the chart's `shape`. */ shape?: PointShape;
   [key: string]: unknown;
 }
 export interface ScatterSpec extends Base {
   type: 'scatter';
   data: ScatterPoint[];
-  color?: string;
+  /** A colour, or a function `(y, index, label) => colour` (from code only); a point's own `color` wins. */
+  color?: string | ColorFn;
+  /** Shape of the points: `circle` by default. The canvas (`render`) always paints circles. */
+  shape?: PointShape;
   xLabel?: string;
   yLabel?: string;
   /** Names written above the points. */
   labels?: boolean;
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
   lines?: ReferenceLine[];
   annotations?: Annotation[];
+  /** Range, ticks, format and grid of each axis. */
+  xAxis?: AxisScale;
+  yAxis?: AxisScale;
+  /** Axes crossing at zero, inside the drawing, instead of along its edges. */
+  center?: boolean;
   tooltip?: (point: ScatterPoint, format: (v: number) => string) => string[];
   onPointClick?: (point: ScatterPoint) => void;
   /**
@@ -333,6 +502,8 @@ export type ChartSpec =
   | SportCharts
   | CustomSpec;
 
+export type Easing =
+  'linear' | 'ease' | 'ease-in' | 'ease-out' | 'ease-in-out' | 'bounce' | 'elastic' | (string & Record<never, never>);
 export interface AnimationOptions {
   /** 2 is twice as fast. */
   speed?: number;
@@ -342,10 +513,17 @@ export interface AnimationOptions {
   delay?: number;
   /** `false`: everything moves together. */
   stagger?: boolean;
-  /** Any CSS easing. */
-  easing?: string;
+  /** A named easing (`bounce` and `elastic` overshoot), or any CSS easing. */
+  easing?: Easing;
   /** `fade` replaces movement by a fade. */
   effect?: 'default' | 'fade';
+  /** Plays again and again, with a pause between two runs; never when the reader asks for less motion. */
+  loop?: boolean;
+  /**
+   * How the lines of `xy` charts come in: traced along their length (default),
+   * `grow` up from the axis, or `draw` from left to right at an even pace, points and areas with them.
+   */
+  line?: 'trace' | 'grow' | 'draw';
   /** When to play: at once, when first seen on screen, or by `play()`. */
   start?: 'load' | 'visible' | 'manual';
 }
@@ -403,6 +581,14 @@ export interface RenderOptions {
    * beside the drawing, or behind a Table button of the toolbar (`toggle`). Never in the SVG export.
    */
   table?: boolean | 'below' | 'beside' | 'toggle';
+  /** A click (or Enter) on a mark: a bar, a slice, a point, a cell, a category of a line. */
+  onClick?: (point: ChartPointEvent) => void;
+  /** The pointer reaches a mark; `null` when it leaves the marks. */
+  onHover?: (point: ChartPointEvent | null) => void;
+  /** `false`: no tooltip (`onHover` still works). Or how to write and place it. */
+  tooltip?: boolean | TooltipOptions;
+  /** Run at each drawing of this chart, after those of `registerPlugin`. */
+  plugins?: NervurePlugin[];
 }
 export interface ChartHandle {
   readonly svg: SVGSVGElement;
@@ -423,6 +609,13 @@ export interface ChartHandle {
   clearNotes(): void;
   /** Shows or hides a series, as the legend does. */
   toggle(name: string, visible?: boolean): void;
+  /** Names of the legend with their colour and state, to write a legend of your own (with `toggle`). */
+  legendItems(): LegendItem[];
+  /** Opens the tooltip of a mark: a series name (or its place among the series), and the index of the mark. */
+  showTooltip(series: string | number, index: number): void;
+  hideTooltip(): void;
+  /** Rings a mark as the keyboard does, until `setActive(null)`. */
+  setActive(series: string | number | null, index?: number): void;
   /** Shows the categories from one index to another (`xy` with `zoom`). */
   zoom(from: number, to: number): void;
   resetZoom(): void;

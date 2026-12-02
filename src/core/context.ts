@@ -1,7 +1,17 @@
 import type { Animate } from './animation.ts';
 import type { Pan } from './zoom.ts';
 import { fit, nextId, svgEl, textWidth } from './dom.ts';
-import type { Annotation, ReferenceLine, Theme } from '../types.ts';
+import { marker } from './marker.ts';
+import type {
+  AnimationOptions,
+  Annotation,
+  Area,
+  LegendItem,
+  LegendOptions,
+  PointShape,
+  ReferenceLine,
+  Theme,
+} from '../types.ts';
 
 export const SIZE = 12;
 
@@ -12,8 +22,21 @@ export interface Row {
 }
 /** What two linked charts share: a category name, or an x value (a date, a number). */
 export type SyncKey = string | number;
+/** What a mark stands for (a `ChartPoint` without what the engine adds). */
+export interface Point {
+  series?: string;
+  stack?: string;
+  segment?: string;
+  label: string;
+  value?: number;
+  index: number;
+  item?: unknown;
+  color?: string;
+}
 /** A mark read with the keyboard. */
 export interface Mark {
+  /** What it stands for, for `onClick` and `showTooltip`. */
+  point?: Point;
   /** Said by screen readers: `Series, category: value`. */
   label: string;
   /** The shape: it gets the focus ring, and Enter clicks it. */
@@ -31,6 +54,8 @@ export interface Ctx {
   svg: SVGGElement;
   root: SVGSVGElement;
   top: number;
+  /** Room taken on the left of the drawing (a legend on the left). */
+  left: number;
   w: number;
   h: number;
   theme: Theme;
@@ -38,6 +63,8 @@ export interface Ctx {
   /** False when the drawing must appear at once. */
   anim: boolean;
   animate: Animate;
+  /** The animation options of the caller, while the chart moves (`line`, `loop`). */
+  motion?: AnimationOptions | null;
   /** Movement that never ends. */
   loop: (e: Element, frames: Keyframe[], duration: number) => void;
   fmt: (v: number, series?: string) => string;
@@ -48,9 +75,18 @@ export interface Ctx {
     write: (value: number) => void,
     options?: { duration?: number; linear?: boolean },
   ) => void;
-  /** Shows the tooltip at a point of the drawing. */
-  tip: (x: number, y: number, title: string, rows: Row[]) => void;
+  /** Shows the tooltip at a point of the drawing; `point` tells what it is about. */
+  tip: (x: number, y: number, title: string, rows: Row[], point?: Point) => void;
   hide: () => void;
+  /** Ties a shape to what it stands for: a click on it calls `onClick`. */
+  bind: (e: Element, point: Point, title?: string, rows?: Row[]) => void;
+  /** Where the data is drawn, and the hole of a round chart: for plugins. */
+  area?: Area;
+  hole?: { x: number; y: number; r: number };
+  /** Legend options of the spec; `side` is the width of a column on the left or right. */
+  legendAt?: LegendOptions & { side?: number };
+  /** Names drawn in the legend, for `legendItems()`. */
+  legendItems: LegendItem[];
   /** Colour of a name: chosen by the user, else the given one, else the palette. */
   color: (name: string, given: string | undefined, index: number) => string;
   lines: ReferenceLine[];
@@ -111,26 +147,38 @@ export const text = (
     s,
   );
 
-/** Centred legend at the bottom, wrapped on several lines. Returns the height used. */
-export function legend(c: Ctx, items: { name: string; color: string; value?: string }[], toggles = false): number {
+/** Legend, at the bottom unless the spec says otherwise, wrapped on several lines; `shape` draws the point of the series. Returns the height used. */
+export function legend(
+  c: Ctx,
+  items: { name: string; color: string; value?: string; shape?: PointShape }[],
+  toggles = false,
+): number {
   if (!items.length) return 0;
-  const lines: { name: string; key: string; color: string; w: number }[][] = [[]];
+  const o = c.legendAt ?? {};
+  const side = o.side;
+  const room = side ? side - 30 : c.w - 40;
+  const lines: { name: string; key: string; color: string; w: number; shape?: PointShape }[][] = [[]];
   let used = 0;
   for (const it of items) {
-    const label = fit(it.value ? `${it.name} ${it.value}` : it.name, c.w - 40, SIZE, c.theme.font);
+    c.legendItems.push({ name: it.name, color: it.color, visible: !c.hidden.has(it.name) });
+    const label = fit(it.value ? `${it.name} ${it.value}` : it.name, room, SIZE, c.theme.font);
     const w = 22 + textWidth(label, SIZE, c.theme.font) + 16;
-    if (used + w > c.w && lines[lines.length - 1].length) {
+    if (lines[lines.length - 1].length && (side || used + w > c.w)) {
       lines.push([]);
       used = 0;
     }
-    lines[lines.length - 1].push({ color: it.color, key: it.name, name: label, w });
+    lines[lines.length - 1].push({ color: it.color, key: it.name, name: label, w, shape: it.shape });
     used += w;
   }
   const height = lines.length * 22 + 8;
   const g = svgEl('g', { 'data-part': 'legend' }, c.svg);
+  const shift = { start: 0, center: 0.5, end: 1 }[o.align ?? 'center'];
+  // a column beside the drawing: one name per line
+  const y0 = side ? Math.max(0, (c.h - height) * shift) : c.h - height;
   lines.forEach((line, k) => {
-    let x = (c.w - line.reduce((s, i) => s + i.w, 0)) / 2 + 8;
-    const y = c.h - height + 8 + k * 22;
+    const wide = line.reduce((s, i) => s + i.w, 0);
+    let x = side ? (o.position === 'left' ? 8 - side : c.w + 14) : Math.max(0, c.w - wide) * shift + 8;
+    const y = y0 + 8 + k * 22;
     for (const it of line) {
       const off = c.hidden.has(it.key);
       const entry = svgEl(
@@ -139,10 +187,12 @@ export function legend(c: Ctx, items: { name: string; color: string; value?: str
         g,
       );
       svgEl('rect', { x: x - 2, y: y - 3, width: it.w - 8, height: 20, fill: 'transparent' }, entry);
-      svgEl('rect', { x, y: y + 1, width: 12, height: 12, rx: 3, fill: it.color }, entry);
+      if (it.shape) marker(it.shape, x + 6, y + 7, 5, { fill: it.color }, entry);
+      else svgEl('rect', { x, y: y + 1, width: 12, height: 12, rx: 3, fill: it.color }, entry);
       text(c, x + 18, y + 11, it.name, entry);
       if (toggles) {
         clickable(entry, it.key, () => {
+          if (o.onClick?.(it.key, off) === false) return;
           if (off) c.hidden.delete(it.key);
           else c.hidden.add(it.key);
           c.toggled(it.key, off);
@@ -154,6 +204,8 @@ export function legend(c: Ctx, items: { name: string; color: string; value?: str
       x += it.w;
     }
   });
+  if (side) return 0;
+  if (o.position === 'top') g.setAttribute('data-at', String(height));
   return height;
 }
 
@@ -172,6 +224,7 @@ export function gradient(c: Ctx, color: string, from: number, to: number, horizo
 
 export const addMark = (c: Ctx, m: Mark, series = 0): void => {
   (c.marks[series] ??= []).push(m);
+  if (m.el && m.point) c.bind(m.el, m.point, m.title, m.rows);
 };
 /** Text of a tooltip, said by screen readers. */
 export const said = (title: string, rows: Row[] = []): string =>
@@ -186,14 +239,17 @@ export function pointerAt(c: Ctx, e: Event): [number, number] {
   const b = c.root.getBoundingClientRect();
   const p = e as PointerEvent;
   const { pan } = c.view;
-  return [(p.clientX - b.left - pan.x) / pan.k, (p.clientY - b.top - c.top - pan.y) / pan.k];
+  return [(p.clientX - b.left - c.left - pan.x) / pan.k, (p.clientY - b.top - c.top - pan.y) / pan.k];
 }
 
 /** Mouse and touch on a zone, in drawing coordinates. */
 export function hover(c: Ctx, zone: Element, show: (x: number, y: number) => void, leave?: () => void): void {
-  zone.addEventListener('pointermove', (e) => {
+  const at = (e: Event): void => {
     show(...pointerAt(c, e));
-  });
+  };
+  zone.addEventListener('pointermove', at);
+  // a tap on a touch screen moves no pointer
+  zone.addEventListener('pointerdown', at);
   zone.addEventListener('pointerleave', () => {
     leave?.();
     c.hide();

@@ -1,11 +1,19 @@
 import { isNum } from '../../../core/context.ts';
-import type { XYSpec } from '../../../types.ts';
+import type { Series, XYSpec } from '../../../types.ts';
+
+/** A series whose colours are worked out: texts only, no function. */
+export type PlainSeries = Omit<Series, 'color' | 'colors'> & { color?: string; colors?: (string | undefined)[] };
+/** An `xy` spec whose colours are worked out. */
+export type PlainXY = Omit<XYSpec, 'series'> & { series: PlainSeries[] };
 
 /**
  * Indexes kept when a long series is thinned: the first and the last, then, in each bucket,
  * the lowest and the highest value of every series. Peaks and dips stay, whatever the length.
  */
-export function thinIndexes(s: XYSpec, most: number): number[] {
+export function thinIndexes(
+  s: { categories: unknown[]; series: { data: (number | null)[] }[] },
+  most: number,
+): number[] {
   const n = s.categories.length;
   if (most < 4 || n <= most) return [];
   const buckets = Math.max(1, Math.floor((most - 2) / 2));
@@ -31,7 +39,7 @@ export function thinIndexes(s: XYSpec, most: number): number[] {
 }
 
 /** The spec with only the categories at these indexes. */
-export function pick(s: XYSpec, at: number[]): XYSpec {
+export function pick(s: PlainXY, at: number[]): PlainXY {
   const take = <T>(a: T[] | undefined) => a && at.map((i) => a[i]);
   return {
     ...s,

@@ -16,7 +16,13 @@ export interface Domain {
 /** Rounded domain and its ticks. `zero` keeps 0 inside (bars, areas). */
 export function niceDomain(
   values: number[],
-  { count = 5, zero = false, min, max }: { count?: number; zero?: boolean; min?: number; max?: number } = {},
+  {
+    count = 5,
+    zero = false,
+    min,
+    max,
+    step: wanted,
+  }: { count?: number; zero?: boolean; min?: number; max?: number; step?: number } = {},
 ): Domain {
   const finite = values.filter(Number.isFinite);
   let lo = min ?? (finite.length ? Math.min(...finite) : 0);
@@ -30,7 +36,8 @@ export function niceDomain(
     else if (hi > 0) lo = min ?? Math.min(0, lo);
     else hi = max ?? 0;
   }
-  const step = niceStep(hi - lo, count);
+  // a step of your own, unless it would write more than 200 ticks
+  const step = wanted && wanted > 0 && (hi - lo) / wanted <= 200 ? wanted : niceStep(hi - lo, count);
   const a = min ?? Math.floor(lo / step + 1e-9) * step;
   const b = max ?? Math.ceil(hi / step - 1e-9) * step;
   const ticks: number[] = [];
@@ -90,3 +97,27 @@ export function boxStats(sample: number[]): {
 /** How many categories to skip so that labels of `width` pixels never touch. */
 export const labelStride = (count: number, available: number, width: number): number =>
   Math.max(1, Math.ceil((count * width) / Math.max(1, available)));
+
+/** What an axis of the caller can ask: a suggested range, a step, a number of ticks. */
+export interface AxisRange {
+  min?: number;
+  max?: number;
+  suggestedMin?: number;
+  suggestedMax?: number;
+  step?: number;
+  ticks?: number;
+  scale?: 'linear' | 'log';
+}
+/** Domain of an axis: the values, widened to `suggestedMin`/`suggestedMax`, on a linear or a log scale. */
+export function axisDomain(values: number[], a: AxisRange, count: number, zero = false): Domain {
+  const all = [...values];
+  for (const v of [a.suggestedMin, a.suggestedMax]) if (v !== undefined && Number.isFinite(v)) all.push(v);
+  if (a.scale === 'log') return logDomain(all, a);
+  return niceDomain(all, {
+    zero,
+    count: a.ticks && a.ticks > 0 ? Math.max(1, a.ticks - 1) : count,
+    min: a.min,
+    max: a.max,
+    step: a.step,
+  });
+}

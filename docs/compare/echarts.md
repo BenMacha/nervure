@@ -1,5 +1,5 @@
 ---
-title: nervure or Apache ECharts
+title: nervure vs Apache ECharts, JavaScript chart libraries compared
 description: An open source alternative to Apache ECharts? What nervure and Apache ECharts share, what each does better, and how to move from one to the other.
 ---
 
@@ -11,7 +11,9 @@ ECharts covers almost everything, draws millions of points, and renders on a can
 
 | | nervure | ECharts |
 |---|---|---|
-| Very large data | no | yes, with progressive drawing |
+| Very large data | canvas for dense scatter plots, thinning for lines | yes, with progressive drawing |
+| Size, everything | 173 kB gzipped | 359 kB gzipped (6.1.0), less with `echarts/core` |
+| Mermaid text | read and drawn (`nervure/mermaid`) | no |
 | Diagrams | flowchart, mind map, sequence, entities | graph and tree |
 | Style with CSS | every mark | not on a canvas |
 | Map files | 239 countries, ready | yours to find |

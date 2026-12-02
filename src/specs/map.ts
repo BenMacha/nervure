@@ -1,4 +1,4 @@
-import type { Base } from '../types.ts';
+import type { Base, LegendOptions } from '../types.ts';
 
 export type Position = number[];
 export interface GeoFeature {
@@ -108,7 +108,7 @@ export interface FlowMapSpec extends MapBase {
   /** Arrow heads: true by default. */
   arrows?: boolean;
   /** The places the flows leave from, which can be switched off. */
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
   onFlowClick?: (flow: MapFlow) => void;
 }
 /** A spike at each place, as tall as its value. */
@@ -137,7 +137,7 @@ export interface DotDensitySpec extends MapBase {
   /** What one dot stands for; about 1,500 dots by default. */
   per?: number;
   /** Groups that can be switched off, and what a dot stands for: true by default. */
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
 }
 /** Hexagons over the map, as dark as the number of points (or their sum) inside. */
 export interface HexbinMapSpec extends MapBase {
@@ -170,6 +170,6 @@ export interface PieMapSpec extends MapBase {
   places: PiePlace[];
   colors?: string[];
   /** The names, which can be switched off: true by default. */
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
   onPointClick?: (place: PiePlace) => void;
 }
