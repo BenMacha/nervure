@@ -64,6 +64,7 @@ Written from the source at each release. The fields of each chart are on [its pa
 | \`createDashboard\` | \`nervure/dashboard\` | [dashboards](/guide/dashboards) |
 | \`loadMap\`, \`listMaps\` | \`nervure/maps\` | [map files](/guide/maps) |
 | \`sample\`, \`samples\` | \`nervure/samples\` | made-up data |
+| \`fromMermaid\`, \`parseMermaid\` | \`nervure/mermaid\` | [Mermaid text as a spec](/guide/mermaid) |
 
 ## Options, handle and basic charts
 

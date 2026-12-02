@@ -1,6 +1,6 @@
 {
   "name": "nervure",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Animated SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. 214 charts, live data, SVG, PNG and CSV export, no dependency.",
   "keywords": [
     "chart",
@@ -134,6 +134,10 @@
       "types": "./dist/samples.d.ts",
       "default": "./dist/samples.js"
     },
+    "./mermaid": {
+      "types": "./dist/mermaid.d.ts",
+      "default": "./dist/mermaid.js"
+    },
     "./dashboard": {
       "types": "./dist/dashboard.d.ts",
       "default": "./dist/dashboard.js"
@@ -178,7 +182,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run cdn && node scripts/api.mjs && node scripts/mcp-data.mjs",
-    "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.min.js && esbuild src/global-samples.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure samples | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.samples.min.js",
+    "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.min.js && esbuild src/global-samples.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure samples | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.samples.min.js && esbuild src/global-mermaid.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure mermaid | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.mermaid.min.js",
     "test": "vitest run",
     "dev": "vite demo --open",
     "docs:dev": "npm run docs:prepare && vitepress dev docs",

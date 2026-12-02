@@ -38,7 +38,7 @@ function draw(c: Ctx, s: KanbanSpec): void {
       const box = svgEl('g', { 'data-card': card.title }, e);
       svgEl(
         'rect',
-        { x: x + 6, y, width: w - 12, height: cardH, rx: 7, fill: c.theme.surface, stroke: c.theme.grid },
+        { x: x + 6, y, width: Math.max(0, w - 12), height: cardH, rx: 7, fill: c.theme.surface, stroke: c.theme.grid },
         box,
       );
       svgEl('rect', { x: x + 6, y: y + 6, width: 3, height: cardH - 12, rx: 1.5, fill: tag }, box);

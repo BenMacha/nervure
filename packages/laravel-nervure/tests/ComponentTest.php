@@ -67,7 +67,7 @@ final class ComponentTest extends TestCase
     {
         $html = Blade::render('@nervureScripts');
 
-        self::assertStringContainsString('<script src="https://cdn.jsdelivr.net/npm/nervure@0.10.0/cdn/nervure.min.js"></script>', $html);
+        self::assertStringContainsString('<script src="https://cdn.jsdelivr.net/npm/nervure@0.11.0/cdn/nervure.min.js"></script>', $html);
         self::assertStringContainsString("customElements.whenDefined('nervure-chart')", $html);
     }
 
