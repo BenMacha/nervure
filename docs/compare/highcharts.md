@@ -13,7 +13,7 @@ Highcharts is one of the oldest and most complete chart libraries. It draws in S
 |---|---|---|
 | License | MIT, for everything, also commercial | paid for commercial use |
 | Drawing | SVG | SVG |
-| Types | 199 (216 charts and maps) | very many, in several products |
+| Types | 209 (230 charts and maps) | very many, in several products |
 | Maps | 239 countries ready, in the same library | Highcharts Maps, a separate product |
 | Gantt, flowcharts, mind maps, sequence | yes | Gantt as a separate product; no flowcharts |
 | Size, everything | 173 kB gzipped; one chart 13 to 15 kB | 99 kB gzipped for the core (13.1.1), modules added on top |

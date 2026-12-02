@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
-<p align="center"><b>nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML.</b><br>216 animated SVG charts, maps and diagrams (199 types), live data, dashboards, SVG, PNG and CSV export. No dependency. Symfony and Laravel too.</p>
+<p align="center"><b>nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML.</b><br>230 animated SVG charts, maps and diagrams (209 types), live data, dashboards, SVG, PNG and CSV export. No dependency. Symfony and Laravel too.</p>
 
 <p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/charts/">Charts</a> · <a href="https://nervure.benmacha.tn/editor">Editor</a> · <a href="https://nervure.benmacha.tn/ai/">AI assistants</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
 
@@ -194,10 +194,11 @@ You only ship what you draw.
 | One chart (gauge, pie, candlestick) | 13 to 15 kB |
 | Lines, areas and bars | 24 kB |
 | Maps | 17 kB |
-| All 199 types | 173 kB |
+| All types except 3D (199) | 173 kB |
 | The one-file build, with dashboards and maps | 178 kB |
 | Its made-up data and dashboard templates, in a second file | 26 kB |
 | The Mermaid reader, in a third file | 8 kB |
+| The ten 3D charts, in a fourth file | 15 kB |
 
 ```ts
 // Pick your charts
