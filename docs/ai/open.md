@@ -19,7 +19,7 @@ In `opencode.json`:
 
 ## OpenClaw and Hermes
 
-Both read skills in the same format. Copy the folder [skills/nervure](https://github.com/BenMacha/nervure/tree/main/skills/nervure) into the skills folder of your assistant. If it runs MCP servers over stdio, the command is `npx -y nervure`.
+Both read skills in the same format. Copy the folder [skills/nervure](https://github.com/nervurejs/nervure/tree/main/skills/nervure) into the skills folder of your assistant. If it runs MCP servers over stdio, the command is `npx -y nervure`.
 
 ## Cline, Continue, Goose, LM Studio and others
 

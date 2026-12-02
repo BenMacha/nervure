@@ -1,16 +1,16 @@
-<p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/nervurejs/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
 <p align="center"><b>nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML.</b><br>230 animated SVG charts, maps and diagrams (209 types), live data, dashboards, SVG, PNG and CSV export. No dependency. Symfony and Laravel too.</p>
 
-<p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/charts/">Charts</a> · <a href="https://nervure.benmacha.tn/editor">Editor</a> · <a href="https://nervure.benmacha.tn/ai/">AI assistants</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
+<p align="center"><a href="https://nervurejs.github.io">Documentation</a> · <a href="https://nervurejs.github.io/charts/">Charts</a> · <a href="https://nervurejs.github.io/editor">Editor</a> · <a href="https://nervurejs.github.io/ai/">AI assistants</a> · <a href="https://nervurejs.github.io/guide/live">Live data</a></p>
 
 <p align="center">
-  <a href="https://github.com/BenMacha/nervure/actions/workflows/ci.yml"><img src="https://github.com/BenMacha/nervure/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/nervurejs/nervure/actions/workflows/ci.yml"><img src="https://github.com/nervurejs/nervure/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://www.npmjs.com/package/nervure"><img src="https://img.shields.io/npm/v/nervure.svg?color=2a9d8f" alt="npm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2a9d8f.svg" alt="MIT license"></a>
 </p>
 
-![Charts drawn by nervure](https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/preview.svg)
+![Charts drawn by nervure](https://raw.githubusercontent.com/nervurejs/nervure/main/docs/public/preview.svg)
 
 ## Why nervure
 
@@ -67,9 +67,9 @@ The element needs a height; the chart follows its size.
 | Live data | `nervure/live`, and `nervure/server` on your server |
 | Dashboards | `nervure/dashboard` |
 | Maps | `nervure/maps` |
-| Mermaid text | `nervure/mermaid`: `fromMermaid(text)` gives a spec ([guide](https://nervure.benmacha.tn/guide/mermaid)) |
+| Mermaid text | `nervure/mermaid`: `fromMermaid(text)` gives a spec ([guide](https://nervurejs.github.io/guide/mermaid)) |
 
-Guides: [frameworks](https://nervure.benmacha.tn/guide/frameworks), [Symfony and Laravel](https://nervure.benmacha.tn/guide/symfony-laravel), [CDN](https://nervure.benmacha.tn/guide/cdn).
+Guides: [frameworks](https://nervurejs.github.io/guide/frameworks), [Symfony and Laravel](https://nervurejs.github.io/guide/symfony-laravel), [CDN](https://nervurejs.github.io/guide/cdn).
 
 ## Charts
 
@@ -88,7 +88,7 @@ Guides: [frameworks](https://nervure.benmacha.tn/guide/frameworks), [Symfony and
 | Domains | `pitch`, `circuit`, `bracket`, `podium`, `ranking`, `barrace`, `body`, `organ`, `ecg`, `floorplan`, `building`, `tables`, `parliament` |
 | Maps | `map`: choropleth, points and routes, seven projections, true sizes, globe |
 
-[See them all, with live code](https://nervure.benmacha.tn/charts/). Missing one? `registerChart` adds your own.
+[See them all, with live code](https://nervurejs.github.io/charts/). Missing one? `registerChart` adds your own.
 
 ## Animation
 
@@ -140,7 +140,7 @@ createFigure(host, {
 });
 ```
 
-Any chart takes the same `format`. [More](https://nervure.benmacha.tn/guide/figures).
+Any chart takes the same `format`. [More](https://nervurejs.github.io/guide/figures).
 
 ## Live data
 
@@ -180,10 +180,10 @@ createDashboard(host, { link: true, editable: true, items: [
 ```bash
 npx -y nervure                                  # MCP server, for any assistant
 claude mcp add nervure -- npx -y nervure        # Claude Code
-/plugin marketplace add BenMacha/nervure        # Claude Code plugin: skill and server
+/plugin marketplace add nervurejs/nervure        # Claude Code plugin: skill and server
 ```
 
-Pages for [Claude](https://nervure.benmacha.tn/ai/claude), [ChatGPT and Codex](https://nervure.benmacha.tn/ai/chatgpt), [Perplexity](https://nervure.benmacha.tn/ai/perplexity), [Cursor, Windsurf, Zed and JetBrains](https://nervure.benmacha.tn/ai/editors), [Copilot](https://nervure.benmacha.tn/ai/copilot), [Gemini](https://nervure.benmacha.tn/ai/gemini), [OpenCode, OpenClaw, Hermes and others](https://nervure.benmacha.tn/ai/open). Also a [skill](skills/nervure/SKILL.md) and [llms-full.txt](https://nervure.benmacha.tn/llms-full.txt).
+Pages for [Claude](https://nervurejs.github.io/ai/claude), [ChatGPT and Codex](https://nervurejs.github.io/ai/chatgpt), [Perplexity](https://nervurejs.github.io/ai/perplexity), [Cursor, Windsurf, Zed and JetBrains](https://nervurejs.github.io/ai/editors), [Copilot](https://nervurejs.github.io/ai/copilot), [Gemini](https://nervurejs.github.io/ai/gemini), [OpenCode, OpenClaw, Hermes and others](https://nervurejs.github.io/ai/open). Also a [skill](skills/nervure/SKILL.md) and [llms-full.txt](https://nervurejs.github.io/llms-full.txt).
 
 ## Size
 

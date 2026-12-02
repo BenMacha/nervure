@@ -25,7 +25,7 @@ createChart(host, { type: 'map', geo, values: { 'TN-11': 1056, 'TN-61': 955 }, l
 | `france/departements`, `france/departements-outre-mer` | French departments |
 | `france/communes/75` … | the municipalities of a department |
 
-They are fetched from this site and kept in memory. To serve them yourself, copy the [maps folder](https://github.com/BenMacha/nervure/tree/main/maps) and give its address: `loadMap('world', '/maps')`. [Look at all of them](/maps/).
+They are fetched from this site and kept in memory. To serve them yourself, copy the [maps folder](https://github.com/nervurejs/nervure/tree/main/maps) and give its address: `loadMap('world', '/maps')`. [Look at all of them](/maps/).
 
 ## Your own map
 

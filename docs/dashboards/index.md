@@ -19,4 +19,4 @@ A start for yours, by trade. The figures are made up; the code is short.
 | [Education dashboard](/dashboards/education) | Pupils, marks, attendance and the top of the class. |
 | [Logistics dashboard](/dashboards/logistics) | Orders, delays, flows, stock and network. |
 
-[How dashboards work](/guide/dashboards). Another trade? [Ask for it](https://github.com/BenMacha/nervure/issues/new/choose).
+[How dashboards work](/guide/dashboards). Another trade? [Ask for it](https://github.com/nervurejs/nervure/issues/new/choose).

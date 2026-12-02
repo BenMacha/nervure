@@ -1,8 +1,8 @@
 # nervure for Laravel
 
-Animated SVG charts, maps and dashboards of [nervure](https://nervure.benmacha.tn) in Blade and Livewire: a Blade component, a `@nervureScripts` directive and a chart builder.
+Animated SVG charts, maps and dashboards of [nervure](https://nervurejs.github.io) in Blade and Livewire: a Blade component, a `@nervureScripts` directive and a chart builder.
 
-Documentation: **https://nervure.benmacha.tn/guide/symfony-laravel**
+Documentation: **https://nervurejs.github.io/guide/symfony-laravel**
 
 ## Install
 
@@ -67,7 +67,7 @@ $spec = Nervure::xy()
 <x-nervure-chart :spec="$spec" height="300" theme="dark" toolbar />
 ```
 
-A spec is a PHP array or a builder. The builder knows `xy`, `pie`, `gauge`, `kpi`, `map` and `timeline`; `Nervure::of('sankey', [...])` and `->with('field', $value)` reach every other type and field. The specs of the 89 chart types: https://nervure.benmacha.tn/charts/
+A spec is a PHP array or a builder. The builder knows `xy`, `pie`, `gauge`, `kpi`, `map` and `timeline`; `Nervure::of('sankey', [...])` and `->with('field', $value)` reach every other type and field. The specs of the 89 chart types: https://nervurejs.github.io/charts/
 
 Other attributes (`class`, `id`, `wire:key`) go on the wrapper of the chart.
 

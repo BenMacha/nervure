@@ -56,7 +56,7 @@ const tools = [
     ({ chart }) => {
       const c = find(chart);
       if (!c) throw new Error(`No chart "${chart}". Use find_chart.`);
-      return `# ${c.title}\n\n${c.what} Good for: ${c.when}\nhttps://nervure.benmacha.tn/charts/${c.id}\n\n## Fields\n\n\`\`\`ts\n${data.specs[c.type]}\n\`\`\`\n\n## Example\n\n\`\`\`ts\nimport { createChart } from 'nervure';\n\ncreateChart(host, ${c.spec});\n\`\`\`\n\nThe host element needs a height. Lists are cut to eight items here.`;
+      return `# ${c.title}\n\n${c.what} Good for: ${c.when}\nhttps://nervurejs.github.io/charts/${c.id}\n\n## Fields\n\n\`\`\`ts\n${data.specs[c.type]}\n\`\`\`\n\n## Example\n\n\`\`\`ts\nimport { createChart } from 'nervure';\n\ncreateChart(host, ${c.spec});\n\`\`\`\n\nThe host element needs a height. Lists are cut to eight items here.`;
     },
   ),
   tool(
@@ -184,7 +184,7 @@ if (
   import.meta.url === pathToFileURL((await import('node:fs')).realpathSync(process.argv[1])).href
 ) {
   if (process.stdin.isTTY)
-    process.stderr.write('nervure MCP server. Add it to your assistant: https://nervure.benmacha.tn/ai/\n');
+    process.stderr.write('nervure MCP server. Add it to your assistant: https://nervurejs.github.io/ai/\n');
   createInterface({ input: process.stdin }).on('line', (line) => {
     if (!line.trim()) return;
     let message;

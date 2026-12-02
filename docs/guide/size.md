@@ -19,7 +19,7 @@ registerChart('pie', pie);
 registerChart('xy', xy);
 ```
 
-The rest never enters your bundle. The [source folder](https://github.com/BenMacha/nervure/tree/main/src/charts) lists the paths.
+The rest never enters your bundle. The [source folder](https://github.com/nervurejs/nervure/tree/main/src/charts) lists the paths.
 
 ## Load when drawn
 

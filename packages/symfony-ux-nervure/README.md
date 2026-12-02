@@ -1,8 +1,8 @@
 # nervure for Symfony UX
 
-Animated SVG charts, maps and dashboards of [nervure](https://nervure.benmacha.tn) in Twig: a Twig component, a Twig function and a Stimulus controller, for AssetMapper or Webpack Encore, with Turbo and Live Components.
+Animated SVG charts, maps and dashboards of [nervure](https://nervurejs.github.io) in Twig: a Twig component, a Twig function and a Stimulus controller, for AssetMapper or Webpack Encore, with Turbo and Live Components.
 
-Documentation: **https://nervure.benmacha.tn/guide/symfony-laravel**
+Documentation: **https://nervurejs.github.io/guide/symfony-laravel**
 
 ## Install
 
@@ -64,7 +64,7 @@ $spec = Chart::xy()
 {{ render_nervure_chart(spec, {height: 300, animation: 'visible'}) }}
 ```
 
-A spec is a PHP array or a `Chart`. The builder knows `xy`, `pie`, `gauge`, `kpi`, `map` and `timeline`; `Chart::of('sankey', [...])` and `->with('field', $value)` reach every other type and field. The specs of the 89 chart types: https://nervure.benmacha.tn/charts/
+A spec is a PHP array or a `Chart`. The builder knows `xy`, `pie`, `gauge`, `kpi`, `map` and `timeline`; `Chart::of('sankey', [...])` and `->with('field', $value)` reach every other type and field. The specs of the 89 chart types: https://nervurejs.github.io/charts/
 
 Other attributes of the component (`class`, `id`, `data-*`) go on the chart element.
 

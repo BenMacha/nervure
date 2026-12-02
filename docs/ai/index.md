@@ -11,7 +11,7 @@ Ask for a chart, get code that runs. Three ways, from the most complete to the s
 |---|---|---|
 | **Plugin** | the skill and the MCP server together | [Claude Code](/ai/claude) |
 | **MCP server** | every field, guide and map, asked when needed: `npx -y nervure` | any assistant that speaks MCP |
-| **Skill** | one file of instructions, [SKILL.md](https://github.com/BenMacha/nervure/blob/main/skills/nervure/SKILL.md) | any assistant that reads skills or rules |
+| **Skill** | one file of instructions, [SKILL.md](https://github.com/nervurejs/nervure/blob/main/skills/nervure/SKILL.md) | any assistant that reads skills or rules |
 | **Text** | [llms.txt](/llms.txt) and [llms-full.txt](/llms-full.txt) | any chat: paste the address |
 
 ## Your assistant
