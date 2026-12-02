@@ -187,6 +187,10 @@
     "./templates": {
       "types": "./dist/templates.d.ts",
       "default": "./dist/templates.js"
+    },
+    "./plugins": {
+      "types": "./dist/plugins.d.ts",
+      "default": "./dist/plugins.js"
     }
   },
   "scripts": {

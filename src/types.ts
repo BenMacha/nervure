@@ -157,6 +157,99 @@ export interface Axis extends AxisScale {
   side?: 'left' | 'right';
 }
 
+/** Where the legend goes, and what a click on a name does. */
+export interface LegendOptions {
+  /** `bottom` by default. `left` and `right` fall back to `bottom` on narrow charts. */
+  position?: 'top' | 'bottom' | 'left' | 'right';
+  align?: 'start' | 'center' | 'end';
+  /** Called with the name and the state it is about to take; return `false` to keep it as it is. */
+  onClick?: (name: string, visible: boolean) => unknown;
+}
+/** A name of the legend, for a legend written outside the chart. */
+export interface LegendItem {
+  name: string;
+  color: string;
+  visible: boolean;
+}
+
+/** What a mark stands for: given to `onClick`, `onHover` and the tooltip options. */
+export interface ChartPoint {
+  /** Type of the chart: `xy`, `pie`… */
+  type: string;
+  /** Series or group of the mark, when the chart has several. */
+  series?: string;
+  /** Stack of a bar (`xy` with `stack` on its series). */
+  stack?: string;
+  /** Label of the segment of a line the mark is on (`xy` with `segments`). */
+  segment?: string;
+  /** Category, name or label of the mark. */
+  label: string;
+  value?: number;
+  /** Place of the mark in its series (or among the categories); -1 when the chart does not say. */
+  index: number;
+  /** The item of the spec the mark comes from, when there is one. */
+  item?: unknown;
+  color?: string;
+  /** What the tooltip writes by default: a title, then lines. */
+  title: string;
+  rows: { name: string; value?: string; color?: string }[];
+}
+export interface ChartPointEvent extends ChartPoint {
+  /** The pointer or keyboard event behind it. */
+  event: Event;
+}
+export interface TooltipOptions {
+  /** Lines of the tooltip: the first is its title. Written as text. */
+  format?: (point: ChartPoint) => string | string[];
+  /**
+   * HTML of the tooltip, trusted as it is: escape every value that comes from data with `escape`.
+   * Scripts and event attributes are removed.
+   */
+  html?: (point: ChartPoint, escape: (text: string) => string) => string;
+  /** Side of the pointer where the tooltip opens; `auto` keeps it inside the chart. */
+  position?: 'auto' | 'top' | 'bottom' | 'left' | 'right';
+}
+
+/** Rectangle in the coordinates of the SVG. */
+export interface Area {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+/** What a plugin receives at each drawing. */
+export interface PluginContext {
+  svg: SVGSVGElement;
+  width: number;
+  height: number;
+  /** Where the data is drawn (inside the axes); the whole drawing for charts that do not say. */
+  area: Area;
+  /** Middle and radius of the hole of a donut, a pie or a gauge. */
+  hole?: { x: number; y: number; r: number };
+  spec: ChartSpec;
+  theme: Theme;
+  /** True when the spec has no value to show. */
+  empty: boolean;
+  /** Layers of the plugins: under the chart (grid and marks), and above it. Emptied at each drawing. */
+  below: SVGGElement;
+  above: SVGGElement;
+  /** Adds an SVG element to a layer (`above` by default); `text` is written as text. */
+  add: (
+    tag: string,
+    attributes: Record<string, string | number | undefined>,
+    layer?: 'below' | 'above',
+    text?: string,
+  ) => SVGElement;
+}
+/** Draws something more on every chart it is given to. See `nervure/plugins`. */
+export interface NervurePlugin {
+  /** Name, unique: a plugin registered twice runs once. */
+  id: string;
+  beforeDraw?: (context: PluginContext) => void;
+  afterDraw?: (context: PluginContext) => void;
+  onDestroy?: (context: PluginContext) => void;
+}
+
 export interface DecorateContext {
   svg: SVGSVGElement;
   width: number;
@@ -199,7 +292,7 @@ export interface XYSpec extends Base {
   /** Horizontal bars: first category at the top (default) or at the bottom. */
   reverse?: boolean;
   totals?: boolean;
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
   labelWidth?: number;
   grid?: boolean | 'dashed';
   /** Title under the horizontal axis. */
@@ -230,6 +323,8 @@ export interface PieSpec extends Base {
   /** Text in the hole of a donut. */ center?: string;
   /** Colour of each slice from its value, `(value, index, name) => colour` (from code only); a slice's own `color` wins. */
   color?: ColorFn;
+  /** Drawn instead of the labels around the pie when they have no room; `true` or options: always; `false`: never. */
+  legend?: boolean | LegendOptions;
 }
 export interface RadarSpec extends Base {
   type: 'radar';
@@ -240,6 +335,8 @@ export interface RadarSpec extends Base {
     color?: string;
     /** Points on the corners: `true`, or `{ shape, size }`. */ dots?: boolean | PointStyle;
   }[];
+  /** Drawn with two series or more; `false` hides it. */
+  legend?: boolean | LegendOptions;
 }
 export interface GaugeSpec extends Base {
   type: 'gauge';
@@ -275,7 +372,7 @@ export interface ScatterSpec extends Base {
   yLabel?: string;
   /** Names written above the points. */
   labels?: boolean;
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
   lines?: ReferenceLine[];
   annotations?: Annotation[];
   /** Range, ticks, format and grid of each axis. */
@@ -484,6 +581,14 @@ export interface RenderOptions {
    * beside the drawing, or behind a Table button of the toolbar (`toggle`). Never in the SVG export.
    */
   table?: boolean | 'below' | 'beside' | 'toggle';
+  /** A click (or Enter) on a mark: a bar, a slice, a point, a cell, a category of a line. */
+  onClick?: (point: ChartPointEvent) => void;
+  /** The pointer reaches a mark; `null` when it leaves the marks. */
+  onHover?: (point: ChartPointEvent | null) => void;
+  /** `false`: no tooltip (`onHover` still works). Or how to write and place it. */
+  tooltip?: boolean | TooltipOptions;
+  /** Run at each drawing of this chart, after those of `registerPlugin`. */
+  plugins?: NervurePlugin[];
 }
 export interface ChartHandle {
   readonly svg: SVGSVGElement;
@@ -504,6 +609,13 @@ export interface ChartHandle {
   clearNotes(): void;
   /** Shows or hides a series, as the legend does. */
   toggle(name: string, visible?: boolean): void;
+  /** Names of the legend with their colour and state, to write a legend of your own (with `toggle`). */
+  legendItems(): LegendItem[];
+  /** Opens the tooltip of a mark: a series name (or its place among the series), and the index of the mark. */
+  showTooltip(series: string | number, index: number): void;
+  hideTooltip(): void;
+  /** Rings a mark as the keyboard does, until `setActive(null)`. */
+  setActive(series: string | number | null, index?: number): void;
   /** Shows the categories from one index to another (`xy` with `zoom`). */
   zoom(from: number, to: number): void;
   resetZoom(): void;

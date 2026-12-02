@@ -1,4 +1,4 @@
-import { hover, text, type Ctx } from '../../core/context.ts';
+import { addMark, hover, said, text, type Ctx } from '../../core/context.ts';
 import { categoryFrame, ticksFor } from '../../core/frame.ts';
 import { svgEl } from '../../core/dom.ts';
 import { barPath } from '../../core/path.ts';
@@ -45,9 +45,10 @@ function draw(c: Ctx, s: WaterfallSpec): void {
       p.style.transformOrigin = `0 ${y(d.from)}px`;
       c.animate(p, [{ transform: 'scaleY(0)' }, { transform: 'none' }], 450, i * 90);
     }
-    hover(c, p, (px, py) =>
-      c.tip(px, py, d.name, [{ color, name: '', value: `${!d.total && d.value > 0 ? '+' : ''}${c.fmt(d.value)}` }]),
-    );
+    const rows = [{ color, name: '', value: `${!d.total && d.value > 0 ? '+' : ''}${c.fmt(d.value)}` }];
+    const point = { label: d.name, value: d.value, index: i, item: s.data[i], color };
+    addMark(c, { el: p, title: d.name, rows, label: said(d.name, rows), point });
+    hover(c, p, (px, py) => c.tip(px, py, d.name, rows, point));
     if (i + 1 < n)
       svgEl(
         'line',

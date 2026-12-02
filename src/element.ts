@@ -21,7 +21,8 @@ function fromAttribute(name: string, value: string | null): RenderOptions {
 
 /**
  * `<nervure-chart spec='{"type":"gauge","value":60}'>`, or `element.spec = {…}` from code.
- * Works in any framework and in plain HTML. Fires `ready` with the chart in `event.detail`.
+ * Works in any framework and in plain HTML. Fires `ready` with the chart in `event.detail`,
+ * and `point-click` and `point-hover` with the point (null when the pointer leaves the marks).
  */
 export class NervureElement extends Base {
   static observedAttributes = ['spec', 'locale', 'theme', 'animation', 'toolbar', 'zoom'];
@@ -67,11 +68,24 @@ export class NervureElement extends Base {
   }
   #draw(): void {
     if (!this.isConnected || !this.#spec) return;
+    const o = this.#options;
+    const tell = (name: string, detail: unknown) => this.dispatchEvent(new CustomEvent(name, { detail }));
+    const options: RenderOptions = {
+      ...o,
+      onClick: (p) => {
+        o.onClick?.(p);
+        tell('point-click', p);
+      },
+      onHover: (p) => {
+        o.onHover?.(p);
+        tell('point-hover', p);
+      },
+    };
     if (this.chart) {
-      this.chart.update(this.#spec, this.#options);
+      this.chart.update(this.#spec, options);
       return;
     }
-    this.chart = createChart(this, this.#spec, this.#options);
+    this.chart = createChart(this, this.#spec, options);
     this.dispatchEvent(new CustomEvent('ready', { detail: this.chart }));
   }
 }

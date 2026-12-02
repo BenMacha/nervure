@@ -12,13 +12,14 @@ export const positive = (c: Ctx, data: Item[]) =>
     .map((d, i) => ({ ...d, color: c.color(d.name, d.color, i) }));
 export function item(c: Ctx, e: SVGElement, d: Item & { color: string }, onItemClick?: (id: string) => void): void {
   const rows = [{ color: d.color, name: '', value: shown(c, d) }];
-  addMark(c, { el: e, title: d.name, rows, label: said(d.name, rows) });
+  const point = { label: d.name, value: d.value, index: c.marks[0]?.length ?? 0, item: d, color: d.color };
+  addMark(c, { el: e, title: d.name, rows, label: said(d.name, rows), point });
   hover(
     c,
     e,
     (x, y) => {
       e.setAttribute('opacity', '0.85');
-      c.tip(x, y, d.name, rows);
+      c.tip(x, y, d.name, rows, point);
     },
     () => e.removeAttribute('opacity'),
   );
@@ -79,13 +80,14 @@ export function appear(c: Ctx, e: SVGElement, delay = 0, duration = 400): void {
 
 /** Tooltip of one mark, which fades a little while it is read. */
 export function tips(c: Ctx, e: SVGElement, title: string, rows: Row[] = []): void {
-  addMark(c, { el: e, title, rows, label: said(title, rows) });
+  const point = { label: title, index: c.marks[0]?.length ?? 0 };
+  addMark(c, { el: e, title, rows, label: said(title, rows), point });
   hover(
     c,
     e,
     (x, y) => {
       e.setAttribute('opacity', '0.82');
-      c.tip(x, y, title, rows);
+      c.tip(x, y, title, rows, point);
     },
     () => {
       e.removeAttribute('opacity');

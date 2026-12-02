@@ -34,12 +34,46 @@ const middle = (e: SVGElement | undefined): [number, number] => {
   }
 };
 
+/** Rings a mark: a copy of its shape, or a circle where it is. */
+export function ringAt(c: Ctx, m: Mark, part = 'guide'): Element | null {
+  const halo = { fill: 'none', stroke: c.theme.halo, 'stroke-width': 5, 'pointer-events': 'none' };
+  const pen = { ...halo, stroke: c.theme.strong, 'stroke-width': 2 };
+  const { el } = m;
+  let ring: Element | null = null;
+  if (el && SHAPES.has(el.tagName.toLowerCase()) && el.parentNode) {
+    ring = svgEl('g', { 'data-part': part });
+    for (const look of [halo, pen]) {
+      const copy = svgEl(el.tagName.toLowerCase() as 'path', look, ring);
+      for (const name of KEEP) if (el.hasAttribute(name)) copy.setAttribute(name, el.getAttribute(name)!);
+    }
+    el.parentNode.insertBefore(ring, el.nextSibling);
+  } else if (m.x !== undefined && m.y !== undefined) {
+    ring = svgEl('g', { 'data-part': part }, c.svg);
+    for (const look of [halo, pen]) svgEl('circle', { cx: m.x, cy: m.y, r: 7, ...look }, ring);
+  }
+  return ring;
+}
+
+/** Opens the tooltip of a mark. */
+export function reveal(c: Ctx, m: Mark): void {
+  if (m.show) m.show();
+  else if (m.title !== undefined) {
+    const [x, y] = m.x !== undefined && m.y !== undefined ? [m.x, m.y] : m.el ? middle(m.el) : [8, 8];
+    c.tip(x, y, m.title, m.rows ?? [], m.point);
+  }
+}
+
 /**
  * Reading with the keyboard: Tab reaches the chart, the arrows go from mark to mark (left and right
  * along a series, up and down between series), Home and End to the ends, Enter clicks, Escape leaves.
  * The mark gets a ring and its tooltip; a live region says it.
  */
-export function readable(host: HTMLElement, svg: SVGSVGElement, now: () => { c: Ctx; marks: Mark[][] } | null) {
+export function readable(
+  host: HTMLElement,
+  svg: SVGSVGElement,
+  now: () => { c: Ctx; marks: Mark[][] } | null,
+  activate: (m: Mark, e: Event) => void,
+) {
   const live = htmlEl('div', 'nervure-live', HIDDEN);
   live.setAttribute('aria-live', 'polite');
   host.appendChild(live);
@@ -61,25 +95,8 @@ export function readable(host: HTMLElement, svg: SVGSVGElement, now: () => { c: 
     at = [g, i];
     const m = marks[g][i];
     c.hide();
-    const halo = { fill: 'none', stroke: c.theme.halo, 'stroke-width': 5, 'pointer-events': 'none' };
-    const pen = { ...halo, stroke: c.theme.strong, 'stroke-width': 2 };
-    const { el } = m;
-    if (el && SHAPES.has(el.tagName.toLowerCase()) && el.parentNode) {
-      ring = svgEl('g', { 'data-part': 'guide' });
-      for (const look of [halo, pen]) {
-        const copy = svgEl(el.tagName.toLowerCase() as 'path', look, ring);
-        for (const name of KEEP) if (el.hasAttribute(name)) copy.setAttribute(name, el.getAttribute(name)!);
-      }
-      el.parentNode.insertBefore(ring, el.nextSibling);
-    } else if (m.x !== undefined && m.y !== undefined) {
-      ring = svgEl('g', { 'data-part': 'guide' }, c.svg);
-      for (const look of [halo, pen]) svgEl('circle', { cx: m.x, cy: m.y, r: 7, ...look }, ring);
-    }
-    if (m.show) m.show();
-    else if (m.title !== undefined) {
-      const [x, y] = m.x !== undefined && m.y !== undefined ? [m.x, m.y] : el ? middle(el) : [8, 8];
-      c.tip(x, y, m.title, m.rows ?? []);
-    }
+    ring = ringAt(c, m);
+    reveal(c, m);
     if (say) live.textContent = m.label;
   };
   const leave = (): void => {
@@ -108,7 +125,9 @@ export function readable(host: HTMLElement, svg: SVGSVGElement, now: () => { c: 
       show(true);
     } else if ((e.key === 'Enter' || e.key === ' ') && at) {
       e.preventDefault();
-      marks[at[0]]?.[at[1]]?.el?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      const m = marks[at[0]]?.[at[1]];
+      if (m?.el) m.el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      else if (m) activate(m, e);
     } else if (e.key === 'Escape' && at) {
       leave();
       live.textContent = '';

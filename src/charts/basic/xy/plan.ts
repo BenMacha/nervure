@@ -199,6 +199,7 @@ export function makePlan(c: Ctx, whole: XYSpec) {
   const R = Math.max(L + 10, c.w - m.r);
   const T = m.t;
   const B = Math.max(T + 10, c.h - m.b);
+  c.area = { x: L, y: T, width: R - L, height: B - T };
   const value = domains.map((d, k) => {
     const scale = axes[k].scale === 'log' ? logarithmic : linear;
     return H ? scale(d, L, R) : scale(d, B, T);
