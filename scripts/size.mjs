@@ -18,3 +18,10 @@ const THREE_D = 36 * 1024;
 const three = gzipSync(readFileSync(new URL('../cdn/nervure.3d.min.js', import.meta.url))).length;
 console.log(`3d: ${(three / 1024).toFixed(1)} kB gzipped, budget ${THREE_D / 1024} kB`);
 if (three > THREE_D) process.exit(1);
+
+// The theme charts (weather, nature, energy, everyday life) are a file of their own (`nervure/themes`,
+// cdn/nervure.themes.min.js), loaded after nervure.min.js.
+const THEMES = 64 * 1024;
+const themes = gzipSync(readFileSync(new URL('../cdn/nervure.themes.min.js', import.meta.url))).length;
+console.log(`themes: ${(themes / 1024).toFixed(1)} kB gzipped, budget ${THEMES / 1024} kB`);
+if (themes > THEMES) process.exit(1);

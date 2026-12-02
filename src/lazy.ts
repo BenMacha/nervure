@@ -244,6 +244,28 @@ const loaders: Record<string, Loader> = {
   candles3d: async () => (await import('./charts/3d/candles3d.ts')).candles3d,
   timeline3d: async () => (await import('./charts/3d/timeline3d.ts')).timeline3d,
   wall3d: async () => (await import('./charts/3d/wall3d.ts')).wall3d,
+  // Themes: weather, nature, energy
+  meteogram: async () => (await import('./charts/themes/energy/meteogram.ts')).meteogram,
+  windrose: async () => (await import('./charts/themes/energy/windrose.ts')).windrose,
+  sunpath: async () => (await import('./charts/themes/energy/sunpath.ts')).sunpath,
+  barometer: async () => (await import('./charts/themes/energy/barometer.ts')).barometer,
+  treerings: async () => (await import('./charts/themes/energy/treerings.ts')).treerings,
+  riverlevel: async () => (await import('./charts/themes/energy/riverlevel.ts')).riverlevel,
+  airquality: async () => (await import('./charts/themes/energy/airquality.ts')).airquality,
+  species: async () => (await import('./charts/themes/energy/species.ts')).species,
+  loadcurve: async () => (await import('./charts/themes/energy/loadcurve.ts')).loadcurve,
+  genmix: async () => (await import('./charts/themes/energy/genmix.ts')).genmix,
+  plantboard: async () => (await import('./charts/themes/energy/plantboard.ts')).plantboard,
+  powermeter: async () => (await import('./charts/themes/energy/powermeter.ts')).powermeter,
+  tariffclock: async () => (await import('./charts/themes/energy/tariffclock.ts')).tariffclock,
+  reactor: async () => (await import('./charts/themes/energy/reactor.ts')).reactor,
+  doserate: async () => (await import('./charts/themes/energy/doserate.ts')).doserate,
+  reactorfleet: async () => (await import('./charts/themes/energy/reactorfleet.ts')).reactorfleet,
+  crudespread: async () => (await import('./charts/themes/energy/crudespread.ts')).crudespread,
+  tankfarm: async () => (await import('./charts/themes/energy/tankfarm.ts')).tankfarm,
+  refinery: async () => (await import('./charts/themes/energy/refinery.ts')).refinery,
+  gasstorage: async () => (await import('./charts/themes/energy/gasstorage.ts')).gasstorage,
+  degreedays: async () => (await import('./charts/themes/energy/degreedays.ts')).degreedays,
 };
 
 const ready = new Map<string, Promise<void>>();

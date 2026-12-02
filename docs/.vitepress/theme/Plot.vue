@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue';
 import { useData } from 'vitepress';
 import { createChart } from '../../../src/index';
 import '../../../src/3d';
+import '../../../src/themes';
 import type { ChartHandle, ChartSpec, RenderOptions } from '../../../src/types';
 
 /** A chart of the site; its colours come from the stylesheet. */

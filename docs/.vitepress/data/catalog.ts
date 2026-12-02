@@ -307,6 +307,38 @@ const families: [string, string, Row[]][] = [
     ['timeline3d', '3D timeline', 'Events on posts along a road that goes away from the eye.', 'A roadmap or the story of a project, on a slide.'],
     ['wall3d', '3D calendar wall', 'A calendar heatmap as an isometric wall: one block for each day, as high as its value.', 'Activity day by day over months, in the style of a contributions graph.'],
   ]],
+  // Themes: `import 'nervure/themes'`, or cdn/nervure.themes.min.js after nervure.min.js
+  ['Weather', 'weather', [
+    ['meteogram', 'Meteogram', 'Temperature, rain and wind on one time axis: a line, bars and an arrow for each step.', 'Forecasts for a place over a few days, the way weather services draw them.'],
+    ['windrose', 'Wind rose', 'How often the wind blows from each direction, petals split by speed, with the calm in the middle.', 'Airports, wind farms, sailing, building sites: where the wind comes from and how strong.'],
+    ['sunpath', 'Sun path', 'The arc of the sun over a day, sunrise, sunset and twilights, the moon, and where the sun stands now.', 'Daylight of a place and a date: gardens, photography, solar panels, events outdoors.'],
+    ['barometer', 'Barometer', 'Air pressure on the dial of a barometer, with the reading of a few hours before and the tendency.', 'Weather stations, and telling whether the weather is about to change.'],
+  ]],
+  ['Nature', 'nature', [
+    ['treerings', 'Tree rings', 'The rings of a trunk, one a year, as wide as the growth of that year, with dry years pointed at.', 'Climate history, forests, and any yearly growth told as a living thing.'],
+    ['riverlevel', 'River level', 'The height of a river over time, its flood levels as bands, the peak and the forecast.', 'Flood warnings, rivers, reservoirs and tides.'],
+    ['airquality', 'Air quality index', 'An index on its coloured bands, and the pollutants that make it.', 'Cities, schools, health apps: is the air good today, and why not.'],
+    ['species', 'Species count', 'Rows of small animals, one for a number counted, with the change since the last survey.', 'Bird counts, biodiversity surveys and reports for a wide audience.'],
+  ]],
+  ['Electricity', 'electricity', [
+    ['loadcurve', 'Load curve', 'Power used over a day, the peak hours shaded, and the price on a second scale.', 'Grids, factories and buildings: when power is used, and what it costs then.'],
+    ['genmix', 'Generation mix', 'What makes the power of a grid over a day, source by source, with the demand on top.', 'Grid operators, energy news, and how much of the power is low-carbon.'],
+    ['plantboard', 'Power plant board', 'Each unit as a tile: its state, what it gives and its capacity, and the totals.', 'Control rooms and dashboards of producers.'],
+    ['powermeter', 'Electricity meter', 'The index of a meter on rolling digits, what was used since a reading, and its registers.', 'Energy apps and bills: what a home or a site used.'],
+    ['tariffclock', 'Tariff clock', 'A 24-hour dial of the tariff periods and their price, the use of each hour inside, and the hour now.', 'Choosing when to run machines, charge a car or heat water.'],
+  ]],
+  ['Nuclear', 'nuclear', [
+    ['reactor', 'Reactor panel', 'A reactor with its control rods and fuel, and its power, temperature and pressure beside.', 'Teaching, simulators and plant dashboards.'],
+    ['doserate', 'Dose rate dial', 'A dose rate of radiation on a logarithmic dial with its bands, and the dose added up against its limit.', 'Radiation monitoring, labs, hospitals and the public around a site.'],
+    ['reactorfleet', 'Reactor fleet', 'Reactors over weeks: running, refuelling, stopped, and the power the fleet has left.', 'Planning outages and following the availability of a fleet.'],
+  ]],
+  ['Oil and gas', 'oil-gas', [
+    ['crudespread', 'Crude oil spread', 'Two crude oil prices and the gap between them, as a band and as bars.', 'Energy markets, trading desks and reports on oil.'],
+    ['tankfarm', 'Tank farm', 'Storage tanks in 3D, each filled to its level, as wide as its capacity.', 'Depots, terminals and refineries: what is stored and where there is room.'],
+    ['refinery', 'Refinery yields', 'A distillation column and the products drawn off it, light at the top, as thick as their share.', 'What a barrel of crude becomes, for teaching and refinery reports.'],
+    ['gasstorage', 'Gas storage', 'How full the gas storage is over the year, against the range of past years and a target.', 'Following the filling before winter, for a country or a site.'],
+    ['degreedays', 'Degree days', 'Heating degree days against the normal, with the gas used each month.', 'Energy bills and building management: was it colder, or did we use more?'],
+  ]],
 ];
 
 export const catalog: Entry[] = families.flatMap(([family, , rows]) => rows.map(([kind, title, what, when]) => ({ id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), kind, title, what, when, family })));

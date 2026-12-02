@@ -5,7 +5,7 @@ import { sample } from '../../src/samples.ts';
 
 // the build runs from the root of the repository
 const root = process.cwd();
-const families = ['basic', 'finance', 'distribution', 'comparison', 'circular', 'flow', 'diagram', 'grid', 'map', 'domain'];
+const families = ['basic', 'finance', 'distribution', 'comparison', 'circular', 'flow', 'diagram', 'grid', 'map', 'domain', 'themes/energy', 'themes/living'];
 /** The file that draws a chart type: what "Edit this page" opens. */
 function source(kind: string): string | undefined {
   const type = (sample(kind, 1) as { type: string }).type;
