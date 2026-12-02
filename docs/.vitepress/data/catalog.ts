@@ -284,6 +284,17 @@ const families: [string, string, Row[]][] = [
     ['pyramid3d', '3D pyramid', 'A pyramid cut into layers as high as their value, the first one at the top.', 'Levels of a hierarchy or of a population.'],
     ['funnel3d', '3D funnel', 'Round layers as wide as their value, from the first step to the last.', 'A sales or sign-up funnel, on a slide.'],
     ['map3d', '3D prism map', 'Each place raised as high as its value, coloured by it too.', 'Amounts by region, when a striking picture matters more than exact reading.'],
+    ['bubbles3d', '3D bubble chart', 'Bubbles in a box with three axes, as large as a fourth value, shaded like balls, with their shadows on the floor.', 'Four measures at once, explored by turning the box.'],
+    ['area3d', '3D layered area chart', 'Each series as a solid layer filled down to the floor, one behind the other.', 'Two to four series over time, on a cover page.'],
+    ['area3d_stacked', '3D stacked area chart', 'The series piled up into one solid block, each layer on the one below.', 'A total over time and what it is made of.'],
+    ['line3d', '3D line chart', 'A path through a box with three axes, with balls at its points and its shadow on the floor.', 'A trajectory: a flight, a walk, a value that moves on three measures.'],
+    ['histogram3d', '3D histogram', 'Columns on a grid of two kinds of categories, as high as their count and coloured by it.', 'How a population spreads over two groupings: age and income, size and price.'],
+    ['waterfall3d', '3D waterfall chart', 'Blocks that rise and fall from one total to the next.', 'A bridge from one figure to another, on a slide.'],
+    ['gauge3d', '3D gauge', 'A dial with a thick ring, a bevel, coloured bands, a target and a needle.', 'One figure against its range, on a cover or a dashboard that has to strike.'],
+    ['cylinder3d', '3D tank chart', 'Glass tanks side by side, each filled up to its value.', 'Levels and capacities: stocks, budgets used, reservoirs.'],
+    ['cone3d', '3D cone chart', 'A cone cut into slices whose volume follows their value, the first one at the top.', 'Levels of a hierarchy, when a round shape suits the subject.'],
+    ['polar3d', '3D polar area chart', 'Wedges of the same angle around a centre, as wide and as high as their value.', 'Values over the months or the directions of a compass.'],
+    ['heatmap3d', '3D heatmap', 'Raised tiles on a grid, each one as high and as dark as its value, with a colour scale.', 'Activity by day and hour, when the peaks have to stand out.'],
   ]],
 ];
 

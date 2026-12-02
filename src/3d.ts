@@ -1,4 +1,5 @@
-// The 3D family: pies, donuts, columns, ribbons, surfaces, points, pyramids, funnels and maps with a thickness,
+// The 3D family: pies, donuts, columns, ribbons, areas, surfaces, points, bubbles, paths, grids, waterfalls, gauges,
+// tanks, pyramids, funnels, cones, polar areas and maps with a thickness,
 // drawn in SVG. Kept out of the main entry: `import 'nervure/3d'` registers the types.
 import { registerChart } from './core/registry.ts';
 import { charts3d } from './charts/3d/index.ts';

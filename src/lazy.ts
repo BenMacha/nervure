@@ -224,6 +224,16 @@ const loaders: Record<string, Loader> = {
   pyramid3d: async () => (await import('./charts/3d/pyramid3d.ts')).pyramid3d,
   funnel3d: async () => (await import('./charts/3d/pyramid3d.ts')).funnel3d,
   map3d: async () => (await import('./charts/3d/map3d.ts')).map3d,
+  bubbles3d: async () => (await import('./charts/3d/bubbles3d.ts')).bubbles3d,
+  area3d: async () => (await import('./charts/3d/area3d.ts')).area3d,
+  line3d: async () => (await import('./charts/3d/line3d.ts')).line3d,
+  histogram3d: async () => (await import('./charts/3d/histogram3d.ts')).histogram3d,
+  waterfall3d: async () => (await import('./charts/3d/waterfall3d.ts')).waterfall3d,
+  gauge3d: async () => (await import('./charts/3d/gauge3d.ts')).gauge3d,
+  cylinder3d: async () => (await import('./charts/3d/cylinder3d.ts')).cylinder3d,
+  cone3d: async () => (await import('./charts/3d/cone3d.ts')).cone3d,
+  polar3d: async () => (await import('./charts/3d/polar3d.ts')).polar3d,
+  heatmap3d: async () => (await import('./charts/3d/heatmap3d.ts')).heatmap3d,
 };
 
 const ready = new Map<string, Promise<void>>();
