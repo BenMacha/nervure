@@ -9,6 +9,7 @@ const clean = (path: string) => path.replace(/(^|\/)index\.md$/, '$1').replace(/
 
 export default defineConfig({
   title: 'nervure',
+  titleTemplate: ':title | nervure charts',
   description,
   lang: 'en',
   cleanUrls: true,
@@ -32,7 +33,7 @@ export default defineConfig({
     const p = page.params;
     if (p?.title) { page.title = page.relativePath.startsWith('maps/') ? `${p.title} in SVG` : p.title; page.description = p.description; }
     const path = clean(page.relativePath);
-    const title = page.frontmatter.titleTemplate === false ? page.title : `${page.title} | nervure`;
+    const title = page.frontmatter.titleTemplate === false ? page.title : `${page.title} | nervure charts`;
     const image = `${url}/og/${path.startsWith('charts/') && path !== 'charts/' ? `chart-${path.slice(7)}` : path.startsWith('maps/') ? 'maps' : 'nervure'}.png`;
     const crumbs = path.split('/').filter(Boolean);
     const data: object[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'nervure', item: `${url}/` }, ...crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: i === crumbs.length - 1 ? page.title : c, item: `${url}/${crumbs.slice(0, i + 1).join('/')}${i < crumbs.length - 1 ? '/' : ''}` }))] }];
