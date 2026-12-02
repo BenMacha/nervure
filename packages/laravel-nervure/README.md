@@ -25,7 +25,7 @@ return [
     'zoom' => false,
     'height' => 300,        // pixels, or any CSS length
     'assets' => env('NERVURE_ASSETS', 'cdn'), // cdn or vite
-    'version' => '0.10.0',   // nervure version loaded from the CDN
+    'version' => '0.11.0',   // nervure version loaded from the CDN
     'cdn' => 'https://cdn.jsdelivr.net/npm/nervure@{version}/cdn/nervure.min.js',
 ];
 ```
