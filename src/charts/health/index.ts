@@ -1,12 +1,24 @@
 import { registerChart } from '../../core/registry.ts';
 import { bloodpressure } from './bloodpressure.ts';
+import { bmi } from './bmi.ts';
 import { fever } from './fever.ts';
 import { glucose } from './glucose.ts';
+import { growth } from './growth.ts';
 import { hrzones } from './hrzones.ts';
+import { medication } from './medication.ts';
+import { mood } from './mood.ts';
+import { painscale } from './painscale.ts';
 import { spo2 } from './spo2.ts';
+import { vaccines } from './vaccines.ts';
 
 registerChart('bloodpressure', bloodpressure);
 registerChart('glucose', glucose);
 registerChart('hrzones', hrzones);
+registerChart('bmi', bmi);
+registerChart('growth', growth);
+registerChart('vaccines', vaccines);
+registerChart('medication', medication);
+registerChart('painscale', painscale);
+registerChart('mood', mood);
 registerChart('fever', fever);
 registerChart('spo2', spo2);
