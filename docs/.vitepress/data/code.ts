@@ -20,7 +20,7 @@ const attribute = (spec: unknown) => JSON.stringify(spec).replace(/&/g, '&amp;')
 
 export interface Tab { name: string; lang: string; code: string }
 /** Types of the 3D family, drawn once `nervure/3d` is loaded (bars3d is in the main file). */
-const THREE_D = new Set(['pie3d', 'donut3d', 'columns3d', 'stacked3d', 'ribbon3d', 'surface3d', 'scatter3d', 'pyramid3d', 'funnel3d', 'map3d']);
+const THREE_D = new Set(['pie3d', 'donut3d', 'columns3d', 'stacked3d', 'ribbon3d', 'surface3d', 'scatter3d', 'pyramid3d', 'funnel3d', 'map3d', 'bubbles3d', 'area3d', 'line3d', 'histogram3d', 'waterfall3d', 'gauge3d', 'cylinder3d', 'cone3d', 'polar3d', 'heatmap3d', 'globe3d', 'building3d', 'treemap3d', 'flow3d', 'radar3d', 'progress3d', 'pictorial3d', 'candles3d', 'timeline3d', 'wall3d']);
 
 export function tabsFor(spec: object): Tab[] {
   const tabs = plainTabs(spec);

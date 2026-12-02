@@ -561,3 +561,79 @@ export function walls(
   named(o.rows ?? [], (at, out) => [frontX + outX * out, at, z0], o.titles?.y);
   return g;
 }
+
+/** A dash in the middle: nothing to draw. */
+export function nothing(c: Ctx): void {
+  text(c, c.w / 2, c.h / 2, '–', c.svg, { anchor: 'middle', fill: c.theme.muted });
+}
+
+/** Names on the right of the drawing, each with a line to its point, pushed apart so that none covers another. */
+export function sideLabels(
+  c: Ctx,
+  labels: { x: number; y: number; text: string }[],
+  at: number,
+  room: number,
+  bottom = c.h,
+): void {
+  if (!labels.length) return;
+  const g = svgEl('g', { 'data-part': 'labels' }, c.svg);
+  const sorted = [...labels].sort((a, b) => a.y - b.y);
+  let last = -Infinity;
+  const ys = sorted.map((l) => (last = Math.max(l.y, last + 15)));
+  const over = Math.max(0, (ys.at(-1) ?? 0) - (bottom - 8));
+  sorted.forEach((l, k) => {
+    const y = Math.max(8, ys[k] - over);
+    svgEl(
+      'path',
+      {
+        d: line([
+          [l.x + 3, l.y],
+          [at - 6, y],
+          [at, y],
+        ]),
+        fill: 'none',
+        stroke: c.theme.muted,
+      },
+      g,
+    );
+    text(c, at + 4, y + 4, fit(l.text, room - 20, 11, c.theme.font), g, { size: 11 });
+  });
+}
+
+/** Boxes on a floor that do not overlap, from the farthest to the nearest: the gap between two boxes tells which is behind. */
+export function behind<T extends { x0: number; x1: number; y0: number; y1: number }>(cam: Camera, boxes: T[]): T[] {
+  const a = cam.view.azimuth * (Math.PI / 180);
+  // how much nearer the eye a step along x, or along y, goes
+  const [gx, gy] = [-Math.sin(a), -Math.cos(a)];
+  const before = (p: T, q: T): number => {
+    const sx = p.x1 <= q.x0 + 1e-9 ? q.x0 - p.x1 : q.x1 <= p.x0 + 1e-9 ? -(p.x0 - q.x1) : 0;
+    const sy = p.y1 <= q.y0 + 1e-9 ? q.y0 - p.y1 : q.y1 <= p.y0 + 1e-9 ? -(p.y0 - q.y1) : 0;
+    const dx = p.x1 <= q.x0 + 1e-9 ? 1 : q.x1 <= p.x0 + 1e-9 ? -1 : 0;
+    const dy = p.y1 <= q.y0 + 1e-9 ? 1 : q.y1 <= p.y0 + 1e-9 ? -1 : 0;
+    // the axis on which they are apart and that matters most to the eye
+    const ux = Math.abs(dx) * (Math.abs(gx) + 1e-6) * (1 + Math.abs(sx));
+    const uy = Math.abs(dy) * (Math.abs(gy) + 1e-6) * (1 + Math.abs(sy));
+    if (!dx && !dy) return 0;
+    // positive: p is farther, it is drawn first
+    return ux >= uy ? Math.sign(dx * gx) : Math.sign(dy * gy);
+  };
+  // a pass of insertion: each box goes after all those it must cover
+  const order: T[] = [];
+  const left = [...boxes].sort(
+    (p, q) => cam.depth((p.x0 + p.x1) / 2, (p.y0 + p.y1) / 2, 0) - cam.depth((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2, 0),
+  );
+  while (left.length) {
+    // the first box that no other remaining box must be drawn before
+    let pick = left.findIndex((p) => !left.some((q) => q !== p && before(q, p) > 0));
+    if (pick < 0) pick = 0;
+    order.push(left.splice(pick, 1)[0]);
+  }
+  return order;
+}
+
+/** A pale version of a colour for the low end of a scale: towards white in a light theme, towards the ground in a dark one. */
+export function faint(c: Ctx, color: string, k = 0.82): string {
+  const ground = rgbOf(c.theme.surface);
+  const dark = !!ground && ground[0] + ground[1] + ground[2] < 384;
+  return shade(color, dark ? -k * 0.75 : k);
+}

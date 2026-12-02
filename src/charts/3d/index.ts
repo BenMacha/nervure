@@ -16,6 +16,16 @@ import { funnel3d, pyramid3d } from './pyramid3d.ts';
 import { ribbon3d } from './ribbon3d.ts';
 import { scatter3d } from './scatter3d.ts';
 import { surface3d } from './surface3d.ts';
+import { globe3d } from './globe3d.ts';
+import { wall3d } from './wall3d.ts';
+import { timeline3d } from './timeline3d.ts';
+import { candles3d } from './candles3d.ts';
+import { pictorial3d } from './pictorial3d.ts';
+import { progress3d } from './progress3d.ts';
+import { radar3d } from './radar3d.ts';
+import { flow3d } from './flow3d.ts';
+import { treemap3d } from './treemap3d.ts';
+import { building3d } from './building3d.ts';
 
 /** The chart types of the 3D family, by name. */
 export const charts3d: Record<string, ChartDefinition<never>> = {
@@ -39,4 +49,14 @@ export const charts3d: Record<string, ChartDefinition<never>> = {
   cone3d,
   polar3d,
   heatmap3d,
+  globe3d,
+  building3d,
+  treemap3d,
+  flow3d,
+  radar3d,
+  progress3d,
+  pictorial3d,
+  candles3d,
+  timeline3d,
+  wall3d,
 };

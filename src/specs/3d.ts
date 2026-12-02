@@ -283,6 +283,104 @@ export interface Heatmap3DSpec extends Base3D {
   /** Height of the highest tile, as a share of the side of a cell: 0.6 by default. */
   height?: number;
 }
+/** Bars or spikes standing on a globe, at a longitude and a latitude, as high as their value. */
+export interface Globe3DSpec extends Base3D {
+  type: 'globe3d';
+  data: { name: string; lon: number; lat: number; value: number; color?: string; label?: string; id?: string }[];
+  /** Land drawn on the globe (GeoJSON or TopoJSON): a grid of meridians and parallels only without it. */
+  geo?: FeatureCollection | Topology;
+  object?: string;
+  /** `bar` (default): square columns; `spike`: thin pointed ones. */
+  shape?: 'bar' | 'spike';
+  /** Height of the highest one, as a share of the radius: 0.5 by default. */
+  height?: number;
+  /** Colour of the highest value, or a list from the lowest to the highest. */
+  color?: string | string[];
+  onItemClick?: (id: string) => void;
+}
+/** A building whose floors are coloured by their value (occupancy, energy…); the first item is the ground floor. */
+export interface Building3DSpec extends Base3D {
+  type: 'building3d';
+  data: { name: string; value: number | null; color?: string; label?: string; id?: string }[];
+  /** Colours from the lowest to the highest value. */
+  colors?: string[];
+  /** Lowest and highest value of the colour scale. */
+  min?: number;
+  max?: number;
+  /** Width and depth of the building, in floor heights: [4, 2.6] by default. */
+  footprint?: [number, number];
+  /** Windows along the width of a floor: 6 by default, 0 for none. */
+  windows?: number;
+  onItemClick?: (id: string) => void;
+}
+/** Treemap tiles raised as high as their value, or as a second value, `height`. */
+export interface Treemap3DSpec extends Base3D {
+  type: 'treemap3d';
+  data: (Item & { height?: number })[];
+  /** Height of the highest tile, as a share of the longer side: 0.2 by default. */
+  height?: number;
+  legend?: boolean | LegendOptions;
+  onItemClick?: (id: string) => void;
+}
+/** A Sankey diagram lying on a floor: blocks for the stages, thick ribbons as wide as the flows between them. */
+export interface Flow3DSpec extends Base3D {
+  type: 'flow3d';
+  links: { source: string; target: string; value: number }[];
+  colors?: Record<string, string>;
+}
+/** Radar polygons of several series, raised as plates stacked one above the other. */
+export interface Radar3DSpec extends Base3D {
+  type: 'radar3d';
+  axes: string[];
+  series: Series3D[];
+  /** Value at the rim: the highest value rounded up by default. */
+  max?: number;
+  legend?: boolean | LegendOptions;
+}
+/** Glass tubes filled up to their value, with a ring at their target. */
+export interface Progress3DSpec extends Base3D {
+  type: 'progress3d';
+  data: { name: string; value: number; target?: number; max?: number; color?: string; label?: string }[];
+  /** Value of a full tube, for the items without their own `max`: the highest value or target by default. */
+  max?: number;
+}
+/** Units counted with 3D icons in an isometric grid: one lane for each item. */
+export interface Pictorial3DSpec extends Base3D {
+  type: 'pictorial3d';
+  data: Item[];
+  /** Value of one icon: chosen so that the longest lane has at most 40 icons by default. */
+  unit?: number;
+  /** `cube` (default), `house`, `car`, `tree` or `cylinder`. */
+  icon?: 'cube' | 'house' | 'car' | 'tree' | 'cylinder';
+  /** Icons in a row before the lane goes on in a second row: 10 by default. */
+  perRow?: number;
+  legend?: boolean | LegendOptions;
+}
+/** Candlesticks as boxes, as deep as their volume. */
+export interface Candles3DSpec extends Base3D {
+  type: 'candles3d';
+  data: { label: string; open: number; high: number; low: number; close: number; volume?: number }[];
+  up?: string;
+  down?: string;
+}
+/** Events along a road that goes away from the eye, the first one in front. */
+export interface Timeline3DSpec extends Base3D {
+  type: 'timeline3d';
+  /** A `date` (a Date, a time in ms, a year or an ISO text) places an event; without one, they are evenly spaced. */
+  events: { label: string; date?: string | number | Date; text?: string; color?: string }[];
+  /** Colour of the road. */
+  color?: string;
+}
+/** A calendar heatmap as an isometric wall: one block for each day, as high as its value. */
+export interface Wall3DSpec extends Base3D {
+  type: 'wall3d';
+  /** One value for each day (`YYYY-MM-DD`). */
+  data: { date: string; value: number | null }[];
+  /** Colours from the lowest to the highest value. */
+  colors?: string[];
+  /** First day of the week: 1 (Monday, default) or 0 (Sunday). */
+  weekStart?: 0 | 1;
+}
 
 export type ThreeDCharts =
   | Pie3DSpec
@@ -304,4 +402,14 @@ export type ThreeDCharts =
   | Cylinder3DSpec
   | Cone3DSpec
   | Polar3DSpec
-  | Heatmap3DSpec;
+  | Heatmap3DSpec
+  | Globe3DSpec
+  | Building3DSpec
+  | Treemap3DSpec
+  | Flow3DSpec
+  | Radar3DSpec
+  | Progress3DSpec
+  | Pictorial3DSpec
+  | Candles3DSpec
+  | Timeline3DSpec
+  | Wall3DSpec;
