@@ -9,3 +9,10 @@ it('fetches the type it draws', async () => {
   await load('pie', 'nothing');
   await expect(createChart(host, { type: 'custom:none' })).rejects.toThrow(/unknown chart type/);
 });
+
+it('fetches a 3D type without the 3D entry', async () => {
+  const host = document.createElement('div');
+  const c = await createChart(host, { type: 'pyramid3d', data: [{ name: 'A', value: 3 }] }, { animation: false });
+  expect(c.svg.getAttribute('data-type')).toBe('pyramid3d');
+  c.destroy();
+});

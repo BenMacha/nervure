@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { createChart } from '../src/index.ts';
+import '../src/3d.ts';
 import { sample, samples } from '../src/samples.ts';
 
 const at = (w: number, h: number) => {
