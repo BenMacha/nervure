@@ -211,7 +211,8 @@
     "prepublishOnly": "npm test",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write . && eslint --fix .",
-    "check": "npm run lint && npm run build && npm test && npm run size",
+    "check": "npm run lint && npm run build && npm test && npm run size && npm run icons",
+    "icons": "npm --prefix packages/icons run check",
     "size": "node scripts/size.mjs",
     "bench": "node scripts/bench.mjs",
     "docs:prepare": "npm run build && mkdir -p docs/public/maps && cp cdn/nervure.min.js cdn/nervure.samples.min.js cdn/nervure.3d.min.js docs/public/ && cp -R maps/. docs/public/maps/ && node scripts/og.mjs && node scripts/preview.mjs"
