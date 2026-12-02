@@ -12,6 +12,7 @@ export function makeReadable(c: Ctx, plan: Plan): void {
     const label = segmentAt(x, i)?.label;
     return label ? `${x.name} (${label})` : x.name;
   };
+  const { stacks, slotOf, piles, barStart, thick } = plan;
   const guide = svgEl(
     H ? 'rect' : 'line',
     {
@@ -46,7 +47,12 @@ export function makeReadable(c: Ctx, plan: Plan): void {
           ]
         : [];
     });
-    if (s.totals) rows.push({ name: 'Total', value: c.fmt(sum(i, 1)) });
+    if (s.totals)
+      for (const k of piles)
+        rows.push({
+          name: k === undefined ? 'Total' : `Total ${stacks[k]}`.trim(),
+          value: c.fmt(sum(i, 1, bars.length, k)),
+        });
     return rows;
   };
   /** Where a value of a series is drawn, across the categories. */
@@ -56,7 +62,17 @@ export function makeReadable(c: Ctx, plan: Plan): void {
     if (!isNum(v)) return null;
     const scale = value[x.axis ?? 0];
     const b = bars.indexOf(x);
-    return s.stacked && b >= 0 ? scale(sum(i, v >= 0 ? 1 : -1, b) + v / 2) : scale(v);
+    return s.stacked && b >= 0 ? scale(sum(i, v >= 0 ? 1 : -1, b, slotOf[b]) + v / 2) : scale(v);
+  };
+  /** Middle of a bar across its category, or of the category for the other series. */
+  const across = (k: number, i: number): number => {
+    const b = bars.indexOf(s.series[k]);
+    return b >= 0 ? barStart(i, b) + thick / 2 : centre(i);
+  };
+  /** The stack of a series, said with its name when there are several. */
+  const named = (k: number, i: number): string => {
+    const x = s.series[k];
+    return stacks.length > 1 && x.kind === 'bar' && x.stack ? `${x.name} (${x.stack})` : nameAt(x, i);
   };
   const point = (i: number, across?: number) => {
     if (!n || i < 0) return;
@@ -99,10 +115,10 @@ export function makeReadable(c: Ctx, plan: Plan): void {
       addMark(
         c,
         {
-          label: `${nameAt(x, i)}, ${s.categories[i]}: ${x.labels?.[i] ?? c.fmt(v, x.name)}`,
+          label: `${named(k, i)}, ${s.categories[i]}: ${x.labels?.[i] ?? c.fmt(v, x.name)}`,
           el: x.kind === 'bar' ? plan.shapes.get(`${bars.indexOf(x)}:${i}`) : undefined,
-          x: H ? p : centre(i),
-          y: H ? centre(i) : p,
+          x: H ? p : across(k, i),
+          y: H ? across(k, i) : p,
           show: () => {
             point(i, p);
           },

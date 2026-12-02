@@ -1,13 +1,12 @@
-import { gradient, text, type Ctx } from '../../../core/context.ts';
+import { gradient, isNum, text, type Ctx } from '../../../core/context.ts';
 import { svgEl, textWidth } from '../../../core/dom.ts';
 import { barPath } from '../../../core/path.ts';
 import type { Plan } from './plan.ts';
 
 /** Bars: grouped, stacked, horizontal or not, with their labels. */
 export function drawBars(c: Ctx, plan: Plan, marks: SVGGElement): void {
-  const { s, H, F, bars, sum, domains, upright, value, band, centre, zero, drawable, tick } = plan;
-  const inner = band * 0.72;
-  const thick = Math.max(1, s.stacked ? inner : inner / Math.max(1, bars.length));
+  const { s, H, F, bars, sum, domains, upright, value, zero, drawable, tick, slotOf, piles, thick, barStart } = plan;
+  const corner = Math.max(0, isNum(s.radius) ? s.radius : 4);
   bars.forEach((b, k) => {
     const ax = b.axis ?? 0;
     const base = value[ax](zero(domains[ax]));
@@ -17,23 +16,36 @@ export function drawBars(c: Ctx, plan: Plan, marks: SVGGElement): void {
       let z = value[ax](v);
       if (s.stacked) {
         if (v === 0) return;
-        const before = sum(i, v > 0 ? 1 : -1, k);
+        const before = sum(i, v > 0 ? 1 : -1, k, slotOf[k]);
         a = value[ax](before);
         z = value[ax](before + v);
       }
       const color = b.colors?.[i] ?? b.color;
       const fill = b.gradient ? gradient(c, color, 1, H ? 0.55 : 0.4, H) : color;
-      const start = centre(i) - inner / 2 + (s.stacked ? 0 : k * thick);
-      const gap = s.stacked ? 0 : Math.min(1, thick / 8);
-      const last = !s.stacked || k === bars.length - 1 || bars.slice(k + 1).every((o) => !o.data[i]);
+      const start = barStart(i, k);
+      const gap = s.stacked && piles.length < 2 ? 0 : Math.min(1, thick / 8);
+      // rounded: the end of its pile, the last bar of the same stack and sign
+      const last =
+        !s.stacked ||
+        bars.every((o, j) => {
+          const w = o.data[i];
+          return j <= k || slotOf[j] !== slotOf[k] || !isNum(w) || !w || Math.sign(w) !== Math.sign(v);
+        });
       const len = Math.abs(z - a);
       const positive = v >= 0;
       const p = svgEl(
         'path',
         {
           d: H
-            ? barPath(Math.min(a, z), start + gap, len, thick - 2 * gap, last ? 4 : 0, positive ? 'right' : 'left')
-            : barPath(start + gap, Math.min(a, z), thick - 2 * gap, len, last ? 4 : 0, positive ? 'top' : 'bottom'),
+            ? barPath(Math.min(a, z), start + gap, len, thick - 2 * gap, last ? corner : 0, positive ? 'right' : 'left')
+            : barPath(
+                start + gap,
+                Math.min(a, z),
+                thick - 2 * gap,
+                len,
+                last ? corner : 0,
+                positive ? 'top' : 'bottom',
+              ),
           fill,
           'data-series': b.name,
         },
@@ -71,8 +83,13 @@ export function drawBars(c: Ctx, plan: Plan, marks: SVGGElement): void {
       }
     });
   });
-  if (s.totals && H)
+  // one total by stack, at the end of its bar (horizontal charts; the tooltip has them all)
+  if (s.totals && H && (piles.length < 2 || thick >= 9))
     s.categories.forEach((_, i) =>
-      text(c, value[0](sum(i, 1)) + 6, centre(i) + 4, c.fmt(sum(i, 1)), marks, { size: 11, weight: 600 }),
+      piles.forEach((slot) => {
+        const total = sum(i, 1, bars.length, slot);
+        const at = slot === undefined ? plan.centre(i) : barStart(i, slotOf.indexOf(slot)) + thick / 2;
+        text(c, value[0](total) + 6, at + 4, c.fmt(total), marks, { size: 11, weight: 600 });
+      }),
     );
 }

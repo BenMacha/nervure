@@ -1,7 +1,8 @@
 import type { Animate } from './animation.ts';
 import type { Pan } from './zoom.ts';
 import { fit, nextId, svgEl, textWidth } from './dom.ts';
-import type { AnimationOptions, Annotation, ReferenceLine, Theme } from '../types.ts';
+import { marker } from './marker.ts';
+import type { AnimationOptions, Annotation, PointShape, ReferenceLine, Theme } from '../types.ts';
 
 export const SIZE = 12;
 
@@ -113,10 +114,14 @@ export const text = (
     s,
   );
 
-/** Centred legend at the bottom, wrapped on several lines. Returns the height used. */
-export function legend(c: Ctx, items: { name: string; color: string; value?: string }[], toggles = false): number {
+/** Centred legend at the bottom, wrapped on several lines; `shape` draws the point of the series. Returns the height used. */
+export function legend(
+  c: Ctx,
+  items: { name: string; color: string; value?: string; shape?: PointShape }[],
+  toggles = false,
+): number {
   if (!items.length) return 0;
-  const lines: { name: string; key: string; color: string; w: number }[][] = [[]];
+  const lines: { name: string; key: string; color: string; w: number; shape?: PointShape }[][] = [[]];
   let used = 0;
   for (const it of items) {
     const label = fit(it.value ? `${it.name} ${it.value}` : it.name, c.w - 40, SIZE, c.theme.font);
@@ -125,7 +130,7 @@ export function legend(c: Ctx, items: { name: string; color: string; value?: str
       lines.push([]);
       used = 0;
     }
-    lines[lines.length - 1].push({ color: it.color, key: it.name, name: label, w });
+    lines[lines.length - 1].push({ color: it.color, key: it.name, name: label, w, shape: it.shape });
     used += w;
   }
   const height = lines.length * 22 + 8;
@@ -141,7 +146,8 @@ export function legend(c: Ctx, items: { name: string; color: string; value?: str
         g,
       );
       svgEl('rect', { x: x - 2, y: y - 3, width: it.w - 8, height: 20, fill: 'transparent' }, entry);
-      svgEl('rect', { x, y: y + 1, width: 12, height: 12, rx: 3, fill: it.color }, entry);
+      if (it.shape) marker(it.shape, x + 6, y + 7, 5, { fill: it.color }, entry);
+      else svgEl('rect', { x, y: y + 1, width: 12, height: 12, rx: 3, fill: it.color }, entry);
       text(c, x + 18, y + 11, it.name, entry);
       if (toggles) {
         clickable(entry, it.key, () => {

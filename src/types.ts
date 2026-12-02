@@ -72,18 +72,37 @@ export interface Annotation {
   axis?: number;
 }
 
+/**
+ * Colour worked out from a value: `(value, index, category) => colour`, for example red below zero.
+ * Only from code: a JSON spec (the editor, the MCP server) keeps plain colour texts.
+ */
+export type ColorFn = (value: number, index: number, category: string) => string;
+/** Shape of a point: on lines, areas, scatter and radar charts, and in the legend. */
+export type PointShape = 'circle' | 'square' | 'triangle' | 'diamond' | 'cross' | 'star' | 'rect-rot';
+/** How the points of a series are drawn. */
+export interface PointStyle {
+  /** `circle` by default. */
+  shape?: PointShape;
+  /** Radius in pixels, 4 by default. */
+  size?: number;
+}
+
 export interface Series {
   name: string;
   data: (number | null)[];
-  color?: string;
+  /** A colour, or a function of each value (`(value, index, category) => colour`, from code only). */
+  color?: string | ColorFn;
   kind?: 'line' | 'bar' | 'area' | 'band';
   /** Lower bound of a `band` (`data` is the upper one). */
   low?: (number | null)[];
-  /** Colour of one point or bar, when it differs from the series. */
-  colors?: (string | undefined)[];
+  /** Colour of one point or bar, when it differs from the series; or a function of each value (from code only). */
+  colors?: (string | undefined)[] | ColorFn;
+  /** With `stacked`: bars of the same `stack` pile up, other stacks stand beside them in the category. */
+  stack?: string;
   dashed?: boolean;
   gradient?: boolean;
-  dots?: boolean;
+  /** Points on a line or an area: `false` hides them, `{ shape, size }` changes them. */
+  dots?: boolean | PointStyle;
   showLabel?: boolean;
   /** Text of each label, instead of the formatted value. */
   labels?: (string | undefined)[];
@@ -171,8 +190,12 @@ export interface XYSpec extends Base {
   series: Series[];
   axes?: Axis[];
   horizontal?: boolean;
-  /** `percent`: each category fills the axis, its bars as shares of 100 %. */
+  /** `percent`: each category fills the axis, its bars as shares of 100 %. Series with a `stack` pile up by group. */
   stacked?: boolean | 'percent';
+  /** Rounded corners of the bars, in pixels: 4 by default, 0 for square bars. */
+  radius?: number;
+  /** Share of a category taken by its bars, from 0 to 1: 0.72 by default. */
+  barWidth?: number;
   /** Horizontal bars: first category at the top (default) or at the bottom. */
   reverse?: boolean;
   totals?: boolean;
@@ -205,11 +228,18 @@ export interface PieSpec extends Base {
   labels?: boolean;
   /** Outside label of a slice. */ label?: (name: string, value: number, percent: number) => string;
   /** Text in the hole of a donut. */ center?: string;
+  /** Colour of each slice from its value, `(value, index, name) => colour` (from code only); a slice's own `color` wins. */
+  color?: ColorFn;
 }
 export interface RadarSpec extends Base {
   type: 'radar';
   indicators: { name: string; max?: number }[];
-  series: { name: string; values: number[]; color?: string }[];
+  series: {
+    name: string;
+    values: number[];
+    color?: string;
+    /** Points on the corners: `true`, or `{ shape, size }`. */ dots?: boolean | PointStyle;
+  }[];
 }
 export interface GaugeSpec extends Base {
   type: 'gauge';
@@ -231,12 +261,16 @@ export interface ScatterPoint {
   id?: string;
   /** Radius in pixels, instead of `r`. */ radius?: number;
   group?: string;
+  /** Shape of this point, instead of the chart's `shape`. */ shape?: PointShape;
   [key: string]: unknown;
 }
 export interface ScatterSpec extends Base {
   type: 'scatter';
   data: ScatterPoint[];
-  color?: string;
+  /** A colour, or a function `(y, index, label) => colour` (from code only); a point's own `color` wins. */
+  color?: string | ColorFn;
+  /** Shape of the points: `circle` by default. The canvas (`render`) always paints circles. */
+  shape?: PointShape;
   xLabel?: string;
   yLabel?: string;
   /** Names written above the points. */

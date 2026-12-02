@@ -6,7 +6,12 @@ import type { PieSpec } from '../../types.ts';
 import { percent } from '../shared.ts';
 
 function draw(c: Ctx, s: PieSpec): void {
-  const all = s.data.filter((d) => d.value > 0).map((d, i) => ({ ...d, color: c.color(d.name, d.color, i) }));
+  const all = s.data
+    .filter((d) => d.value > 0)
+    .map((d, i) => ({
+      ...d,
+      color: c.color(d.name, d.color ?? (typeof s.color === 'function' ? s.color(d.value, i, d.name) : undefined), i),
+    }));
   const data = all.filter((d) => !c.hidden.has(d.name));
   const total = data.reduce((t, d) => t + d.value, 0);
   const pct = (v: number) => percent(c, v, total);
