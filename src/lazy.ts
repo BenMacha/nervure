@@ -234,6 +234,16 @@ const loaders: Record<string, Loader> = {
   cone3d: async () => (await import('./charts/3d/cone3d.ts')).cone3d,
   polar3d: async () => (await import('./charts/3d/polar3d.ts')).polar3d,
   heatmap3d: async () => (await import('./charts/3d/heatmap3d.ts')).heatmap3d,
+  globe3d: async () => (await import('./charts/3d/globe3d.ts')).globe3d,
+  building3d: async () => (await import('./charts/3d/building3d.ts')).building3d,
+  treemap3d: async () => (await import('./charts/3d/treemap3d.ts')).treemap3d,
+  flow3d: async () => (await import('./charts/3d/flow3d.ts')).flow3d,
+  radar3d: async () => (await import('./charts/3d/radar3d.ts')).radar3d,
+  progress3d: async () => (await import('./charts/3d/progress3d.ts')).progress3d,
+  pictorial3d: async () => (await import('./charts/3d/pictorial3d.ts')).pictorial3d,
+  candles3d: async () => (await import('./charts/3d/candles3d.ts')).candles3d,
+  timeline3d: async () => (await import('./charts/3d/timeline3d.ts')).timeline3d,
+  wall3d: async () => (await import('./charts/3d/wall3d.ts')).wall3d,
 };
 
 const ready = new Map<string, Promise<void>>();

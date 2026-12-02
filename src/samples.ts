@@ -2784,6 +2784,61 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     rows: ['Morning', 'Noon', 'Afternoon', 'Evening'],
     values: Array.from({ length: 4 }, (_, i) => DAYS.map((_, j) => r(5, 40) + (j < 5 ? 20 : 0) + (i === 1 ? 25 : 0))),
   }),
+  globe3d: (r) => ({
+    type: 'globe3d',
+    geo: WORLD,
+    data: BIG_CITIES.map(([name, lon, lat]) => ({ name, lon, lat, value: r(5, 100) })),
+  }),
+  building3d: (r) => ({
+    type: 'building3d',
+    data: ['Ground', 'Floor 1', 'Floor 2', 'Floor 3', 'Floor 4', 'Floor 5', 'Floor 6', 'Floor 7'].map((name) => ({
+      name,
+      value: r(35, 100),
+    })),
+  }),
+  treemap3d: (r) => ({ type: 'treemap3d', data: items(r, 9, 6, 90) }),
+  flow3d: (r) => ({ type: 'flow3d', links: flows(r) }),
+  radar3d: (r) => {
+    const axes = ['Speed', 'Price', 'Comfort', 'Safety', 'Range', 'Space'];
+    return {
+      type: 'radar3d',
+      axes,
+      series: ['2024', '2025', '2026'].map((name) => ({ name, data: axes.map(() => r(35, 100)) })),
+    };
+  },
+  progress3d: (r) => ({
+    type: 'progress3d',
+    max: 100,
+    data: TEAMS.slice(0, 4).map((name) => ({ name, value: r(25, 95), target: r(60, 90) })),
+  }),
+  pictorial3d: (r) => ({
+    type: 'pictorial3d',
+    icon: 'house',
+    unit: 10,
+    data: TEAMS.slice(0, 4).map((name) => ({ name, value: r(40, 260) })),
+  }),
+  pictorial3d_cars: (r) => ({
+    type: 'pictorial3d',
+    icon: 'car',
+    data: ['Petrol', 'Diesel', 'Hybrid', 'Electric'].map((name) => ({ name, value: r(8, 30) })),
+  }),
+  candles3d: (r) => ({ type: 'candles3d', data: candles(r, 20) }),
+  timeline3d: (r) => ({
+    type: 'timeline3d',
+    events: ['Idea', 'First sketch', 'Prototype', 'Beta', 'Launch', 'Version 2'].map((label, i) => ({
+      label,
+      date: `2026-${String(1 + i * 2).padStart(2, '0')}-${String(r(1, 28)).padStart(2, '0')}`,
+      text: r.pick(['On time', 'Late', 'Early']),
+    })),
+  }),
+  wall3d: (r) => ({
+    type: 'wall3d',
+    data: Array.from({ length: 182 }, (_, i) => {
+      const day = new Date(Date.UTC(2026, 0, 1) + i * DAY);
+      const rest = day.getUTCDay() % 6 === 0;
+      return { date: day.toISOString().slice(0, 10), value: r(0, rest ? 3 : 12) };
+    }),
+  }),
 };
 
 /** A spec of this kind, from made-up data. */

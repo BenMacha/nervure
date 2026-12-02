@@ -295,6 +295,17 @@ const families: [string, string, Row[]][] = [
     ['cone3d', '3D cone chart', 'A cone cut into slices whose volume follows their value, the first one at the top.', 'Levels of a hierarchy, when a round shape suits the subject.'],
     ['polar3d', '3D polar area chart', 'Wedges of the same angle around a centre, as wide and as high as their value.', 'Values over the months or the directions of a compass.'],
     ['heatmap3d', '3D heatmap', 'Raised tiles on a grid, each one as high and as dark as its value, with a colour scale.', 'Activity by day and hour, when the peaks have to stand out.'],
+    ['globe3d', '3D globe', 'Bars standing on a globe at their places, as high as their value; drag to turn the Earth.', 'Figures by city or site around the world, on a cover or a slide.'],
+    ['building3d', '3D building', 'A building whose floors are coloured by their value, the ground floor first.', 'Occupancy, energy or rent floor by floor, for real estate.'],
+    ['treemap3d', '3D treemap', 'Treemap tiles raised as high as their value, or as a second value.', 'Shares of a whole, when the picture has to strike.'],
+    ['flow3d', '3D flow', 'A Sankey diagram lying on a floor: blocks for the stages, thick ribbons for the flows.', 'Where visitors, money or goods go, stage after stage.'],
+    ['radar3d', '3D radar', 'Radar polygons of several series raised as plates, one above the other.', 'A few profiles over five to eight measures, year after year.'],
+    ['progress3d', '3D progress tubes', 'Glass tubes filled up to their value, a ring at their target.', 'Progress towards goals, on a dashboard or a slide.'],
+    ['pictorial3d', '3D pictorial chart', 'Units counted with 3D houses, cubes or trees, one lane for each item.', 'Counts people grasp at once: homes sold, cars, trees planted.'],
+    ['pictorial3d_cars', '3D pictorial chart, cars', 'The same lanes of icons, counted with cars.', 'A fleet or sales by kind of vehicle.'],
+    ['candles3d', '3D candlesticks', 'Candlesticks as boxes, as deep as their volume.', 'Prices and volumes of a few weeks, in one picture.'],
+    ['timeline3d', '3D timeline', 'Events on posts along a road that goes away from the eye.', 'A roadmap or the story of a project, on a slide.'],
+    ['wall3d', '3D calendar wall', 'A calendar heatmap as an isometric wall: one block for each day, as high as its value.', 'Activity day by day over months, in the style of a contributions graph.'],
   ]],
 ];
 
