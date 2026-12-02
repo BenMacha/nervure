@@ -1,8 +1,8 @@
 # @nervure/icons
 
-Animated SVG icons from the [nervure](https://nervure.benmacha.tn) family: 134 icons drawn by hand on a 24 grid, one colour or two, that draw themselves in and move: the bell rings, the heart beats, the download drops. Plain JavaScript, web component, React and Vue. MIT, no dependency.
+Animated SVG icons from the [nervure](https://nervurejs.github.io) family: 134 icons drawn by hand on a 24 grid, one colour or two, that draw themselves in and move: the bell rings, the heart beats, the download drops. Plain JavaScript, web component, React and Vue. MIT, no dependency.
 
-**[See every icon](https://nervure.benmacha.tn/icons/)** · [Guide](https://nervure.benmacha.tn/icons/guide)
+**[See every icon](https://nervurejs.github.io/icons/)** · [Guide](https://nervurejs.github.io/icons/guide)
 
 ```bash
 npm install @nervure/icons

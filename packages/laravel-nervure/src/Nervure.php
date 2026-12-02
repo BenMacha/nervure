@@ -114,7 +114,7 @@ final class Nervure
         $nonce = null !== $nonce && '' !== $nonce ? ' nonce="'.e($nonce).'"' : '';
 
         if ('vite' === ($this->config['assets'] ?? 'cdn')) {
-            return "<!-- nervure: import 'nervure/element' and vendor/benmacha/laravel-nervure/resources/js/nervure-blade.js in resources/js/app.js -->";
+            return "<!-- nervure: import 'nervure/element' and vendor/nervure/laravel/resources/js/nervure-blade.js in resources/js/app.js -->";
         }
 
         $version = (string) ($this->config['version'] ?? '0.13.0');

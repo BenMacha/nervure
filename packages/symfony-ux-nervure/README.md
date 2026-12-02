@@ -7,7 +7,7 @@ Documentation: **https://nervurejs.github.io/guide/symfony-laravel**
 ## Install
 
 ```bash
-composer require benmacha/ux-nervure
+composer require nervure/symfony
 ```
 
 Symfony Flex enables the bundle, adds the controller to `assets/controllers.json` and, with AssetMapper, adds `nervure` to `importmap.php`. Without Flex:
@@ -19,7 +19,7 @@ BenMacha\UxNervure\NervureBundle::class => ['all' => true],
 
 ```bash
 php bin/console importmap:require nervure                          # AssetMapper
-npm install nervure --save-dev && npm install ./vendor/benmacha/ux-nervure/assets   # Webpack Encore
+npm install nervure --save-dev && npm install ./vendor/nervure/symfony/assets   # Webpack Encore
 ```
 
 and in `assets/controllers.json`:
@@ -27,7 +27,7 @@ and in `assets/controllers.json`:
 ```json
 {
   "controllers": {
-    "@benmacha/ux-nervure": { "chart": { "enabled": true, "fetch": "eager" } }
+    "@nervure/symfony": { "chart": { "enabled": true, "fetch": "eager" } }
   }
 }
 ```
@@ -98,7 +98,7 @@ final class Sales
 ## Events
 
 ```js
-document.addEventListener('benmacha--ux-nervure--chart:connect', (event) => {
+document.addEventListener('nervure--symfony--chart:connect', (event) => {
   const chart = event.detail.chart; // chart.toPNG(), chart.setColor(), chart.toggle()…
 });
 ```

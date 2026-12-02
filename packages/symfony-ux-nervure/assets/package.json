@@ -1,5 +1,5 @@
 {
-  "name": "@benmacha/ux-nervure",
+  "name": "@nervure/symfony",
   "description": "Stimulus controller of the nervure Symfony UX bundle: animated SVG charts, maps and dashboards.",
   "version": "1.0.0",
   "license": "MIT",
