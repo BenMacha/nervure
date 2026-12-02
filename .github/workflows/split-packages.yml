@@ -1,7 +1,7 @@
 # Packagist reads a whole repository, not a folder: each PHP package is copied to its own repository.
 #
-#   packages/symfony-ux-nervure -> nervurejs/ux-nervure       (benmacha/ux-nervure)
-#   packages/laravel-nervure    -> nervurejs/laravel-nervure  (benmacha/laravel-nervure)
+#   packages/symfony-ux-nervure -> nervurejs/symfony       (nervure/symfony)
+#   packages/laravel-nervure    -> nervurejs/laravel  (nervure/laravel)
 #
 # A push to main updates their main branch. A tag `ux-nervure-v1.2.3` or `laravel-nervure-v1.2.3`
 # publishes `v1.2.3` in the matching repository, which Packagist turns into a release.
@@ -24,8 +24,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { folder: packages/symfony-ux-nervure, repository: nervurejs/ux-nervure, prefix: ux-nervure-v }
-          - { folder: packages/laravel-nervure, repository: nervurejs/laravel-nervure, prefix: laravel-nervure-v }
+          - { folder: packages/symfony-ux-nervure, repository: nervurejs/symfony, prefix: ux-nervure-v }
+          - { folder: packages/laravel-nervure, repository: nervurejs/laravel, prefix: laravel-nervure-v }
     steps:
       - name: Only the package of the tag
         id: scope

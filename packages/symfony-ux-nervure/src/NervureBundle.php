@@ -67,7 +67,7 @@ final class NervureBundle extends AbstractBundle
         $builder->prependExtensionConfig('framework', [
             'asset_mapper' => [
                 'paths' => [
-                    __DIR__.'/../assets/dist' => '@benmacha/ux-nervure',
+                    __DIR__.'/../assets/dist' => '@nervure/symfony',
                 ],
             ],
         ]);

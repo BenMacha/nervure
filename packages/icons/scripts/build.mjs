@@ -9,7 +9,7 @@ await build({
   minify: true,
   format: 'iife',
   target: 'es2020',
-  banner: { js: '/*! @nervure/icons | MIT | https://nervure.benmacha.tn/icons */' },
+  banner: { js: '/*! @nervure/icons | MIT | https://nervurejs.github.io/icons */' },
   outfile: new URL('cdn/nervure-icons.min.js', pkg).pathname,
   logLevel: 'warning',
 });

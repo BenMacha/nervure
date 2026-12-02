@@ -6,7 +6,7 @@ import { createChart } from 'nervure';
  * a Turbo Stream or a Live Component re-render that updates the values updates the chart.
  * The chart is removed with its element (Turbo Drive, Turbo Frames).
  *
- * Events: `benmacha--ux-nervure--chart:connect` and `:update`, with the chart in `event.detail.chart`.
+ * Events: `nervure--symfony--chart:connect` and `:update`, with the chart in `event.detail.chart`.
  */
 export default class extends Controller {
   static values = { spec: Object, options: Object };

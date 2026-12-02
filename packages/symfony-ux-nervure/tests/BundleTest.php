@@ -48,16 +48,16 @@ final class BundleTest extends TestCase
         [$outer, $inner] = self::parse($html);
 
         self::assertSame(ChartRenderer::CONTROLLER, $outer->getAttribute('data-controller'));
-        self::assertSame(self::SPEC, json_decode($outer->getAttribute('data-benmacha--ux-nervure--chart-spec-value'), true));
+        self::assertSame(self::SPEC, json_decode($outer->getAttribute('data-nervure--symfony--chart-spec-value'), true));
         self::assertSame(
             ['theme' => 'dark', 'animation' => true, 'toolbar' => true],
-            json_decode($outer->getAttribute('data-benmacha--ux-nervure--chart-options-value'), true),
+            json_decode($outer->getAttribute('data-nervure--symfony--chart-options-value'), true),
         );
         self::assertSame('height: 320px', $outer->getAttribute('style'));
         self::assertSame('card', $outer->getAttribute('class'));
         self::assertSame('orders', $outer->getAttribute('id'));
         self::assertTrue($inner->hasAttribute('data-live-ignore'));
-        self::assertSame('canvas', $inner->getAttribute('data-benmacha--ux-nervure--chart-target'));
+        self::assertSame('canvas', $inner->getAttribute('data-nervure--symfony--chart-target'));
     }
 
     public function testTheFunctionUsesTheConfiguration(): void
@@ -67,7 +67,7 @@ final class BundleTest extends TestCase
 
         self::assertSame(
             ['theme' => 'light', 'locale' => 'fr-FR', 'animation' => ['start' => 'visible'], 'toolbar' => true],
-            json_decode($outer->getAttribute('data-benmacha--ux-nervure--chart-options-value'), true),
+            json_decode($outer->getAttribute('data-nervure--symfony--chart-options-value'), true),
         );
         self::assertSame('height: 50vh', $outer->getAttribute('style'));
         self::assertSame('card', $outer->getAttribute('class'));
@@ -78,7 +78,7 @@ final class BundleTest extends TestCase
         $spec = Chart::xy()->categories(['Jan', 'Feb'])->series('Orders', [12, 18], kind: 'bar')->format(currency: 'EUR');
         [$outer] = self::parse($this->twig()->render('component.html.twig', ['spec' => $spec]));
 
-        self::assertSame($spec->toArray(), json_decode($outer->getAttribute('data-benmacha--ux-nervure--chart-spec-value'), true));
+        self::assertSame($spec->toArray(), json_decode($outer->getAttribute('data-nervure--symfony--chart-spec-value'), true));
     }
 
     public function testJsonCannotLeaveTheAttribute(): void
@@ -91,7 +91,7 @@ final class BundleTest extends TestCase
         self::assertSame(2, substr_count($html, '<div'));
         self::assertMatchesRegularExpression('/spec-value="[^"<>\']+"/', $html);
         [$outer] = self::parse($html);
-        self::assertSame($spec, json_decode($outer->getAttribute('data-benmacha--ux-nervure--chart-spec-value'), true));
+        self::assertSame($spec, json_decode($outer->getAttribute('data-nervure--symfony--chart-spec-value'), true));
     }
 
     public function testAnEmptySpecIsAnObject(): void
