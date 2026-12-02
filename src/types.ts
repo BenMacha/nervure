@@ -94,15 +94,48 @@ export interface Series {
   legend?: boolean;
   width?: number;
   opacity?: number;
+  /**
+   * Missing values (`null`) of a line or an area: `break` cuts the line (default),
+   * `join` links the points on each side, `zero` draws them at 0.
+   */
+  gaps?: 'break' | 'join' | 'zero';
+  /** Stretches of the line drawn another way, by index: a forecast in dashes from index 9. */
+  segments?: Segment[];
 }
-export interface Axis {
-  side?: 'left' | 'right';
+/** A stretch of a line or an area, from the point at index `from` to the one at `to` (the last by default). */
+export interface Segment {
+  from: number;
+  to?: number;
+  dashed?: boolean;
+  color?: string;
+  /** Opacity of the line, and of the area under it. */
+  opacity?: number;
+  /** Said after the value, in the tooltip and to screen readers: `forecast`. */
+  label?: string;
+}
+/** Range, ticks and grid of a value axis. */
+export interface AxisScale {
   /** `log` ignores zero and negative values. */ scale?: 'linear' | 'log';
+  /** Fixed ends: the data cannot move them. */
   min?: number;
   max?: number;
-  title?: string;
+  /** Ends the axis reaches at least; data beyond them still widens it. */
+  suggestedMin?: number;
+  suggestedMax?: number;
+  /** Gap between two ticks, such as 5 (linear scale). */
+  step?: number;
+  /** About how many ticks (linear scale). */
+  ticks?: number;
   /** A function, or options: { currency: 'EUR', compact: true }. */
   format?: Format;
+  /** Text of each tick, before `format`: (value, index) => string. */
+  tickFormat?: (value: number, index: number) => string;
+  /** Grid lines of this axis: `false` hides them; `dashed` and `color` change them. */
+  grid?: boolean | { dashed?: boolean; color?: string };
+  title?: string;
+}
+export interface Axis extends AxisScale {
+  side?: 'left' | 'right';
 }
 
 export interface DecorateContext {
@@ -211,6 +244,11 @@ export interface ScatterSpec extends Base {
   legend?: boolean;
   lines?: ReferenceLine[];
   annotations?: Annotation[];
+  /** Range, ticks, format and grid of each axis. */
+  xAxis?: AxisScale;
+  yAxis?: AxisScale;
+  /** Axes crossing at zero, inside the drawing, instead of along its edges. */
+  center?: boolean;
   tooltip?: (point: ScatterPoint, format: (v: number) => string) => string[];
   onPointClick?: (point: ScatterPoint) => void;
   /**
@@ -333,6 +371,8 @@ export type ChartSpec =
   | SportCharts
   | CustomSpec;
 
+export type Easing =
+  'linear' | 'ease' | 'ease-in' | 'ease-out' | 'ease-in-out' | 'bounce' | 'elastic' | (string & Record<never, never>);
 export interface AnimationOptions {
   /** 2 is twice as fast. */
   speed?: number;
@@ -342,10 +382,17 @@ export interface AnimationOptions {
   delay?: number;
   /** `false`: everything moves together. */
   stagger?: boolean;
-  /** Any CSS easing. */
-  easing?: string;
+  /** A named easing (`bounce` and `elastic` overshoot), or any CSS easing. */
+  easing?: Easing;
   /** `fade` replaces movement by a fade. */
   effect?: 'default' | 'fade';
+  /** Plays again and again, with a pause between two runs; never when the reader asks for less motion. */
+  loop?: boolean;
+  /**
+   * How the lines of `xy` charts come in: traced along their length (default),
+   * `grow` up from the axis, or `draw` from left to right at an even pace, points and areas with them.
+   */
+  line?: 'trace' | 'grow' | 'draw';
   /** When to play: at once, when first seen on screen, or by `play()`. */
   start?: 'load' | 'visible' | 'manual';
 }

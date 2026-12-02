@@ -6,7 +6,12 @@ import type { Plan } from './plan.ts';
 
 /** Tooltip of the nearest category, linked cursors, keyboard and zoom. */
 export function makeReadable(c: Ctx, plan: Plan): void {
-  const { range, s, n, H, sum, L, R, T, B, band, centre, whole, value, bars, indexAt, times } = plan;
+  const { range, s, n, H, sum, L, R, T, B, band, centre, whole, value, bars, indexAt, times, segmentAt } = plan;
+  /** Name of a series at a point: with the label of its segment, such as `Sales (forecast)`. */
+  const nameAt = (x: (typeof s.series)[number], i: number) => {
+    const label = segmentAt(x, i)?.label;
+    return label ? `${x.name} (${label})` : x.name;
+  };
   const guide = svgEl(
     H ? 'rect' : 'line',
     {
@@ -32,8 +37,8 @@ export function makeReadable(c: Ctx, plan: Plan): void {
       return isNum(v)
         ? [
             {
-              color: x.colors?.[i] ?? x.color,
-              name: x.name,
+              color: x.colors?.[i] ?? segmentAt(x, i)?.color ?? x.color,
+              name: nameAt(x, i),
               value:
                 x.labels?.[i] ??
                 (x.kind === 'band' && isNum(lo) ? `${c.fmt(lo, x.name)} – ${c.fmt(v, x.name)}` : c.fmt(v, x.name)),
@@ -94,7 +99,7 @@ export function makeReadable(c: Ctx, plan: Plan): void {
       addMark(
         c,
         {
-          label: `${x.name}, ${s.categories[i]}: ${x.labels?.[i] ?? c.fmt(v, x.name)}`,
+          label: `${nameAt(x, i)}, ${s.categories[i]}: ${x.labels?.[i] ?? c.fmt(v, x.name)}`,
           el: x.kind === 'bar' ? plan.shapes.get(`${bars.indexOf(x)}:${i}`) : undefined,
           x: H ? p : centre(i),
           y: H ? centre(i) : p,

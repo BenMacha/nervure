@@ -1,7 +1,7 @@
 import type { Animate } from './animation.ts';
 import type { Pan } from './zoom.ts';
 import { fit, nextId, svgEl, textWidth } from './dom.ts';
-import type { Annotation, ReferenceLine, Theme } from '../types.ts';
+import type { AnimationOptions, Annotation, ReferenceLine, Theme } from '../types.ts';
 
 export const SIZE = 12;
 
@@ -38,6 +38,8 @@ export interface Ctx {
   /** False when the drawing must appear at once. */
   anim: boolean;
   animate: Animate;
+  /** The animation options of the caller, while the chart moves (`line`, `loop`). */
+  motion?: AnimationOptions | null;
   /** Movement that never ends. */
   loop: (e: Element, frames: Keyframe[], duration: number) => void;
   fmt: (v: number, series?: string) => string;
