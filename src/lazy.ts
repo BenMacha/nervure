@@ -213,6 +213,17 @@ const loaders: Record<string, Loader> = {
   fightcard: async () => (await import('./charts/sport/fightcard.ts')).fightcard,
   chesseval: async () => (await import('./charts/sport/chesseval.ts')).chesseval,
   medals: async () => (await import('./charts/sport/medals.ts')).medals,
+  // 3D
+  pie3d: async () => (await import('./charts/3d/pie3d.ts')).pie3d,
+  donut3d: async () => (await import('./charts/3d/pie3d.ts')).donut3d,
+  columns3d: async () => (await import('./charts/3d/columns3d.ts')).columns3d,
+  stacked3d: async () => (await import('./charts/3d/columns3d.ts')).stacked3d,
+  ribbon3d: async () => (await import('./charts/3d/ribbon3d.ts')).ribbon3d,
+  surface3d: async () => (await import('./charts/3d/surface3d.ts')).surface3d,
+  scatter3d: async () => (await import('./charts/3d/scatter3d.ts')).scatter3d,
+  pyramid3d: async () => (await import('./charts/3d/pyramid3d.ts')).pyramid3d,
+  funnel3d: async () => (await import('./charts/3d/pyramid3d.ts')).funnel3d,
+  map3d: async () => (await import('./charts/3d/map3d.ts')).map3d,
 };
 
 const ready = new Map<string, Promise<void>>();

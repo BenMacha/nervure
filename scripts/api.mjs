@@ -65,6 +65,7 @@ Written from the source at each release. The fields of each chart are on [its pa
 | \`loadMap\`, \`listMaps\` | \`nervure/maps\` | [map files](/guide/maps) |
 | \`sample\`, \`samples\` | \`nervure/samples\` | made-up data |
 | \`fromMermaid\`, \`parseMermaid\` | \`nervure/mermaid\` | [Mermaid text as a spec](/guide/mermaid) |
+| \`types3d\` | \`nervure/3d\` | registers the [3D charts](/guide/3d) when imported |
 
 ## Options, handle and basic charts
 

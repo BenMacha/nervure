@@ -36,6 +36,7 @@ for (const k of ['document', 'XMLSerializer', 'HTMLElement', 'Element', 'getComp
     typeof dom.window[k] === 'function' && k === 'getComputedStyle' ? dom.window[k].bind(dom.window) : dom.window[k];
 globalThis.cancelAnimationFrame = () => undefined;
 const { createChart } = await import('../dist/index.js');
+await import('../dist/3d.js');
 const { sample } = await import('../dist/samples.js');
 const { topoFeatures } = await import('../dist/geo/features.js');
 

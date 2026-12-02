@@ -15,7 +15,6 @@ const families: [string, string, Row[]][] = [
     ['mixed', 'Mixed chart with two axes', 'Bars on one scale and a line on another.', 'An amount and a rate in the same picture.'],
     ['log', 'Logarithmic chart', 'A scale where each step multiplies by ten.', 'Growth, and values that differ by thousands.'],
     ['sparkline', 'Sparkline', 'A line without axes, as small as a word.', 'A trend inside a table or beside a figure.'],
-    ['bars3d', '3D bar chart', 'Isometric columns on a floor of rows and columns.', 'A few values on two dimensions, when the picture has to strike.'],
     // batch B
     ['bar_stacked100', '100 % stacked bar chart', 'Bars of the same height, split into shares.', 'How a mix changes from one category to the next, whatever the totals.'],
     ['bar_stack_groups', 'Stacked bars in groups', 'Several stacks side by side in each category.', 'Two totals and their parts, compared category by category.'],
@@ -267,6 +266,24 @@ const families: [string, string, Row[]][] = [
     ['hexbinmap', 'Hexbin map', 'Hexagons over the map, as dark as the number of points inside.', 'Thousands of places, where single dots would pile up.'],
     ['pinmap', 'Pin map', 'Pins that gather into numbered circles when close; a circle opens on zoom, a pin opens a card.', 'Shops, agencies and sites to find on a map.'],
     ['piemap', 'Pie chart map', 'A small pie at each place, as large as its total, cut by its parts.', 'The mix of each place: energy, votes, sales by product.'],
+  ]],
+  // 3D: `import 'nervure/3d'`, or cdn/nervure.3d.min.js after nervure.min.js (bars3d is in the main file)
+  ['3D', 'three-d', [
+    ['bars3d', '3D bar chart', 'Isometric columns on a floor of rows and columns.', 'A few values on two dimensions, when the picture has to strike.'],
+    ['columns3d', '3D column chart', 'Columns standing on a floor, the series side by side, with a grid on the back walls; drag to turn it.', 'A cover page or a slide, with few categories and few series.'],
+    ['columns3d_cylinder', '3D cylinder chart', 'Round columns on a floor, side by side in each category.', 'The same as columns, when round shapes suit the subject better.'],
+    ['columns3d_cone', '3D cone chart', 'Cones as high as their value, one for each category.', 'A handful of values shown as peaks.'],
+    ['stacked3d', '3D stacked column chart', 'Parts piled up into a column for each category.', 'A total and what it is made of, on a cover page.'],
+    ['stacked3d_percent', '3D 100 % stacked chart', 'Round columns of the same height, cut into shares.', 'How a mix changes from one category to the next, whatever the totals.'],
+    ['pie3d', '3D pie chart', 'A pie with a thickness, seen from above, a slice pulled out.', 'Two to five shares, when one of them has to stand out.'],
+    ['donut3d', '3D donut chart', 'A ring with a thickness, seen from above.', 'Shares, in a picture that has to strike more than inform.'],
+    ['ribbon3d', '3D area chart', 'Several series as ribbons, one behind the other.', 'Three or four series over time, each with its own shape.'],
+    ['surface3d', '3D surface', 'A grid of heights drawn as a surface, coloured by height, that turns when dragged.', 'A value that depends on two others: terrain, a response surface, a yield by price and volume.'],
+    ['surface3d_wire', '3D wireframe', 'The same surface as a mesh of lines, the far side hidden.', 'A light picture of a surface, printed or in a report.'],
+    ['scatter3d', '3D scatter plot', 'Points in a box with three axes, sized by a fourth value, with lines down to the floor.', 'Clusters on three measures, explored by turning the box.'],
+    ['pyramid3d', '3D pyramid', 'A pyramid cut into layers as high as their value, the first one at the top.', 'Levels of a hierarchy or of a population.'],
+    ['funnel3d', '3D funnel', 'Round layers as wide as their value, from the first step to the last.', 'A sales or sign-up funnel, on a slide.'],
+    ['map3d', '3D prism map', 'Each place raised as high as its value, coloured by it too.', 'Amounts by region, when a striking picture matters more than exact reading.'],
   ]],
 ];
 

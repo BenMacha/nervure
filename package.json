@@ -86,6 +86,8 @@
     "./src/svelte.ts",
     "./src/element.ts",
     "./src/global.ts",
+    "./src/3d.ts",
+    "./src/global-3d.ts",
     "./dist/charts/**/index.js",
     "./dist/index.js",
     "./dist/react.js",
@@ -93,6 +95,7 @@
     "./dist/svelte.js",
     "./dist/element.js",
     "./dist/global.js",
+    "./dist/3d.js",
     "./cdn/*"
   ],
   "files": [
@@ -147,6 +150,10 @@
       "types": "./dist/mermaid.d.ts",
       "default": "./dist/mermaid.js"
     },
+    "./3d": {
+      "types": "./dist/3d.d.ts",
+      "default": "./dist/3d.js"
+    },
     "./dashboard": {
       "types": "./dist/dashboard.d.ts",
       "default": "./dist/dashboard.js"
@@ -195,7 +202,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run cdn && node scripts/api.mjs && node scripts/mcp-data.mjs",
-    "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.min.js && esbuild src/global-samples.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure samples | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.samples.min.js && esbuild src/global-mermaid.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure mermaid | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.mermaid.min.js",
+    "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.min.js && esbuild src/global-samples.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure samples | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.samples.min.js && esbuild src/global-mermaid.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure mermaid | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.mermaid.min.js && esbuild src/global-3d.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure 3d | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.3d.min.js",
     "test": "vitest run",
     "dev": "vite demo --open",
     "docs:dev": "npm run docs:prepare && vitepress dev docs",
@@ -207,7 +214,7 @@
     "check": "npm run lint && npm run build && npm test && npm run size",
     "size": "node scripts/size.mjs",
     "bench": "node scripts/bench.mjs",
-    "docs:prepare": "npm run build && mkdir -p docs/public/maps && cp cdn/nervure.min.js cdn/nervure.samples.min.js docs/public/ && cp -R maps/. docs/public/maps/ && node scripts/og.mjs && node scripts/preview.mjs"
+    "docs:prepare": "npm run build && mkdir -p docs/public/maps && cp cdn/nervure.min.js cdn/nervure.samples.min.js cdn/nervure.3d.min.js docs/public/ && cp -R maps/. docs/public/maps/ && node scripts/og.mjs && node scripts/preview.mjs"
   },
   "peerDependencies": {
     "react": ">=18",

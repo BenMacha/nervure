@@ -2595,6 +2595,100 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     data: CITIES.map((name) => ({ name, gold: r(0, 9), silver: r(0, 9), bronze: r(0, 10) })),
     top: 8,
   }),
+  // 3D (`import 'nervure/3d'`)
+  pie3d: (r) => ({ type: 'pie3d', data: items(r, 5), explode: [0] }),
+  donut3d: (r) => ({ type: 'donut3d', data: items(r, 6) }),
+  columns3d: (r) => ({
+    type: 'columns3d',
+    categories: ['Q1', 'Q2', 'Q3', 'Q4'],
+    series: ['2024', '2025', '2026'].map((name) => ({ name, data: [0, 1, 2, 3].map(() => r(20, 100)) })),
+  }),
+  columns3d_cylinder: (r) => ({
+    type: 'columns3d',
+    shape: 'cylinder',
+    categories: MONTHS.slice(0, 6),
+    series: ['Online', 'Shops'].map((name) => ({ name, data: r.walk(6, r(30, 60), 16, 5) })),
+  }),
+  columns3d_cone: (r) => ({
+    type: 'columns3d',
+    shape: 'cone',
+    categories: TEAMS,
+    series: [{ name: 'Sales', data: TEAMS.map(() => r(20, 100)) }],
+  }),
+  stacked3d: (r) => ({
+    type: 'stacked3d',
+    categories: MONTHS.slice(0, 6),
+    series: FOODS.slice(0, 3).map((name) => ({ name, data: MONTHS.slice(0, 6).map(() => r(10, 50)) })),
+  }),
+  stacked3d_percent: (r) => ({
+    type: 'stacked3d',
+    percent: true,
+    shape: 'cylinder',
+    categories: TEAMS,
+    series: ['Phone', 'Web', 'Shop'].map((name) => ({ name, data: TEAMS.map(() => r(10, 60)) })),
+  }),
+  ribbon3d: (r) => ({
+    type: 'ribbon3d',
+    categories: MONTHS,
+    series: TEAMS.slice(0, 4).map((name) => ({ name, data: r.walk(12, r(30, 70), 20, 5) })),
+  }),
+  surface3d: (r) => {
+    const [p, q] = [r(0, 30) / 10, r(0, 30) / 10];
+    return {
+      type: 'surface3d',
+      x: Array.from({ length: 21 }, (_, j) => String(j * 5)),
+      y: Array.from({ length: 21 }, (_, i) => String(i * 5)),
+      z: Array.from({ length: 21 }, (_, i) =>
+        Array.from(
+          { length: 21 },
+          (_, j) =>
+            Math.round(
+              (40 * Math.exp(-((i - 7) ** 2 + (j - 13) ** 2) / 30) +
+                25 * Math.exp(-((i - 15) ** 2 + (j - 6) ** 2) / 22) +
+                6 * Math.sin(i / 3 + p) * Math.cos(j / 4 + q)) *
+                10,
+            ) / 10,
+        ),
+      ),
+      titles: { x: 'East (km)', y: 'North (km)', z: 'Height (m)' },
+    };
+  },
+  surface3d_wire: (r) => {
+    const p = r(0, 30) / 10;
+    return {
+      type: 'surface3d',
+      wireframe: true,
+      z: Array.from({ length: 17 }, (_, i) =>
+        Array.from({ length: 17 }, (_, j) => {
+          const d = Math.hypot(i - 8, j - 8) / 1.4;
+          return Math.round((50 * Math.cos(d) * Math.exp(-(d * d) / 30) + p * 3) * 10) / 10;
+        }),
+      ),
+    };
+  },
+  scatter3d: (r) => ({
+    type: 'scatter3d',
+    drops: true,
+    titles: { x: 'Price', y: 'Weight', z: 'Score' },
+    series: TEAMS.slice(0, 3).map((name, k) => ({
+      name,
+      data: Array.from({ length: 14 }, () => ({
+        x: r(10, 40) + k * 25,
+        y: r(5, 60) + (k === 1 ? 30 : 0),
+        z: r(10, 50) + k * 15,
+        size: r(1, 20),
+      })),
+    })),
+  }),
+  pyramid3d: (r) => ({
+    type: 'pyramid3d',
+    data: ['Leaders', 'Managers', 'Leads', 'Seniors', 'Juniors'].map((name, i) => ({
+      name,
+      value: Math.round(r(4, 10) * (i + 1) ** 1.6),
+    })),
+  }),
+  funnel3d: (r) => ({ type: 'funnel3d', data: falling(r, 5) }),
+  map3d: (r) => ({ type: 'map3d', geo: TUNISIA, nameKey: 'name', values: byRegion(r, 20, 900) }),
 };
 
 /** A spec of this kind, from made-up data. */
