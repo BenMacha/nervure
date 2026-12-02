@@ -2,7 +2,7 @@ import { Application } from '@hotwired/stimulus';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import ChartController from '../dist/controller.js';
 
-const NAME = 'benmacha--ux-nervure--chart';
+const NAME = 'nervure--symfony--chart';
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 const spec = {
   type: 'xy',

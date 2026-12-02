@@ -1,4 +1,4 @@
-import type { ChartSpec, Topology } from './types.ts';
+import type { ChartSpec, Topology, TravelMode } from './types.ts';
 
 /** Made-up data for each chart type: the gallery, the editor and the tests use it. The same seed gives the same data. */
 export interface Rand {
@@ -2595,6 +2595,364 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     data: CITIES.map((name) => ({ name, gold: r(0, 9), silver: r(0, 9), bronze: r(0, 10) })),
     top: 8,
   }),
+  // Themes: transport, cars, real estate, financing, crypto, money, products (`import 'nervure/themes'`)
+  delays: (r) => {
+    const hours = Array.from({ length: 18 }, (_, i) => String(i + 6).padStart(2, '0'));
+    const rush = (h: number) => (h === 8 || h === 9 || h === 17 || h === 18 ? 1 : 0);
+    return {
+      type: 'delays',
+      hours,
+      lines: ['A', 'B', 'C', 'D', 'T1', 'T2'].map((name, k) => ({
+        name,
+        delays: hours.map((h, i) =>
+          k === 5 && i > 15
+            ? null
+            : Math.max(0, Math.round((r(0, 30) / 10 + rush(Number(h)) * r(2, 9 + k * 2)) * 10) / 10),
+        ),
+      })),
+    };
+  },
+  modeshare: (r) => {
+    const today = { walk: r(18, 26), bike: r(4, 9), bus: r(10, 16), metro: r(14, 20), car: r(30, 40) };
+    return {
+      type: 'modeshare',
+      name: '2026',
+      data: Object.entries(today).map(([mode, value]) => ({ mode, value })) as { mode: TravelMode; value: number }[],
+      compare: {
+        name: '2030 goal',
+        data: [
+          { mode: 'walk', value: today.walk + 3 },
+          { mode: 'bike', value: today.bike + 8 },
+          { mode: 'bus', value: today.bus + 2 },
+          { mode: 'metro', value: today.metro + 4 },
+          { mode: 'car', value: today.car - 17 },
+        ],
+      },
+    };
+  },
+  journeys: (r) => ({
+    type: 'journeys',
+    format: { currency: 'EUR' },
+    data: [
+      {
+        name: 'Metro',
+        mode: 'metro',
+        cost: 2.15,
+        co2: 0.1,
+        legs: [
+          { kind: 'walk', minutes: r(4, 8) },
+          { kind: 'wait', minutes: r(2, 5) },
+          { kind: 'ride', minutes: r(14, 20), name: 'Line 4' },
+          { kind: 'walk', minutes: r(3, 6) },
+        ],
+      },
+      {
+        name: 'Bus',
+        mode: 'bus',
+        cost: 2.15,
+        co2: 0.6,
+        legs: [
+          { kind: 'walk', minutes: r(2, 4) },
+          { kind: 'wait', minutes: r(5, 10) },
+          { kind: 'ride', minutes: r(24, 34), name: 'Bus 38' },
+          { kind: 'walk', minutes: r(2, 5) },
+        ],
+      },
+      { name: 'Bike', mode: 'bike', cost: 0, co2: 0, legs: [{ kind: 'bike', minutes: r(22, 30) }] },
+      {
+        name: 'Car',
+        mode: 'car',
+        cost: r(6, 12),
+        co2: 3.8,
+        legs: [
+          { kind: 'walk', minutes: 1 },
+          { kind: 'drive', minutes: r(18, 32), name: 'Ring road' },
+          { kind: 'park', minutes: r(5, 12) },
+          { kind: 'walk', minutes: r(3, 6) },
+        ],
+      },
+    ],
+  }),
+  carcluster: (r) => ({
+    type: 'carcluster',
+    speed: r(60, 130),
+    rpm: r(1800, 4200),
+    gear: String(r(3, 6)),
+    fuel: r(15, 90),
+    temperature: r(85, 98),
+    range: r(120, 620),
+    odometer: r(20000, 140000),
+  }),
+  evcharge: (r) => {
+    const peak = r(120, 180);
+    const start = r(8, 20);
+    const data: { minute: number; soc: number; power: number }[] = [];
+    let soc = start;
+    for (let m = 0; m <= 40 && soc < 97; m += 2) {
+      const power = Math.round(soc < 50 ? peak - r(0, 8) : Math.max(15, peak * (1 - (soc - 50) / 55)));
+      data.push({ minute: m, soc: Math.round(soc), power });
+      soc += (power * 2) / 60 / 0.75;
+    }
+    return { type: 'evcharge', data, target: 80, price: 0.49, format: { currency: 'EUR' } };
+  },
+  carservice: (r) => {
+    const odo = r(60000, 90000);
+    return {
+      type: 'carservice',
+      odometer: odo,
+      format: { currency: 'EUR' },
+      events: [
+        { name: 'Service', at: 15000, kind: 'service', cost: r(150, 250), date: '2022-03' },
+        { name: 'Inspection', at: 28000, kind: 'inspection', cost: 80, date: '2023-01' },
+        { name: 'Service', at: 30000, kind: 'service', cost: r(150, 250), date: '2023-02' },
+        { name: 'Tyres', at: 42000, kind: 'tyres', cost: r(400, 650), date: '2023-11' },
+        { name: 'Service', at: 45000, kind: 'service', cost: r(150, 250), date: '2024-04' },
+        { name: 'Brakes', at: 58000, kind: 'brakes', cost: r(250, 400), date: '2025-01' },
+        { name: 'Service', at: 60000, kind: 'service', cost: r(150, 250), date: '2025-03' },
+        { name: 'Service', at: 75000, kind: 'service' },
+        { name: 'Inspection', at: 88000, kind: 'inspection' },
+        { name: 'Service', at: 90000, kind: 'service' },
+        { name: 'Timing belt', at: 120000, kind: 'repair' },
+      ],
+    };
+  },
+  priceladder: (r) => {
+    const data = ['Old town', 'Harbour', 'Station', 'University', 'Riverside', 'Hills', 'North park', 'Market'].map(
+      (name) => {
+        const value = r(28, 72) * 100;
+        return {
+          name,
+          value,
+          low: Math.round(value * (r(70, 85) / 100)),
+          high: Math.round(value * (r(118, 140) / 100)),
+        };
+      },
+    );
+    return {
+      type: 'priceladder',
+      format: { currency: 'EUR' },
+      data,
+      mark: { name: 'This flat', value: r(38, 60) * 100 },
+    };
+  },
+  yieldgrid: (r) => {
+    const base = r(14, 20) * 10000;
+    return {
+      type: 'yieldgrid',
+      format: { currency: 'EUR', compact: true },
+      prices: [0, 1, 2, 3, 4, 5].map((i) => base + i * 30000),
+      rents: [700, 800, 900, 1000, 1100, 1200],
+      target: 5,
+      mark: { price: base + 60000, rent: 900 },
+    };
+  },
+  lots3d: (r) => ({
+    type: 'lots3d',
+    format: { currency: 'EUR' },
+    floors: ['Ground floor', 'Floor 1', 'Floor 2', 'Floor 3', 'Floor 4'].map((name, f) => ({
+      name,
+      lots: Array.from({ length: f === 4 ? 4 : 6 }, (_, k) => {
+        const rooms = f === 4 ? 4 : r(1, 4);
+        return {
+          name: `${String.fromCharCode(65 + f)}${k + 1}`,
+          state: r.pick(f > 2 ? ['sold', 'sold', 'reserved', 'free'] : ['free', 'free', 'reserved', 'sold']),
+          rooms,
+          area: rooms * r(18, 24) + 10,
+          price: (rooms * r(18, 24) + 10) * r(42, 55) * 100,
+        };
+      }),
+    })),
+  }),
+  amortization: (r) => ({
+    type: 'amortization',
+    format: { currency: 'EUR' },
+    amount: r(18, 32) * 10000,
+    rate: r(28, 42) / 10,
+    years: 20,
+    insurance: 0.3,
+    start: 2026,
+  }),
+  debtratio: (r) => {
+    const income = r(38, 60) * 100;
+    return {
+      type: 'debtratio',
+      format: { currency: 'EUR' },
+      income,
+      charges: [
+        { name: 'Home loan', value: Math.round(income * (r(22, 30) / 100)) },
+        { name: 'Car loan', value: r(18, 32) * 10 },
+        { name: 'Student loan', value: r(8, 16) * 10 },
+      ],
+    };
+  },
+  borrowing: (r) => {
+    const base = r(30, 36) / 10;
+    return {
+      type: 'borrowing',
+      format: { currency: 'EUR', compact: true },
+      income: r(40, 60) * 100,
+      charges: r(0, 3) * 100,
+      insurance: 0.3,
+      deposit: r(20, 50) * 1000,
+      price: r(28, 38) * 10000,
+      rates: [10, 15, 20, 25].map((years, i) => ({ years, rate: Math.round((base + i * 0.15) * 100) / 100 })),
+    };
+  },
+  halving: (r) => ({ type: 'halving', height: r(905000, 935000) }),
+  volcone: (r) => {
+    const prices = [r(400, 600) * 100];
+    let mood = 1;
+    for (let i = 1; i < 400; i++) {
+      if (i % 60 === 0) mood = r(5, 25) / 10;
+      prices.push(Math.round(prices[i - 1] * (1 + ((r(0, 2000) - 1000) / 1000) * 0.03 * mood + 0.0004)));
+    }
+    return { type: 'volcone', prices };
+  },
+  wallet: (r) => ({
+    type: 'wallet',
+    format: { currency: 'EUR' },
+    data: [
+      ['Cedar', 'CDR'],
+      ['Nimbus', 'NMB'],
+      ['Quartz', 'QTZ'],
+      ['Harbor', 'HBR'],
+      ['Stable coin', 'USDX'],
+    ].map(([name, symbol], i) => {
+      const value = Math.round(r(10, 60) * 100 * (i ? 1 / (i + 1) : 2));
+      return {
+        name,
+        symbol,
+        value,
+        amount: Math.round((value / r(2, 900)) * 1000) / 1000,
+        change: symbol === 'USDX' ? 0 : r(-80, 90) / 10,
+        cost: Math.round(value * (r(60, 140) / 100)),
+      };
+    }),
+  }),
+  compound: (r) => ({
+    type: 'compound',
+    format: { currency: 'EUR' },
+    initial: r(1, 5) * 1000,
+    monthly: r(10, 30) * 10,
+    rate: r(30, 60) / 10,
+    years: 30,
+    goal: r(8, 14) * 10000,
+  }),
+  envelopes: (r) => ({
+    type: 'envelopes',
+    format: { currency: 'EUR' },
+    elapsed: r(40, 75) / 100,
+    data: [
+      ['Groceries', 450],
+      ['Rent', 900],
+      ['Transport', 120],
+      ['Eating out', 150],
+      ['Leisure', 100],
+      ['Clothes', 80],
+    ].map(([name, budget]) => ({
+      name: name as string,
+      budget: budget as number,
+      spent: Math.round((budget as number) * (r(20, 115) / 100)),
+    })),
+  }),
+  fxboard: (r) => ({
+    type: 'fxboard',
+    base: 'EUR',
+    amount: 100,
+    data: [
+      ['USD', 'US dollar', 1.08],
+      ['GBP', 'Pound sterling', 0.85],
+      ['CHF', 'Swiss franc', 0.95],
+      ['JPY', 'Yen', 162],
+      ['TND', 'Tunisian dinar', 3.36],
+      ['MAD', 'Moroccan dirham', 10.9],
+    ].map(([code, name, rate]) => {
+      let v = rate as number;
+      const history = Array.from({ length: 30 }, () => {
+        v *= 1 + (r(-100, 104) / 100) * 0.006;
+        return Number(v.toPrecision(4));
+      });
+      return { code: code as string, name: name as string, rate: history[29], history };
+    }),
+  }),
+  specmatrix: (r) => ({
+    type: 'specmatrix',
+    format: { currency: 'EUR' },
+    products: [
+      { name: 'Model S', price: r(30, 40) * 10, rating: r(36, 44) / 10 },
+      { name: 'Model M', price: r(45, 55) * 10, rating: r(38, 47) / 10, badge: 'Popular' },
+      { name: 'Model L', price: r(65, 80) * 10, rating: r(40, 48) / 10 },
+    ],
+    features: [
+      { name: 'Battery', values: [r(8, 12), r(14, 18), r(18, 24)], unit: 'h' },
+      { name: 'Weight', values: [r(180, 220), r(230, 260), r(280, 320)], unit: 'g', better: 'low' },
+      { name: 'Screen', values: [6.1, 6.4, 6.9], unit: '″' },
+      { name: 'Storage', values: [128, 256, 512], unit: 'GB' },
+      { name: 'Water resistant', values: [false, true, true] },
+      { name: 'Wireless charging', values: [false, false, true] },
+      { name: 'Colours', values: ['3', '5', '2'] },
+      { name: 'Warranty', values: [1, 2, 2], unit: 'yr' },
+    ],
+  }),
+  ratings: (r) => ({
+    type: 'ratings',
+    counts: [r(500, 900), r(200, 400), r(60, 140), r(20, 60), r(30, 90)],
+    aspects: [
+      { name: 'Quality', value: r(38, 48) / 10 },
+      { name: 'Value for money', value: r(32, 45) / 10 },
+      { name: 'Delivery', value: r(35, 49) / 10 },
+    ],
+  }),
+  pricetrack: (r) => {
+    const base = r(180, 260);
+    const data: { date: string; price: number }[] = [];
+    const at = (d: number) => new Date(Date.UTC(2026, 0, 1 + d)).toISOString().slice(0, 10);
+    let price = base;
+    for (let d = 0; d < 180; d += r(6, 14)) {
+      const sale = (d >= 40 && d < 54) || (d >= 130 && d < 144);
+      const hike = d >= 120 && d < 130;
+      price = sale ? Math.round(base * 0.78) : hike ? base + r(20, 40) : base + r(-8, 8);
+      data.push({ date: at(d), price });
+    }
+    data.push({ date: at(180), price });
+    return {
+      type: 'pricetrack',
+      format: { currency: 'EUR' },
+      data,
+      promos: [
+        { from: at(40), to: at(54), name: 'Spring sale' },
+        { from: at(130), to: at(144), name: 'Summer sale' },
+      ],
+    };
+  },
+  stocklevel: (r) => {
+    const at = (d: number) => new Date(Date.UTC(2026, 2, 1 + d)).toISOString().slice(0, 10);
+    const data: { date: string; stock: number }[] = [];
+    const orders: { placed: string; received: string; quantity: number }[] = [];
+    let stock = 420;
+    let dueDay = -1;
+    for (let d = 0; d < 90; d++) {
+      if (dueDay === d) {
+        stock += 400;
+        dueDay = -1;
+      }
+      stock = Math.max(0, stock - r(8, 22));
+      if (dueDay < 0 && stock <= 150) {
+        const lead = r(5, 11);
+        dueDay = d + lead;
+        orders.push({ placed: at(d), received: at(d + lead), quantity: 400 });
+      }
+      data.push({ date: at(d), stock });
+    }
+    return {
+      type: 'stocklevel',
+      data,
+      reorder: 150,
+      safety: 60,
+      max: 600,
+      orders: orders.filter((o) => o.received <= at(89)),
+    };
+  },
   // 3D (`import 'nervure/3d'`)
   pie3d: (r) => ({ type: 'pie3d', data: items(r, 5), explode: [0] }),
   donut3d: (r) => ({ type: 'donut3d', data: items(r, 6) }),
@@ -2689,6 +3047,496 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
   }),
   funnel3d: (r) => ({ type: 'funnel3d', data: falling(r, 5) }),
   map3d: (r) => ({ type: 'map3d', geo: TUNISIA, nameKey: 'name', values: byRegion(r, 20, 900) }),
+  bubbles3d: (r) => ({
+    type: 'bubbles3d',
+    titles: { x: 'Price', y: 'Reach', z: 'Margin' },
+    series: TEAMS.slice(0, 3).map((name, k) => ({
+      name,
+      data: Array.from({ length: 7 }, (_, i) => ({
+        x: r(10, 40) + k * 22,
+        y: r(10, 50) + (k === 1 ? 35 : 0),
+        z: r(10, 40) + k * 12,
+        size: r(5, 100),
+        label: `${name} ${i + 1}`,
+      })),
+    })),
+  }),
+  area3d: (r) => ({
+    type: 'area3d',
+    categories: MONTHS,
+    series: TEAMS.slice(0, 3).map((name) => ({ name, data: r.walk(12, r(30, 70), 18, 5) })),
+  }),
+  area3d_stacked: (r) => ({
+    type: 'area3d',
+    stacked: true,
+    categories: MONTHS.slice(0, 8),
+    series: ['Phone', 'Web', 'Shop'].map((name) => ({ name, data: r.walk(8, r(20, 40), 10, 4) })),
+  }),
+  line3d: (r) => {
+    const p = r(0, 30) / 10;
+    return {
+      type: 'line3d',
+      titles: { x: 'East (m)', y: 'North (m)', z: 'Height (m)' },
+      series: [
+        {
+          name: 'Flight',
+          data: Array.from({ length: 24 }, (_, i) => ({
+            x: Math.round((50 + 40 * Math.cos(i / 3.2 + p)) * 10) / 10,
+            y: Math.round((50 + 40 * Math.sin(i / 3.2 + p)) * 10) / 10,
+            z: Math.round((5 + i * 4 + r(0, 4)) * 10) / 10,
+            label: `${String(Math.floor(i / 2) + 9).padStart(2, '0')}:${i % 2 ? '30' : '00'}`,
+          })),
+        },
+      ],
+    };
+  },
+  histogram3d: (r) => ({
+    type: 'histogram3d',
+    x: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
+    y: ['< 20k', '20-40k', '40-60k', '60-80k', '> 80k'],
+    titles: { x: 'Age', y: 'Income', z: 'People' },
+    z: Array.from({ length: 5 }, (_, i) =>
+      Array.from({ length: 6 }, (_, j) => Math.round(80 * Math.exp(-((i - 2) ** 2 + (j - 2.5) ** 2) / 6) + r(0, 15))),
+    ),
+  }),
+  waterfall3d: (r) => {
+    const a = r(90, 160);
+    const steps = [r(20, 60), r(10, 40), -r(10, 50), -r(5, 30)];
+    return {
+      type: 'waterfall3d',
+      data: [
+        { name: 'Start', value: a, total: true },
+        ...['New', 'Upsell', 'Lost', 'Refunds'].map((name, i) => ({ name, value: steps[i] })),
+        { name: 'End', value: a + steps.reduce((x, y) => x + y), total: true },
+      ],
+    };
+  },
+  gauge3d: (r) => ({
+    type: 'gauge3d',
+    value: r(20, 95),
+    target: 80,
+    unit: ' %',
+    name: 'Goal 80 %',
+    bands: [
+      { to: 50, color: '#e9c46a', name: 'Low' },
+      { to: 100, color: '#8ecae6', name: 'Good' },
+    ],
+  }),
+  cylinder3d: (r) => ({
+    type: 'cylinder3d',
+    unit: ' m³',
+    max: 500,
+    data: ['Tank A', 'Tank B', 'Tank C', 'Tank D'].map((name) => ({ name, value: r(60, 480) })),
+  }),
+  cone3d: (r) => ({
+    type: 'cone3d',
+    data: ['Board', 'Directors', 'Managers', 'Leads', 'Staff'].map((name, i) => ({
+      name,
+      value: Math.round(r(4, 10) * (i + 1) ** 2.2),
+    })),
+  }),
+  polar3d: (r) => ({ type: 'polar3d', data: MONTHS.map((name) => ({ name, value: r(10, 100) })) }),
+  heatmap3d: (r) => ({
+    type: 'heatmap3d',
+    columns: DAYS,
+    rows: ['Morning', 'Noon', 'Afternoon', 'Evening'],
+    values: Array.from({ length: 4 }, (_, i) => DAYS.map((_, j) => r(5, 40) + (j < 5 ? 20 : 0) + (i === 1 ? 25 : 0))),
+  }),
+  globe3d: (r) => ({
+    type: 'globe3d',
+    geo: WORLD,
+    data: BIG_CITIES.map(([name, lon, lat]) => ({ name, lon, lat, value: r(5, 100) })),
+  }),
+  building3d: (r) => ({
+    type: 'building3d',
+    data: ['Ground', 'Floor 1', 'Floor 2', 'Floor 3', 'Floor 4', 'Floor 5', 'Floor 6', 'Floor 7'].map((name) => ({
+      name,
+      value: r(35, 100),
+    })),
+  }),
+  treemap3d: (r) => ({ type: 'treemap3d', data: items(r, 9, 6, 90) }),
+  flow3d: (r) => ({ type: 'flow3d', links: flows(r) }),
+  radar3d: (r) => {
+    const axes = ['Speed', 'Price', 'Comfort', 'Safety', 'Range', 'Space'];
+    return {
+      type: 'radar3d',
+      axes,
+      series: ['2024', '2025', '2026'].map((name) => ({ name, data: axes.map(() => r(35, 100)) })),
+    };
+  },
+  progress3d: (r) => ({
+    type: 'progress3d',
+    max: 100,
+    data: TEAMS.slice(0, 4).map((name) => ({ name, value: r(25, 95), target: r(60, 90) })),
+  }),
+  pictorial3d: (r) => ({
+    type: 'pictorial3d',
+    icon: 'house',
+    unit: 10,
+    data: TEAMS.slice(0, 4).map((name) => ({ name, value: r(40, 260) })),
+  }),
+  pictorial3d_cars: (r) => ({
+    type: 'pictorial3d',
+    icon: 'car',
+    data: ['Petrol', 'Diesel', 'Hybrid', 'Electric'].map((name) => ({ name, value: r(8, 30) })),
+  }),
+  candles3d: (r) => ({ type: 'candles3d', data: candles(r, 20) }),
+  timeline3d: (r) => ({
+    type: 'timeline3d',
+    events: ['Idea', 'First sketch', 'Prototype', 'Beta', 'Launch', 'Version 2'].map((label, i) => ({
+      label,
+      date: `2026-${String(1 + i * 2).padStart(2, '0')}-${String(r(1, 28)).padStart(2, '0')}`,
+      text: r.pick(['On time', 'Late', 'Early']),
+    })),
+  }),
+  wall3d: (r) => ({
+    type: 'wall3d',
+    data: Array.from({ length: 182 }, (_, i) => {
+      const day = new Date(Date.UTC(2026, 0, 1) + i * DAY);
+      const rest = day.getUTCDay() % 6 === 0;
+      return { date: day.toISOString().slice(0, 10), value: r(0, rest ? 3 : 12) };
+    }),
+  }),
+  // Themes: weather, nature, energy (`import 'nervure/themes'`)
+  meteogram: (r) => {
+    const base = r(8, 16);
+    const wind0 = r(8, 20);
+    const dir0 = r(180, 280);
+    const data = Array.from({ length: 24 }, (_, i) => {
+      const h = i * 3;
+      const temperature = Math.round((base + 6 * Math.sin(((h % 24) - 9) * (Math.PI / 12)) + i * 0.15) * 10) / 10;
+      const wind = Math.max(2, wind0 + r(-6, 8));
+      const wet = i > 8 && i < 15;
+      return {
+        label: `${['Mon', 'Tue', 'Wed'][Math.floor(h / 24)]} ${String(h % 24).padStart(2, '0')}h`,
+        temperature,
+        rain: wet ? r(0, 60) / 10 : r(0, 4) > 3 ? r(0, 8) / 10 : 0,
+        wind,
+        gust: wind + r(5, 20),
+        direction: (dir0 + r(-25, 25) + i * 4) % 360,
+      };
+    });
+    return {
+      type: 'meteogram',
+      data,
+      feels: data.map((d) => Math.round((d.temperature - d.wind / 8) * 10) / 10),
+    };
+  },
+  windrose: (r) => {
+    const dirs = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+    const main = r(8, 13);
+    return {
+      type: 'windrose',
+      classes: ['0–10 km/h', '10–20 km/h', '20–30 km/h', '30–40 km/h', 'Over 40 km/h'],
+      calm: r(30, 60) / 10,
+      data: dirs.map((direction, i) => {
+        const near = Math.max(0, 1 - Math.min(Math.abs(i - main), 16 - Math.abs(i - main)) / 4);
+        const k = 0.6 + near * 3;
+        return {
+          direction,
+          values: [2.1, 1.6, 0.9, 0.4, 0.15].map((v) => Math.round(v * k * (0.7 + r(0, 6) / 10) * 10) / 10),
+        };
+      }),
+    };
+  },
+  sunpath: (r) => {
+    const rise = 5 * 60 + r(30, 120);
+    const set = 18 * 60 + r(0, 180);
+    const t = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    return {
+      type: 'sunpath',
+      sunrise: t(rise),
+      sunset: t(set),
+      dawn: t(rise - 32),
+      dusk: t(set + 33),
+      noonAltitude: r(35, 68),
+      now: t(r(rise + 60, set - 60)),
+      moonrise: t(r(14, 20) * 60),
+      moonset: t(r(2, 7) * 60),
+      previous: set - rise - r(1, 3),
+    };
+  },
+  barometer: (r) => {
+    const value = r(9950, 10300) / 10;
+    return { type: 'barometer', value, previous: Math.round((value + r(-50, 50) / 10) * 10) / 10 };
+  },
+  treerings: (r) => {
+    const start = 1950 + r(0, 15);
+    const dry = [start + r(5, 20), start + r(30, 45), start + r(55, 65)];
+    return {
+      type: 'treerings',
+      data: Array.from({ length: 2026 - start }, (_, i) => ({
+        year: start + i,
+        width:
+          Math.round(
+            (dry.includes(start + i) ? 0.6 + r(0, 3) / 10 : Math.max(0.8, 4.2 - i * 0.035 + r(-8, 8) / 10)) * 100,
+          ) / 100,
+      })),
+      events: [
+        { year: dry[0], name: 'Dry summer' },
+        { year: dry[1], name: 'Drought' },
+        { year: dry[2], name: 'Heat wave' },
+      ],
+    };
+  },
+  riverlevel: (r) => {
+    const peak = r(14, 22);
+    const top = r(38, 52) / 10;
+    return {
+      type: 'riverlevel',
+      unit: 'm',
+      forecastFrom: 24,
+      thresholds: [
+        { name: 'Watch', value: 2.5 },
+        { name: 'Flood warning', value: 3.5 },
+        { name: 'Severe flood', value: 4.5 },
+      ],
+      data: Array.from({ length: 32 }, (_, i) => ({
+        label: `${['Thu', 'Fri', 'Sat', 'Sun'][Math.floor(i / 8)]} ${String((i % 8) * 3).padStart(2, '0')}h`,
+        level: Math.round((1.2 + (top - 1.2) * Math.exp(-((i - peak) ** 2) / 30) + r(-5, 5) / 100) * 100) / 100,
+      })),
+    };
+  },
+  airquality: (r) => ({
+    type: 'airquality',
+    value: r(30, 170),
+    pollutants: [
+      { name: 'PM2.5', index: r(20, 160), value: r(50, 600) / 10, unit: 'µg/m³' },
+      { name: 'PM10', index: r(15, 90), value: r(100, 900) / 10, unit: 'µg/m³' },
+      { name: 'O₃', index: r(10, 110), value: r(200, 800) / 10, unit: 'ppb' },
+      { name: 'NO₂', index: r(5, 70), value: r(50, 500) / 10, unit: 'ppb' },
+    ],
+  }),
+  species: (r) => ({
+    type: 'species',
+    data: [
+      { name: 'Birds', kind: 'bird', count: r(80, 180), previous: r(90, 170) },
+      { name: 'Butterflies', kind: 'butterfly', count: r(30, 90), previous: r(40, 100) },
+      { name: 'Wild bees', kind: 'bee', count: r(20, 70), previous: r(30, 70) },
+      { name: 'Amphibians', kind: 'amphibian', count: r(5, 30), previous: r(10, 30) },
+      { name: 'Fish', kind: 'fish', count: r(20, 60), previous: r(20, 60) },
+      { name: 'Mammals', kind: 'mammal', count: r(4, 20), previous: r(4, 20) },
+    ],
+  }),
+  loadcurve: (r) => {
+    const base = r(28, 38) * 1000;
+    const load = Array.from({ length: 48 }, (_, i) => {
+      const h = i / 2;
+      const day = Math.exp(-((h - 12.5) ** 2) / 18) * 0.35 + Math.exp(-((h - 19.5) ** 2) / 5) * 0.4;
+      return Math.round(base * (0.78 + day) + r(-400, 400));
+    });
+    return {
+      type: 'loadcurve',
+      every: 30,
+      data: load,
+      price: load.map((v) => Math.round(v / 450 + r(-6, 6))),
+      peak: [['06:00', '22:00']],
+    };
+  },
+  genmix: (r) => {
+    const n = 24;
+    const sun = (h: number) => Math.max(0, Math.sin(((h - 6) / 14) * Math.PI));
+    const nuclear = r(30, 40) * 1000;
+    const wind = r(3, 12) * 1000;
+    const demand = Array.from({ length: n }, (_, h) =>
+      Math.round(
+        (48 + 10 * Math.exp(-((h - 12) ** 2) / 20) + 9 * Math.exp(-((h - 19) ** 2) / 6)) * 1000 + r(-800, 800),
+      ),
+    );
+    const solar = Array.from({ length: n }, (_, h) => Math.round(sun(h) * r(9, 14) * 1000));
+    const windD = Array.from({ length: n }, () => Math.round(wind + r(-1500, 1500)));
+    const hydro = Array.from({ length: n }, (_, h) =>
+      Math.round((5 + 3 * Math.exp(-((h - 19) ** 2) / 6)) * 1000 + r(-300, 300)),
+    );
+    const nuc = Array.from({ length: n }, () => nuclear + r(-300, 300));
+    const gas = demand.map((d, h) => Math.max(500, d - nuc[h] - solar[h] - windD[h] - hydro[h] - 1500));
+    return {
+      type: 'genmix',
+      sources: [
+        { name: 'Nuclear', kind: 'nuclear', data: nuc },
+        { name: 'Hydro', kind: 'hydro', data: hydro },
+        { name: 'Wind', kind: 'wind', data: windD },
+        { name: 'Solar', kind: 'solar', data: solar },
+        { name: 'Bioenergy', kind: 'bio', data: Array.from({ length: n }, () => 1500 + r(-100, 100)) },
+        { name: 'Gas', kind: 'gas', data: gas },
+      ],
+      demand,
+    };
+  },
+  plantboard: (r) => ({
+    type: 'plantboard',
+    data: (
+      [
+        ['North 1', 'North', 'nuclear', 1300],
+        ['North 2', 'North', 'nuclear', 1300],
+        ['River 1', 'River', 'nuclear', 900],
+        ['Lake dam', 'Lake', 'hydro', 600],
+        ['Coast CCGT', 'Coast', 'gas', 450],
+        ['Ridge wind', 'Ridge', 'wind', 300],
+        ['Plain solar', 'Plain', 'solar', 250],
+        ['Harbour CCGT', 'Harbour', 'gas', 420],
+      ] as const
+    ).map(([name, site, kind, capacity]) => {
+      const state = r.pick(['running', 'running', 'running', 'reduced', 'maintenance', 'outage', 'stopped'] as const);
+      const output =
+        state === 'running'
+          ? Math.round((capacity * r(85, 100)) / 100)
+          : state === 'reduced'
+            ? Math.round((capacity * r(30, 70)) / 100)
+            : 0;
+      return { name, site, kind, capacity, output, state };
+    }),
+  }),
+  powermeter: (r) => {
+    const value = r(20000, 80000) + r(0, 9) / 10;
+    const peak = Math.round(value * 0.62);
+    return {
+      type: 'powermeter',
+      value,
+      previous: value - r(250, 520),
+      since: 'since 1 Nov',
+      power: r(5, 40) / 10,
+      registers: [
+        { name: 'Peak hours', value: peak },
+        { name: 'Off-peak hours', value: Math.round(value) - peak },
+      ],
+    };
+  },
+  tariffclock: (r) => ({
+    type: 'tariffclock',
+    periods: [
+      { from: '22:00', to: '06:00', name: 'Off-peak', price: 0.1696 },
+      { from: '06:00', to: '17:00', name: 'Peak', price: 0.2146 },
+      { from: '17:00', to: '20:00', name: 'Evening peak', price: 0.2795 },
+      { from: '20:00', to: '22:00', name: 'Peak', price: 0.2146 },
+    ],
+    usage: Array.from(
+      { length: 24 },
+      (_, h) =>
+        Math.round(
+          (0.25 + (h >= 18 && h <= 21 ? 1.1 : h >= 7 && h <= 8 ? 0.7 : h >= 1 && h <= 5 ? 0.9 : 0.3) + r(0, 30) / 100) *
+            100,
+        ) / 100,
+    ),
+    now: `${String(r(6, 21)).padStart(2, '0')}:${String(r(0, 59)).padStart(2, '0')}`,
+  }),
+  reactor: (r) => {
+    const power = r(60, 100);
+    return {
+      type: 'reactor',
+      name: 'Unit 2',
+      power,
+      rods: Math.max(2, 100 - power - r(0, 10)),
+      temperature: r(2900, 3150) / 10,
+      pressure: r(1530, 1560) / 10,
+      nominal: 1300,
+      state: 'running',
+    };
+  },
+  doserate: (r) => ({ type: 'doserate', value: r(6, 45) / 100, total: r(10, 80) / 100, limit: 1 }),
+  reactorfleet: (r) => {
+    const periods = Array.from({ length: 26 }, (_, i) => `W${i + 1}`);
+    return {
+      type: 'reactorfleet',
+      periods,
+      data: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2'].map((name, k) => {
+        const stop = r(0, 20);
+        const long = r(3, 7);
+        const forced = r(0, 25);
+        return {
+          name: `Unit ${name}`,
+          capacity: k < 4 ? 1300 : 900,
+          states: periods.map((_, j) =>
+            j >= stop && j < stop + long
+              ? k % 3 === 0
+                ? 'refuel'
+                : 'planned'
+              : j === forced && k % 2
+                ? 'forced'
+                : r(0, 12) > 10
+                  ? 'reduced'
+                  : 'on',
+          ),
+        };
+      }),
+    };
+  },
+  crudespread: (r) => {
+    const brent = r.walk(30, r(70, 85), 3.2, 40);
+    return {
+      type: 'crudespread',
+      data: brent.map((b, i) => ({
+        label: `${i + 1} Oct`,
+        first: b,
+        second: Math.round((b - 3.5 - r(0, 20) / 10) * 100) / 100,
+      })),
+    };
+  },
+  tankfarm: (r) => ({
+    type: 'tankfarm',
+    data: (
+      [
+        ['T-101', 'Crude', 80000],
+        ['T-102', 'Crude', 80000],
+        ['T-201', 'Gasoline', 40000],
+        ['T-202', 'Diesel', 50000],
+        ['T-203', 'Diesel', 50000],
+        ['T-301', 'Jet fuel', 30000],
+      ] as const
+    ).map(([name, product, capacity]) => ({
+      name,
+      product,
+      capacity,
+      volume: Math.round((capacity * r(8, 97)) / 100),
+    })),
+  }),
+  refinery: (r) => {
+    const parts: [string, number][] = [
+      ['LPG', r(2, 4)],
+      ['Gasoline', r(38, 46)],
+      ['Jet fuel', r(8, 11)],
+      ['Diesel', r(25, 30)],
+      ['Heavy fuel oil', r(3, 6)],
+      ['Other products', r(6, 10)],
+    ];
+    const all = parts.reduce((a, [, v]) => a + v, 0);
+    return {
+      type: 'refinery',
+      input: r(15, 40) * 10000,
+      data: parts.map(([name, v]) => ({ name, share: Math.round((v / all) * 1000) / 10 })),
+    };
+  },
+  gasstorage: (r) => {
+    const periods = MONTHS.flatMap((m) => [`${m} 1`, `${m} 15`]);
+    // Empty at the end of winter, full in the autumn.
+    const curve = (low: number, high: number, shift: number) =>
+      periods.map((_, i) => {
+        const t = (Math.cos(((i - 19 + shift) / 24) * 2 * Math.PI) + 1) / 2;
+        return Math.round((low + (high - low) * t) * 10) / 10;
+      });
+    const now = r(14, 20);
+    const year = curve(r(28, 40), r(88, 96), r(-1, 1));
+    return {
+      type: 'gasstorage',
+      periods,
+      data: year.map((v, i) => (i <= now ? v : null)),
+      low: curve(18, 80, 1),
+      high: curve(48, 99, -1),
+      average: curve(32, 90, 0),
+      target: { period: 'Nov 1', value: 90 },
+    };
+  },
+  degreedays: (r) => {
+    const normal = [410, 350, 300, 190, 90, 20, 0, 0, 40, 160, 290, 380];
+    return {
+      type: 'degreedays',
+      base: 18,
+      data: MONTHS.map((label, i) => {
+        const degreeDays = Math.max(0, Math.round(normal[i] * (0.8 + r(0, 40) / 100)));
+        return { label, degreeDays, normal: normal[i], use: Math.round(degreeDays * r(28, 34) + 350) };
+      }),
+    };
+  },
 };
 
 /** A spec of this kind, from made-up data. */

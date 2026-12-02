@@ -2,6 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.14.0 - 2026-12-03
+
+### Added
+- **Twenty more 3D charts** in `nervure/3d`, thirty in all: area, stacked area, ribbons, surface, scatter, funnel and pyramid, globe with arcs and points, city of buildings, treemap, flows, radar, progress rings, pictorial shapes, candles, timeline, a wall of tiles and more. `cdn/nervure.3d.min.js` is 34.7 kB gzipped; the main file does not grow.
+- **Theme charts, in their own entry `nervure/themes`** (or `cdn/nervure.themes.min.js` after `nervure.min.js`, 52 kB gzipped): 43 charts for weather, nature, electricity, nuclear, oil and gas, transport, cars, real estate, financing, crypto, money and products, in 2D and 3D. Guide: [Theme charts](https://nervurejs.github.io/guide/themes).
+- **`@nervure/icons` 0.1.0, a new package** (`packages/icons`): 134 animated SVG icons drawn by hand on a 24 grid, one colour or two, which draw themselves in and play a motion of their own on `load`, `hover`, `click` or `loop`, still for readers who ask for less motion. `icon()` and `iconSvg()`, one module per icon, `<nv-icon>`, React and Vue components, `cdn/nervure-icons.min.js` (13.3 kB gzipped) and static SVG files. Gallery at [/icons/](https://nervurejs.github.io/icons/).
+
+### Changed
+- **The PHP packages are renamed** `nervure/symfony` (was `benmacha/ux-nervure`) and `nervure/laravel` (was `benmacha/laravel-nervure`), in the repositories nervurejs/symfony and nervurejs/laravel. The Symfony Stimulus controller is now `nervure--symfony--chart` and its assets `@nervure/symfony`: update `assets/controllers.json` and any event listener (`nervure--symfony--chart:connect`). The old packages are abandoned in favour of the new ones.
+
 ## 0.13.1 - 2026-12-03
 
 ### Changed

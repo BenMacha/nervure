@@ -7,7 +7,7 @@ Documentation: **https://nervurejs.github.io/guide/symfony-laravel**
 ## Install
 
 ```bash
-composer require benmacha/laravel-nervure
+composer require nervure/laravel
 php artisan vendor:publish --tag=nervure-config   # optional
 ```
 
@@ -25,7 +25,7 @@ return [
     'zoom' => false,
     'height' => 300,        // pixels, or any CSS length
     'assets' => env('NERVURE_ASSETS', 'cdn'), // cdn or vite
-    'version' => '0.13.1',   // nervure version loaded from the CDN
+    'version' => '0.14.0',   // nervure version loaded from the CDN
     'cdn' => 'https://cdn.jsdelivr.net/npm/nervure@{version}/cdn/nervure.min.js',
 ];
 ```
@@ -49,7 +49,7 @@ npm install nervure
 ```js
 // resources/js/app.js
 import 'nervure/element';
-import '../../vendor/benmacha/laravel-nervure/resources/js/nervure-blade.js';
+import '../../vendor/nervure/laravel/resources/js/nervure-blade.js';
 ```
 
 ## Use

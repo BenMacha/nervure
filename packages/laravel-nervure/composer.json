@@ -1,5 +1,5 @@
 {
-    "name": "benmacha/laravel-nervure",
+    "name": "nervure/laravel",
     "description": "Laravel integration for nervure: animated SVG charts, maps and dashboards in Blade and Livewire.",
     "type": "library",
     "license": "MIT",

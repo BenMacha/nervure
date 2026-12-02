@@ -1,7 +1,11 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'cdn', 'docs', 'demo', 'scripts', 'mcp', 'packages', '*.config.*'] },
+  // packages/icons is TypeScript too: it follows the same rules.
+  {
+    ignores: ['dist', 'cdn', 'docs', 'demo', 'scripts', 'mcp', 'packages/*', '!packages/icons', '**/*.config.*'],
+  },
+  { ignores: ['packages/icons/{dist,cdn,scripts,svg}'] },
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
   {

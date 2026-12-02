@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/nervurejs/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
-<p align="center"><b>nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML.</b><br>230 animated SVG charts, maps and diagrams (209 types), live data, dashboards, SVG, PNG and CSV export. No dependency. Symfony and Laravel too.</p>
+<p align="center"><b>nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML.</b><br>295 animated SVG charts, maps and diagrams (272 types), live data, dashboards, SVG, PNG and CSV export. No dependency. Symfony and Laravel too.</p>
 
 <p align="center"><a href="https://nervurejs.github.io">Documentation</a> · <a href="https://nervurejs.github.io/charts/">Charts</a> · <a href="https://nervurejs.github.io/editor">Editor</a> · <a href="https://nervurejs.github.io/ai/">AI assistants</a> · <a href="https://nervurejs.github.io/guide/live">Live data</a></p>
 
@@ -175,6 +175,8 @@ createDashboard(host, { link: true, editable: true, items: [
 ] });
 ```
 
+Icons too: [`@nervure/icons`](https://nervurejs.github.io/icons/), 134 animated SVG icons of the same family, in [`packages/icons`](packages/icons/README.md).
+
 ## AI assistants
 
 ```bash
@@ -198,7 +200,9 @@ You only ship what you draw.
 | The one-file build, with dashboards and maps | 178 kB |
 | Its made-up data and dashboard templates, in a second file | 26 kB |
 | The Mermaid reader, in a third file | 8 kB |
-| The ten 3D charts, in a fourth file | 15 kB |
+| The thirty 3D charts, in a fourth file | 35 kB |
+| The 43 theme charts (weather, energy, transport, real estate, money…), in a fifth file | 52 kB |
+| Animated icons, `@nervure/icons` (all 134) | 13 kB |
 
 ```ts
 // Pick your charts

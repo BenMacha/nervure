@@ -28,8 +28,8 @@ What is planned, in order. Open an issue before you start on one of these, so th
 
 ### 0.9: integrations
 
-- [x] Symfony UX package with a Twig component (`benmacha/ux-nervure`)
-- [x] Laravel package with a Blade component (`benmacha/laravel-nervure`)
+- [x] Symfony UX package with a Twig component (`nervure/symfony`)
+- [x] Laravel package with a Blade component (`nervure/laravel`)
 - [x] Figma and Markdown exports
 
 ## 1.0

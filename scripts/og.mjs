@@ -37,6 +37,7 @@ for (const k of ['document', 'XMLSerializer', 'HTMLElement', 'Element', 'getComp
 globalThis.cancelAnimationFrame = () => undefined;
 const { createChart } = await import('../dist/index.js');
 await import('../dist/3d.js');
+await import('../dist/themes.js');
 const { sample } = await import('../dist/samples.js');
 const { topoFeatures } = await import('../dist/geo/features.js');
 

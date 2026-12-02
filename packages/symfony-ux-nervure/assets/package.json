@@ -1,5 +1,5 @@
 {
-  "name": "@benmacha/ux-nervure",
+  "name": "@nervure/symfony",
   "description": "Stimulus controller of the nervure Symfony UX bundle: animated SVG charts, maps and dashboards.",
   "version": "1.0.0",
   "license": "MIT",
@@ -18,7 +18,7 @@
     },
     "importmap": {
       "@hotwired/stimulus": "^3.0.0",
-      "nervure": "^0.13.1"
+      "nervure": "^0.14.0"
     }
   },
   "scripts": {

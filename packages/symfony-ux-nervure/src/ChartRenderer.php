@@ -12,7 +12,7 @@ use Twig\Extension\RuntimeExtensionInterface;
  */
 final class ChartRenderer implements RuntimeExtensionInterface
 {
-    public const CONTROLLER = 'benmacha--ux-nervure--chart';
+    public const CONTROLLER = 'nervure--symfony--chart';
 
     /** Every character that could close an attribute or a tag is written as \uXXXX. */
     private const JSON_FLAGS = \JSON_HEX_TAG | \JSON_HEX_AMP | \JSON_HEX_APOS | \JSON_HEX_QUOT | \JSON_UNESCAPED_UNICODE | \JSON_UNESCAPED_SLASHES | \JSON_PRESERVE_ZERO_FRACTION | \JSON_THROW_ON_ERROR;

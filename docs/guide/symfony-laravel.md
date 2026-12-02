@@ -1,20 +1,20 @@
 ---
-description: nervure charts in Symfony with the benmacha/ux-nervure bundle (Twig component, Stimulus, Turbo, Live Components) and in Laravel with benmacha/laravel-nervure (Blade component, Livewire), or with the web component.
+description: nervure charts in Symfony with the nervure/symfony bundle (Twig component, Stimulus, Turbo, Live Components) and in Laravel with nervure/laravel (Blade component, Livewire), or with the web component.
 ---
 
 # Symfony and Laravel
 
-Two Composer packages bring nervure to PHP: **`benmacha/ux-nervure`**, a Symfony UX bundle, and **`benmacha/laravel-nervure`**, for Blade and Livewire. Both take a spec as a PHP array or from a small builder, and draw it in the browser with nervure. The [web component](#without-a-package-the-web-component) remains a way without a package.
+Two Composer packages bring nervure to PHP: **`nervure/symfony`**, a Symfony UX bundle, and **`nervure/laravel`**, for Blade and Livewire. Both take a spec as a PHP array or from a small builder, and draw it in the browser with nervure. The [web component](#without-a-package-the-web-component) remains a way without a package.
 
-## Symfony: benmacha/ux-nervure
+## Symfony: nervure/symfony
 
 PHP 8.2+, Symfony 6.4, 7 or 8, AssetMapper or Webpack Encore.
 
 ```bash
-composer require benmacha/ux-nervure
+composer require nervure/symfony
 ```
 
-Symfony Flex enables the bundle, adds its Stimulus controller to `assets/controllers.json` and, with AssetMapper, adds `nervure` to `importmap.php`. Without Flex: add `BenMacha\UxNervure\NervureBundle::class => ['all' => true]` to `config/bundles.php`, run `php bin/console importmap:require nervure`, and enable `"@benmacha/ux-nervure": { "chart": { "enabled": true, "fetch": "eager" } }` in `assets/controllers.json`. With Webpack Encore, `npm install nervure` as well.
+Symfony Flex enables the bundle, adds its Stimulus controller to `assets/controllers.json` and, with AssetMapper, adds `nervure` to `importmap.php`. Without Flex: add `BenMacha\UxNervure\NervureBundle::class => ['all' => true]` to `config/bundles.php`, run `php bin/console importmap:require nervure`, and enable `"@nervure/symfony": { "chart": { "enabled": true, "fetch": "eager" } }` in `assets/controllers.json`. With Webpack Encore, `npm install nervure` as well.
 
 ### Configure
 
@@ -117,12 +117,12 @@ The drawing sits in a `data-live-ignore` element; on each re-render, Live Compon
 ### Events
 
 ```js
-document.addEventListener('benmacha--ux-nervure--chart:connect', (event) => {
+document.addEventListener('nervure--symfony--chart:connect', (event) => {
   const chart = event.detail.chart; // chart.toPNG(), chart.setColor(), chart.toggle()…
 });
 ```
 
-`benmacha--ux-nervure--chart:update` follows each new spec.
+`nervure--symfony--chart:update` follows each new spec.
 
 ### Mercure
 
@@ -131,19 +131,19 @@ For a chart that moves with your data:
 ```js
 import { append, events, live } from 'nervure/live';
 
-document.addEventListener('benmacha--ux-nervure--chart:connect', ({ detail: { chart } }) => {
+document.addEventListener('nervure--symfony--chart:connect', ({ detail: { chart } }) => {
   live(chart, spec, events('https://example.com/.well-known/mercure?topic=prices'), {
     apply: (data, previous) => append(previous, data.time, { Price: data.price }, 60),
   });
 });
 ```
 
-## Laravel: benmacha/laravel-nervure
+## Laravel: nervure/laravel
 
 PHP 8.2+, Laravel 11 or 12.
 
 ```bash
-composer require benmacha/laravel-nervure
+composer require nervure/laravel
 php artisan vendor:publish --tag=nervure-config   # optional
 ```
 
@@ -159,7 +159,7 @@ return [
     'zoom' => false,
     'height' => 300,
     'assets' => env('NERVURE_ASSETS', 'cdn'), // cdn or vite
-    'version' => '0.13.1',   // nervure version loaded from the CDN
+    'version' => '0.14.0',   // nervure version loaded from the CDN
     'cdn' => 'https://cdn.jsdelivr.net/npm/nervure@{version}/cdn/nervure.min.js',
 ];
 ```
@@ -177,7 +177,7 @@ With Vite, set `NERVURE_ASSETS=vite`, `npm install nervure`, and:
 ```js
 // resources/js/app.js
 import 'nervure/element';
-import '../../vendor/benmacha/laravel-nervure/resources/js/nervure-blade.js';
+import '../../vendor/nervure/laravel/resources/js/nervure-blade.js';
 ```
 
 `@nervureScripts('nonce')` adds a CSP nonce; with `Vite::useCspNonce()` it is added by itself.

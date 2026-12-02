@@ -20,7 +20,7 @@ const marks = (svg: SVGSVGElement) => svg.querySelector('[data-part="series"]')!
 
 describe('3D family', () => {
   it('has a sample for every type', () => {
-    expect(types3d.length).toBe(10);
+    expect(types3d.length).toBeGreaterThanOrEqual(30);
     for (const type of types3d) expect(kinds.some((k) => sample(k).type === type)).toBe(true);
   });
 
