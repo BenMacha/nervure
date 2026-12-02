@@ -22,7 +22,7 @@ export interface Tab { name: string; lang: string; code: string }
 /** Types of the 3D family, drawn once `nervure/3d` is loaded (bars3d is in the main file). */
 const THREE_D = new Set(['pie3d', 'donut3d', 'columns3d', 'stacked3d', 'ribbon3d', 'surface3d', 'scatter3d', 'pyramid3d', 'funnel3d', 'map3d', 'bubbles3d', 'area3d', 'line3d', 'histogram3d', 'waterfall3d', 'gauge3d', 'cylinder3d', 'cone3d', 'polar3d', 'heatmap3d', 'globe3d', 'building3d', 'treemap3d', 'flow3d', 'radar3d', 'progress3d', 'pictorial3d', 'candles3d', 'timeline3d', 'wall3d']);
 /** Types of the theme charts, drawn once `nervure/themes` is loaded. */
-export const THEMES = new Set(['meteogram', 'windrose', 'sunpath', 'barometer', 'treerings', 'riverlevel', 'airquality', 'species', 'loadcurve', 'genmix', 'plantboard', 'powermeter', 'tariffclock', 'reactor', 'doserate', 'reactorfleet', 'crudespread', 'tankfarm', 'refinery', 'gasstorage', 'degreedays']);
+export const THEMES = new Set(['meteogram', 'windrose', 'sunpath', 'barometer', 'treerings', 'riverlevel', 'airquality', 'species', 'loadcurve', 'genmix', 'plantboard', 'powermeter', 'tariffclock', 'reactor', 'doserate', 'reactorfleet', 'crudespread', 'tankfarm', 'refinery', 'gasstorage', 'degreedays', 'delays', 'modeshare', 'journeys', 'carcluster', 'evcharge', 'carservice', 'priceladder', 'yieldgrid', 'lots3d', 'amortization', 'debtratio', 'borrowing', 'halving', 'volcone', 'wallet', 'compound', 'envelopes', 'fxboard', 'specmatrix', 'ratings', 'pricetrack', 'stocklevel']);
 
 export function tabsFor(spec: object): Tab[] {
   const tabs = plainTabs(spec);

@@ -9,3 +9,4 @@ for (const [type, definition] of Object.entries({ ...chartsEnergy, ...chartsLivi
 /** The types this entry adds. */
 export const typesThemes: string[] = [...Object.keys(chartsEnergy), ...Object.keys(chartsLiving)];
 export type * from './specs/themes-energy.ts';
+export type * from './specs/themes-living.ts';

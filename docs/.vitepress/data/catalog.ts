@@ -339,6 +339,43 @@ const families: [string, string, Row[]][] = [
     ['gasstorage', 'Gas storage', 'How full the gas storage is over the year, against the range of past years and a target.', 'Following the filling before winter, for a country or a site.'],
     ['degreedays', 'Degree days', 'Heating degree days against the normal, with the gas used each month.', 'Energy bills and building management: was it colder, or did we use more?'],
   ]],
+  // Theme charts: `import 'nervure/themes'`, or cdn/nervure.themes.min.js after nervure.min.js
+  ['Transport', 'transport', [
+    ['delays', 'Delay heat strip', 'Lines down the side and hours across, each cell coloured by the average delay, with the share on time.', 'Punctuality of a network by hour or by day, and where the rush hours hurt.'],
+    ['modeshare', 'Mode share', 'How people travel, split by mode with an icon for each, against a target or another year.', 'Mobility plans, commuter surveys and city reports.'],
+    ['journeys', 'Door-to-door journeys', 'Several ways of making one trip, their legs to scale, with the time, cost and CO₂ of each.', 'Comparing the metro, the bus, the bike and the car for the same trip.'],
+  ]],
+  ['Cars', 'cars', [
+    ['carcluster', 'Car dashboard', 'Speed and engine speed on two dials, the gear, fuel or battery, temperature and range.', 'Telematics, driving simulators and fleet screens.'],
+    ['evcharge', 'EV charging session', 'State of charge and charging power over a session, the energy added and when 80 % is reached.', 'Charging apps, fleet reports and charger tests.'],
+    ['carservice', 'Car service log', 'Work done and to come along the odometer, and how far the next one is.', 'Maintenance books, fleets and used car listings.'],
+  ]],
+  ['Real estate', 'real-estate', [
+    ['priceladder', 'Price per m² ladder', 'Districts placed on one ladder by their price per m², their range beside, and a home placed on it.', 'Valuations, listings and market reports.'],
+    ['yieldgrid', 'Rental yield grid', 'The yield of a rental for a range of prices and rents, the home studied ringed.', 'Choosing a buy-to-let and how much to offer.'],
+    ['lots3d', '3D building lots', 'A building in 3D, its lots coloured by sale state, that turns when dragged.', 'New-build programmes, sales offices and lettings.'],
+  ]],
+  ['Financing', 'financing', [
+    ['amortization', 'Loan amortization', 'Principal, interest and insurance of each year of a loan, and what is left to pay.', 'Mortgage and car loan simulators.'],
+    ['debtratio', 'Debt ratio gauge', 'Monthly charges against income on a dial with an example limit, and the income cut into its parts.', 'Loan applications and budget advice.'],
+    ['borrowing', 'Borrowing capacity', 'How much one can borrow over 10 to 25 years, with the deposit and the price aimed at.', 'Mortgage simulators and home buying plans.'],
+  ]],
+  ['Crypto', 'crypto', [
+    ['halving', 'Halving and supply', 'Coins issued against the cap, the reward of each era, and the blocks left to the next halving.', 'Explaining the supply of a coin with halvings.'],
+    ['volcone', 'Volatility cone', 'The range of past volatility over several windows, and where it stands now.', 'Judging if a market is calm or wild against its own past.'],
+    ['wallet', 'Crypto wallet', 'What each coin is worth and its share, its move over a day, and the whole on a ring.', 'Portfolio apps and wallet summaries.'],
+  ]],
+  ['Money', 'money', [
+    ['compound', 'Compound savings', 'What was put in and what the interest added, year by year, with a goal.', 'Savings plans, pension and education funds.'],
+    ['envelopes', 'Budget envelopes', 'One envelope for each kind of spending, filled as the money goes, with the pace of the month.', 'Household budgets and team expense limits.'],
+    ['fxboard', 'Exchange rate board', 'An amount in several currencies, with the move and the path of each rate.', 'Travel, payments and treasury screens.'],
+  ]],
+  ['Products', 'products', [
+    ['specmatrix', 'Product comparison matrix', 'Products side by side, feature by feature, the best of each row marked.', 'Shops, buying guides and product pages.'],
+    ['ratings', 'Star ratings', 'The average in stars, how many gave each number, and scores by aspect.', 'Reviews on product pages and in shop reports.'],
+    ['pricetrack', 'Price history with promotions', 'Price over time, its promotions and the real cut against the lowest price before each.', 'Price trackers and checking a sale.'],
+    ['stocklevel', 'Stock level and reorder point', 'Stock over time against its reorder point and safety stock, with orders and their lead time.', 'Inventory, purchasing and shop dashboards.'],
+  ]],
 ];
 
 export const catalog: Entry[] = families.flatMap(([family, , rows]) => rows.map(([kind, title, what, when]) => ({ id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), kind, title, what, when, family })));

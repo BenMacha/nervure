@@ -1,4 +1,4 @@
-import type { ChartSpec, Topology } from './types.ts';
+import type { ChartSpec, Topology, TravelMode } from './types.ts';
 
 /** Made-up data for each chart type: the gallery, the editor and the tests use it. The same seed gives the same data. */
 export interface Rand {
@@ -2595,6 +2595,364 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     data: CITIES.map((name) => ({ name, gold: r(0, 9), silver: r(0, 9), bronze: r(0, 10) })),
     top: 8,
   }),
+  // Themes: transport, cars, real estate, financing, crypto, money, products (`import 'nervure/themes'`)
+  delays: (r) => {
+    const hours = Array.from({ length: 18 }, (_, i) => String(i + 6).padStart(2, '0'));
+    const rush = (h: number) => (h === 8 || h === 9 || h === 17 || h === 18 ? 1 : 0);
+    return {
+      type: 'delays',
+      hours,
+      lines: ['A', 'B', 'C', 'D', 'T1', 'T2'].map((name, k) => ({
+        name,
+        delays: hours.map((h, i) =>
+          k === 5 && i > 15
+            ? null
+            : Math.max(0, Math.round((r(0, 30) / 10 + rush(Number(h)) * r(2, 9 + k * 2)) * 10) / 10),
+        ),
+      })),
+    };
+  },
+  modeshare: (r) => {
+    const today = { walk: r(18, 26), bike: r(4, 9), bus: r(10, 16), metro: r(14, 20), car: r(30, 40) };
+    return {
+      type: 'modeshare',
+      name: '2026',
+      data: Object.entries(today).map(([mode, value]) => ({ mode, value })) as { mode: TravelMode; value: number }[],
+      compare: {
+        name: '2030 goal',
+        data: [
+          { mode: 'walk', value: today.walk + 3 },
+          { mode: 'bike', value: today.bike + 8 },
+          { mode: 'bus', value: today.bus + 2 },
+          { mode: 'metro', value: today.metro + 4 },
+          { mode: 'car', value: today.car - 17 },
+        ],
+      },
+    };
+  },
+  journeys: (r) => ({
+    type: 'journeys',
+    format: { currency: 'EUR' },
+    data: [
+      {
+        name: 'Metro',
+        mode: 'metro',
+        cost: 2.15,
+        co2: 0.1,
+        legs: [
+          { kind: 'walk', minutes: r(4, 8) },
+          { kind: 'wait', minutes: r(2, 5) },
+          { kind: 'ride', minutes: r(14, 20), name: 'Line 4' },
+          { kind: 'walk', minutes: r(3, 6) },
+        ],
+      },
+      {
+        name: 'Bus',
+        mode: 'bus',
+        cost: 2.15,
+        co2: 0.6,
+        legs: [
+          { kind: 'walk', minutes: r(2, 4) },
+          { kind: 'wait', minutes: r(5, 10) },
+          { kind: 'ride', minutes: r(24, 34), name: 'Bus 38' },
+          { kind: 'walk', minutes: r(2, 5) },
+        ],
+      },
+      { name: 'Bike', mode: 'bike', cost: 0, co2: 0, legs: [{ kind: 'bike', minutes: r(22, 30) }] },
+      {
+        name: 'Car',
+        mode: 'car',
+        cost: r(6, 12),
+        co2: 3.8,
+        legs: [
+          { kind: 'walk', minutes: 1 },
+          { kind: 'drive', minutes: r(18, 32), name: 'Ring road' },
+          { kind: 'park', minutes: r(5, 12) },
+          { kind: 'walk', minutes: r(3, 6) },
+        ],
+      },
+    ],
+  }),
+  carcluster: (r) => ({
+    type: 'carcluster',
+    speed: r(60, 130),
+    rpm: r(1800, 4200),
+    gear: String(r(3, 6)),
+    fuel: r(15, 90),
+    temperature: r(85, 98),
+    range: r(120, 620),
+    odometer: r(20000, 140000),
+  }),
+  evcharge: (r) => {
+    const peak = r(120, 180);
+    const start = r(8, 20);
+    const data: { minute: number; soc: number; power: number }[] = [];
+    let soc = start;
+    for (let m = 0; m <= 40 && soc < 97; m += 2) {
+      const power = Math.round(soc < 50 ? peak - r(0, 8) : Math.max(15, peak * (1 - (soc - 50) / 55)));
+      data.push({ minute: m, soc: Math.round(soc), power });
+      soc += (power * 2) / 60 / 0.75;
+    }
+    return { type: 'evcharge', data, target: 80, price: 0.49, format: { currency: 'EUR' } };
+  },
+  carservice: (r) => {
+    const odo = r(60000, 90000);
+    return {
+      type: 'carservice',
+      odometer: odo,
+      format: { currency: 'EUR' },
+      events: [
+        { name: 'Service', at: 15000, kind: 'service', cost: r(150, 250), date: '2022-03' },
+        { name: 'Inspection', at: 28000, kind: 'inspection', cost: 80, date: '2023-01' },
+        { name: 'Service', at: 30000, kind: 'service', cost: r(150, 250), date: '2023-02' },
+        { name: 'Tyres', at: 42000, kind: 'tyres', cost: r(400, 650), date: '2023-11' },
+        { name: 'Service', at: 45000, kind: 'service', cost: r(150, 250), date: '2024-04' },
+        { name: 'Brakes', at: 58000, kind: 'brakes', cost: r(250, 400), date: '2025-01' },
+        { name: 'Service', at: 60000, kind: 'service', cost: r(150, 250), date: '2025-03' },
+        { name: 'Service', at: 75000, kind: 'service' },
+        { name: 'Inspection', at: 88000, kind: 'inspection' },
+        { name: 'Service', at: 90000, kind: 'service' },
+        { name: 'Timing belt', at: 120000, kind: 'repair' },
+      ],
+    };
+  },
+  priceladder: (r) => {
+    const data = ['Old town', 'Harbour', 'Station', 'University', 'Riverside', 'Hills', 'North park', 'Market'].map(
+      (name) => {
+        const value = r(28, 72) * 100;
+        return {
+          name,
+          value,
+          low: Math.round(value * (r(70, 85) / 100)),
+          high: Math.round(value * (r(118, 140) / 100)),
+        };
+      },
+    );
+    return {
+      type: 'priceladder',
+      format: { currency: 'EUR' },
+      data,
+      mark: { name: 'This flat', value: r(38, 60) * 100 },
+    };
+  },
+  yieldgrid: (r) => {
+    const base = r(14, 20) * 10000;
+    return {
+      type: 'yieldgrid',
+      format: { currency: 'EUR', compact: true },
+      prices: [0, 1, 2, 3, 4, 5].map((i) => base + i * 30000),
+      rents: [700, 800, 900, 1000, 1100, 1200],
+      target: 5,
+      mark: { price: base + 60000, rent: 900 },
+    };
+  },
+  lots3d: (r) => ({
+    type: 'lots3d',
+    format: { currency: 'EUR' },
+    floors: ['Ground floor', 'Floor 1', 'Floor 2', 'Floor 3', 'Floor 4'].map((name, f) => ({
+      name,
+      lots: Array.from({ length: f === 4 ? 4 : 6 }, (_, k) => {
+        const rooms = f === 4 ? 4 : r(1, 4);
+        return {
+          name: `${String.fromCharCode(65 + f)}${k + 1}`,
+          state: r.pick(f > 2 ? ['sold', 'sold', 'reserved', 'free'] : ['free', 'free', 'reserved', 'sold']),
+          rooms,
+          area: rooms * r(18, 24) + 10,
+          price: (rooms * r(18, 24) + 10) * r(42, 55) * 100,
+        };
+      }),
+    })),
+  }),
+  amortization: (r) => ({
+    type: 'amortization',
+    format: { currency: 'EUR' },
+    amount: r(18, 32) * 10000,
+    rate: r(28, 42) / 10,
+    years: 20,
+    insurance: 0.3,
+    start: 2026,
+  }),
+  debtratio: (r) => {
+    const income = r(38, 60) * 100;
+    return {
+      type: 'debtratio',
+      format: { currency: 'EUR' },
+      income,
+      charges: [
+        { name: 'Home loan', value: Math.round(income * (r(22, 30) / 100)) },
+        { name: 'Car loan', value: r(18, 32) * 10 },
+        { name: 'Student loan', value: r(8, 16) * 10 },
+      ],
+    };
+  },
+  borrowing: (r) => {
+    const base = r(30, 36) / 10;
+    return {
+      type: 'borrowing',
+      format: { currency: 'EUR', compact: true },
+      income: r(40, 60) * 100,
+      charges: r(0, 3) * 100,
+      insurance: 0.3,
+      deposit: r(20, 50) * 1000,
+      price: r(28, 38) * 10000,
+      rates: [10, 15, 20, 25].map((years, i) => ({ years, rate: Math.round((base + i * 0.15) * 100) / 100 })),
+    };
+  },
+  halving: (r) => ({ type: 'halving', height: r(905000, 935000) }),
+  volcone: (r) => {
+    const prices = [r(400, 600) * 100];
+    let mood = 1;
+    for (let i = 1; i < 400; i++) {
+      if (i % 60 === 0) mood = r(5, 25) / 10;
+      prices.push(Math.round(prices[i - 1] * (1 + ((r(0, 2000) - 1000) / 1000) * 0.03 * mood + 0.0004)));
+    }
+    return { type: 'volcone', prices };
+  },
+  wallet: (r) => ({
+    type: 'wallet',
+    format: { currency: 'EUR' },
+    data: [
+      ['Cedar', 'CDR'],
+      ['Nimbus', 'NMB'],
+      ['Quartz', 'QTZ'],
+      ['Harbor', 'HBR'],
+      ['Stable coin', 'USDX'],
+    ].map(([name, symbol], i) => {
+      const value = Math.round(r(10, 60) * 100 * (i ? 1 / (i + 1) : 2));
+      return {
+        name,
+        symbol,
+        value,
+        amount: Math.round((value / r(2, 900)) * 1000) / 1000,
+        change: symbol === 'USDX' ? 0 : r(-80, 90) / 10,
+        cost: Math.round(value * (r(60, 140) / 100)),
+      };
+    }),
+  }),
+  compound: (r) => ({
+    type: 'compound',
+    format: { currency: 'EUR' },
+    initial: r(1, 5) * 1000,
+    monthly: r(10, 30) * 10,
+    rate: r(30, 60) / 10,
+    years: 30,
+    goal: r(8, 14) * 10000,
+  }),
+  envelopes: (r) => ({
+    type: 'envelopes',
+    format: { currency: 'EUR' },
+    elapsed: r(40, 75) / 100,
+    data: [
+      ['Groceries', 450],
+      ['Rent', 900],
+      ['Transport', 120],
+      ['Eating out', 150],
+      ['Leisure', 100],
+      ['Clothes', 80],
+    ].map(([name, budget]) => ({
+      name: name as string,
+      budget: budget as number,
+      spent: Math.round((budget as number) * (r(20, 115) / 100)),
+    })),
+  }),
+  fxboard: (r) => ({
+    type: 'fxboard',
+    base: 'EUR',
+    amount: 100,
+    data: [
+      ['USD', 'US dollar', 1.08],
+      ['GBP', 'Pound sterling', 0.85],
+      ['CHF', 'Swiss franc', 0.95],
+      ['JPY', 'Yen', 162],
+      ['TND', 'Tunisian dinar', 3.36],
+      ['MAD', 'Moroccan dirham', 10.9],
+    ].map(([code, name, rate]) => {
+      let v = rate as number;
+      const history = Array.from({ length: 30 }, () => {
+        v *= 1 + (r(-100, 104) / 100) * 0.006;
+        return Number(v.toPrecision(4));
+      });
+      return { code: code as string, name: name as string, rate: history[29], history };
+    }),
+  }),
+  specmatrix: (r) => ({
+    type: 'specmatrix',
+    format: { currency: 'EUR' },
+    products: [
+      { name: 'Model S', price: r(30, 40) * 10, rating: r(36, 44) / 10 },
+      { name: 'Model M', price: r(45, 55) * 10, rating: r(38, 47) / 10, badge: 'Popular' },
+      { name: 'Model L', price: r(65, 80) * 10, rating: r(40, 48) / 10 },
+    ],
+    features: [
+      { name: 'Battery', values: [r(8, 12), r(14, 18), r(18, 24)], unit: 'h' },
+      { name: 'Weight', values: [r(180, 220), r(230, 260), r(280, 320)], unit: 'g', better: 'low' },
+      { name: 'Screen', values: [6.1, 6.4, 6.9], unit: '″' },
+      { name: 'Storage', values: [128, 256, 512], unit: 'GB' },
+      { name: 'Water resistant', values: [false, true, true] },
+      { name: 'Wireless charging', values: [false, false, true] },
+      { name: 'Colours', values: ['3', '5', '2'] },
+      { name: 'Warranty', values: [1, 2, 2], unit: 'yr' },
+    ],
+  }),
+  ratings: (r) => ({
+    type: 'ratings',
+    counts: [r(500, 900), r(200, 400), r(60, 140), r(20, 60), r(30, 90)],
+    aspects: [
+      { name: 'Quality', value: r(38, 48) / 10 },
+      { name: 'Value for money', value: r(32, 45) / 10 },
+      { name: 'Delivery', value: r(35, 49) / 10 },
+    ],
+  }),
+  pricetrack: (r) => {
+    const base = r(180, 260);
+    const data: { date: string; price: number }[] = [];
+    const at = (d: number) => new Date(Date.UTC(2026, 0, 1 + d)).toISOString().slice(0, 10);
+    let price = base;
+    for (let d = 0; d < 180; d += r(6, 14)) {
+      const sale = (d >= 40 && d < 54) || (d >= 130 && d < 144);
+      const hike = d >= 120 && d < 130;
+      price = sale ? Math.round(base * 0.78) : hike ? base + r(20, 40) : base + r(-8, 8);
+      data.push({ date: at(d), price });
+    }
+    data.push({ date: at(180), price });
+    return {
+      type: 'pricetrack',
+      format: { currency: 'EUR' },
+      data,
+      promos: [
+        { from: at(40), to: at(54), name: 'Spring sale' },
+        { from: at(130), to: at(144), name: 'Summer sale' },
+      ],
+    };
+  },
+  stocklevel: (r) => {
+    const at = (d: number) => new Date(Date.UTC(2026, 2, 1 + d)).toISOString().slice(0, 10);
+    const data: { date: string; stock: number }[] = [];
+    const orders: { placed: string; received: string; quantity: number }[] = [];
+    let stock = 420;
+    let dueDay = -1;
+    for (let d = 0; d < 90; d++) {
+      if (dueDay === d) {
+        stock += 400;
+        dueDay = -1;
+      }
+      stock = Math.max(0, stock - r(8, 22));
+      if (dueDay < 0 && stock <= 150) {
+        const lead = r(5, 11);
+        dueDay = d + lead;
+        orders.push({ placed: at(d), received: at(d + lead), quantity: 400 });
+      }
+      data.push({ date: at(d), stock });
+    }
+    return {
+      type: 'stocklevel',
+      data,
+      reorder: 150,
+      safety: 60,
+      max: 600,
+      orders: orders.filter((o) => o.received <= at(89)),
+    };
+  },
   // 3D (`import 'nervure/3d'`)
   pie3d: (r) => ({ type: 'pie3d', data: items(r, 5), explode: [0] }),
   donut3d: (r) => ({ type: 'donut3d', data: items(r, 6) }),
