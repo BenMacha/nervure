@@ -1452,6 +1452,286 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       ],
     },
   }),
+  // Health: made-up figures, plausible but of nobody.
+  bloodpressure: (r) => ({
+    type: 'bloodpressure',
+    data: ['1 Mar', '4 Mar', '8 Mar', '11 Mar', '15 Mar', '18 Mar', '22 Mar', '25 Mar', '29 Mar'].map((label, i) => {
+      const systolic = r(128, 146) - i * 2 + r(-4, 4);
+      return { label, systolic, diastolic: Math.round(systolic * 0.62) + r(-3, 4), pulse: r(62, 84) };
+    }),
+  }),
+  glucose: (r) => {
+    const meals = [
+      [7 * 60 + 30, 'Breakfast', r(55, 80)],
+      [12 * 60 + 45, 'Lunch', r(70, 110)],
+      [19 * 60 + 30, 'Dinner', r(60, 100)],
+    ] as const;
+    return {
+      type: 'glucose',
+      meals: meals.map(([t, name]) => ({
+        time: `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`,
+        name,
+      })),
+      data: Array.from({ length: 96 }, (_, i) => {
+        const t = i * 15;
+        const rise = meals.reduce(
+          (s, [m, , h]) => s + (t >= m ? h * ((t - m) / 50) * Math.exp(1 - (t - m) / 50) : 0),
+          0,
+        );
+        const dawn = t < 300 ? -r(10, 30) * Math.sin((t / 300) * Math.PI) : 0;
+        return { time: t, value: Math.round(105 + rise + dawn + r(-6, 6)) };
+      }),
+    };
+  },
+  hrzones: (r) => {
+    const target = [
+      ...Array<number>(10).fill(r(105, 120)),
+      ...Array<number>(30).fill(r(140, 150)),
+      ...Array<number>(8).fill(r(165, 178)),
+      ...Array<number>(12).fill(r(125, 135)),
+    ];
+    let v = 90;
+    return {
+      type: 'hrzones',
+      zones: [
+        { name: 'Z1 Easy', from: 95, to: 114 },
+        { name: 'Z2 Steady', from: 114, to: 133 },
+        { name: 'Z3 Tempo', from: 133, to: 152 },
+        { name: 'Z4 Hard', from: 152, to: 171 },
+        { name: 'Z5 Max', from: 171, to: 190 },
+      ],
+      data: target.map((t) => (v = Math.round(v + (t - v) * 0.3 + r(-3, 3)))),
+    };
+  },
+  bmi: (r) => ({ type: 'bmi', weight: r(64, 92), height: r(165, 182), previous: r(250, 290) / 10 }),
+  growth: (r) => {
+    const ages = [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60];
+    const median = [49.1, 65.7, 74, 80.7, 86.4, 90.7, 95.1, 99, 102.7, 106.2, 109.4];
+    const sd = [1.9, 2.3, 2.6, 2.9, 3.2, 3.5, 3.8, 4, 4.3, 4.5, 4.7];
+    const z = r(-6, 10) / 10;
+    return {
+      type: 'growth',
+      unit: 'cm',
+      yLabel: 'Height (cm)',
+      ages,
+      curves: [
+        ['P3', -1.88],
+        ['P15', -1.04],
+        ['P50', 0],
+        ['P85', 1.04],
+        ['P97', 1.88],
+      ].map(([name, k]) => ({
+        name: name as string,
+        data: median.map((m, i) => Math.round((m + (k as number) * sd[i]) * 10) / 10),
+      })),
+      child: [0, 2, 4, 6, 9, 12, 15, 18, 24, 30, 36].map((age, i) => {
+        const k = ages.findIndex((a) => a >= age);
+        const j = Math.max(0, k - 1);
+        const f = k === j ? 0 : (age - ages[j]) / (ages[k] - ages[j]);
+        const at = (v: number[]) => v[j] + (v[k] - v[j]) * f;
+        return { age, value: Math.round((at(median) + (z + i * 0.04) * at(sd)) * 10) / 10 };
+      }),
+    };
+  },
+  vaccines: (r) => {
+    const today = r(13, 17);
+    const doses = (...months: number[]) =>
+      months.map((month) => ({ month, given: month < today - 1 || (month <= today && r(0, 1) === 1) }));
+    return {
+      type: 'vaccines',
+      today,
+      ages: [
+        { label: 'Birth', month: 0 },
+        { label: '2 m', month: 2 },
+        { label: '4 m', month: 4 },
+        { label: '6 m', month: 6 },
+        { label: '12 m', month: 12 },
+        { label: '16 m', month: 16 },
+        { label: '6 y', month: 72 },
+        { label: '11 y', month: 132 },
+      ],
+      data: [
+        { name: 'Hepatitis B', doses: doses(0, 2, 6) },
+        { name: 'Diphtheria, tetanus', doses: doses(2, 4, 12, 72, 132) },
+        { name: 'Polio', doses: doses(2, 4, 12, 72) },
+        { name: 'Pneumococcal', doses: doses(2, 4, 12) },
+        { name: 'Measles, mumps', doses: doses(12, 16) },
+        {
+          name: 'Meningococcal',
+          doses: [
+            { month: 6, given: true },
+            { month: 12, given: false },
+          ],
+        },
+      ],
+    };
+  },
+  medication: (r) => {
+    const day = (n: number) =>
+      Array.from({ length: 7 }, (_, i) =>
+        i > 5 - n ? null : r.pick(['taken', 'taken', 'taken', 'taken', 'late', 'missed', 'taken'] as const),
+      );
+    return {
+      type: 'medication',
+      days: DAYS,
+      data: [
+        { name: 'Metformin 500 mg', time: '08:00', states: day(0) },
+        { name: 'Metformin 500 mg', time: '20:00', states: day(1) },
+        { name: 'Lisinopril 10 mg', time: '08:00', states: day(0) },
+        { name: 'Vitamin D', time: '12:00', states: day(0).map((k, i) => (i === 3 ? 'skipped' : k)) },
+      ],
+    };
+  },
+  painscale: (r) => ({ type: 'painscale', value: r(3, 8), previous: r(5, 9) }),
+  mood: (r) => ({
+    type: 'mood',
+    data: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'].map((d, i) => ({
+      label: `${d} Apr`,
+      mood: Math.max(1, Math.min(5, Math.round(3 + Math.sin(i / 2) + r(-10, 10) / 10))),
+    })),
+  }),
+  fever: (r) => {
+    const peak = r(390, 402) / 10;
+    const labels = [
+      'Mon 08',
+      'Mon 14',
+      'Mon 20',
+      'Tue 02',
+      'Tue 08',
+      'Tue 14',
+      'Tue 20',
+      'Wed 08',
+      'Wed 14',
+      'Wed 20',
+      'Thu 08',
+    ];
+    return {
+      type: 'fever',
+      data: labels.map((label, i) => ({
+        label,
+        value: Math.round((36.8 + (peak - 36.8) * Math.exp(-(((i - 3.5) / 2.4) ** 2)) + r(-2, 2) / 10) * 10) / 10,
+      })),
+      doses: [
+        { label: 'Mon 20', name: 'Paracetamol 1 g' },
+        { label: 'Tue 08', name: 'Paracetamol 1 g' },
+        { label: 'Tue 20', name: 'Paracetamol 1 g' },
+      ],
+    };
+  },
+  spo2: (r) => {
+    const dips = Array.from({ length: r(5, 8) }, () => [r(40, 410), r(4, 8), r(2, 4)]);
+    const base = r(95, 97);
+    return {
+      type: 'spo2',
+      start: '23:00',
+      data: Array.from({ length: 420 }, (_, i) => {
+        const dip = dips.reduce((s, [at, depth, width]) => s + depth * Math.exp(-(((i - at) / width) ** 2)), 0);
+        return Math.round(base + Math.sin(i / 37) * 0.8 + Math.sin(i / 11) * 0.4 - dip);
+      }),
+    };
+  },
+  stepcount: (r) => ({
+    type: 'stepcount',
+    goal: 8000,
+    data: DAYS.concat(DAYS).map((d, i) => ({
+      label: `${d.slice(0, 2)} ${i + 1}`,
+      steps: r(3500, 12500) + (i > 10 ? 3000 : 0),
+    })),
+  }),
+  macros: (r) => ({
+    type: 'macros',
+    goal: 2200,
+    data: [
+      { name: 'Protein', grams: r(80, 130), goal: 120 },
+      { name: 'Carbohydrates', grams: r(180, 280), goal: 250 },
+      { name: 'Fat', grams: r(50, 85), goal: 70 },
+    ],
+  }),
+  menstrual: (r) => ({ type: 'menstrual', length: r(27, 31), period: r(4, 6), day: r(6, 22) }),
+  wards: (r) => ({
+    type: 'wards',
+    data: [
+      ['Emergency', 18],
+      ['Cardiology', 24],
+      ['Surgery', 30],
+      ['Maternity', 16],
+      ['Paediatrics', 20],
+      ['Intensive care', 10],
+    ].map(([name, beds]) => {
+      const occupied = Math.min(beds as number, Math.round(((beds as number) * r(70, 100)) / 100));
+      return { name: name as string, beds: beds as number, occupied, reserved: r(0, 2), closed: r(0, 3) === 0 ? 2 : 0 };
+    }),
+  }),
+  triage: (r) => ({
+    type: 'triage',
+    data: [
+      { level: 1, waiting: r(0, 1), wait: r(0, 2), target: 1 },
+      { level: 2, waiting: r(1, 4), wait: r(6, 18), target: 10 },
+      { level: 3, waiting: r(5, 11), wait: r(35, 75), target: 60 },
+      { level: 4, waiting: r(8, 16), wait: r(70, 140), target: 120 },
+      { level: 5, waiting: r(3, 9), wait: r(90, 200), target: 240 },
+    ],
+  }),
+  epicurve: (r) => {
+    const start = new Date(2025, 0, 6).getTime();
+    const label = (from: number, i: number): string => {
+      const d = new Date(from + i * DAY);
+      return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+    };
+    const wave = (i: number, at: number, size: number, width: number) => size * Math.exp(-(((i - at) / width) ** 2));
+    const a = r(28, 36);
+    const b = r(76, 86);
+    return {
+      type: 'epicurve',
+      waves: [
+        { from: label(start, a - 20), to: label(start, a + 22), name: 'First wave' },
+        { from: label(start, b - 18), to: label(start, b + 20), name: 'Second wave' },
+      ],
+      data: Array.from({ length: 110 }, (_, i) => ({
+        label: label(start, i),
+        cases: Math.max(
+          0,
+          Math.round(
+            (wave(i, a, r(260, 340), 9) + wave(i, b, r(180, 260), 11) + 12) * (i % 7 > 4 ? 0.6 : 1) + r(-15, 15),
+          ),
+        ),
+      })),
+    };
+  },
+  dental: (r) => ({
+    type: 'dental',
+    data: [
+      { tooth: 16, state: 'filled' as const },
+      { tooth: 26, state: 'crown' as const },
+      { tooth: 36, state: r.pick(['caries', 'filled'] as const), note: 'Check in 6 months' },
+      { tooth: 46, state: 'root' as const },
+      { tooth: 18, state: 'missing' as const },
+      { tooth: 38, state: 'missing' as const },
+      { tooth: 47, state: 'implant' as const },
+      { tooth: 24, state: r.pick(['caries', 'healthy'] as const) },
+      { tooth: 11, state: r.pick(['filled', 'healthy'] as const) },
+    ],
+  }),
+  audiogram: (r) => {
+    const loss = [0, 0, 5, 15, 35, 50];
+    return {
+      type: 'audiogram',
+      right: loss.map((v) => v + r(0, 2) * 5),
+      left: loss.map((v, i) => v + r(0, 2) * 5 + (i > 3 ? 10 : 0)),
+    };
+  },
+  labpanel: (r) => ({
+    type: 'labpanel',
+    data: [
+      { name: 'Haemoglobin', value: r(118, 162) / 10, low: 12, high: 16, unit: 'g/dL', previous: 13.9 },
+      { name: 'White cells', value: r(38, 118) / 10, low: 4, high: 10, unit: '10⁹/L' },
+      { name: 'Platelets', value: r(140, 420), low: 150, high: 400, unit: '10⁹/L' },
+      { name: 'Glucose (fasting)', value: r(48, 72) / 10, low: 3.9, high: 5.6, unit: 'mmol/L', previous: 5.4 },
+      { name: 'Cholesterol', value: r(39, 66) / 10, low: 0, high: 5.2, unit: 'mmol/L', previous: 5.9 },
+      { name: 'Creatinine', value: r(55, 120), low: 60, high: 110, unit: 'µmol/L' },
+      { name: 'Vitamin D', value: r(30, 95), low: 50, high: 125, unit: 'nmol/L' },
+    ],
+  }),
 };
 
 /** A spec of this kind, from made-up data. */

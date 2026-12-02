@@ -146,6 +146,27 @@ const loaders: Record<string, Loader> = {
   seatmap: async () => (await import('./charts/domain/seatmap.ts')).seatmap,
   moon: async () => (await import('./charts/domain/moon.ts')).moon,
   cartogram: async () => (await import('./charts/map/cartogram.ts')).cartogram,
+  // Health
+  bloodpressure: async () => (await import('./charts/health/bloodpressure.ts')).bloodpressure,
+  glucose: async () => (await import('./charts/health/glucose.ts')).glucose,
+  hrzones: async () => (await import('./charts/health/hrzones.ts')).hrzones,
+  bmi: async () => (await import('./charts/health/bmi.ts')).bmi,
+  growth: async () => (await import('./charts/health/growth.ts')).growth,
+  vaccines: async () => (await import('./charts/health/vaccines.ts')).vaccines,
+  medication: async () => (await import('./charts/health/medication.ts')).medication,
+  painscale: async () => (await import('./charts/health/painscale.ts')).painscale,
+  mood: async () => (await import('./charts/health/mood.ts')).mood,
+  fever: async () => (await import('./charts/health/fever.ts')).fever,
+  spo2: async () => (await import('./charts/health/spo2.ts')).spo2,
+  stepcount: async () => (await import('./charts/health/stepcount.ts')).stepcount,
+  macros: async () => (await import('./charts/health/macros.ts')).macros,
+  menstrual: async () => (await import('./charts/health/menstrual.ts')).menstrual,
+  wards: async () => (await import('./charts/health/wards.ts')).wards,
+  triage: async () => (await import('./charts/health/triage.ts')).triage,
+  epicurve: async () => (await import('./charts/health/epicurve.ts')).epicurve,
+  dental: async () => (await import('./charts/health/dental.ts')).dental,
+  audiogram: async () => (await import('./charts/health/audiogram.ts')).audiogram,
+  labpanel: async () => (await import('./charts/health/labpanel.ts')).labpanel,
 };
 
 const ready = new Map<string, Promise<void>>();
