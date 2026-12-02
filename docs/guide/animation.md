@@ -36,7 +36,7 @@ The room of the chart is kept while it waits, so nothing on the page jumps.
 | `stagger` | `false` moves every mark together |
 | `easing` | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`, `bounce`, `elastic`, or any CSS easing such as `cubic-bezier(.34,1.56,.64,1)` |
 | `effect` | `fade` replaces movement by a fade |
-| `loop` | plays the entrance again and again, with a pause between two runs |
+| `loop` | plays the entrance again and again, with a pause between two runs; `update()` and `refresh()` start it again with the new data, `destroy()` stops it |
 | `line` | how the lines of `xy` charts come in: `trace` (default), `grow` or `draw` |
 
 ## Easing

@@ -18,7 +18,7 @@
     },
     "importmap": {
       "@hotwired/stimulus": "^3.0.0",
-      "nervure": "^0.11.0"
+      "nervure": "^0.12.0"
     }
   },
   "scripts": {

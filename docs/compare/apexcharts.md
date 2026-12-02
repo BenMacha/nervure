@@ -14,7 +14,7 @@ ApexCharts draws interactive SVG charts with a toolbar, zoom and selection, and 
 | License | MIT for everything | dual license: free under 2 million US dollars of yearly revenue, paid above, OEM license to ship inside a product ([LICENSE.md](https://github.com/apexcharts/apexcharts.js/blob/main/LICENSE.md)) |
 | Maps, flows, diagrams | yes | other products, or no |
 | Zoom and selection | drag to zoom | more complete |
-| One chart alone | 11 to 13 kB | 276 kB gzipped for the whole library (8.10.0) |
+| One chart alone | 13 to 15 kB | 276 kB gzipped for the whole library (8.10.0) |
 | Server events and WebSocket | helpers | your code |
 
 ## Moving

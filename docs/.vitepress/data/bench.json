@@ -1,64 +1,64 @@
 {
   "date": "2026-12-02",
-  "machine": "unknown, Node v22.23.5",
+  "machine": "Apple M4 Pro, Node v24.22.2",
   "bundles": [
     {
       "name": "One chart: gauge",
-      "minified": 27317,
-      "gzip": 11506,
-      "brotli": 10429,
-      "build": 10
+      "minified": 32099,
+      "gzip": 13559,
+      "brotli": 12354,
+      "build": 5
     },
     {
       "name": "One chart: pie",
-      "minified": 29878,
-      "gzip": 12621,
-      "brotli": 11430,
-      "build": 9
+      "minified": 36275,
+      "gzip": 15293,
+      "brotli": 13914,
+      "build": 4
     },
     {
       "name": "Lines and bars",
-      "minified": 47907,
-      "gzip": 19560,
-      "brotli": 17682,
-      "build": 9
+      "minified": 58864,
+      "gzip": 24115,
+      "brotli": 21823,
+      "build": 10
     },
     {
       "name": "Candlestick",
-      "minified": 32297,
-      "gzip": 13499,
-      "brotli": 12234,
-      "build": 8
+      "minified": 37131,
+      "gzip": 15564,
+      "brotli": 14173,
+      "build": 5
     },
     {
       "name": "Map",
-      "minified": 36772,
-      "gzip": 15209,
-      "brotli": 13749,
-      "build": 8
+      "minified": 41530,
+      "gzip": 17243,
+      "brotli": 15636,
+      "build": 4
     },
     {
       "name": "Every chart",
-      "minified": 478694,
-      "gzip": 171692,
-      "brotli": 143025,
-      "build": 69
+      "minified": 492879,
+      "gzip": 177069,
+      "brotli": 148146,
+      "build": 26
     },
     {
       "name": "Live data only",
       "minified": 2395,
-      "gzip": 1126,
+      "gzip": 1128,
       "brotli": 1019,
       "build": 2
     }
   ],
   "lazy": {
-    "entry": 13926,
+    "entry": 15908,
     "files": 229
   },
   "draw": {
-    "charts": 214,
-    "median": 0.8,
-    "slowest": 9.2
+    "charts": 216,
+    "median": 0.6,
+    "slowest": 9.4
   }
 }
