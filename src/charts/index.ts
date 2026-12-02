@@ -11,3 +11,5 @@ import './domain/index.ts';
 import './time/index.ts';
 // Places
 import './places/index.ts';
+// Health
+import './health/index.ts';

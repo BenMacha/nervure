@@ -23,6 +23,9 @@ export type * from './specs/time.ts';
 // Places
 import type { PlacesCharts } from './specs/places.ts';
 export type * from './specs/places.ts';
+// Health
+import type { HealthCharts } from './specs/health.ts';
+export type * from './specs/health.ts';
 /** Colours and fonts. Every field is optional when passed by the caller. */
 export interface Theme {
   strong: string;
@@ -322,6 +325,8 @@ export type ChartSpec =
   | TimeCharts
   // Places
   | PlacesCharts
+  // Health
+  | HealthCharts
   | CustomSpec;
 
 export interface AnimationOptions {
