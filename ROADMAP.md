@@ -8,6 +8,7 @@ What is planned, in order. Open an issue before you start on one of these, so th
 - 0.8: thinning of long series, Kagi chart, Kanban board, shaded zones, SVG export accepted by every program
 - 0.9: 150 charts and maps (136 types)
 - 0.10: 214 charts and maps (199 types): Health, Places and Sport families, seven more maps
+- 0.11: Mermaid import (`nervure/mermaid`): flowcharts, sequence, Gantt, timeline, mindmap, pie, journey, quadrant, ER, Kanban, XY and Sankey diagrams as specs
 
 ### 0.9: reading
 
