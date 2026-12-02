@@ -20,6 +20,9 @@ export type * from './specs/grid.ts';
 export type * from './specs/map.ts';
 export type * from './specs/domain.ts';
 export type * from './specs/time.ts';
+// Health
+import type { HealthCharts } from './specs/health.ts';
+export type * from './specs/health.ts';
 /** Colours and fonts. Every field is optional when passed by the caller. */
 export interface Theme {
   strong: string;
@@ -317,6 +320,8 @@ export type ChartSpec =
   | MapCharts
   | DomainCharts /* families */
   | TimeCharts
+  // Health
+  | HealthCharts
   | CustomSpec;
 
 export interface AnimationOptions {
