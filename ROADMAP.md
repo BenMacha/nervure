@@ -7,6 +7,7 @@ What is planned, in order. Open an issue before you start on one of these, so th
 - 0.4 to 0.7: 87 chart types, maps of 239 countries, live data, figures that count, zoom for every chart, dashboard templates by trade, true sizes on maps, MCP server
 - 0.8: thinning of long series, Kagi chart, Kanban board, shaded zones, SVG export accepted by every program
 - 0.9: 150 charts and maps (136 types)
+- 0.10: 214 charts and maps (199 types): Health, Places and Sport families, seven more maps
 
 ### 0.9: reading
 
