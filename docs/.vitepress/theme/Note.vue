@@ -13,7 +13,7 @@ onMounted(() => { const o = new IntersectionObserver((e) => { if (e[0].isInterse
 </template>
 
 <style scoped>
-.note { display: inline-flex; align-items: center; gap: 6px; font-family: 'Mynerve', cursive; font-size: 20px; line-height: 1.15; color: var(--sap-ink); }
+.note { display: inline-flex; align-items: center; gap: 6px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 27px; line-height: 1.15; color: var(--sap-ink); }
 .note-down, .note-up { flex-direction: column; align-items: flex-start; }
 .note-up { flex-direction: column-reverse; }
 .note-left { flex-direction: row-reverse; }

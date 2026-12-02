@@ -17,7 +17,7 @@ A leaf whose main vein is a line chart, and a name written in one stroke that en
 | <span style="font-family:'Familjen Grotesk Variable';font-size:22px">Familjen Grotesk</span> | titles |
 | <span style="font-size:19px">Atkinson Hyperlegible</span> | text and labels of charts, made by the Braille Institute to be easy to read |
 | <code style="font-size:16px">Atkinson Hyperlegible Mono</code> | code |
-| <span style="font-family:'Mynerve';font-size:24px">Mynerve</span> | notes by hand, a few words at a time |
+| <span style="font-family:'Caveat';font-weight:700;font-size:26px">Caveat</span> | notes by hand, a few words at a time |
 
 All four are free (SIL Open Font License) and served from this site.
 
