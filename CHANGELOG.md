@@ -2,6 +2,22 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.10.0 - 2026-12-02
+
+### Added
+
+- 63 new chart types and one new gallery entry: 214 charts and maps in all (199 types)
+  - Health (new `health` family, 20): blood pressure, glucose, heart rate zones, BMI, growth percentiles, vaccines, medication, pain scale, mood, fever, oxygen saturation, steps, nutrition, cycle wheel, hospital wards, emergency triage, epidemic curve, dental chart, audiogram, lab panel
+  - Places (new `places` family, 19): transit map, departures board, stadium, car park, warehouse, meeting rooms, queues, lifts, property card, neighbourhood flower, skyline, bus line, exhibition hall, marina, energy label, travel time rings, route steps, train crowding, train graph
+  - Sport (new `sport` family, 18): shot map, pass network, touch map, basketball shots, tennis score and serves, swimming, track race, cycling stage, golf, running splits, match timeline, pizza, face-off, win probability, fight card, chess evaluation, medal table
+  - Maps (6): flow, spike, dot density, hexbin, pin and pie maps; choropleth gallery entry for `map`
+
+### Changed
+
+- The browser one-file build no longer carries the made-up data and the dashboard templates: they are in `cdn/nervure.samples.min.js`, to load after `cdn/nervure.min.js` for `nervure.sample()` and `nervure.template()`. Imports from `nervure/samples` and `nervure/templates` are unchanged.
+- Budget of the one-file build: 180 kB gzipped (173 kB with 199 types).
+- The thresholds of the health charts (blood pressure, BMI, hearing loss, fertile window) are general display rules, not medical advice.
+
 ## 0.9.0 - 2026-12-02
 
 ### Added

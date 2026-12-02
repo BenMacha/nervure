@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "machine": "unknown, Node v22.23.5",
   "bundles": [
     {
@@ -14,35 +14,35 @@
       "minified": 29878,
       "gzip": 12621,
       "brotli": 11430,
-      "build": 10
+      "build": 9
     },
     {
       "name": "Lines and bars",
       "minified": 47907,
       "gzip": 19560,
       "brotli": 17682,
-      "build": 10
+      "build": 9
     },
     {
       "name": "Candlestick",
       "minified": 32297,
       "gzip": 13499,
       "brotli": 12234,
-      "build": 9
+      "build": 8
     },
     {
       "name": "Map",
-      "minified": 36685,
-      "gzip": 15176,
-      "brotli": 13720,
-      "build": 9
+      "minified": 36772,
+      "gzip": 15209,
+      "brotli": 13749,
+      "build": 8
     },
     {
       "name": "Every chart",
-      "minified": 309059,
-      "gzip": 110038,
-      "brotli": 92775,
-      "build": 54
+      "minified": 478694,
+      "gzip": 171692,
+      "brotli": 143025,
+      "build": 69
     },
     {
       "name": "Live data only",
@@ -53,12 +53,12 @@
     }
   ],
   "lazy": {
-    "entry": 12661,
-    "files": 160
+    "entry": 13926,
+    "files": 229
   },
   "draw": {
-    "charts": 150,
-    "median": 0.7,
-    "slowest": 9.9
+    "charts": 214,
+    "median": 0.8,
+    "slowest": 9.2
   }
 }

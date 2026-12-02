@@ -47,22 +47,27 @@ export function projectionOf(
   }
 }
 
-/** Scale and offset that make the map fill the drawing. */
-function fitTo(c: Ctx, project: Projection, features: GeoFeature[], height: number): (p: Projected) => Projected {
+/** Scale and offset that make the map, and some more places, fill the drawing. */
+export function fitTo(
+  c: Ctx,
+  project: Projection,
+  features: GeoFeature[],
+  height: number,
+  more: number[][] = [],
+): (p: Projected) => Projected {
   let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
   if (project.edge) [x0, y0, x1, y1] = [-1, -1, 1, 1];
   else
-    for (const f of features)
-      for (const l of linesOf(f))
-        for (const [lon, lat] of l.points) {
-          const p = project(lon, lat);
-          if (p) {
-            x0 = Math.min(x0, p[0]);
-            x1 = Math.max(x1, p[0]);
-            y0 = Math.min(y0, p[1]);
-            y1 = Math.max(y1, p[1]);
-          }
+    for (const points of [...features.flatMap((f) => linesOf(f).map((l) => l.points)), more])
+      for (const [lon, lat] of points) {
+        const p = project(lon, lat);
+        if (p) {
+          x0 = Math.min(x0, p[0]);
+          x1 = Math.max(x1, p[0]);
+          y0 = Math.min(y0, p[1]);
+          y1 = Math.max(y1, p[1]);
         }
+      }
   if (!Number.isFinite(x0)) return (p) => p;
   const k = Math.min((c.w - 8) / (x1 - x0 || 1), (height - 8) / (y1 - y0 || 1)) * c.view.scale;
   return (p) => [c.w / 2 + c.view.x + (p[0] - (x0 + x1) / 2) * k, height / 2 + c.view.y + (p[1] - (y0 + y1) / 2) * k];
@@ -284,8 +289,22 @@ export function drawScale(c: Ctx, colors: string[], lo: number, hi: number): voi
   text(c, x + w, y + 21, c.fmt(hi), g, { anchor: 'end', size: 11 });
 }
 
+/** Zooms by `k` around a point of the drawing; a globe stays in the middle. */
+export function zoomAt(c: Ctx, k: number, px: number, py: number, height: number, globe = false): void {
+  const v = c.view;
+  const next = Math.max(1, Math.min(24, v.scale * k));
+  const f = next / v.scale;
+  const dx = px - c.w / 2;
+  const dy = py - height / 2;
+  v.x = globe || next === 1 ? 0 : dx - (dx - v.x) * f;
+  v.y = globe || next === 1 ? 0 : dy - (dy - v.y) * f;
+  v.scale = next;
+  c.hide();
+  c.redraw();
+}
+
 /** Drag, ctrl + wheel, and three buttons. The plain wheel keeps scrolling the page. */
-function controls(
+export function controls(
   c: Ctx,
   back: SVGElement,
   map: SVGElement,
@@ -300,14 +319,7 @@ function controls(
     c.redraw();
   };
   const zoomBy = (k: number, px = c.w / 2, py = height / 2) => {
-    const next = Math.max(1, Math.min(24, v.scale * k));
-    const f = next / v.scale;
-    const dx = px - c.w / 2;
-    const dy = py - height / 2;
-    v.x = globe || next === 1 ? 0 : dx - (dx - v.x) * f;
-    v.y = globe || next === 1 ? 0 : dy - (dy - v.y) * f;
-    v.scale = next;
-    redraw();
+    zoomAt(c, k, px, py, height, globe);
   };
   const reset = () => {
     v.scale = 1;

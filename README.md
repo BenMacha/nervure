@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
-<p align="center"><b>Animated SVG charts, maps and diagrams for every framework.</b><br>150 charts and maps (136 types), live data, dashboards, SVG, PNG and CSV export. No dependency. For every framework.</p>
+<p align="center"><b>Animated SVG charts, maps and diagrams for every framework.</b><br>214 charts and maps (199 types), live data, dashboards, SVG, PNG and CSV export. No dependency. For every framework.</p>
 
 <p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/charts/">Charts</a> · <a href="https://nervure.benmacha.tn/editor">Editor</a> · <a href="https://nervure.benmacha.tn/ai/">AI assistants</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
 
@@ -193,8 +193,9 @@ You only ship what you draw.
 | One chart (gauge, pie, candlestick) | 11 to 13 kB |
 | Lines, areas and bars | 20 kB |
 | Maps | 15 kB |
-| All 136 types | 110 kB |
-| The one-file build, with dashboards, maps, samples and templates | 128 kB |
+| All 199 types | 172 kB |
+| The one-file build, with dashboards and maps | 173 kB |
+| Its made-up data and dashboard templates, in a second file | 26 kB |
 
 ```ts
 // Pick your charts
