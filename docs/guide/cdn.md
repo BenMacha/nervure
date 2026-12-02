@@ -24,8 +24,14 @@ The web component is included:
 In production, name a version: the file never changes.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/nervure@0.9.0"></script>
-<script src="https://unpkg.com/nervure@0.9.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/nervure@0.10.0"></script>
+<script src="https://unpkg.com/nervure@0.10.0"></script>
 ```
 
-Live data is included too: `nervure.live`, `nervure.poll`, `nervure.events`, `nervure.socket` and `nervure.append`, and so are `createDashboard`, `loadMap` and `sample`.
+Live data is included too: `nervure.live`, `nervure.poll`, `nervure.events`, `nervure.socket` and `nervure.append`, and so are `createDashboard` and `loadMap`.
+
+The made-up data of every chart sits in a second file, so the main one stays lighter. Load it after the first one and `nervure.sample(kind, seed)` and the dashboard templates (`nervure.template(name)`) are there:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/nervure@0.10.0/cdn/nervure.samples.min.js"></script>
+```

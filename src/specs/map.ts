@@ -78,4 +78,98 @@ export interface CartogramSpec extends Base {
   outline?: boolean;
   onFeatureClick?: (id: string, feature: GeoFeature) => void;
 }
-export type MapCharts = MapSpec | CartogramSpec;
+export type MapCharts =
+  MapSpec | CartogramSpec | FlowMapSpec | SpikeMapSpec | DotDensitySpec | HexbinMapSpec | PinMapSpec | PieMapSpec;
+
+// Maps
+/** A pale map under the marks of the next types; without `geo`, the marks alone. */
+export interface MapBase extends Base {
+  geo?: FeatureCollection | Topology;
+  object?: string;
+  projection?: MapSpec['projection'];
+  rotate?: [number, number];
+  key?: string;
+  nameKey?: string;
+  /** Buttons, drag, and ctrl + wheel, as on `map`. */
+  zoom?: boolean;
+}
+export interface MapFlow {
+  /** `id` (else `label`) of a place. */
+  from: string;
+  to: string;
+  value: number;
+  color?: string;
+}
+/** Curved arrows from place to place, as wide as their volume. */
+export interface FlowMapSpec extends MapBase {
+  type: 'flowmap';
+  places: MapPoint[];
+  flows: MapFlow[];
+  /** Arrow heads: true by default. */
+  arrows?: boolean;
+  /** The places the flows leave from, which can be switched off. */
+  legend?: boolean;
+  onFlowClick?: (flow: MapFlow) => void;
+}
+/** A spike at each place, as tall as its value. */
+export interface SpikeMapSpec extends MapBase {
+  type: 'spikemap';
+  /** Value of each feature, by `key`: its spike stands at its middle. */
+  values?: Record<string, number | null>;
+  points?: MapPoint[];
+  color?: string;
+  /** A spike of the largest value, with its figure. */
+  legend?: boolean;
+  onPointClick?: (point: MapPoint) => void;
+}
+export interface DotSeries {
+  name: string;
+  /** Count of each feature, by `key`. */
+  values: Record<string, number | null>;
+  color?: string;
+}
+/** Dots scattered inside each place; one dot stands for `per`. */
+export interface DotDensitySpec extends MapBase {
+  type: 'dotdensity';
+  geo: FeatureCollection | Topology;
+  /** One group, or several, each with its colour. */
+  series: DotSeries[];
+  /** What one dot stands for; about 1,500 dots by default. */
+  per?: number;
+  /** Groups that can be switched off, and what a dot stands for: true by default. */
+  legend?: boolean;
+}
+/** Hexagons over the map, as dark as the number of points (or their sum) inside. */
+export interface HexbinMapSpec extends MapBase {
+  type: 'hexbinmap';
+  points: { lon: number; lat: number; value?: number }[];
+  /** Radius of a hexagon in pixels: 10 by default. */
+  radius?: number;
+  color?: string | string[];
+  legend?: boolean;
+}
+/** Pins that gather into numbered circles when they are close; a circle opens on zoom, a pin opens a card. */
+export interface PinMapSpec extends MapBase {
+  type: 'pinmap';
+  points: MapPoint[];
+  /** Distance in pixels under which pins gather: 32 by default, 0 never. */
+  cluster?: number;
+  onPointClick?: (point: MapPoint) => void;
+}
+export interface PiePlace {
+  label: string;
+  lon: number;
+  lat: number;
+  /** One value for each of `names`. */
+  values: (number | null)[];
+}
+/** A small pie at each place, as large as its total. */
+export interface PieMapSpec extends MapBase {
+  type: 'piemap';
+  names: string[];
+  places: PiePlace[];
+  colors?: string[];
+  /** The names, which can be switched off: true by default. */
+  legend?: boolean;
+  onPointClick?: (place: PiePlace) => void;
+}

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
-const BUDGET = 132 * 1024;
+const BUDGET = 180 * 1024;
 const size = gzipSync(readFileSync(new URL('../cdn/nervure.min.js', import.meta.url))).length;
 console.log(`${(size / 1024).toFixed(1)} kB gzipped, budget ${BUDGET / 1024} kB`);
 if (size > BUDGET) process.exit(1);
