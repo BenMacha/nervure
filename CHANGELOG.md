@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.13.0 - 2026-12-02
+
+### Added
+- **3D charts, in their own entry `nervure/3d`** (or `cdn/nervure.3d.min.js` after `nervure.min.js`, 14.5 kB gzipped; the main file does not grow): `pie3d`, `donut3d`, `columns3d` (`shape: box | cylinder | cone | pyramid`), `stacked3d` (`percent`), `ribbon3d`, `surface3d` (`wireframe`), `scatter3d` (`drops`), `pyramid3d`, `funnel3d` and `map3d`, drawn in SVG with light and shade from the palette. All take `view: { azimuth, elevation }`. With `rotate: true` a drag turns the view, and so do the arrow keys on the turn button; the chart is drawn again from the new eye. Tooltips, keyboard reading, legend, exports and `nervure/lazy` work as for every chart. A "3D" group in the gallery (`bars3d` moved into it, 230 entries, 209 types) and a guide page, `/guide/3d`, which also says when 3D is a bad idea.
+
 ## 0.12.0 - 2026-12-02
 
 What Chart.js does and nervure did not: events on marks, a tooltip you control, legend options, plugins, stack groups, colours worked out from values, point shapes, richer axes, line segments, and more ways to animate.
