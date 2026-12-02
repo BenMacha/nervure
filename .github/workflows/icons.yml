@@ -1,0 +1,29 @@
+# Publishes @nervure/icons (packages/icons) when a tag `icons-v1.2.3` is pushed.
+name: Release icons
+on:
+  push: { tags: ['icons-v*'] }
+permissions: { contents: write, id-token: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: packages/icons } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
+      # The package builds and tests with the tools of the repository
+      - run: npm ci
+        working-directory: .
+      - run: npm run check
+      - name: The tag matches package.json
+        run: test "icons-v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: GitHub release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          awk -v v="## ${GITHUB_REF_NAME#icons-v} " 'index($0, v) == 1 { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md > notes.md
+          npm pack
+          gh release create "$GITHUB_REF_NAME" cdn/nervure-icons.min.js nervure-icons-*.tgz --title "@nervure/icons ${GITHUB_REF_NAME#icons-v}" --notes-file notes.md --latest=false
+      # No token: npm trusts this workflow (npmjs.com, package settings of @nervure/icons, Trusted publisher).
+      - name: npm
+        if: vars.NPM_PUBLISH == 'true'
+        run: npm publish --provenance --access public

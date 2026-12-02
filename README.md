@@ -175,6 +175,8 @@ createDashboard(host, { link: true, editable: true, items: [
 ] });
 ```
 
+Icons too: [`@nervure/icons`](https://nervure.benmacha.tn/icons/), 134 animated SVG icons of the same family, in [`packages/icons`](packages/icons/README.md).
+
 ## AI assistants
 
 ```bash

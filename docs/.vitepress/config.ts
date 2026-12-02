@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 import { groups } from './data/catalog';
 import pkg from '../../package.json';
@@ -5,6 +6,7 @@ import pkg from '../../package.json';
 const description = 'Open source SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. MIT.';
 const url = 'https://nervurejs.github.io';
 const person = { '@type': 'Person', name: 'Ali Ben Macha', url: 'https://benmacha.tn' };
+const icons = (file: string) => fileURLToPath(new URL(`../../packages/icons/src/${file}`, import.meta.url));
 const clean = (path: string) => path.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
 
 export default defineConfig({
@@ -17,7 +19,16 @@ export default defineConfig({
   // Files of the repository, linked from the pages that include them
   ignoreDeadLinks: [/AGENTS/, /CODE_OF_CONDUCT/, /SECURITY/, /LICENSE/],
   sitemap: { hostname: url },
-  vite: { build: { chunkSizeWarningLimit: 900 } },
+  vite: {
+    build: { chunkSizeWarningLimit: 900 },
+    // The icons are read from their folder, not from npm: the site shows the code of the branch
+    resolve: {
+      alias: [
+        { find: /^@nervure\/icons$/, replacement: icons('index.ts') },
+        { find: /^@nervure\/icons\/vue$/, replacement: icons('vue.ts') },
+      ],
+    },
+  },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'nervure for AI assistants' }],
@@ -47,7 +58,7 @@ export default defineConfig({
   themeConfig: {
     logo: { light: '/wordmark.svg', dark: '/wordmark-dark.svg', alt: 'nervure' },
     search: { provider: 'local', options: { _render(src, env, md) { const html = md.render(src, env); return env.relativePath?.startsWith('maps/') ? html.split('<h2')[0] : html; } } },
-    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Dashboards', link: '/dashboards/' }, { text: 'Maps', link: '/maps/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' },
+    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Dashboards', link: '/dashboards/' }, { text: 'Maps', link: '/maps/' }, { text: 'Icons', link: '/icons/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' },
       // the version of package.json, so the bar follows each release
       {
         text: `v${pkg.version}`,
@@ -59,6 +70,7 @@ export default defineConfig({
       },
     ],
     sidebar: {
+      '/icons/': [{ text: 'Icons', items: [{ text: 'Every icon', link: '/icons/' }, { text: 'Guide', link: '/icons/guide' }] }],
       '/charts/': groups.map((g) => ({ text: g.name, collapsed: true, items: g.entries.map((e) => ({ text: e.title, link: `/charts/${e.id}` })) })),
       '/maps/': [{ text: 'Maps', items: [{ text: 'Every map', link: '/maps/' }, { text: 'World', link: '/maps/world' }, { text: 'Continents', link: '/maps/continents' }, { text: 'True size', link: '/maps/true-size' }, { text: 'French departments', link: '/maps/france-departments' }, { text: 'How maps work', link: '/guide/maps' }] }],
       '/': [
