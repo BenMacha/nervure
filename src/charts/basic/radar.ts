@@ -1,5 +1,6 @@
 import { hover, legend, text, type Ctx } from '../../core/context.ts';
 import { fit, svgEl } from '../../core/dom.ts';
+import { marker } from '../../core/marker.ts';
 import { polar, linePath } from '../../core/path.ts';
 import { niceDomain } from '../../core/scale.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
@@ -10,7 +11,15 @@ function draw(c: Ctx, input: RadarSpec): void {
   const s = { ...input, series: all.filter((x) => !c.hidden.has(x.name)) };
   const n = s.indicators.length;
   if (!n) return;
-  const bottom = all.length > 1 ? legend(c, all, true) : 0;
+  const shapeOf = (x: (typeof all)[number]) => (typeof x.dots === 'object' ? (x.dots.shape ?? 'circle') : undefined);
+  const bottom =
+    all.length > 1
+      ? legend(
+          c,
+          all.map((x) => ({ name: x.name, color: x.color, shape: shapeOf(x) })),
+          true,
+        )
+      : 0;
   const cx = c.w / 2;
   const cy = (c.h - bottom) / 2;
   const r = Math.max(10, Math.min(c.w / 2 - 80, cy - 26));
@@ -58,10 +67,20 @@ function draw(c: Ctx, input: RadarSpec): void {
       },
       marks,
     );
-    if (c.anim) {
-      p.style.transformOrigin = `${cx}px ${cy}px`;
-      c.animate(p, [{ transform: 'scale(0)' }, { transform: 'none' }], 800, k * 120);
+    const dots = x.dots ? svgEl('g', { 'data-series': x.name }, marks) : null;
+    if (dots) {
+      const style = typeof x.dots === 'object' ? x.dots : {};
+      const size = Number.isFinite(style.size) ? Math.max(1, Math.min(20, style.size!)) : 4;
+      s.indicators.forEach((_, i) => {
+        const [px, py] = at(i, x.values[i] ?? 0);
+        marker(style.shape, px, py, size, { fill: x.color, stroke: c.theme.halo, 'stroke-width': 1.5 }, dots);
+      });
     }
+    if (c.anim)
+      for (const e of dots ? [p, dots] : [p]) {
+        e.style.transformOrigin = `${cx}px ${cy}px`;
+        c.animate(e, [{ transform: 'scale(0)' }, { transform: 'none' }], 800, k * 120);
+      }
   });
   const zone = svgEl('circle', { cx, cy, r: r + 10, fill: 'transparent', 'data-part': 'hover' }, c.svg);
   hover(c, zone, (px, py) => {

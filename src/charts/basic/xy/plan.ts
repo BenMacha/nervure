@@ -2,12 +2,30 @@ import { isNum, legend, SIZE, type Ctx } from '../../../core/context.ts';
 import { textWidth } from '../../../core/dom.ts';
 import { toFormatter } from '../../../core/format.ts';
 import { axisDomain, linear, logarithmic, type Domain } from '../../../core/scale.ts';
-import { timeFormat, timesOf, toTime } from '../../../core/time.ts';
-import type { Segment, Series, XYSpec } from '../../../types.ts';
-import { pick, thinIndexes } from './thin.ts';
+import { isoDate, timeFormat, timesOf, toTime } from '../../../core/time.ts';
+import type { ColorFn, Segment, Series, XYSpec } from '../../../types.ts';
+import { pick, thinIndexes, type PlainXY } from './thin.ts';
+
+/** Colours given as functions become one colour by point, worked out on the whole data (indexes stay those of `data`). */
+export function painted(s: XYSpec): PlainXY {
+  const names = s.categories.map((k) => (k instanceof Date ? isoDate(k.getTime()) : String(k)));
+  return {
+    ...s,
+    series: s.series.map((x) => {
+      const by = (f: ColorFn) => x.data.map((v, i) => (isNum(v) ? f(v, i, names[i] ?? '') : undefined));
+      const own = typeof x.colors === 'function' ? by(x.colors) : x.colors;
+      const base = typeof x.color === 'function' ? by(x.color) : undefined;
+      return {
+        ...x,
+        color: base ? base.find((v) => typeof v === 'string') : (x.color as string | undefined),
+        colors: base ? base.map((v, i) => own?.[i] ?? v) : own,
+      };
+    }),
+  };
+}
 
 /** The categories between two indexes, with their values. */
-function between(s: XYSpec, [from, to]: [number, number]): XYSpec {
+function between(s: PlainXY, [from, to]: [number, number]): PlainXY {
   const cut = <T>(a: T[] | undefined) => a?.slice(from, to + 1);
   return {
     ...s,
@@ -22,32 +40,37 @@ function between(s: XYSpec, [from, to]: [number, number]): XYSpec {
   };
 }
 
-/** `stacked: 'percent'`: bars become shares of their category, the figure stays in the tooltip. */
-function shares(s: XYSpec, c: Ctx): XYSpec {
+/** `stacked: 'percent'`: bars become shares of their category (of their stack), the figure stays in the tooltip. */
+function shares(s: PlainXY, c: Ctx): PlainXY {
   if (s.stacked !== 'percent') return s;
   const bars = s.series.filter((x) => x.kind === 'bar' && !c.hidden.has(x.name));
-  const totals = s.categories.map((_, i) => bars.reduce((t, b) => t + Math.abs(b.data[i] ?? 0), 0));
-  const share = (v: number | null, i: number) => (isNum(v) && totals[i] ? (Math.abs(v) / totals[i]) * 100 : null);
+  const total = (i: number, stack = '') =>
+    bars.reduce((t, b) => ((b.stack ?? '') === stack ? t + Math.abs(b.data[i] ?? 0) : t), 0);
   const write = toFormatter({ percent: true, decimals: [0, 1] }, c.locale);
   return {
     ...s,
     axes: [{ min: 0, max: 100, format: { percent: true, decimals: 0 }, ...s.axes?.[0] }, ...(s.axes?.slice(1) ?? [])],
-    series: s.series.map((x) =>
-      x.kind === 'bar'
+    series: s.series.map((x) => {
+      const share = (v: number | null, i: number) => {
+        const t = total(i, x.stack);
+        return isNum(v) && t ? (Math.abs(v) / t) * 100 : null;
+      };
+      return x.kind === 'bar'
         ? {
             ...x,
             data: x.data.map(share),
             labels: x.data.map((v, i) => (isNum(v) ? `${write(share(v, i) ?? 0)} (${c.fmt(v, x.name)})` : undefined)),
           }
-        : x,
-    ),
+        : x;
+    }),
   };
 }
 
 /** Everything the parts of the chart share: what is shown, the scales and the room left to the drawing. */
 export function makePlan(c: Ctx, whole: XYSpec) {
   const range = whole.zoom && c.view.range && c.view.range[1] < whole.categories.length ? c.view.range : null;
-  const visible = range ? between(whole, range) : whole;
+  const plain = painted(whole);
+  const visible = range ? between(plain, range) : plain;
   // `thin: true` keeps about one point every 3 pixels; a number is the most points kept
   const most = whole.thin === true ? Math.round(c.w / 3) : typeof whole.thin === 'number' ? whole.thin : 0;
   const kept = most ? thinIndexes(visible, most) : [];
@@ -57,6 +80,8 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     return { ...x, color, colors: x.colors?.map((v, k) => c.color(String(input.categories[k]), v ?? color, i)) };
   });
   const H = !!whole.horizontal;
+  /** Share of a category taken by its bars. */
+  const share = Math.max(0.05, Math.min(1, isNum(whole.barWidth) ? whole.barWidth : 0.72));
   // dates: placed by time, written in the reader's language
   const dated = !H && whole.xScale !== 'category' ? timesOf(whole.categories, whole.xScale === 'time') : null;
   const times = dated ? input.categories.map((v) => toTime(v)!) : null;
@@ -70,21 +95,32 @@ export function makePlan(c: Ctx, whole: XYSpec) {
   const F = c.theme.font;
   const axes = s.axes?.length ? s.axes : [{}];
   const bars = s.series.filter((x) => x.kind === 'bar');
+  // bars side by side in a category: one slot each, or one slot by stack when stacked
+  const stacks = s.stacked ? [...new Set(bars.map((b) => b.stack ?? ''))] : [];
+  const slotOf = bars.map((b, k) => (s.stacked ? stacks.indexOf(b.stack ?? '') : k));
+  const slots = s.stacked ? stacks.length : bars.length;
   const shown = all.filter((x) => x.legend !== false);
   const bottomLegend =
     s.legend && !s.bare
       ? legend(
           c,
-          shown.map((x) => ({ name: x.name, color: x.color })),
+          shown.map((x) => ({
+            name: x.name,
+            color: x.color,
+            shape: x.kind !== 'bar' && typeof x.dots === 'object' ? (x.dots.shape ?? 'circle') : undefined,
+          })),
           true,
         )
       : 0;
 
-  const sum = (i: number, sign: 1 | -1, until = bars.length) =>
-    bars.slice(0, until).reduce((t, b) => {
+  /** Sum of the bars before `until` with this sign, in a category; only those of one slot when given. */
+  const sum = (i: number, sign: 1 | -1, until = bars.length, slot?: number) =>
+    bars.slice(0, until).reduce((t, b, j) => {
       const v = b.data[i];
-      return isNum(v) && Math.sign(v) === sign ? t + v : t;
+      return isNum(v) && Math.sign(v) === sign && (slot === undefined || slotOf[j] === slot) ? t + v : t;
     }, 0);
+  /** Piles of a stacked chart with several stacks, for the totals; one pile of every bar otherwise. */
+  const piles: (number | undefined)[] = stacks.length > 1 ? stacks.map((_, k) => k) : [undefined];
   const domains: Domain[] = axes.map((a, k) => {
     const mine = s.series.filter((x) => (x.axis ?? 0) === k);
     const values = mine.flatMap((x) => [...x.data, ...(x.low ?? [])]).filter(isNum);
@@ -95,7 +131,10 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     c.notes.forEach((x) => {
       if ((x.axis ?? 0) === k) values.push(x.value);
     });
-    if (s.stacked) s.categories.forEach((_, i) => values.push(sum(i, 1), sum(i, -1)));
+    if (s.stacked)
+      s.categories.forEach((_, i) => {
+        for (const k of piles) values.push(sum(i, 1, bars.length, k), sum(i, -1, bars.length, k));
+      });
     return axisDomain(
       values,
       a,
@@ -123,7 +162,7 @@ export function makePlan(c: Ctx, whole: XYSpec) {
           0,
           ...s.categories.flatMap((_, i) =>
             s.totals
-              ? [textWidth(c.fmt(sum(i, 1)), SIZE, F)]
+              ? piles.map((k) => textWidth(c.fmt(sum(i, 1, bars.length, k)), SIZE, F))
               : bars.map((b) =>
                   textWidth(b.labels?.[i] ?? (isNum(b.data[i]) ? c.fmt(b.data[i], b.name) : ''), SIZE, F),
                 ),
@@ -137,7 +176,7 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     });
     if (s.series.some((b) => b.showLabel)) m.t = 24;
     // Values wider than their bar are written upwards.
-    const room = ((c.w - m.l - m.r) / Math.max(1, n)) * (bars.length > 1 ? 0.72 / bars.length : 0.95);
+    const room = ((c.w - m.l - m.r) / Math.max(1, n)) * (slots > 1 ? share / slots : 0.95);
     const widest = Math.max(
       0,
       ...bars
@@ -211,6 +250,12 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     const half = textWidth(label, SIZE, F) / 2 + 2;
     return Math.max(half, Math.min(c.w - half, x));
   };
+  const inner = band * share;
+  // stacks of one category stand apart: about 7 % of the category, less when the bars get thin
+  const space = stacks.length > 1 ? Math.min(band * 0.07, inner / slots / 4) : 0;
+  const thick = Math.max(1, (inner - space * (slots - 1)) / Math.max(1, slots));
+  /** Where the bar `k` starts across its category `i`. */
+  const barStart = (i: number, k: number) => centre(i) - inner / 2 + (slotOf[k] ?? 0) * (thick + space);
   const zero = (d: Domain) => Math.min(d.max, Math.max(d.min, 0));
   const drawable = (v: number | null | undefined, k: number): v is number =>
     isNum(v) && (axes[k].scale !== 'log' || v > 0);
@@ -234,6 +279,13 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     F,
     axes,
     bars,
+    stacks,
+    slotOf,
+    slots,
+    piles,
+    inner,
+    thick,
+    barStart,
     bottomLegend,
     sum,
     domains,

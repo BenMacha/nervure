@@ -18,6 +18,8 @@ const families: [string, string, Row[]][] = [
     ['bars3d', '3D bar chart', 'Isometric columns on a floor of rows and columns.', 'A few values on two dimensions, when the picture has to strike.'],
     // batch B
     ['bar_stacked100', '100 % stacked bar chart', 'Bars of the same height, split into shares.', 'How a mix changes from one category to the next, whatever the totals.'],
+    ['bar_stack_groups', 'Stacked bars in groups', 'Several stacks side by side in each category.', 'Two totals and their parts, compared category by category.'],
+    ['line_points', 'Line chart with point styles', 'Lines whose points have their own shapes.', 'Series told apart without colour: printed in grey, or for readers who do not see every colour.'],
     ['facet', 'Small multiples', 'The same small chart for each group, on one scale.', 'Comparing the shape of many series without a tangle of lines.'],
   ]],
   ['Shares', 'shares', [

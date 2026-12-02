@@ -14,6 +14,7 @@ import {
 import { svgEl, textWidth } from '../../core/dom.ts';
 import { axisDomain, linear, logarithmic, type Domain } from '../../core/scale.ts';
 import { toFormatter } from '../../core/format.ts';
+import { marker } from '../../core/marker.ts';
 import type { ChartDefinition } from '../../core/registry.ts';
 import type { AxisScale, ScatterSpec, ScatterPoint } from '../../types.ts';
 import { canvas2d, paintDots } from './dense.ts';
@@ -23,15 +24,20 @@ const DENSE = 3000;
 
 function draw(c: Ctx, s: ScatterSpec): void {
   const groups = [...new Set(s.data.map((p) => p.group).filter((g): g is string => !!g))];
+  const order = new Map(s.data.map((p, i) => [p, i]));
+  // a colour of its own, else the chart's colour, or the one worked out from the point
+  const given = (p: ScatterPoint) =>
+    p.color ?? (typeof s.color === 'function' ? s.color(p.y, order.get(p) ?? 0, p.label) : s.color);
   const paint = (p: ScatterPoint) =>
-    p.group ? c.color(p.group, p.color ?? s.color, groups.indexOf(p.group)) : c.color(p.label, p.color ?? s.color, 0);
+    p.group ? c.color(p.group, given(p), groups.indexOf(p.group)) : c.color(p.label, given(p), 0);
+  const shapeOf = (p: ScatterPoint) => p.shape ?? s.shape;
   const bottom =
     s.legend && groups.length > 1
       ? legend(
           c,
           groups.map((name) => {
             const p = s.data.find((x) => x.group === name)!;
-            return { name, color: paint(p) };
+            return { name, color: paint(p), shape: shapeOf(p) };
           }),
           true,
         )
@@ -123,7 +129,7 @@ function draw(c: Ctx, s: ScatterSpec): void {
     guide.setAttribute('visibility', 'visible');
     tip(near);
   });
-  const dots = new Map<ScatterPoint, SVGCircleElement>();
+  const dots = new Map<ScatterPoint, SVGElement>();
   // many points: painted on a canvas inside the SVG, axes and labels stay SVG
   const mode = s.render ?? 'auto';
   const canvas = mode === 'svg' || (mode === 'auto' && shown.length <= DENSE) ? null : canvas2d();
@@ -137,7 +143,7 @@ function draw(c: Ctx, s: ScatterSpec): void {
         y: y(p.y),
         r: radius(p),
         color: paint(p),
-        alpha: p.color || p.group ? 0.6 : 0.35,
+        alpha: p.color || p.group || typeof s.color === 'function' ? 0.6 : 0.35,
         item: p,
       })),
       { L, R, T, B },
@@ -158,14 +164,14 @@ function draw(c: Ctx, s: ScatterSpec): void {
   (canvas ? [] : shown).forEach((p, i) => {
     const color = paint(p);
     const active = !!s.onPointClick && p.id !== undefined;
-    const dot = svgEl(
-      'circle',
+    const dot = marker(
+      shapeOf(p),
+      x(p.x),
+      y(p.y),
+      radius(p),
       {
-        cx: x(p.x),
-        cy: y(p.y),
-        r: radius(p),
         fill: color,
-        'fill-opacity': p.color || p.group ? 0.6 : 0.35,
+        'fill-opacity': p.color || p.group || typeof s.color === 'function' ? 0.6 : 0.35,
         stroke: color,
         'stroke-opacity': 0.8,
       },

@@ -1,5 +1,6 @@
 import { gradient, isNum, text, type Ctx } from '../../../core/context.ts';
 import { nextId, svgEl } from '../../../core/dom.ts';
+import { marker } from '../../../core/marker.ts';
 import { areaPath, curvePath } from '../../../core/path.ts';
 import type { Segment, Series } from '../../../types.ts';
 import type { Plan } from './plan.ts';
@@ -136,13 +137,18 @@ export function drawLines(c: Ctx, plan: Plan, marks: SVGGElement): void {
         }
       });
       // An isolated point between two gaps has no segment: its dot is always drawn.
+      const style = typeof x.dots === 'object' ? x.dots : {};
+      const size = isNum(style.size) ? Math.max(1, Math.min(20, style.size)) : 4;
       top.forEach((p, i) => {
         const g = segmentAt(x, i);
         const alone = p && (gaps === 'join' ? kept.length === 1 : !top[i - 1] && !top[i + 1]);
         if (!p || !isNum(x.data[i]) || (x.dots === false && !alone) || ((g?.dashed ?? x.dashed) && !alone)) return;
-        const dot = svgEl(
-          'circle',
-          { cx: p[0], cy: p[1], r: 4, fill: x.colors?.[i] ?? colorOf(g), stroke: c.theme.halo, 'stroke-width': 2 },
+        const dot = marker(
+          style.shape,
+          p[0],
+          p[1],
+          size,
+          { fill: x.colors?.[i] ?? colorOf(g), stroke: c.theme.halo, 'stroke-width': 2 },
           host,
         );
         if (moving) c.animate(dot, [{ opacity: 0 }, { opacity: 1 }], 300, 400 + (i / Math.max(1, n)) * 600);
