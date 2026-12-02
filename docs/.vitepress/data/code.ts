@@ -19,7 +19,15 @@ const indent = (text: string, by: number) => text.replace(/\n/g, `\n${' '.repeat
 const attribute = (spec: unknown) => JSON.stringify(spec).replace(/&/g, '&amp;').replace(/'/g, '&#39;');
 
 export interface Tab { name: string; lang: string; code: string }
+/** Types of the 3D family, drawn once `nervure/3d` is loaded (bars3d is in the main file). */
+const THREE_D = new Set(['pie3d', 'donut3d', 'columns3d', 'stacked3d', 'ribbon3d', 'surface3d', 'scatter3d', 'pyramid3d', 'funnel3d', 'map3d']);
+
 export function tabsFor(spec: object): Tab[] {
+  const tabs = plainTabs(spec);
+  if (!THREE_D.has((spec as { type: string }).type)) return tabs;
+  return tabs.map((t) => ({ ...t, code: t.name === 'HTML' ? t.code.replace('</' + 'script>', '</' + 'script>\n<script src="https://cdn.jsdelivr.net/npm/nervure/cdn/nervure.3d.min.js"></' + 'script>') : t.lang === 'twig' || t.lang === 'blade' ? t.code.replace("import 'nervure/element';", "import 'nervure/element'; import 'nervure/3d';") : t.code.replace(/^( *)(import [^\n]+;)$/m, `$1$2\n$1import 'nervure/3d';`) }));
+}
+function plainTabs(spec: object): Tab[] {
   const s = literal(spec); const short = JSON.stringify(spec).length > 700 ? '{ … }' : null;
   return [
     { name: 'HTML', lang: 'html', code: `<script src="https://cdn.jsdelivr.net/npm/nervure"></` + `script>\n<nervure-chart style="height: 340px" spec='${short ?? attribute(spec)}'></nervure-chart>` },

@@ -17,6 +17,7 @@ There are good chart libraries already. This page says what each is made for, so
 | Candlesticks | yes | yes | plugin | yes | yes |
 | Sankey, chord, network | yes | yes | plugin | Sankey and graph | no |
 | Maps | yes, with 239 countries | yes, many files | plugin | yes | separate product |
+| 3D charts | 11 types in SVG (pie, columns, surface, scatter, map…) | some (pie, columns) | no | ECharts GL, WebGL | no |
 | Flowcharts, mind maps, sequence | yes | no | no | no | no |
 | Style the marks with CSS | yes | no | no | in SVG mode | yes |
 | Export menu | SVG, PNG, CSV, Markdown, Figma | SVG, PNG, PDF, XLSX and more | no | PNG or SVG | yes |

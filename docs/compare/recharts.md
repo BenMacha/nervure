@@ -13,7 +13,7 @@ Recharts builds charts out of React components (`<LineChart>`, `<XAxis>`, `<Line
 |---|---|---|
 | Frameworks | React, Vue, Svelte, Angular, plain HTML, Symfony, Laravel | React only |
 | How you describe a chart | one object (a spec), serialisable to JSON | nested React components |
-| Types | 199 (216 charts and maps) | the common ones: lines, bars, areas, pies, radar, scatter, treemap, funnel, Sankey |
+| Types | 209 (230 charts and maps) | the common ones: lines, bars, areas, pies, radar, scatter, treemap, funnel, Sankey |
 | Maps, Gantt, flowcharts | yes | no |
 | Runtime dependencies | none | about ten |
 | Export | SVG, PNG, CSV, Markdown, Figma | your code |
