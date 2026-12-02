@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.13.1 - 2026-12-03
+
+### Changed
+- The project moved to the **nervurejs** organisation: https://github.com/nervurejs/nervure, with the PHP packages in nervurejs/ux-nervure and nervurejs/laravel-nervure (the old addresses redirect).
+- The website is now **https://nervurejs.github.io**, with the same paths; nervure.benmacha.tn redirects every page there. The package metadata on npm points to the new addresses.
+
 ## 0.13.0 - 2026-12-02
 
 ### Added
