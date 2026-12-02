@@ -60,9 +60,9 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
       <dl><div><dt>One chart</dt><dd><b>{{ size('One chart: gauge') }} kB</b></dd></div><div><dt>Lines and bars</dt><dd><b>{{ size('Lines and bars') }} kB</b></dd></div><div><dt>All of them</dt><dd><b>{{ size('Every chart') }} kB</b></dd></div></dl>
     </section>
 
-    <section class="nv-wide used" aria-labelledby="used"><h2 id="used">Used by</h2><p class="used-logos"><a href="https://pepprio.com" aria-label="Pepprio"><img :src="withBase('/used-by/pepprio.svg')" alt="" height="44">Pepprio</a><a href="https://pignelle.com" aria-label="Pignelle"><img class="used-light" :src="withBase('/used-by/pignelle.svg')" alt="Pignelle" height="44"><img class="used-dark" :src="withBase('/used-by/pignelle-clair.svg')" alt="Pignelle" height="44"></a></p><p class="used-note">They use nervure in their products and pay for the time it takes. <a href="https://github.com/BenMacha/nervure#sponsors">Sponsors</a></p></section>
+    <section class="nv-wide used" aria-labelledby="used"><h2 id="used">Used by</h2><p class="used-logos"><a href="https://pepprio.com" aria-label="Pepprio"><img :src="withBase('/used-by/pepprio.svg')" alt="" height="44">Pepprio</a><a href="https://pignelle.com" aria-label="Pignelle"><img class="used-light" :src="withBase('/used-by/pignelle.svg')" alt="Pignelle" height="44"><img class="used-dark" :src="withBase('/used-by/pignelle-clair.svg')" alt="Pignelle" height="44"></a></p><p class="used-note">They use nervure in their products and pay for the time it takes. <a href="https://github.com/nervurejs/nervure#sponsors">Sponsors</a></p></section>
 
-    <section class="nv-wide end"><Note to="none">free, MIT, open to your ideas</Note><p><a class="nv-button" :href="withBase('/guide/install')">Get started</a> <a href="https://github.com/BenMacha/nervure">Source on GitHub</a> <a :href="withBase('/compare/')">Compare with other libraries</a></p></section>
+    <section class="nv-wide end"><Note to="none">free, MIT, open to your ideas</Note><p><a class="nv-button" :href="withBase('/guide/install')">Get started</a> <a href="https://github.com/nervurejs/nervure">Source on GitHub</a> <a :href="withBase('/compare/')">Compare with other libraries</a></p></section>
   </div>
 </template>
 

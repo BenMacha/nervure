@@ -23,7 +23,7 @@ The host element must have a height.
 ## Steps
 
 1. Choose the type from what the reader must see: trend → `xy` line; amounts → `xy` bar; shares → `pie`, `treemap`; prices → `candlestick`; flow → `sankey`; steps → `funnel`; goal → `gauge`, `bullet`; distribution → `histogram`, `boxplot`; places → `map`; process → `flowchart`; team → `orgchart`.
-2. Read its fields before you write: the `nervure` MCP server (`get_chart`), or https://nervure.benmacha.tn/charts/, or `node_modules/nervure/dist/specs/*.d.ts`. Never invent a field.
+2. Read its fields before you write: the `nervure` MCP server (`get_chart`), or https://nervurejs.github.io/charts/, or `node_modules/nervure/dist/specs/*.d.ts`. Never invent a field.
 3. Use the adapter of the project: `nervure/react`, `nervure/vue`, `nervure/svelte`, `nervure/element` (Angular, HTML, Symfony, Laravel), `nervure/stimulus`.
 4. Keep the spec stable between renders (`useMemo`, `computed`): a new object draws again.
 5. Small bundle: `nervure/core` with `registerChart`, or `nervure/lazy`.

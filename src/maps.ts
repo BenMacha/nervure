@@ -1,6 +1,6 @@
 import type { Topology } from './types.ts';
 
-const HOME = 'https://nervure.benmacha.tn/maps/';
+const HOME = 'https://nervurejs.github.io/maps/';
 const loaded = new Map<string, Promise<Topology>>();
 
 /**

@@ -15,7 +15,7 @@ npx -y nervure
 
 ## Everywhere
 
-Add `https://nervure.benmacha.tn` as a source of a Space, or ask about [llms-full.txt](/llms-full.txt).
+Add `https://nervurejs.github.io` as a source of a Space, or ask about [llms-full.txt](/llms-full.txt).
 
 ## What it gives
 

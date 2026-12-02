@@ -5,7 +5,7 @@ description: Use nervure from a CDN with one script tag, without any build tool.
 # CDN and plain HTML
 
 ```html
-<script src="https://nervure.benmacha.tn/nervure.min.js"></script>
+<script src="https://nervurejs.github.io/nervure.min.js"></script>
 <div id="chart" style="height: 300px"></div>
 <script>
   nervure.createChart(document.getElementById('chart'), {

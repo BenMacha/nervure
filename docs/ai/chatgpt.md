@@ -18,7 +18,7 @@ args = ["-y", "nervure"]
 Codex also reads `AGENTS.md`. Add a line to yours:
 
 ```md
-Charts: use nervure. Fields of each type: https://nervure.benmacha.tn/llms-full.txt
+Charts: use nervure. Fields of each type: https://nervurejs.github.io/llms-full.txt
 ```
 
 ## ChatGPT

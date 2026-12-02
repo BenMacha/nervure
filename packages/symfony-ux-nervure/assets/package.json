@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "license": "MIT",
   "author": "Ali Ben Macha <contact@benmacha.tn>",
-  "homepage": "https://nervure.benmacha.tn/guide/symfony-laravel",
+  "homepage": "https://nervurejs.github.io/guide/symfony-laravel",
   "type": "module",
   "main": "dist/controller.js",
   "symfony": {

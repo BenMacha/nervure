@@ -10,7 +10,7 @@ description: Install the nervure plugin, skill and MCP server in Claude Code, Cl
 The plugin brings the skill and the MCP server:
 
 ```bash
-/plugin marketplace add BenMacha/nervure
+/plugin marketplace add nervurejs/nervure
 /plugin install nervure@nervure
 ```
 
@@ -24,7 +24,7 @@ Or the skill alone, for a project:
 
 ```bash
 mkdir -p .claude/skills/nervure
-curl -o .claude/skills/nervure/SKILL.md https://raw.githubusercontent.com/BenMacha/nervure/main/skills/nervure/SKILL.md
+curl -o .claude/skills/nervure/SKILL.md https://raw.githubusercontent.com/nervurejs/nervure/main/skills/nervure/SKILL.md
 ```
 
 ## Claude Desktop
@@ -41,7 +41,7 @@ Settings, Developer, Edit config:
 
 ## claude.ai
 
-Put [SKILL.md](https://raw.githubusercontent.com/BenMacha/nervure/main/skills/nervure/SKILL.md) in a zip file and add it as a skill, or give Claude the address of [llms-full.txt](/llms-full.txt) in a project.
+Put [SKILL.md](https://raw.githubusercontent.com/nervurejs/nervure/main/skills/nervure/SKILL.md) in a zip file and add it as a skill, or give Claude the address of [llms-full.txt](/llms-full.txt) in a project.
 
 ## What it gives
 

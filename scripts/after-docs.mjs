@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
 const dist = 'docs/.vitepress/dist';
-const url = 'https://nervure.benmacha.tn';
+const url = 'https://nervurejs.github.io';
 const sitemap = readFileSync(`${dist}/sitemap.xml`, 'utf8');
 writeFileSync(
   `${dist}/sitemap.xml`,

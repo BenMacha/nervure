@@ -18,7 +18,7 @@ In `.vscode/mcp.json`:
 Then open the chat in agent mode and ask for a chart. For Copilot without MCP, add this line to `.github/copilot-instructions.md`:
 
 ```md
-Charts: use nervure. Fields of each type: https://nervure.benmacha.tn/llms-full.txt
+Charts: use nervure. Fields of each type: https://nervurejs.github.io/llms-full.txt
 ```
 
 ## What it gives

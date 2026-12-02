@@ -19,7 +19,7 @@ const found = computed(() => { const q = search.value.trim().toLowerCase(); retu
         <article v-for="e in g.entries" :key="e.id"><a :href="withBase(`/charts/${e.id}`)" :aria-label="e.title"><Sample :kind="e.kind" :height="190" /></a><h3><a :href="withBase(`/charts/${e.id}`)">{{ e.title }}</a></h3><p>{{ e.what }}</p><a class="gallery-more" :href="withBase(`/charts/${e.id}`)">See the code</a></article>
       </div>
     </section>
-    <p v-if="!found.length">No chart matches. <a href="https://github.com/BenMacha/nervure/issues/new/choose">Ask for it</a>, or <a :href="withBase('/guide/custom')">write your own</a>.</p>
+    <p v-if="!found.length">No chart matches. <a href="https://github.com/nervurejs/nervure/issues/new/choose">Ask for it</a>, or <a :href="withBase('/guide/custom')">write your own</a>.</p>
   </div>
 </template>
 

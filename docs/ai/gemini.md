@@ -17,7 +17,7 @@ In `~/.gemini/settings.json`:
 }
 ```
 
-Or name the documentation in `GEMINI.md`: `Charts: use nervure, https://nervure.benmacha.tn/llms-full.txt`.
+Or name the documentation in `GEMINI.md`: `Charts: use nervure, https://nervurejs.github.io/llms-full.txt`.
 
 ## The Gemini application
 
