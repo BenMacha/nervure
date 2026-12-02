@@ -77,12 +77,12 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
 .hero-go { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 28px; }
 .hero .nv-button:not(.nv-button-plain) { background: var(--pollen); color: #1c1a10 !important; }
 .hero-npm { display: inline-flex; gap: 14px; padding: 10px 16px; border-radius: 6px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 14px; }
-.hero-npm span { color: var(--pollen); font-family: 'Mynerve', cursive; font-size: 17px; }
+.hero-npm span { color: var(--pollen); font-family: 'Caveat', cursive; font-weight: 700; font-size: 21px; }
 .wall { padding-top: 72px; padding-bottom: 72px; }
 .wall-head { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: flex-end; margin-bottom: 26px; }
 .wall-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 34px; }
 .wall-cell { grid-column: span var(--w); min-width: 0; color: inherit; text-decoration: none; }
-.wall-cell span { display: inline-block; margin-top: 6px; font-family: 'Mynerve', cursive; font-size: 19px; color: var(--sap-ink); }
+.wall-cell span { display: inline-block; margin-top: 6px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 23px; color: var(--sap-ink); }
 .wall-cell:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .home .wall-more { max-width: none; margin-top: 44px; font-size: 18px; }
 .live { background: var(--dew); }
