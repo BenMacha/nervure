@@ -31,6 +31,8 @@ import type { SportCharts } from './specs/sport.ts';
 export type * from './specs/sport.ts';
 import type { ThreeDCharts } from './specs/3d.ts';
 export type * from './specs/3d.ts';
+import type { EnergyThemeCharts } from './specs/themes-energy.ts';
+export type * from './specs/themes-energy.ts';
 /** Colours and fonts. Every field is optional when passed by the caller. */
 export interface Theme {
   strong: string;
@@ -504,6 +506,8 @@ export type ChartSpec =
   | SportCharts
   // 3D, drawn once `nervure/3d` is imported
   | ThreeDCharts
+  // Weather, nature and energy, drawn once `nervure/themes` is imported
+  | EnergyThemeCharts
   | CustomSpec;
 
 export type Easing =

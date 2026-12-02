@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { renderToSVG, toMarkdown } from '../src/render.ts';
 import '../src/3d.ts';
+import '../src/themes.ts';
 import { ShimDocument, serialize } from '../src/render/shim.ts';
 import { sample, samples } from '../src/samples.ts';
 import type { ChartSpec, FeatureCollection } from '../src/types.ts';

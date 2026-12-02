@@ -88,6 +88,8 @@
     "./src/global.ts",
     "./src/3d.ts",
     "./src/global-3d.ts",
+    "./src/themes.ts",
+    "./src/global-themes.ts",
     "./dist/charts/**/index.js",
     "./dist/index.js",
     "./dist/react.js",
@@ -96,6 +98,7 @@
     "./dist/element.js",
     "./dist/global.js",
     "./dist/3d.js",
+    "./dist/themes.js",
     "./cdn/*"
   ],
   "files": [
@@ -154,6 +157,10 @@
       "types": "./dist/3d.d.ts",
       "default": "./dist/3d.js"
     },
+    "./themes": {
+      "types": "./dist/themes.d.ts",
+      "default": "./dist/themes.js"
+    },
     "./dashboard": {
       "types": "./dist/dashboard.d.ts",
       "default": "./dist/dashboard.js"
@@ -202,7 +209,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run cdn && node scripts/api.mjs && node scripts/mcp-data.mjs",
-    "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.min.js && esbuild src/global-samples.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure samples | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.samples.min.js && esbuild src/global-mermaid.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure mermaid | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.mermaid.min.js && esbuild src/global-3d.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure 3d | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.3d.min.js",
+    "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.min.js && esbuild src/global-samples.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure samples | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.samples.min.js && esbuild src/global-mermaid.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure mermaid | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.mermaid.min.js && esbuild src/global-3d.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure 3d | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.3d.min.js && esbuild src/global-themes.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure themes | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.themes.min.js",
     "test": "vitest run",
     "dev": "vite demo --open",
     "docs:dev": "npm run docs:prepare && vitepress dev docs",
@@ -215,7 +222,7 @@
     "icons": "npm --prefix packages/icons run check",
     "size": "node scripts/size.mjs",
     "bench": "node scripts/bench.mjs",
-    "docs:prepare": "npm run build && mkdir -p docs/public/maps && cp cdn/nervure.min.js cdn/nervure.samples.min.js cdn/nervure.3d.min.js docs/public/ && cp -R maps/. docs/public/maps/ && node scripts/og.mjs && node scripts/preview.mjs"
+    "docs:prepare": "npm run build && mkdir -p docs/public/maps && cp cdn/nervure.min.js cdn/nervure.samples.min.js cdn/nervure.3d.min.js cdn/nervure.themes.min.js docs/public/ && cp -R maps/. docs/public/maps/ && node scripts/og.mjs && node scripts/preview.mjs"
   },
   "peerDependencies": {
     "react": ">=18",

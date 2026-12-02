@@ -2839,6 +2839,346 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       return { date: day.toISOString().slice(0, 10), value: r(0, rest ? 3 : 12) };
     }),
   }),
+  // Themes: weather, nature, energy (`import 'nervure/themes'`)
+  meteogram: (r) => {
+    const base = r(8, 16);
+    const wind0 = r(8, 20);
+    const dir0 = r(180, 280);
+    const data = Array.from({ length: 24 }, (_, i) => {
+      const h = i * 3;
+      const temperature = Math.round((base + 6 * Math.sin(((h % 24) - 9) * (Math.PI / 12)) + i * 0.15) * 10) / 10;
+      const wind = Math.max(2, wind0 + r(-6, 8));
+      const wet = i > 8 && i < 15;
+      return {
+        label: `${['Mon', 'Tue', 'Wed'][Math.floor(h / 24)]} ${String(h % 24).padStart(2, '0')}h`,
+        temperature,
+        rain: wet ? r(0, 60) / 10 : r(0, 4) > 3 ? r(0, 8) / 10 : 0,
+        wind,
+        gust: wind + r(5, 20),
+        direction: (dir0 + r(-25, 25) + i * 4) % 360,
+      };
+    });
+    return {
+      type: 'meteogram',
+      data,
+      feels: data.map((d) => Math.round((d.temperature - d.wind / 8) * 10) / 10),
+    };
+  },
+  windrose: (r) => {
+    const dirs = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+    const main = r(8, 13);
+    return {
+      type: 'windrose',
+      classes: ['0–10 km/h', '10–20 km/h', '20–30 km/h', '30–40 km/h', 'Over 40 km/h'],
+      calm: r(30, 60) / 10,
+      data: dirs.map((direction, i) => {
+        const near = Math.max(0, 1 - Math.min(Math.abs(i - main), 16 - Math.abs(i - main)) / 4);
+        const k = 0.6 + near * 3;
+        return {
+          direction,
+          values: [2.1, 1.6, 0.9, 0.4, 0.15].map((v) => Math.round(v * k * (0.7 + r(0, 6) / 10) * 10) / 10),
+        };
+      }),
+    };
+  },
+  sunpath: (r) => {
+    const rise = 5 * 60 + r(30, 120);
+    const set = 18 * 60 + r(0, 180);
+    const t = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    return {
+      type: 'sunpath',
+      sunrise: t(rise),
+      sunset: t(set),
+      dawn: t(rise - 32),
+      dusk: t(set + 33),
+      noonAltitude: r(35, 68),
+      now: t(r(rise + 60, set - 60)),
+      moonrise: t(r(14, 20) * 60),
+      moonset: t(r(2, 7) * 60),
+      previous: set - rise - r(1, 3),
+    };
+  },
+  barometer: (r) => {
+    const value = r(9950, 10300) / 10;
+    return { type: 'barometer', value, previous: Math.round((value + r(-50, 50) / 10) * 10) / 10 };
+  },
+  treerings: (r) => {
+    const start = 1950 + r(0, 15);
+    const dry = [start + r(5, 20), start + r(30, 45), start + r(55, 65)];
+    return {
+      type: 'treerings',
+      data: Array.from({ length: 2026 - start }, (_, i) => ({
+        year: start + i,
+        width:
+          Math.round(
+            (dry.includes(start + i) ? 0.6 + r(0, 3) / 10 : Math.max(0.8, 4.2 - i * 0.035 + r(-8, 8) / 10)) * 100,
+          ) / 100,
+      })),
+      events: [
+        { year: dry[0], name: 'Dry summer' },
+        { year: dry[1], name: 'Drought' },
+        { year: dry[2], name: 'Heat wave' },
+      ],
+    };
+  },
+  riverlevel: (r) => {
+    const peak = r(14, 22);
+    const top = r(38, 52) / 10;
+    return {
+      type: 'riverlevel',
+      unit: 'm',
+      forecastFrom: 24,
+      thresholds: [
+        { name: 'Watch', value: 2.5 },
+        { name: 'Flood warning', value: 3.5 },
+        { name: 'Severe flood', value: 4.5 },
+      ],
+      data: Array.from({ length: 32 }, (_, i) => ({
+        label: `${['Thu', 'Fri', 'Sat', 'Sun'][Math.floor(i / 8)]} ${String((i % 8) * 3).padStart(2, '0')}h`,
+        level: Math.round((1.2 + (top - 1.2) * Math.exp(-((i - peak) ** 2) / 30) + r(-5, 5) / 100) * 100) / 100,
+      })),
+    };
+  },
+  airquality: (r) => ({
+    type: 'airquality',
+    value: r(30, 170),
+    pollutants: [
+      { name: 'PM2.5', index: r(20, 160), value: r(50, 600) / 10, unit: 'µg/m³' },
+      { name: 'PM10', index: r(15, 90), value: r(100, 900) / 10, unit: 'µg/m³' },
+      { name: 'O₃', index: r(10, 110), value: r(200, 800) / 10, unit: 'ppb' },
+      { name: 'NO₂', index: r(5, 70), value: r(50, 500) / 10, unit: 'ppb' },
+    ],
+  }),
+  species: (r) => ({
+    type: 'species',
+    data: [
+      { name: 'Birds', kind: 'bird', count: r(80, 180), previous: r(90, 170) },
+      { name: 'Butterflies', kind: 'butterfly', count: r(30, 90), previous: r(40, 100) },
+      { name: 'Wild bees', kind: 'bee', count: r(20, 70), previous: r(30, 70) },
+      { name: 'Amphibians', kind: 'amphibian', count: r(5, 30), previous: r(10, 30) },
+      { name: 'Fish', kind: 'fish', count: r(20, 60), previous: r(20, 60) },
+      { name: 'Mammals', kind: 'mammal', count: r(4, 20), previous: r(4, 20) },
+    ],
+  }),
+  loadcurve: (r) => {
+    const base = r(28, 38) * 1000;
+    const load = Array.from({ length: 48 }, (_, i) => {
+      const h = i / 2;
+      const day = Math.exp(-((h - 12.5) ** 2) / 18) * 0.35 + Math.exp(-((h - 19.5) ** 2) / 5) * 0.4;
+      return Math.round(base * (0.78 + day) + r(-400, 400));
+    });
+    return {
+      type: 'loadcurve',
+      every: 30,
+      data: load,
+      price: load.map((v) => Math.round(v / 450 + r(-6, 6))),
+      peak: [['06:00', '22:00']],
+    };
+  },
+  genmix: (r) => {
+    const n = 24;
+    const sun = (h: number) => Math.max(0, Math.sin(((h - 6) / 14) * Math.PI));
+    const nuclear = r(30, 40) * 1000;
+    const wind = r(3, 12) * 1000;
+    const demand = Array.from({ length: n }, (_, h) =>
+      Math.round(
+        (48 + 10 * Math.exp(-((h - 12) ** 2) / 20) + 9 * Math.exp(-((h - 19) ** 2) / 6)) * 1000 + r(-800, 800),
+      ),
+    );
+    const solar = Array.from({ length: n }, (_, h) => Math.round(sun(h) * r(9, 14) * 1000));
+    const windD = Array.from({ length: n }, () => Math.round(wind + r(-1500, 1500)));
+    const hydro = Array.from({ length: n }, (_, h) =>
+      Math.round((5 + 3 * Math.exp(-((h - 19) ** 2) / 6)) * 1000 + r(-300, 300)),
+    );
+    const nuc = Array.from({ length: n }, () => nuclear + r(-300, 300));
+    const gas = demand.map((d, h) => Math.max(500, d - nuc[h] - solar[h] - windD[h] - hydro[h] - 1500));
+    return {
+      type: 'genmix',
+      sources: [
+        { name: 'Nuclear', kind: 'nuclear', data: nuc },
+        { name: 'Hydro', kind: 'hydro', data: hydro },
+        { name: 'Wind', kind: 'wind', data: windD },
+        { name: 'Solar', kind: 'solar', data: solar },
+        { name: 'Bioenergy', kind: 'bio', data: Array.from({ length: n }, () => 1500 + r(-100, 100)) },
+        { name: 'Gas', kind: 'gas', data: gas },
+      ],
+      demand,
+    };
+  },
+  plantboard: (r) => ({
+    type: 'plantboard',
+    data: (
+      [
+        ['North 1', 'North', 'nuclear', 1300],
+        ['North 2', 'North', 'nuclear', 1300],
+        ['River 1', 'River', 'nuclear', 900],
+        ['Lake dam', 'Lake', 'hydro', 600],
+        ['Coast CCGT', 'Coast', 'gas', 450],
+        ['Ridge wind', 'Ridge', 'wind', 300],
+        ['Plain solar', 'Plain', 'solar', 250],
+        ['Harbour CCGT', 'Harbour', 'gas', 420],
+      ] as const
+    ).map(([name, site, kind, capacity]) => {
+      const state = r.pick(['running', 'running', 'running', 'reduced', 'maintenance', 'outage', 'stopped'] as const);
+      const output =
+        state === 'running'
+          ? Math.round((capacity * r(85, 100)) / 100)
+          : state === 'reduced'
+            ? Math.round((capacity * r(30, 70)) / 100)
+            : 0;
+      return { name, site, kind, capacity, output, state };
+    }),
+  }),
+  powermeter: (r) => {
+    const value = r(20000, 80000) + r(0, 9) / 10;
+    const peak = Math.round(value * 0.62);
+    return {
+      type: 'powermeter',
+      value,
+      previous: value - r(250, 520),
+      since: 'since 1 Nov',
+      power: r(5, 40) / 10,
+      registers: [
+        { name: 'Peak hours', value: peak },
+        { name: 'Off-peak hours', value: Math.round(value) - peak },
+      ],
+    };
+  },
+  tariffclock: (r) => ({
+    type: 'tariffclock',
+    periods: [
+      { from: '22:00', to: '06:00', name: 'Off-peak', price: 0.1696 },
+      { from: '06:00', to: '17:00', name: 'Peak', price: 0.2146 },
+      { from: '17:00', to: '20:00', name: 'Evening peak', price: 0.2795 },
+      { from: '20:00', to: '22:00', name: 'Peak', price: 0.2146 },
+    ],
+    usage: Array.from(
+      { length: 24 },
+      (_, h) =>
+        Math.round(
+          (0.25 + (h >= 18 && h <= 21 ? 1.1 : h >= 7 && h <= 8 ? 0.7 : h >= 1 && h <= 5 ? 0.9 : 0.3) + r(0, 30) / 100) *
+            100,
+        ) / 100,
+    ),
+    now: `${String(r(6, 21)).padStart(2, '0')}:${String(r(0, 59)).padStart(2, '0')}`,
+  }),
+  reactor: (r) => {
+    const power = r(60, 100);
+    return {
+      type: 'reactor',
+      name: 'Unit 2',
+      power,
+      rods: Math.max(2, 100 - power - r(0, 10)),
+      temperature: r(2900, 3150) / 10,
+      pressure: r(1530, 1560) / 10,
+      nominal: 1300,
+      state: 'running',
+    };
+  },
+  doserate: (r) => ({ type: 'doserate', value: r(6, 45) / 100, total: r(10, 80) / 100, limit: 1 }),
+  reactorfleet: (r) => {
+    const periods = Array.from({ length: 26 }, (_, i) => `W${i + 1}`);
+    return {
+      type: 'reactorfleet',
+      periods,
+      data: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2'].map((name, k) => {
+        const stop = r(0, 20);
+        const long = r(3, 7);
+        const forced = r(0, 25);
+        return {
+          name: `Unit ${name}`,
+          capacity: k < 4 ? 1300 : 900,
+          states: periods.map((_, j) =>
+            j >= stop && j < stop + long
+              ? k % 3 === 0
+                ? 'refuel'
+                : 'planned'
+              : j === forced && k % 2
+                ? 'forced'
+                : r(0, 12) > 10
+                  ? 'reduced'
+                  : 'on',
+          ),
+        };
+      }),
+    };
+  },
+  crudespread: (r) => {
+    const brent = r.walk(30, r(70, 85), 3.2, 40);
+    return {
+      type: 'crudespread',
+      data: brent.map((b, i) => ({
+        label: `${i + 1} Oct`,
+        first: b,
+        second: Math.round((b - 3.5 - r(0, 20) / 10) * 100) / 100,
+      })),
+    };
+  },
+  tankfarm: (r) => ({
+    type: 'tankfarm',
+    data: (
+      [
+        ['T-101', 'Crude', 80000],
+        ['T-102', 'Crude', 80000],
+        ['T-201', 'Gasoline', 40000],
+        ['T-202', 'Diesel', 50000],
+        ['T-203', 'Diesel', 50000],
+        ['T-301', 'Jet fuel', 30000],
+      ] as const
+    ).map(([name, product, capacity]) => ({
+      name,
+      product,
+      capacity,
+      volume: Math.round((capacity * r(8, 97)) / 100),
+    })),
+  }),
+  refinery: (r) => {
+    const parts: [string, number][] = [
+      ['LPG', r(2, 4)],
+      ['Gasoline', r(38, 46)],
+      ['Jet fuel', r(8, 11)],
+      ['Diesel', r(25, 30)],
+      ['Heavy fuel oil', r(3, 6)],
+      ['Other products', r(6, 10)],
+    ];
+    const all = parts.reduce((a, [, v]) => a + v, 0);
+    return {
+      type: 'refinery',
+      input: r(15, 40) * 10000,
+      data: parts.map(([name, v]) => ({ name, share: Math.round((v / all) * 1000) / 10 })),
+    };
+  },
+  gasstorage: (r) => {
+    const periods = MONTHS.flatMap((m) => [`${m} 1`, `${m} 15`]);
+    // Empty at the end of winter, full in the autumn.
+    const curve = (low: number, high: number, shift: number) =>
+      periods.map((_, i) => {
+        const t = (Math.cos(((i - 19 + shift) / 24) * 2 * Math.PI) + 1) / 2;
+        return Math.round((low + (high - low) * t) * 10) / 10;
+      });
+    const now = r(14, 20);
+    const year = curve(r(28, 40), r(88, 96), r(-1, 1));
+    return {
+      type: 'gasstorage',
+      periods,
+      data: year.map((v, i) => (i <= now ? v : null)),
+      low: curve(18, 80, 1),
+      high: curve(48, 99, -1),
+      average: curve(32, 90, 0),
+      target: { period: 'Nov 1', value: 90 },
+    };
+  },
+  degreedays: (r) => {
+    const normal = [410, 350, 300, 190, 90, 20, 0, 0, 40, 160, 290, 380];
+    return {
+      type: 'degreedays',
+      base: 18,
+      data: MONTHS.map((label, i) => {
+        const degreeDays = Math.max(0, Math.round(normal[i] * (0.8 + r(0, 40) / 100)));
+        return { label, degreeDays, normal: normal[i], use: Math.round(degreeDays * r(28, 34) + 350) };
+      }),
+    };
+  },
 };
 
 /** A spec of this kind, from made-up data. */

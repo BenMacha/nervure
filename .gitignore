@@ -11,3 +11,4 @@ docs/.vitepress/data/specs.json
 mcp/data.json
 docs/public/nervure.3d.min.js
 docs/.vitepress/redirect
+docs/public/nervure.themes.min.js
