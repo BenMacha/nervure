@@ -146,6 +146,14 @@ const loaders: Record<string, Loader> = {
   seatmap: async () => (await import('./charts/domain/seatmap.ts')).seatmap,
   moon: async () => (await import('./charts/domain/moon.ts')).moon,
   cartogram: async () => (await import('./charts/map/cartogram.ts')).cartogram,
+  // Sport
+  shotmap: async () => (await import('./charts/sport/shotmap.ts')).shotmap,
+  passmap: async () => (await import('./charts/sport/passmap.ts')).passmap,
+  touchmap: async () => (await import('./charts/sport/touchmap.ts')).touchmap,
+  matchline: async () => (await import('./charts/sport/matchline.ts')).matchline,
+  pizza: async () => (await import('./charts/sport/pizza.ts')).pizza,
+  faceoff: async () => (await import('./charts/sport/faceoff.ts')).faceoff,
+  winprob: async () => (await import('./charts/sport/winprob.ts')).winprob,
 };
 
 const ready = new Map<string, Promise<void>>();

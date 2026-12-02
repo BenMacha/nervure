@@ -62,6 +62,20 @@ const CITIES = ['Tunis', 'Sfax', 'Sousse', 'Bizerte', 'Gabes', 'Kairouan', 'Toze
 const TEAMS = ['North', 'South', 'East', 'West', 'Centre'];
 const STAGES = ['Visitors', 'Sign-ups', 'Trials', 'Customers', 'Subscribers'];
 const DAY = 86400000;
+// Sport
+const PLAYERS = [
+  'Amine Gharbi',
+  'Rami Jaziri',
+  'Salim Ayari',
+  'Hedi Mansour',
+  'Nader Ferchichi',
+  'Karim Ben Ali',
+  'Yassin Khelifi',
+  'Omar Saidi',
+  'Bilel Trabelsi',
+  'Adel Haddad',
+  'Sami Mejri',
+];
 const items = (r: Rand, count: number, from = 8, to = 90, names = FOODS) =>
   r.some(names, count).map((name) => ({ name, value: r(from, to) }));
 const falling = (r: Rand, count: number) => {
@@ -1452,6 +1466,162 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       ],
     },
   }),
+  // Sport
+  shotmap: (r) => ({
+    type: 'shotmap',
+    team: 'Sfax Lions',
+    color: '#c8384f',
+    shots: Array.from({ length: 17 }, (_, i) => {
+      const close = i < 2;
+      const x = close ? r(44, 56) : r(20, 80);
+      const y = close ? r(4, 10) : r(5, 32);
+      const xg = Math.max(0.02, Math.round(0.85 * Math.exp(-Math.hypot((x - 50) * 0.68, y * 1.05) / 7) * 100) / 100);
+      const result =
+        close || r(0, 100) / 100 < xg ? ('goal' as const) : r.pick(['saved', 'missed', 'blocked'] as const);
+      return { x, y, xg, result, minute: r(1, 90), player: r.pick(PLAYERS), id: `shot-${i}` };
+    }),
+  }),
+  passmap: (r) => {
+    const spots: [number, number][] = [
+      [8, 50],
+      [30, 86],
+      [24, 62],
+      [24, 38],
+      [30, 14],
+      [42, 50],
+      [54, 70],
+      [54, 30],
+      [72, 84],
+      [78, 50],
+      [72, 16],
+    ];
+    const players = spots.map(([x, y], i) => ({
+      id: `p${i + 1}`,
+      name: PLAYERS[i],
+      number: i + 1,
+      x: x + r(-3, 3),
+      y: y + r(-3, 3),
+      touches: r(30, 95),
+    }));
+    return {
+      type: 'passmap',
+      team: 'Sfax Lions',
+      color: '#c8384f',
+      players,
+      passes: players.flatMap((a, i) =>
+        players
+          .filter((b, j) => j !== i && Math.hypot(a.x - b.x, a.y - b.y) < 42)
+          .map((b) => ({
+            from: a.id,
+            to: b.id,
+            count: Math.max(0, Math.round(r(0, 14) * (1 - Math.hypot(a.x - b.x, a.y - b.y) / 50))),
+          })),
+      ),
+    };
+  },
+  touchmap: (r) => {
+    const along = r.normal(90, 64, 16);
+    const across = r.normal(90, 20, 12);
+    return {
+      type: 'touchmap',
+      player: 'Rami Jaziri',
+      touches: along.map((a, i): [number, number] => [a, Math.abs(across[i])]),
+    };
+  },
+  matchline: (r) => ({
+    type: 'matchline',
+    home: { name: 'Sfax Lions', color: '#c8384f' },
+    away: { name: 'Bizerte Port', color: '#2f5fae' },
+    events: [
+      { minute: r(8, 20), team: 'home' as const, kind: 'goal' as const, player: 'Rami Jaziri' },
+      { minute: r(25, 35), team: 'away' as const, kind: 'yellow' as const, player: 'Hugo Lefèvre' },
+      { minute: r(38, 44), team: 'away' as const, kind: 'goal' as const, player: 'Lucas Moreau' },
+      { minute: 46, team: 'home' as const, kind: 'sub' as const, player: 'Omar Gharbi', detail: 'for Adel Saidi' },
+      { minute: r(55, 62), team: 'home' as const, kind: 'penalty' as const, player: 'Karim Ben Ali' },
+      {
+        minute: r(63, 70),
+        team: 'away' as const,
+        kind: 'sub' as const,
+        player: 'Théo Garnier',
+        detail: 'for Nathan Roux',
+      },
+      { minute: r(71, 76), team: 'home' as const, kind: 'yellow' as const, player: 'Nader Ferchichi' },
+      {
+        minute: r(80, 84),
+        team: 'away' as const,
+        kind: 'red' as const,
+        player: 'Hugo Lefèvre',
+        detail: 'second yellow',
+      },
+      { minute: r(86, 90), team: 'home' as const, kind: 'goal' as const, player: 'Omar Gharbi' },
+    ],
+  }),
+  pizza: (r) => ({
+    type: 'pizza',
+    player: 'Rami Jaziri, winger',
+    colors: { Attack: '#d1495b', Possession: '#2a9d8f', Defence: '#30466b' },
+    data: [
+      ['Goals', 'Attack'],
+      ['Shots', 'Attack'],
+      ['Expected goals', 'Attack'],
+      ['Dribbles', 'Attack'],
+      ['Passes', 'Possession'],
+      ['Key passes', 'Possession'],
+      ['Carries', 'Possession'],
+      ['Crosses', 'Possession'],
+      ['Tackles', 'Defence'],
+      ['Interceptions', 'Defence'],
+      ['Duels won', 'Defence'],
+      ['Pressures', 'Defence'],
+    ].map(([name, group]) => ({
+      name,
+      group,
+      value: r(group === 'Defence' ? 15 : 45, 99),
+      raw: `${(r(5, 60) / 10).toFixed(1)} per 90 min`,
+    })),
+  }),
+  faceoff: (r) => {
+    const own = r(48, 64);
+    return {
+      type: 'faceoff',
+      home: { name: 'Sfax Lions', color: '#c8384f' },
+      away: { name: 'Bizerte Port', color: '#2f5fae' },
+      stats: [
+        { name: 'Possession', home: own, away: 100 - own, unit: ' %' },
+        { name: 'Shots', home: r(10, 18), away: r(5, 13) },
+        { name: 'Shots on target', home: r(4, 8), away: r(2, 6) },
+        { name: 'Expected goals', home: r(120, 240) / 100, away: r(50, 140) / 100 },
+        { name: 'Corners', home: r(3, 9), away: r(1, 6) },
+        { name: 'Passes', home: r(420, 560), away: r(300, 440) },
+        { name: 'Fouls', home: r(8, 14), away: r(10, 17), lowerIsBetter: true },
+        { name: 'Yellow cards', home: r(0, 2), away: r(1, 4), lowerIsBetter: true },
+      ],
+    };
+  },
+  winprob: (r) => {
+    const goals = [
+      { minute: r(14, 26), team: 'home' as const, label: 'Jaziri' },
+      { minute: r(48, 58), team: 'away' as const, label: 'Moreau' },
+      { minute: r(76, 86), team: 'home' as const, label: 'Gharbi' },
+    ];
+    const sig = (v: number) => 1 / (1 + Math.exp(-v));
+    return {
+      type: 'winprob',
+      home: { name: 'Sfax Lions', color: '#c8384f' },
+      away: { name: 'Bizerte Port', color: '#2f5fae' },
+      events: goals,
+      data: Array.from({ length: 91 }, (_, m) => {
+        const d = goals.filter((g) => g.minute <= m).reduce((t, g) => t + (g.team === 'home' ? 1 : -1), 0);
+        const t = (90 - m) / 90 + 0.3;
+        const wobble = r(-3, 3) / 100;
+        return {
+          minute: m,
+          home: Math.round((sig((1.4 * d - 0.45) / t) + wobble) * 1000) / 1000,
+          away: Math.round(sig((-1.4 * d - 0.75) / t) * 1000) / 1000,
+        };
+      }),
+    };
+  },
 };
 
 /** A spec of this kind, from made-up data. */
