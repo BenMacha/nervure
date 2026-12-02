@@ -3,7 +3,7 @@ import { groups } from './data/catalog';
 import pkg from '../../package.json';
 
 const description = 'Open source SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. MIT.';
-const url = 'https://nervure.benmacha.tn';
+const url = 'https://nervurejs.github.io';
 const person = { '@type': 'Person', name: 'Ali Ben Macha', url: 'https://benmacha.tn' };
 const clean = (path: string) => path.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
 
@@ -37,7 +37,7 @@ export default defineConfig({
     const image = `${url}/og/${path.startsWith('charts/') && path !== 'charts/' ? `chart-${path.slice(7)}` : path.startsWith('maps/') ? 'maps' : 'nervure'}.png`;
     const crumbs = path.split('/').filter(Boolean);
     const data: object[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'nervure', item: `${url}/` }, ...crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: i === crumbs.length - 1 ? page.title : c, item: `${url}/${crumbs.slice(0, i + 1).join('/')}${i < crumbs.length - 1 ? '/' : ''}` }))] }];
-    if (!path) data.push({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'nervure', description, url, codeRepository: 'https://github.com/BenMacha/nervure', programmingLanguage: 'TypeScript', runtimePlatform: 'Web', license: 'https://opensource.org/licenses/MIT', image: `${url}/og/nervure.png`, author: person });
+    if (!path) data.push({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'nervure', description, url, codeRepository: 'https://github.com/nervurejs/nervure', programmingLanguage: 'TypeScript', runtimePlatform: 'Web', license: 'https://opensource.org/licenses/MIT', image: `${url}/og/nervure.png`, author: person });
     else if (p?.title && path.startsWith('charts/')) data.push({ '@context': 'https://schema.org', '@type': 'TechArticle', headline: page.title, description: page.description, image, author: person, isPartOf: { '@type': 'WebSite', name: 'nervure', url } });
     page.frontmatter.head = [...(page.frontmatter.head ?? []),
       ['link', { rel: 'canonical', href: `${url}/${path}` }], ['meta', { property: 'og:url', content: `${url}/${path}` }], ['meta', { property: 'og:title', content: title }], ['meta', { property: 'og:description', content: page.description || description }], ['meta', { property: 'og:image', content: image }], ['meta', { property: 'og:image:alt', content: title }], ['meta', { name: 'twitter:image', content: image }],
@@ -53,7 +53,7 @@ export default defineConfig({
         text: `v${pkg.version}`,
         items: [
           { text: 'Changelog', link: '/changelog' },
-          { text: 'Releases on GitHub', link: 'https://github.com/BenMacha/nervure/releases' },
+          { text: 'Releases on GitHub', link: 'https://github.com/nervurejs/nervure/releases' },
           { text: 'npm', link: 'https://www.npmjs.com/package/nervure' },
         ],
       },
@@ -68,13 +68,13 @@ export default defineConfig({
         { text: 'Project', items: [{ text: 'API', link: '/api' }, { text: 'Compare', link: '/compare/' }, { text: 'Roadmap', link: '/roadmap' }, { text: 'AI assistants', link: '/ai/' }, { text: 'Contribute', link: '/contribute' }, { text: 'Logo', link: '/logo' }, { text: 'Changelog', link: '/changelog' }] },
       ],
     },
-    socialLinks: [{ icon: 'github', link: 'https://github.com/BenMacha/nervure' }, { icon: 'npm', link: 'https://www.npmjs.com/package/nervure' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/nervurejs/nervure' }, { icon: 'npm', link: 'https://www.npmjs.com/package/nervure' }],
     // Pages made from a template open what they are made of: the code of the chart, the file of the map
     editLink: {
       pattern: ({ relativePath, params }) =>
         params?.source
-          ? `https://github.com/BenMacha/nervure/${String(params.source).endsWith('.json') ? 'blob' : 'edit'}/dev/${params.source}`
-          : `https://github.com/BenMacha/nervure/edit/dev/docs/${relativePath}`,
+          ? `https://github.com/nervurejs/nervure/${String(params.source).endsWith('.json') ? 'blob' : 'edit'}/dev/${params.source}`
+          : `https://github.com/nervurejs/nervure/edit/dev/docs/${relativePath}`,
     },
     footer: { message: 'MIT License. <a href="https://github.com/sponsors/BenMacha">Sponsor</a> <a href="/sitemap">Sitemap</a>', copyright: '© <a href="https://benmacha.tn">Ali Ben Macha</a>' },
   },
