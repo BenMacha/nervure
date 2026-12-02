@@ -1,6 +1,6 @@
 {
   "name": "nervure",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML: 230 animated SVG charts, maps and diagrams, live data, dashboards, SVG, PNG and CSV export, no dependency.",
   "keywords": [
     "chart",
