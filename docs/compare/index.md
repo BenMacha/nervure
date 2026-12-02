@@ -11,7 +11,7 @@ There are good chart libraries already. This page says what each is made for, so
 |---|---|---|---|---|---|
 | Drawing | SVG | canvas | canvas | canvas or SVG | SVG |
 | License | MIT | free with their logo, or paid | MIT | Apache 2.0 | free under 2 M$ revenue, paid above |
-| Size, whole library (gzip) | 171 kB, one chart 11 to 13 kB | see their site | 70 kB | 359 kB | 276 kB |
+| Size, whole library (gzip) | 173 kB, one chart 13 to 15 kB | see their site | 70 kB | 359 kB | 276 kB |
 | Runtime dependencies | none | none of note | one | one | see their site |
 | Lines, bars, pies | yes | yes | yes | yes | yes |
 | Candlesticks | yes | yes | plugin | yes | yes |
@@ -39,7 +39,7 @@ There are good chart libraries already. This page says what each is made for, so
 
 - you want marks that your own CSS can reach, print and inspect;
 - charts, maps and diagrams should look like one family;
-- your bundle matters: [one chart is 11 to 13 kB](/guide/size);
+- your bundle matters: [one chart is 13 to 15 kB](/guide/size);
 - you want nothing between you and the license: MIT, for everything.
 
 ## One by one

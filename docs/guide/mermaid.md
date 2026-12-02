@@ -87,8 +87,8 @@ An app can choose Mermaid when there are warnings, or show them beside the chart
 Load `cdn/nervure.mermaid.min.js` after the main file: `nervure.fromMermaid` and `nervure.parseMermaid` are then there.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/nervure@0.11.0/cdn/nervure.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/nervure@0.11.0/cdn/nervure.mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nervure@0.12.0/cdn/nervure.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nervure@0.12.0/cdn/nervure.mermaid.min.js"></script>
 <script>
   const spec = nervure.fromMermaid('pie\n  "Yes" : 3\n  "No" : 1');
   if (spec) nervure.createChart(document.getElementById('chart'), spec);

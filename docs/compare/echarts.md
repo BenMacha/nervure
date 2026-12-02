@@ -12,7 +12,7 @@ ECharts covers almost everything, draws millions of points, and renders on a can
 | | nervure | ECharts |
 |---|---|---|
 | Very large data | canvas for dense scatter plots, thinning for lines | yes, with progressive drawing |
-| Size, everything | 171 kB gzipped | 359 kB gzipped (6.1.0), less with `echarts/core` |
+| Size, everything | 173 kB gzipped | 359 kB gzipped (6.1.0), less with `echarts/core` |
 | Mermaid text | read and drawn (`nervure/mermaid`) | no |
 | Diagrams | flowchart, mind map, sequence, entities | graph and tree |
 | Style with CSS | every mark | not on a canvas |
