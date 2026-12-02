@@ -36,7 +36,7 @@ What is planned, in order. Open an issue before you start on one of these, so th
 
 - [ ] The spec does not change any more without a major version
 - [ ] Right-to-left layouts
-- [ ] Accessibility review by an outside person: [volunteers welcome](https://github.com/BenMacha/nervure/issues)
+- [ ] Accessibility review by an outside person: [volunteers welcome](https://github.com/nervurejs/nervure/issues)
 
 ## Good first issues
 

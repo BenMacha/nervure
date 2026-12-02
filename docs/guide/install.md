@@ -27,7 +27,7 @@ deno add npm:nervure
 ```
 
 ```bash [From GitHub]
-npm install github:BenMacha/nervure
+npm install github:nervurejs/nervure
 ```
 
 :::

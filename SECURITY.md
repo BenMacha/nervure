@@ -9,7 +9,7 @@
 
 ## Report a problem
 
-Please do not open a public issue. Use [a private report on GitHub](https://github.com/BenMacha/nervure/security/advisories/new), or write to **contact@benmacha.tn** with `[security] nervure` in the subject.
+Please do not open a public issue. Use [a private report on GitHub](https://github.com/nervurejs/nervure/security/advisories/new), or write to **contact@benmacha.tn** with `[security] nervure` in the subject.
 
 Tell us:
 

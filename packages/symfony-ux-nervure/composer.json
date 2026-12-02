@@ -4,7 +4,7 @@
     "type": "symfony-bundle",
     "license": "MIT",
     "keywords": ["symfony-ux", "symfony", "twig", "stimulus", "turbo", "live-component", "chart", "charts", "svg", "nervure"],
-    "homepage": "https://nervure.benmacha.tn/guide/symfony-laravel",
+    "homepage": "https://nervurejs.github.io/guide/symfony-laravel",
     "authors": [
         {
             "name": "Ali Ben Macha",
@@ -12,9 +12,9 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/BenMacha/nervure/issues",
-        "docs": "https://nervure.benmacha.tn/guide/symfony-laravel",
-        "source": "https://github.com/BenMacha/nervure/tree/main/packages/symfony-ux-nervure"
+        "issues": "https://github.com/nervurejs/nervure/issues",
+        "docs": "https://nervurejs.github.io/guide/symfony-laravel",
+        "source": "https://github.com/nervurejs/nervure/tree/main/packages/symfony-ux-nervure"
     },
     "require": {
         "php": ">=8.2",

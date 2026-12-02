@@ -5,7 +5,7 @@ description: nervure charts beside amCharts, Chart.js, Apache ECharts, ApexChart
 
 # nervure and the others
 
-There are good chart libraries already. This page says what each is made for, so that you choose well, even if it is not nervure. Written from their public documentation on 1 December 2026, sizes and licenses checked on 2 December 2026 from the files published on npm; [tell us](https://github.com/BenMacha/nervure/issues) what is wrong or out of date.
+There are good chart libraries already. This page says what each is made for, so that you choose well, even if it is not nervure. Written from their public documentation on 1 December 2026, sizes and licenses checked on 2 December 2026 from the files published on npm; [tell us](https://github.com/nervurejs/nervure/issues) what is wrong or out of date.
 
 | | nervure | [amCharts 5](https://docs.amcharts.com/v5/) | [Chart.js](https://www.chartjs.org/docs/latest/) | [ECharts](https://echarts.apache.org/en/feature.html) | [ApexCharts](https://apexcharts.com/docs/) |
 |---|---|---|---|---|---|

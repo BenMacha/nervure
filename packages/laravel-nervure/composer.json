@@ -4,7 +4,7 @@
     "type": "library",
     "license": "MIT",
     "keywords": ["laravel", "blade", "livewire", "chart", "charts", "svg", "nervure"],
-    "homepage": "https://nervure.benmacha.tn/guide/symfony-laravel",
+    "homepage": "https://nervurejs.github.io/guide/symfony-laravel",
     "authors": [
         {
             "name": "Ali Ben Macha",
@@ -12,9 +12,9 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/BenMacha/nervure/issues",
-        "docs": "https://nervure.benmacha.tn/guide/symfony-laravel",
-        "source": "https://github.com/BenMacha/nervure/tree/main/packages/laravel-nervure"
+        "issues": "https://github.com/nervurejs/nervure/issues",
+        "docs": "https://nervurejs.github.io/guide/symfony-laravel",
+        "source": "https://github.com/nervurejs/nervure/tree/main/packages/laravel-nervure"
     },
     "require": {
         "php": ">=8.2",

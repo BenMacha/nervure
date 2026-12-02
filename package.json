@@ -71,10 +71,10 @@
   "author": "Ali Ben Macha <contact@benmacha.tn>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/BenMacha/nervure.git"
+    "url": "git+https://github.com/nervurejs/nervure.git"
   },
-  "homepage": "https://nervure.benmacha.tn",
-  "bugs": "https://github.com/BenMacha/nervure/issues",
+  "homepage": "https://nervurejs.github.io",
+  "bugs": "https://github.com/nervurejs/nervure/issues",
   "type": "module",
   "sideEffects": [
     "./dist/figure.js",
@@ -202,7 +202,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && npm run cdn && node scripts/api.mjs && node scripts/mcp-data.mjs",
-    "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.min.js && esbuild src/global-samples.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure samples | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.samples.min.js && esbuild src/global-mermaid.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure mermaid | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.mermaid.min.js && esbuild src/global-3d.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure 3d | MIT | https://nervure.benmacha.tn */\" --outfile=cdn/nervure.3d.min.js",
+    "cdn": "esbuild src/global.ts --bundle --minify --format=iife --global-name=nervure --target=es2020 --banner:js=\"/*! nervure | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.min.js && esbuild src/global-samples.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure samples | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.samples.min.js && esbuild src/global-mermaid.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure mermaid | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.mermaid.min.js && esbuild src/global-3d.ts --bundle --minify --format=iife --target=es2020 --banner:js=\"/*! nervure 3d | MIT | https://nervurejs.github.io */\" --outfile=cdn/nervure.3d.min.js",
     "test": "vitest run",
     "dev": "vite demo --open",
     "docs:dev": "npm run docs:prepare && vitepress dev docs",
@@ -263,5 +263,5 @@
   "bin": {
     "nervure": "./mcp/server.mjs"
   },
-  "mcpName": "io.github.BenMacha/nervure"
+  "mcpName": "io.github.nervurejs/nervure"
 }

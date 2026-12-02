@@ -14,7 +14,7 @@ When a version is ready, `dev` is merged into `main` and tagged; the tag publish
 ## Start
 
 ```bash
-git clone https://github.com/BenMacha/nervure.git
+git clone https://github.com/nervurejs/nervure.git
 cd nervure
 git checkout dev
 npm install
@@ -64,8 +64,8 @@ The same rules hold for every pull request, however the code was written:
 3. **Keep it small.** One theme, no sweeping rewrite.
 4. **Nothing private, nothing copied.** No data from a company, no code from another library.
 
-Coding assistants read [AGENTS.md](https://github.com/BenMacha/nervure/blob/main/AGENTS.md) first.
+Coding assistants read [AGENTS.md](https://github.com/nervurejs/nervure/blob/main/AGENTS.md) first.
 
 ## Conduct and license
 
-Be kind: [code of conduct](https://github.com/BenMacha/nervure/blob/main/CODE_OF_CONDUCT.md). By contributing you agree that your work is released under the MIT license. Questions: contact@benmacha.tn.
+Be kind: [code of conduct](https://github.com/nervurejs/nervure/blob/main/CODE_OF_CONDUCT.md). By contributing you agree that your work is released under the MIT license. Questions: contact@benmacha.tn.

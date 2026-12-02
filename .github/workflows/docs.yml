@@ -1,4 +1,6 @@
-name: Documentation
+# The documentation lives on https://nervurejs.github.io (built by the nervurejs/nervurejs.github.io repository).
+# This workflow keeps the old address, nervure.benmacha.tn, as redirects to the same pages there.
+name: Redirects from the old address
 on:
   push: { branches: [main] }
   workflow_dispatch:
@@ -14,8 +16,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run docs:build
+      - run: node scripts/redirect-site.mjs docs/.vitepress/dist docs/.vitepress/redirect https://nervurejs.github.io nervure.benmacha.tn
       - uses: actions/upload-pages-artifact@v3
-        with: { path: docs/.vitepress/dist }
+        with: { path: docs/.vitepress/redirect }
   deploy:
     needs: build
     runs-on: ubuntu-latest

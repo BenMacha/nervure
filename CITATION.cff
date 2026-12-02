@@ -7,8 +7,8 @@ authors:
     family-names: Ben Macha
     email: contact@benmacha.tn
     website: https://benmacha.tn
-repository-code: https://github.com/BenMacha/nervure
-url: https://nervure.benmacha.tn
+repository-code: https://github.com/nervurejs/nervure
+url: https://nervurejs.github.io
 license: MIT
 version: 0.7.0
 date-released: 2026-12-01

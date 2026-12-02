@@ -83,7 +83,7 @@ const page = (title, text, spec) =>
     )
     .join(
       '',
-    )}<text x="56" y="586" font-size="24" fill="#edb73b">nervure.benmacha.tn</text><rect x="580" y="60" width="570" height="510" rx="14" fill="#fff"/><svg x="612" y="92" width="506" height="446" viewBox="0 0 506 446">${draw(spec, 506, 446)}</svg></svg>`;
+    )}<text x="56" y="586" font-size="24" fill="#edb73b">nervurejs.github.io</text><rect x="580" y="60" width="570" height="510" rx="14" fill="#fff"/><svg x="612" y="92" width="506" height="446" viewBox="0 0 506 446">${draw(spec, 506, 446)}</svg></svg>`;
 const save = (name, svg) =>
   writeFileSync(
     `${out}/${name}.png`,

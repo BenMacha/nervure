@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # AI assistants are welcome: /llms.txt and /llms-full.txt
-Sitemap: https://nervure.benmacha.tn/sitemap.xml
+Sitemap: https://nervurejs.github.io/sitemap.xml
