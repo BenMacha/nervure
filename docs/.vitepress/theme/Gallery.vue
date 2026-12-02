@@ -32,5 +32,5 @@ h3 a { color: inherit; text-decoration: none; }
 p { margin: 0; color: var(--vp-c-text-2); line-height: 1.45; }
 .nv-lead { margin-bottom: 18px; }
 .nv-form a, .gallery-more { color: var(--sap-ink); }
-.gallery-more { font-family: 'Mynerve', cursive; font-size: 18px; }
+.gallery-more { font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px; }
 </style>

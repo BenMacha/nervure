@@ -62,5 +62,5 @@ const field = computed(() => (specs as Record<string, string>)[spec.value.type] 
 .examples-note { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; margin: 10px 0 0 !important; }
 .near { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
 .near a { color: inherit !important; text-decoration: none !important; min-width: 0; }
-.near span { font-family: 'Mynerve', cursive; font-size: 18px; color: var(--sap-ink); }
+.near span { font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px; color: var(--sap-ink); }
 </style>
