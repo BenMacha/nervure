@@ -23,7 +23,7 @@ export function drawBars(c: Ctx, plan: Plan, marks: SVGGElement): void {
       const color = b.colors?.[i] ?? b.color;
       const fill = b.gradient ? gradient(c, color, 1, H ? 0.55 : 0.4, H) : color;
       const start = barStart(i, k);
-      const gap = s.stacked && piles.length < 2 ? 0 : Math.min(1, thick / 8);
+      const gap = s.stacked ? 0 : Math.min(1, thick / 8);
       // rounded: the end of its pile, the last bar of the same stack and sign
       const last =
         !s.stacked ||

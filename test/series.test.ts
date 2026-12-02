@@ -49,6 +49,11 @@ describe('stack groups', () => {
     expect(start(shopA)[0]).toBe(start(shopB)[0]);
     expect(start(webA)[0]).toBe(start(webB)[0]);
     expect(start(webA)[0]).toBeGreaterThan(start(shopA)[0]);
+    // the two stacks stand apart by about 7 % of the category
+    const band = (640 - 40) / 2;
+    const end = Number(/H(-?[\d.]+)/.exec(shopA.getAttribute('d')!)![1]);
+    expect(start(webA)[0] - end).toBeGreaterThan(band * 0.04);
+    expect(start(webA)[0] - end).toBeLessThan(band * 0.1);
     // the second bar of a stack starts where the first one ends
     expect(start(shopB)[1]).toBeLessThan(start(shopA)[1]);
     expect(c.svg.querySelectorAll('[data-part="legend-item"]')).toHaveLength(4);
@@ -201,13 +206,23 @@ describe('point styles', () => {
     press(c.svg, 'ArrowRight');
     expect(live(d)).toBe('Sq, a: 1');
   });
-  it('shows the points of a dashed line when a style is given', () => {
-    const { c } = make({
+  it('drops the points of dashed lines and dashed segments, and shapes the others', () => {
+    const dashed = make({
       type: 'xy',
       categories: ['a', 'b'],
       series: [{ name: 'd', data: [1, 2], dashed: true, dots: { shape: 'cross' } }],
+    }).c;
+    expect(dashed.svg.querySelectorAll('[data-part="series"] path')).toHaveLength(1);
+    const { c } = make({
+      type: 'xy',
+      categories: ['a', 'b', 'c', 'd'],
+      series: [{ name: 's', data: [1, 2, 3, 4], dots: { shape: 'square' }, segments: [{ from: 2, dashed: true }] }],
     });
-    expect(c.svg.querySelectorAll('[data-part="series"] path')).toHaveLength(3);
+    const filled = [...c.svg.querySelectorAll('[data-part="series"] path')].filter(
+      (p) => p.getAttribute('fill') !== 'none',
+    );
+    expect(filled).toHaveLength(2);
+    expect(c.svg.querySelectorAll('[data-part="series"] circle')).toHaveLength(0);
   });
   it('draws scatter and radar points as shapes', () => {
     const sc = make({

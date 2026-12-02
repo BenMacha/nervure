@@ -80,6 +80,8 @@ The same shapes work on other charts:
 - scatter: `shape` on the chart, or on one point (`data: [{ x, y, label, shape: 'star' }]`); points painted on a canvas (`render`) stay circles;
 - radar: `dots: true` or `{ shape, size }` on a series puts a point on each corner.
 
+On a line cut into `segments`, each point takes the colour of its segment; dashed lines and dashed segments have no points, except a point alone between two gaps.
+
 Points keep what screen readers say and what the keyboard reads: the shape is only drawn.
 
 ## Bars

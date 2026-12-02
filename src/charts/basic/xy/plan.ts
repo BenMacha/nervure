@@ -251,9 +251,11 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     return Math.max(half, Math.min(c.w - half, x));
   };
   const inner = band * share;
-  const thick = Math.max(1, inner / Math.max(1, slots));
+  // stacks of one category stand apart: about 7 % of the category, less when the bars get thin
+  const space = stacks.length > 1 ? Math.min(band * 0.07, inner / slots / 4) : 0;
+  const thick = Math.max(1, (inner - space * (slots - 1)) / Math.max(1, slots));
   /** Where the bar `k` starts across its category `i`. */
-  const barStart = (i: number, k: number) => centre(i) - inner / 2 + (slotOf[k] ?? 0) * thick;
+  const barStart = (i: number, k: number) => centre(i) - inner / 2 + (slotOf[k] ?? 0) * (thick + space);
   const zero = (d: Domain) => Math.min(d.max, Math.max(d.min, 0));
   const drawable = (v: number | null | undefined, k: number): v is number =>
     isNum(v) && (axes[k].scale !== 'log' || v > 0);
