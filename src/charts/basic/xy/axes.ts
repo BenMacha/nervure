@@ -31,19 +31,26 @@ export function drawAxes(c: Ctx, plan: Plan): void {
     timeX,
   } = plan;
   const back = svgEl('g', { 'data-part': 'axes' }, c.svg);
+  /** Grid of an axis: its own option, else the one of the chart for the first axis. */
+  const gridOf = (k: number) => {
+    const g = axes[k].grid ?? (k === 0 ? s.grid !== false && { dashed: s.grid === 'dashed' } : false);
+    return g === true ? {} : g || null;
+  };
   if (!s.bare)
-    axes.forEach((a, k) =>
+    axes.forEach((a, k) => {
+      const grid = gridOf(k);
       domains[k].ticks.forEach((t, j) => {
         const p = value[k](t);
         const skip = H ? labelStride(domains[k].ticks.length, R - L, tickW(domains[k]) + 12) : 1;
-        if (k === 0 && s.grid !== false)
+        if (grid)
           svgEl(
             'line',
             {
               ...(H ? { x1: p, x2: p, y1: T, y2: B } : { x1: L, x2: R, y1: p, y2: p }),
-              stroke: c.theme.grid,
-              'stroke-dasharray': s.grid === 'dashed' ? '4 4' : undefined,
+              stroke: grid.color ?? c.theme.grid,
+              'stroke-dasharray': grid.dashed ? '4 4' : undefined,
               'stroke-width': t === 0 ? 1.5 : 1,
+              'data-axis': k,
             },
             back,
           );
@@ -53,8 +60,8 @@ export function drawAxes(c: Ctx, plan: Plan): void {
           text(c, a.side === 'right' ? R + 8 : L - 8, p + 4, tick(k, t), back, {
             anchor: a.side === 'right' ? 'start' : 'end',
           });
-      }),
-    );
+      });
+    });
   if (s.bare) {
     /* no labels */
   } else if (times) {

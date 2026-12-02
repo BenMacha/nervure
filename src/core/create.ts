@@ -1,4 +1,4 @@
-import { animator, looper, motion, whenVisible } from './animation.ts';
+import { animator, looper, motion, replay, whenVisible } from './animation.ts';
 import { newView, SIZE, text, type Ctx, type SyncKey } from './context.ts';
 import { count } from './count.ts';
 import { fit, htmlEl, svgEl } from './dom.ts';
@@ -30,6 +30,9 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   let frame = 0;
   let moving = false;
   let stopWaiting = (): void => undefined;
+  // `loop`: the entrance plays again until another spec, live data or `destroy`
+  let looping = false;
+  let stopLoop = (): void => undefined;
   let palette: string[] | null = null;
   let notes: Annotation[] = [];
   let lines: ReferenceLine[] = [];
@@ -106,6 +109,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     const said = spec.description ?? chart.describe(spec);
     const nf = new Intl.NumberFormat(opts.locale, { maximumFractionDigits: 2 });
     settle();
+    stopLoop();
     svg.replaceChildren();
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.setAttribute('data-type', spec.type);
@@ -129,6 +133,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
       locale: opts.locale,
       anim: moving,
       animate: animator(m),
+      motion: m,
       loop: looper(motion(opts)),
       fmt: spec.format ? toFormatter(spec.format, opts.locale) : (v) => nf.format(v),
       count: (from, to, write, o) => {
@@ -175,6 +180,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     spec.decorate?.({ svg, width: w, height: h, theme: t });
     drawn = ctx;
     reader?.refresh();
+    if (looping) stopLoop = replay(svg, play);
     if (panel) panel.replaceChildren(dataTable(chart.table(spec), ctx.fmt, t, spec.title));
     share();
   };
@@ -182,11 +188,13 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
   const play = (): void => {
     svg.style.visibility = '';
     moving = motion(opts) !== null;
+    looping = !!motion(opts)?.loop;
     draw();
   };
   /** First drawing, and each `update`. */
   const enter = (): void => {
     stopWaiting();
+    looping = false;
     svg.style.visibility = '';
     const start = motion(opts)?.start ?? 'load';
     if (start === 'load' || motion(opts) === null) {
@@ -309,6 +317,7 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     },
     refresh(next) {
       spec = next;
+      looping = false;
       draw();
     },
     resize: draw,
@@ -357,6 +366,8 @@ export function createChart(host: HTMLElement, first: ChartSpec, options: Render
     },
     destroy() {
       stopWaiting();
+      looping = false;
+      stopLoop();
       settle();
       detachZoom();
       observer?.disconnect();

@@ -1,9 +1,9 @@
 import { isNum, legend, SIZE, type Ctx } from '../../../core/context.ts';
 import { textWidth } from '../../../core/dom.ts';
 import { toFormatter } from '../../../core/format.ts';
-import { linear, logarithmic, logDomain, niceDomain, type Domain } from '../../../core/scale.ts';
+import { axisDomain, linear, logarithmic, type Domain } from '../../../core/scale.ts';
 import { timeFormat, timesOf, toTime } from '../../../core/time.ts';
-import type { XYSpec } from '../../../types.ts';
+import type { Segment, Series, XYSpec } from '../../../types.ts';
 import { pick, thinIndexes } from './thin.ts';
 
 /** The categories between two indexes, with their values. */
@@ -88,6 +88,7 @@ export function makePlan(c: Ctx, whole: XYSpec) {
   const domains: Domain[] = axes.map((a, k) => {
     const mine = s.series.filter((x) => (x.axis ?? 0) === k);
     const values = mine.flatMap((x) => [...x.data, ...(x.low ?? [])]).filter(isNum);
+    if (mine.some((x) => x.gaps === 'zero' && x.kind !== 'bar' && x.data.some((v) => !isNum(v)))) values.push(0);
     c.lines.forEach((l) => {
       if (isNum(l.value) && (l.axis ?? 0) === k) values.push(l.value);
     });
@@ -95,17 +96,16 @@ export function makePlan(c: Ctx, whole: XYSpec) {
       if ((x.axis ?? 0) === k) values.push(x.value);
     });
     if (s.stacked) s.categories.forEach((_, i) => values.push(sum(i, 1), sum(i, -1)));
-    if (a.scale === 'log') return logDomain(values, a);
-    return niceDomain(values, {
-      zero: mine.some((x) => x.kind === 'bar' || x.kind === 'area'),
-      count: H ? Math.max(2, Math.floor(c.w / 110)) : Math.max(2, Math.floor(c.h / 60)),
-      min: a.min,
-      max: a.max,
-    });
+    return axisDomain(
+      values,
+      a,
+      H ? Math.max(2, Math.floor(c.w / 110)) : Math.max(2, Math.floor(c.h / 60)),
+      mine.some((x) => x.kind === 'bar' || x.kind === 'area'),
+    );
   });
 
   const writers = axes.map((a) => (a.format ? toFormatter(a.format, c.locale) : c.fmt));
-  const tick = (k: number, t: number) => writers[k](t);
+  const tick = (k: number, t: number) => axes[k].tickFormat?.(t, domains[k].ticks.indexOf(t)) ?? writers[k](t);
   const tickW = (d: Domain) => Math.max(0, ...d.ticks.map((t) => textWidth(tick(domains.indexOf(d), t), SIZE, F)));
   const angle = H ? 0 : (s.labelAngle ?? 0);
   const slope = Math.abs(Math.sin((angle * Math.PI) / 180));
@@ -216,9 +216,18 @@ export function makePlan(c: Ctx, whole: XYSpec) {
     isNum(v) && (axes[k].scale !== 'log' || v > 0);
   /** Index in the zoomed series of a drawn category (they differ once thinned). */
   const source = (i: number) => kept[i] ?? i;
+  /** Index in the whole series of a drawn category: what `segments` count in. */
+  const wholeIndex = (i: number) => (range?.[0] ?? 0) + source(i);
+  /** The segment a drawn point belongs to, if any (the last one listed wins). */
+  const segmentAt = (x: Series, i: number): Segment | undefined => {
+    const w = wholeIndex(i);
+    return x.segments?.filter((g) => g.from <= w && w <= (g.to ?? Infinity)).pop();
+  };
   return {
     range,
     source,
+    wholeIndex,
+    segmentAt,
     s,
     n,
     H,
