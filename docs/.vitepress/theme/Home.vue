@@ -27,7 +27,7 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
       <HeroLeaf />
       <div class="hero-in">
         <Signature class="hero-name" />
-        <h1>Charts, maps and diagrams in plain SVG</h1>
+        <h1>JavaScript charts, maps and diagrams in plain SVG</h1>
         <p>Give it an object, it draws. {{ catalog.length }} kinds of charts, live data, dashboards and exports, without any dependency.</p>
         <div class="hero-go">
           <a class="nv-button" :href="withBase('/charts/')">See the charts</a>
@@ -60,11 +60,19 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
       <dl><div><dt>One chart</dt><dd><b>{{ size('One chart: gauge') }} kB</b></dd></div><div><dt>Lines and bars</dt><dd><b>{{ size('Lines and bars') }} kB</b></dd></div><div><dt>All of them</dt><dd><b>{{ size('Every chart') }} kB</b></dd></div></dl>
     </section>
 
+    <section class="nv-wide used" aria-labelledby="used"><h2 id="used">Used by</h2><p class="used-logos"><a href="https://pepprio.com" aria-label="Pepprio"><img :src="withBase('/used-by/pepprio.svg')" alt="" height="44">Pepprio</a><a href="https://pignelle.com" aria-label="Pignelle"><img class="used-light" :src="withBase('/used-by/pignelle.svg')" alt="Pignelle" height="44"><img class="used-dark" :src="withBase('/used-by/pignelle-clair.svg')" alt="Pignelle" height="44"></a></p><p class="used-note">They use nervure in their products and pay for the time it takes. <a href="https://github.com/BenMacha/nervure#sponsors">Sponsors</a></p></section>
+
     <section class="nv-wide end"><Note to="none">free, MIT, open to your ideas</Note><p><a class="nv-button" :href="withBase('/guide/install')">Get started</a> <a href="https://github.com/BenMacha/nervure">Source on GitHub</a> <a :href="withBase('/compare/')">Compare with other libraries</a></p></section>
   </div>
 </template>
 
 <style scoped>
+.home .used { text-align: center; padding-block: 24px; }
+.home .used p { max-width: none; margin-inline: auto; }
+.home .used-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 48px; margin: 14px 0; }
+.home .used-logos a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none !important; color: var(--vp-c-text-1) !important; font-family: 'Familjen Grotesk Variable', sans-serif; font-size: 26px; font-weight: 700; }
+.home .used-logos img { height: 44px; width: auto; }
+.home .used-note { color: var(--vp-c-text-2); font-size: 14px; }
 .home h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; font-weight: 700; margin: 0 0 12px; }
 .home p { max-width: 54ch; line-height: 1.55; }
 .home section a:not(.nv-button):not(.wall-cell) { color: var(--sap-ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -100,4 +108,11 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
 .end { padding-top: 24px; padding-bottom: 88px; }
 .end p { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 16px; max-width: none; }
 @media (max-width: 860px) { .wall-cell { grid-column: span 12; } .live-in, .split { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<style>
+/* Logo clair ou sombre selon le thème du site (hors du style scoped : la classe .dark est posée sur <html>). */
+.used-dark { display: none; }
+.dark .used-light { display: none; }
+.dark .used-dark { display: inline; }
 </style>

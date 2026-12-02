@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/BenMacha/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
-<p align="center"><b>Animated SVG charts, maps and diagrams for every framework.</b><br>214 charts and maps (199 types), live data, dashboards, SVG, PNG and CSV export. No dependency. For every framework.</p>
+<p align="center"><b>nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML.</b><br>214 animated SVG charts, maps and diagrams (199 types), live data, dashboards, SVG, PNG and CSV export. No dependency. Symfony and Laravel too.</p>
 
 <p align="center"><a href="https://nervure.benmacha.tn">Documentation</a> · <a href="https://nervure.benmacha.tn/charts/">Charts</a> · <a href="https://nervure.benmacha.tn/editor">Editor</a> · <a href="https://nervure.benmacha.tn/ai/">AI assistants</a> · <a href="https://nervure.benmacha.tn/guide/live">Live data</a></p>
 

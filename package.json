@@ -1,7 +1,7 @@
 {
   "name": "nervure",
   "version": "0.11.0",
-  "description": "Animated SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. 214 charts, live data, SVG, PNG and CSV export, no dependency.",
+  "description": "nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML: 214 animated SVG charts, maps and diagrams, live data, dashboards, SVG, PNG and CSV export, no dependency.",
   "keywords": [
     "chart",
     "charts",
@@ -56,7 +56,16 @@
     "mcp-server",
     "claude",
     "skill",
-    "ai"
+    "ai",
+    "javascript-charts",
+    "js-charts",
+    "vue-charts",
+    "svelte-charts",
+    "angular-charts",
+    "chartjs-alternative",
+    "echarts-alternative",
+    "apexcharts-alternative",
+    "highcharts-alternative"
   ],
   "license": "MIT",
   "author": "Ali Ben Macha <contact@benmacha.tn>",

@@ -1,5 +1,5 @@
 ---
-title: nervure or ApexCharts
+title: nervure vs ApexCharts, JavaScript chart libraries compared
 description: An open source alternative to ApexCharts? What nervure and ApexCharts share, what each does better, and how to move from one to the other.
 ---
 
@@ -11,10 +11,10 @@ ApexCharts draws interactive SVG charts with a toolbar, zoom and selection, and 
 
 | | nervure | ApexCharts |
 |---|---|---|
-| License | MIT for everything | see their site |
+| License | MIT for everything | dual license: free under 2 million US dollars of yearly revenue, paid above, OEM license to ship inside a product ([LICENSE.md](https://github.com/apexcharts/apexcharts.js/blob/main/LICENSE.md)) |
 | Maps, flows, diagrams | yes | other products, or no |
 | Zoom and selection | drag to zoom | more complete |
-| One chart alone | 11 to 13 kB | see their documentation |
+| One chart alone | 11 to 13 kB | 276 kB gzipped for the whole library (8.10.0) |
 | Server events and WebSocket | helpers | your code |
 
 ## Moving
