@@ -67,6 +67,7 @@ The element needs a height; the chart follows its size.
 | Live data | `nervure/live`, and `nervure/server` on your server |
 | Dashboards | `nervure/dashboard` |
 | Maps | `nervure/maps` |
+| Mermaid text | `nervure/mermaid`: `fromMermaid(text)` gives a spec ([guide](https://nervure.benmacha.tn/guide/mermaid)) |
 
 Guides: [frameworks](https://nervure.benmacha.tn/guide/frameworks), [Symfony and Laravel](https://nervure.benmacha.tn/guide/symfony-laravel), [CDN](https://nervure.benmacha.tn/guide/cdn).
 

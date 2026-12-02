@@ -2,6 +2,17 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.11.0 - 2026-12-02
+
+### Added
+
+- Mermaid import, `nervure/mermaid`: `fromMermaid(text)` turns Mermaid diagram text into a spec, and gives `null` for what it does not read, so an app can fall back to Mermaid. `parseMermaid(text)` also gives the kind of diagram and what was left out. Flowcharts, sequence diagrams, Gantt charts, timelines, mindmaps, pies, user journeys, quadrant charts, entity relationship diagrams, Kanban boards, XY charts and Sankey diagrams; front matter, fences, directives and comments are taken away. XY charts are read as assistants write them too: spaces between thousands, unquoted titles, one value per line, a missing `xychart-beta` header. In the browser: `cdn/nervure.mermaid.min.js`, loaded after `cdn/nervure.min.js`.
+- `quadrant`: `xRange` and `yRange`, the ends of the axes, so the lines between the zones cross at a known value.
+
+### Fixed
+
+- `kanban`: no negative card width when many columns share a narrow chart.
+
 ## 0.10.0 - 2026-12-02
 
 ### Added

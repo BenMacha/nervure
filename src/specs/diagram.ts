@@ -36,6 +36,10 @@ export interface QuadrantSpec extends Base {
   data: { name: string; x: number; y: number; color?: string }[];
   xLabel?: string;
   yLabel?: string;
+  /** Ends of the horizontal axis, such as [0, 1]: the lines between the zones cross at its middle. From the data by default. */
+  xRange?: [number, number];
+  /** Ends of the vertical axis; from the data by default. */
+  yRange?: [number, number];
 }
 export interface FishboneSpec extends Base {
   type: 'fishbone';
