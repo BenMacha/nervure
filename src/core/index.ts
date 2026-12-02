@@ -1,4 +1,5 @@
 export { createChart } from './create.ts';
+export { registerPlugin } from './plugins.ts';
 export { registerChart, type ChartDefinition, type Cell } from './registry.ts';
 export type { Ctx as ChartContext } from './context.ts';
 export { DARK, LIGHT } from './theme.ts';

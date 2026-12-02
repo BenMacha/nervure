@@ -61,6 +61,7 @@ function draw(c: Ctx, s: ScatterSpec): void {
   const R = c.w - 20;
   const T = 20;
   const B = Math.max(T + 10, c.h - bottom - (centred ? 20 : xTitle ? 46 : 28));
+  c.area = { x: L, y: T, width: R - L, height: B - T };
   const x = (xa.scale === 'log' ? logarithmic : linear)(X, L + 16, R - 16);
   const y = (ya.scale === 'log' ? logarithmic : linear)(Y, B - 12, T + 12);
   // `center`: the axes cross at zero, or at the nearest end when zero is out of the range
@@ -110,6 +111,14 @@ function draw(c: Ctx, s: ScatterSpec): void {
   const shown = [...visible].sort((a, b) => (b.r ?? 0) - (a.r ?? 0));
   const radius = (p: ScatterPoint) => p.radius ?? 4 + (Math.max(0, Math.min(100, p.r ?? 0)) / 100) * 14;
   const linesOf = (p: ScatterPoint) => s.tooltip?.(p, (v) => c.fmt(v)) ?? [p.label, `${c.fmt(p.x)} · ${c.fmt(p.y)}`];
+  const pointOf = (p: ScatterPoint) => ({
+    series: p.group,
+    label: p.label,
+    value: p.y,
+    index: s.data.indexOf(p),
+    item: p,
+    color: paint(p),
+  });
   const tip = (p: ScatterPoint, px = x(p.x), py = y(p.y)) => {
     const lines = linesOf(p);
     c.tip(
@@ -117,6 +126,7 @@ function draw(c: Ctx, s: ScatterSpec): void {
       py,
       lines[0] ?? '',
       lines.slice(1).map((name) => ({ name })),
+      pointOf(p),
     );
   };
   c.synced((k) => {
@@ -205,7 +215,7 @@ function draw(c: Ctx, s: ScatterSpec): void {
     .forEach((p) => {
       const [title = '', ...rest] = linesOf(p);
       const rows = rest.map((name) => ({ name }));
-      const mark = { el: dots.get(p), x: x(p.x), y: y(p.y), title, rows };
+      const mark = { el: dots.get(p), x: x(p.x), y: y(p.y), title, rows, point: pointOf(p) };
       addMark(
         c,
         { ...mark, label: said(p.group ? `${p.group}, ${title}` : title, rows) },

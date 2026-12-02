@@ -1,4 +1,4 @@
-import type { Base } from '../types.ts';
+import type { Base, LegendOptions } from '../types.ts';
 
 export interface Sample {
   name: string;
@@ -63,18 +63,18 @@ export interface DensitySpec extends Base, Axes {
   data: Sample[];
   /** Width of the kernel, in the unit of the values; Silverman's rule by default. */ bandwidth?: number;
   /** A small mark under the curve for each value. */ rug?: boolean;
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
 }
 export interface EcdfSpec extends Base, Axes {
   type: 'ecdf';
   data: Sample[];
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
 }
 /** Quantiles of each sample against those of a normal distribution, with the line they follow if it is normal. */
 export interface QQSpec extends Base, Axes {
   type: 'qq';
   data: Sample[];
-  legend?: boolean;
+  legend?: boolean | LegendOptions;
 }
 export interface RaincloudSpec extends Base {
   type: 'raincloud';

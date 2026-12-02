@@ -1,4 +1,4 @@
-import { hover, legend, text, type Ctx } from '../../core/context.ts';
+import { addMark, hover, legend, said, text, type Ctx } from '../../core/context.ts';
 import { fit, svgEl } from '../../core/dom.ts';
 import { marker } from '../../core/marker.ts';
 import { polar, linePath } from '../../core/path.ts';
@@ -13,7 +13,7 @@ function draw(c: Ctx, input: RadarSpec): void {
   if (!n) return;
   const shapeOf = (x: (typeof all)[number]) => (typeof x.dots === 'object' ? (x.dots.shape ?? 'circle') : undefined);
   const bottom =
-    all.length > 1
+    all.length > 1 && s.legend !== false
       ? legend(
           c,
           all.map((x) => ({ name: x.name, color: x.color, shape: shapeOf(x) })),
@@ -23,6 +23,7 @@ function draw(c: Ctx, input: RadarSpec): void {
   const cx = c.w / 2;
   const cy = (c.h - bottom) / 2;
   const r = Math.max(10, Math.min(c.w / 2 - 80, cy - 26));
+  c.area = { x: cx - r, y: cy - r, width: 2 * r, height: 2 * r };
   const max = niceDomain([...s.series.flatMap((x) => x.values), ...s.indicators.map((i) => i.max ?? 0)], {
     zero: true,
     count: 4,
@@ -83,15 +84,25 @@ function draw(c: Ctx, input: RadarSpec): void {
       }
   });
   const zone = svgEl('circle', { cx, cy, r: r + 10, fill: 'transparent', 'data-part': 'hover' }, c.svg);
+  const rowsAt = (i: number) =>
+    s.series.map((x) => ({ color: x.color, name: x.name, value: c.fmt(x.values[i] ?? 0, x.name) }));
+  const pointOf = (i: number, k = 0) => {
+    const x = s.series[k] as (typeof s.series)[number] | undefined;
+    return { series: x?.name, label: s.indicators[i].name, value: x?.values[i], index: i, color: x?.color };
+  };
   hover(c, zone, (px, py) => {
     const i = ((Math.round((Math.atan2(px - cx, cy - py) / (Math.PI * 2)) * n) % n) + n) % n;
-    c.tip(
-      px,
-      py,
-      s.indicators[i].name,
-      s.series.map((x) => ({ color: x.color, name: x.name, value: c.fmt(x.values[i] ?? 0, x.name) })),
-    );
+    // the series whose point is nearest to the pointer
+    const d = s.series.map((x) => Math.hypot(...at(i, x.values[i] ?? 0).map((v, j) => v - (j ? py : px))));
+    c.tip(px, py, s.indicators[i].name, rowsAt(i), pointOf(i, d.indexOf(Math.min(...d))));
   });
+  s.series.forEach((x, k) =>
+    s.indicators.forEach((ind, i) => {
+      const [mx, my] = at(i, x.values[i] ?? 0);
+      const rows = [{ color: x.color, name: x.name, value: c.fmt(x.values[i] ?? 0, x.name) }];
+      addMark(c, { x: mx, y: my, title: ind.name, rows, label: said(ind.name, rows), point: pointOf(i, k) }, k);
+    }),
+  );
 }
 
 export const radar: ChartDefinition<RadarSpec> = {

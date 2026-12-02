@@ -22,6 +22,7 @@ export function categoryFrame(c: Ctx, names: string[], domain: Domain, T = 14): 
   const B = c.h - 26;
   const band = (R - L) / n;
   const y = linear(domain, B, T);
+  c.area = { x: L, y: T, width: R - L, height: B - T };
   const back = svgEl('g', { 'data-part': 'axes' }, c.svg);
   domain.ticks.forEach((t) => {
     svgEl('line', { x1: L, x2: R, y1: y(t), y2: y(t), stroke: c.theme.grid }, back);

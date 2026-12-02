@@ -13,6 +13,9 @@ function draw(c: Ctx, s: GaugeSpec): void {
   const cx = c.w / 2;
   const cy = Math.min(c.h - 30, (c.h + r) / 2);
   const w = r * 0.4;
+  c.area = { x: cx - r, y: cy - r, width: 2 * r, height: r };
+  // above the figure
+  c.hole = { x: cx, y: cy - (r - w) * 0.72, r: (r - w) * 0.3 };
   const arc = `M${cx - r + w / 2} ${cy}A${r - w / 2} ${r - w / 2} 0 0 1 ${cx + r - w / 2} ${cy}`;
   svgEl('path', { d: arc, fill: 'none', stroke: c.theme.grid, 'stroke-width': w }, c.svg);
   if (f > 0) {
