@@ -14,7 +14,7 @@ console.log(`mermaid: ${(mermaid / 1024).toFixed(1)} kB gzipped, budget ${MERMAI
 if (mermaid > MERMAID) process.exit(1);
 
 // The 3D family is a file of its own too (`nervure/3d`, cdn/nervure.3d.min.js), loaded after nervure.min.js.
-const THREE_D = 16 * 1024;
+const THREE_D = 32 * 1024;
 const three = gzipSync(readFileSync(new URL('../cdn/nervure.3d.min.js', import.meta.url))).length;
 console.log(`3d: ${(three / 1024).toFixed(1)} kB gzipped, budget ${THREE_D / 1024} kB`);
 if (three > THREE_D) process.exit(1);

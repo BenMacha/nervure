@@ -2689,6 +2689,101 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
   }),
   funnel3d: (r) => ({ type: 'funnel3d', data: falling(r, 5) }),
   map3d: (r) => ({ type: 'map3d', geo: TUNISIA, nameKey: 'name', values: byRegion(r, 20, 900) }),
+  bubbles3d: (r) => ({
+    type: 'bubbles3d',
+    titles: { x: 'Price', y: 'Reach', z: 'Margin' },
+    series: TEAMS.slice(0, 3).map((name, k) => ({
+      name,
+      data: Array.from({ length: 7 }, (_, i) => ({
+        x: r(10, 40) + k * 22,
+        y: r(10, 50) + (k === 1 ? 35 : 0),
+        z: r(10, 40) + k * 12,
+        size: r(5, 100),
+        label: `${name} ${i + 1}`,
+      })),
+    })),
+  }),
+  area3d: (r) => ({
+    type: 'area3d',
+    categories: MONTHS,
+    series: TEAMS.slice(0, 3).map((name) => ({ name, data: r.walk(12, r(30, 70), 18, 5) })),
+  }),
+  area3d_stacked: (r) => ({
+    type: 'area3d',
+    stacked: true,
+    categories: MONTHS.slice(0, 8),
+    series: ['Phone', 'Web', 'Shop'].map((name) => ({ name, data: r.walk(8, r(20, 40), 10, 4) })),
+  }),
+  line3d: (r) => {
+    const p = r(0, 30) / 10;
+    return {
+      type: 'line3d',
+      titles: { x: 'East (m)', y: 'North (m)', z: 'Height (m)' },
+      series: [
+        {
+          name: 'Flight',
+          data: Array.from({ length: 24 }, (_, i) => ({
+            x: Math.round((50 + 40 * Math.cos(i / 3.2 + p)) * 10) / 10,
+            y: Math.round((50 + 40 * Math.sin(i / 3.2 + p)) * 10) / 10,
+            z: Math.round((5 + i * 4 + r(0, 4)) * 10) / 10,
+            label: `${String(Math.floor(i / 2) + 9).padStart(2, '0')}:${i % 2 ? '30' : '00'}`,
+          })),
+        },
+      ],
+    };
+  },
+  histogram3d: (r) => ({
+    type: 'histogram3d',
+    x: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
+    y: ['< 20k', '20-40k', '40-60k', '60-80k', '> 80k'],
+    titles: { x: 'Age', y: 'Income', z: 'People' },
+    z: Array.from({ length: 5 }, (_, i) =>
+      Array.from({ length: 6 }, (_, j) => Math.round(80 * Math.exp(-((i - 2) ** 2 + (j - 2.5) ** 2) / 6) + r(0, 15))),
+    ),
+  }),
+  waterfall3d: (r) => {
+    const a = r(90, 160);
+    const steps = [r(20, 60), r(10, 40), -r(10, 50), -r(5, 30)];
+    return {
+      type: 'waterfall3d',
+      data: [
+        { name: 'Start', value: a, total: true },
+        ...['New', 'Upsell', 'Lost', 'Refunds'].map((name, i) => ({ name, value: steps[i] })),
+        { name: 'End', value: a + steps.reduce((x, y) => x + y), total: true },
+      ],
+    };
+  },
+  gauge3d: (r) => ({
+    type: 'gauge3d',
+    value: r(20, 95),
+    target: 80,
+    unit: ' %',
+    name: 'Goal 80 %',
+    bands: [
+      { to: 50, color: '#e9c46a', name: 'Low' },
+      { to: 100, color: '#8ecae6', name: 'Good' },
+    ],
+  }),
+  cylinder3d: (r) => ({
+    type: 'cylinder3d',
+    unit: ' m³',
+    max: 500,
+    data: ['Tank A', 'Tank B', 'Tank C', 'Tank D'].map((name) => ({ name, value: r(60, 480) })),
+  }),
+  cone3d: (r) => ({
+    type: 'cone3d',
+    data: ['Board', 'Directors', 'Managers', 'Leads', 'Staff'].map((name, i) => ({
+      name,
+      value: Math.round(r(4, 10) * (i + 1) ** 2.2),
+    })),
+  }),
+  polar3d: (r) => ({ type: 'polar3d', data: MONTHS.map((name) => ({ name, value: r(10, 100) })) }),
+  heatmap3d: (r) => ({
+    type: 'heatmap3d',
+    columns: DAYS,
+    rows: ['Morning', 'Noon', 'Afternoon', 'Evening'],
+    values: Array.from({ length: 4 }, (_, i) => DAYS.map((_, j) => r(5, 40) + (j < 5 ? 20 : 0) + (i === 1 ? 25 : 0))),
+  }),
 };
 
 /** A spec of this kind, from made-up data. */

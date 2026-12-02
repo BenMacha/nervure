@@ -1,4 +1,14 @@
 import type { ChartDefinition } from '../../core/registry.ts';
+import { bubbles3d } from './bubbles3d.ts';
+import { area3d } from './area3d.ts';
+import { line3d } from './line3d.ts';
+import { histogram3d } from './histogram3d.ts';
+import { waterfall3d } from './waterfall3d.ts';
+import { gauge3d } from './gauge3d.ts';
+import { cylinder3d } from './cylinder3d.ts';
+import { cone3d } from './cone3d.ts';
+import { polar3d } from './polar3d.ts';
+import { heatmap3d } from './heatmap3d.ts';
 import { columns3d, stacked3d } from './columns3d.ts';
 import { donut3d, pie3d } from './pie3d.ts';
 import { map3d } from './map3d.ts';
@@ -19,4 +29,14 @@ export const charts3d: Record<string, ChartDefinition<never>> = {
   pyramid3d,
   funnel3d,
   map3d,
+  bubbles3d,
+  area3d,
+  line3d,
+  histogram3d,
+  waterfall3d,
+  gauge3d,
+  cylinder3d,
+  cone3d,
+  polar3d,
+  heatmap3d,
 };
