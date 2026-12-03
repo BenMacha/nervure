@@ -1,0 +1,35 @@
+# This repository is a read-only copy of packages/symfony-ux-nervure in nervurejs/nervure, made for Packagist.
+# Every hour it copies the folder again, with its history (git subtree split of nervure's main branch),
+# and publishes as vX.Y.Z each release tag of nervure newer than its last one. It pushes with its own
+# GITHUB_TOKEN: no personal token anywhere. Issues and pull requests go to nervurejs/nervure.
+#
+# A GITHUB_TOKEN may not change workflow files: when this file changes in nervure, push the new main
+# here once by hand (git subtree split, then git push), the hourly copy goes on after that.
+name: Copy from nervure
+on:
+  schedule: [{ cron: '23 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: copy, cancel-in-progress: false }
+jobs:
+  copy:
+    if: github.repository_owner == 'nervurejs'
+    runs-on: ubuntu-latest
+    env:
+      FOLDER: packages/symfony-ux-nervure
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Copy main and the new releases
+        run: |
+          git clone --quiet https://github.com/nervurejs/nervure.git mono
+          cd mono
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          sha=$(git subtree split --prefix="$FOLDER" origin/main)
+          git push "$remote" "$sha:refs/heads/main"
+          last=$(git ls-remote --tags --refs "$remote" 'v*' | sed 's#.*refs/tags/##' | sort -V | tail -1)
+          for tag in $(git tag -l 'v*' | sort -V); do
+            [ -n "$last" ] && [ "$(printf '%s\n%s\n' "$last" "$tag" | sort -V | tail -1)" = "$last" ] && continue
+            git ls-tree -d --name-only "$tag" "$FOLDER" | grep -q . || continue
+            git push "$remote" "$(git subtree split --prefix="$FOLDER" "$tag"):refs/tags/$tag"
+            echo "Published $tag"
+          done

@@ -22,20 +22,18 @@ The workflow `.github/workflows/packages.yml` runs them on PHP 8.2 and 8.4, with
 
 ## Publishing
 
-Packagist reads a whole repository, not a folder. `.github/workflows/split-packages.yml` copies each folder, with its history, to its own repository (`git subtree split`):
+Packagist reads a whole repository, not a folder: each folder is copied, with its history, to its own repository (`git subtree split`). The copy is made by the repositories themselves: each package carries `.github/workflows/sync.yml`, which runs every hour in `nervurejs/symfony` and `nervurejs/laravel` with their own `GITHUB_TOKEN`. No personal token is needed.
 
-- a push to `main` that changes `packages/` updates the `main` branch of both repositories;
-- a tag `ux-nervure-v1.0.0` publishes `v1.0.0` in `nervurejs/symfony`, a tag `laravel-nervure-v1.0.0` publishes `v1.0.0` in `nervurejs/laravel`.
+- `main` of nervure is copied to their `main` branch;
+- each release tag of nervure (`v1.2.3`) newer than their last tag is published there as `v1.2.3`, which Packagist turns into a release. The PHP packages follow the version of nervure.
+
+To copy at once, without waiting for the hour: Actions, « Copy from nervure », Run workflow, in each repository.
 
 ### Once
 
-1. Create two empty public repositories on GitHub, without README or licence: `nervurejs/symfony` and `nervurejs/laravel`. In their description, say that they are read-only copies and that issues and pull requests go to `nervurejs/nervure`.
-2. Create a fine-grained personal access token (GitHub, Settings, Developer settings): only these two repositories, permission **Contents: Read and write**. Add it to `nervurejs/nervure` as the Actions secret **`PACKAGES_SPLIT_TOKEN`** (Settings, Secrets and variables, Actions).
-3. Run the workflow once (Actions, Split PHP packages, Run workflow) or push to `main`: both repositories get their `main` branch.
-4. On https://packagist.org/packages/submit, submit `https://github.com/nervurejs/symfony`, then `https://github.com/nervurejs/laravel`. Packagist installs its GitHub hook by itself when your Packagist account is connected to GitHub; otherwise add the webhook it shows in each repository.
-5. Release: `git tag ux-nervure-v1.0.0 && git tag laravel-nervure-v1.0.0 && git push origin --tags`.
-
-When the token expires, replace the secret; nothing else changes.
+1. Create two empty public repositories on GitHub: `nervurejs/symfony` and `nervurejs/laravel`. In their description, say that they are read-only copies and that issues and pull requests go to `nervurejs/nervure`.
+2. Push their first `main` by hand: `git push https://github.com/nervurejs/symfony.git "$(git subtree split --prefix=packages/symfony-ux-nervure HEAD):refs/heads/main"`, the same for Laravel. A `GITHUB_TOKEN` may not create workflow files, so this first push, and any push that changes `sync.yml`, is made by a person.
+3. On https://packagist.org/packages/submit, submit `https://github.com/nervurejs/symfony`, then `https://github.com/nervurejs/laravel`. Packagist installs its GitHub hook by itself when your Packagist account is connected to GitHub; otherwise add the webhook it shows in each repository.
 
 ### Versions
 
