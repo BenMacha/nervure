@@ -3,6 +3,7 @@ import { withBase } from 'vitepress';
 import { catalog, groups } from '../data/catalog';
 import bench from '../data/bench.json';
 import AnimationBench from './AnimationBench.vue';
+import Family from './Family.vue';
 import Globe from './Globe.vue';
 import LiveDemo from './LiveDemo.vue';
 import Note from './Note.vue';
@@ -44,6 +45,8 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
       </div>
       <p class="wall-more"><template v-for="(g, i) in groups" :key="g.id"><a :href="withBase(`/charts/#${g.id}`)">{{ g.name }} <sup>{{ g.entries.length }}</sup></a>{{ i < groups.length - 1 ? ', ' : '' }}</template></p>
     </section>
+
+    <Family />
 
     <section class="live"><div class="nv-wide live-in">
       <div><h2>Follows your data</h2><p>Call an API every second, or listen to a stream. When the server goes away nervure waits, tries again, and draws only the last message.</p><p><a :href="withBase('/guide/live')">Live data guide</a></p><Note to="right">made up in your browser</Note></div>
