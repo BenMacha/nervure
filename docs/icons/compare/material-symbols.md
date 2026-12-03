@@ -12,7 +12,7 @@ Material Symbols is the set of Google: 3,945 icons in the outlined style (and ro
 
 | | @nervure/icons | Material Symbols |
 |---|---|---|
-| Icons | 250, growing to 1,000 | 3,945 per style, three styles |
+| Icons | 846, growing to 1,000 | 3,945 per style, three styles |
 | License | MIT | Apache 2.0 |
 | Animation | 26 motions, CSS only | none |
 | Colours | mono, two colours, four tints | one colour, filled or not |

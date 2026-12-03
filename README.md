@@ -26,7 +26,7 @@
 | Package | What it gives | Install |
 |---|---|---|
 | [`nervure`](https://www.npmjs.com/package/nervure) | Charts, maps and diagrams in plain SVG, for JavaScript, React, Vue, Svelte, Angular and HTML ([docs](https://nervurejs.github.io/charts/)) | `npm install nervure` |
-| [`@nervure/icons`](https://www.npmjs.com/package/@nervure/icons) | 250 animated SVG icons drawn by hand, mono, two colours or four tints of their own, each with its page, for HTML, web components, React and Vue ([gallery](https://nervurejs.github.io/icons/), [guide](https://nervurejs.github.io/icons/guide)) | `npm install @nervure/icons` |
+| [`@nervure/icons`](https://www.npmjs.com/package/@nervure/icons) | 846 animated SVG icons drawn by hand, mono, two colours or four tints of their own, each with its page, for HTML, web components, React and Vue ([gallery](https://nervurejs.github.io/icons/), [guide](https://nervurejs.github.io/icons/guide)) | `npm install @nervure/icons` |
 | [`nervure/symfony`](https://packagist.org/packages/nervure/symfony) | Symfony UX bundle: Twig component and function, Stimulus, Turbo, Live Components ([guide](https://nervurejs.github.io/guide/symfony-laravel#symfony-nervure-symfony), [source](https://github.com/nervurejs/symfony)) | `composer require nervure/symfony` |
 | [`nervure/laravel`](https://packagist.org/packages/nervure/laravel) | Blade component and directive, Livewire ([guide](https://nervurejs.github.io/guide/symfony-laravel#laravel-nervure-laravel), [source](https://github.com/nervurejs/laravel)) | `composer require nervure/laravel` |
 
@@ -200,7 +200,7 @@ createDashboard(host, { link: true, editable: true, items: [
 ] });
 ```
 
-Icons too: [`@nervure/icons`](https://nervurejs.github.io/icons/), 250 animated SVG icons of the same family, in [`packages/icons`](packages/icons/README.md).
+Icons too: [`@nervure/icons`](https://nervurejs.github.io/icons/), 846 animated SVG icons of the same family, in [`packages/icons`](packages/icons/README.md).
 
 ## AI assistants
 
@@ -227,7 +227,7 @@ You only ship what you draw.
 | The Mermaid reader, in a third file | 8 kB |
 | The thirty 3D charts, in a fourth file | 35 kB |
 | The 43 theme charts (weather, energy, transport, real estate, money…), in a fifth file | 52 kB |
-| Animated icons, `@nervure/icons` (all 250) | 22 kB |
+| Animated icons, `@nervure/icons` (all 846) | 62 kB |
 
 ```ts
 // Pick your charts

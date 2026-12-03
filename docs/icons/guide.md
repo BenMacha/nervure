@@ -189,7 +189,7 @@ icon('trash', { title: 'Delete the row' });
 
 ## Size
 
-Each icon module is under 1 kB as shipped; the renderer and its stylesheet are about 5 kB gzipped; the CDN file with every icon is about 22 kB gzipped for 250 icons. The test suite and `npm run size` in `packages/icons` keep these budgets: under 1 kB per icon module, and on average under 110 bytes gzipped per icon in the CDN file, so the set can grow to a thousand icons and stay small. The main `nervure` bundle does not include the icons.
+Each icon module is under 1 kB as shipped; the renderer and its stylesheet are about 5 kB gzipped; the CDN file with every icon is about 62 kB gzipped for 846 icons. The test suite and `npm run size` in `packages/icons` keep these budgets: under 1 kB per icon module, and on average under 110 bytes gzipped per icon in the CDN file, so the set can grow to a thousand icons and stay small. The main `nervure` bundle does not include the icons.
 
 ## Draw your own
 

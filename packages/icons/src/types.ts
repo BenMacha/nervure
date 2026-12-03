@@ -1,20 +1,33 @@
 /** The families the icons are sorted in. */
 export type Category =
   | 'ui'
+  | 'text'
   | 'charts'
   | 'business'
+  | 'realestate'
+  | 'facilities'
   | 'weather'
   | 'transport'
+  | 'traffic'
+  | 'places'
   | 'communication'
+  | 'people'
+  | 'workplace'
+  | 'education'
   | 'status'
   | 'files'
+  | 'tools'
   | 'dev'
+  | 'infra'
+  | 'flow'
   | 'commerce'
+  | 'finance'
   | 'health'
   | 'food'
   | 'nature'
   | 'sport'
   | 'media'
+  | 'events'
   | 'security';
 
 /**
