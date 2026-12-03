@@ -27,10 +27,11 @@ const bars = (name: string, r: Rand, from: number, to: number): ChartSpec => ({
 });
 
 /** Dashboards by trade, with made-up figures: a start for yours. */
-export const templates: Record<string, { title: string; text: string; make: Make }> = {
+export const templates: Record<string, { title: string; text: string; icon: string; make: Make }> = {
   'real-estate': {
     title: 'Real estate',
     text: 'Sales, stock, a building floor by floor and the plan of a home.',
+    icon: 'house',
     make: (r, s) => [
       card('revenue', 'Fees', 3, 2, figure('This year', r(800, 2400) * 1000, r(800, 2000) * 1000, euros)),
       card('sold', 'Sold', 3, 2, figure('Homes', r(80, 260), r(80, 220), {})),
@@ -67,6 +68,7 @@ export const templates: Record<string, { title: string; text: string; make: Make
   restaurant: {
     title: 'Restaurant',
     text: 'The room, the orders, the dishes and the hours of the day.',
+    icon: 'chef-hat',
     make: (r, s) => [
       card('sales', 'Today', 3, 2, figure('Sales', r(1800, 6400), r(1800, 6000), { currency: 'EUR' })),
       card('covers', 'Covers', 3, 2, figure('Served', r(80, 240), r(80, 220), {})),
@@ -104,6 +106,7 @@ export const templates: Record<string, { title: string; text: string; make: Make
   sport: {
     title: 'Sport',
     text: 'A line-up, a race, a tournament and the top scorers.',
+    icon: 'trophy',
     make: (_, s) => [
       card('pitch', 'Line-up', 8, 4, sample('pitch', s)),
       card('scorers', 'Top scorers', 4, 4, { ...sample('ranking', s), unit: ' goals' } as ChartSpec),
@@ -118,6 +121,7 @@ export const templates: Record<string, { title: string; text: string; make: Make
   health: {
     title: 'Health',
     text: 'Vital signs, a body, and the activity of a service. A picture to explain, not a medical tool.',
+    icon: 'heart-pulse',
     make: (r, s) => [
       card('heart', 'Heart', 3, 3, { type: 'organ', organ: 'heart', value: r(60, 96), rate: r(60, 96), unit: ' bpm' }),
       card('ecg', 'Trace', 6, 3, { type: 'ecg', rate: r(60, 96) }),
@@ -156,6 +160,7 @@ export const templates: Record<string, { title: string; text: string; make: Make
   business: {
     title: 'Business',
     text: 'Revenue, margin, customers and where they come from.',
+    icon: 'briefcase',
     make: (r, s) => [
       card('revenue', 'Revenue', 3, 2, figure('This year', r(2, 9) * 1e6, r(2, 8) * 1e6, euros)),
       card('margin', 'Margin', 3, 2, figure('This year', r(14, 34), r(14, 32), { percent: true })),
@@ -172,6 +177,7 @@ export const templates: Record<string, { title: string; text: string; make: Make
   finance: {
     title: 'Finance',
     text: 'Prices, a portfolio and its risks, with made-up figures.',
+    icon: 'candlestick',
     make: (r, s) => [
       card('price', 'Price', 8, 4, sample('candlestick', s)),
       card('book', 'Portfolio', 4, 4, sample('donut', s)),
@@ -186,6 +192,7 @@ export const templates: Record<string, { title: string; text: string; make: Make
   education: {
     title: 'Education',
     text: 'Classes, results and attendance.',
+    icon: 'graduation-cap',
     make: (r, s) => [
       card('pupils', 'Pupils', 3, 2, figure('Enrolled', r(400, 1600), r(400, 1500), {})),
       card('success', 'Success', 3, 2, figure('Exam', r(72, 98), r(70, 96), { percent: true })),
@@ -206,6 +213,7 @@ export const templates: Record<string, { title: string; text: string; make: Make
   logistics: {
     title: 'Logistics',
     text: 'Orders, flows, stock and delays.',
+    icon: 'truck',
     make: (r, s) => [
       card('orders', 'Orders', 3, 2, figure('Today', r(400, 4000), r(400, 3800), {})),
       card('late', 'Late', 3, 2, figure('Parcels', r(1, 9), r(1, 9), { percent: true }, { lowerIsBetter: true })),
@@ -219,9 +227,104 @@ export const templates: Record<string, { title: string; text: string; make: Make
   },
 };
 
-/** The cards of a template, for `createDashboard`. */
+/**
+ * The icon of each card, by template: names of `@nervure/icons`. nervure does not draw them; give the
+ * dashboard an `icon` option to show them.
+ */
+export const templateIcons: Record<string, Record<string, string>> = {
+  'real-estate': {
+    revenue: 'house-euro',
+    sold: 'sold-sign',
+    delay: 'hourglass',
+    price: 'measure-tape',
+    months: 'chart-bar',
+    funnel: 'chart-funnel',
+    building: 'apartment',
+    plan: 'floor-plan',
+    agents: 'trophy',
+    types: 'for-sale-sign',
+  },
+  restaurant: {
+    sales: 'cash-register',
+    covers: 'cutlery',
+    ticket: 'receipt',
+    wait: 'stopwatch',
+    room: 'table',
+    top: 'chef-hat',
+    hours: 'clock',
+    channels: 'delivery',
+    stock: 'inventory',
+    week: 'star',
+  },
+  sport: {
+    pitch: 'football',
+    scorers: 'goal',
+    cup: 'trophy',
+    podium: 'podium',
+    race: 'checkered-flag',
+    form: 'chart-radar',
+    points: 'scoreboard',
+    heart: 'heart-pulse',
+  },
+  health: {
+    heart: 'heart',
+    ecg: 'ecg',
+    lungs: 'lungs',
+    body: 'stethoscope',
+    pressure: 'activity',
+    temp: 'thermometer',
+    steps: 'sneaker',
+    beds: 'hospital-bed',
+    waiting: 'hourglass',
+  },
+  business: {
+    revenue: 'growth',
+    margin: 'percent',
+    clients: 'users',
+    churn: 'user-minus',
+    trend: 'chart-combo',
+    goal: 'target',
+    flow: 'sankey',
+    bridge: 'chart-bar',
+    team: 'org-chart',
+    plan: 'gantt',
+  },
+  finance: {
+    price: 'candlestick',
+    book: 'chart-donut',
+    value: 'wallet',
+    gain: 'stock-up',
+    risk: 'shield-alert',
+    cash: 'cash',
+    spread: 'chart-area',
+    links: 'link',
+  },
+  education: {
+    pupils: 'student',
+    success: 'graduation-cap',
+    absent: 'calendar-x',
+    ratio: 'chalkboard',
+    marks: 'clipboard-check',
+    subjects: 'book-open',
+    days: 'calendar-check',
+    best: 'medal',
+  },
+  logistics: {
+    orders: 'package-box',
+    late: 'clock-alert',
+    km: 'route',
+    cost: 'coins',
+    pipe: 'truck',
+    stock: 'warehouse',
+    net: 'network',
+    process: 'workflow',
+  },
+};
+
+/** The cards of a template, for `createDashboard`, each with the name of its icon. */
 export function template(name: string, seed = 4): DashboardItem[] {
   const t = templates[name];
   if (!t) throw new Error(`nervure: no template "${name}"`);
-  return t.make(random(seed), seed);
+  const icons = templateIcons[name] ?? {};
+  return t.make(random(seed), seed).map((item) => (icons[item.id] ? { ...item, icon: icons[item.id] } : item));
 }

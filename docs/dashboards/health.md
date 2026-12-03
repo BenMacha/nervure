@@ -15,8 +15,14 @@ A beating heart, a trace, oxygen, a check-up on a body, and the activity of a se
 ```ts
 import { createDashboard } from 'nervure/dashboard';
 import { template } from 'nervure/templates';
+import { icon, type IconName } from '@nervure/icons'; // optional: npm install @nervure/icons
 
-const board = createDashboard(host, { items: template('health'), link: true, editable: true });
+const board = createDashboard(host, {
+  items: template('health'), // each card carries the name of its icon
+  link: true,
+  editable: true,
+  icon: (name) => icon(name as IconName, { animate: 'load' }),
+});
 
 // Then your own figures, card by card; order() gives their names
 board.update(board.order()[0], { type: 'kpi', label: 'This year', value: 1284500 });
