@@ -3,3 +3,4 @@
 /assets/vitest.config.js export-ignore
 /.php-cs-fixer.dist.php export-ignore
 /phpunit.xml.dist export-ignore
+/.github export-ignore
