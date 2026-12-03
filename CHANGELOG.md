@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## Unreleased
+
+### Added
+- **Icons on dashboard cards.** A card of `createDashboard` takes an `icon`, before its title: an element, or a name that the new `icon` option of the dashboard turns into an element, `(name, item) => Element`. nervure still depends on no icon set; with `@nervure/icons`: `icon: (name) => icon(name, { animate: 'load' })`. `play()` draws the icons again, and a card with an icon has the class `nv-icon-trigger`, so icons with `animate: 'hover'` move when the pointer comes over the card. Style them with `.nervure-card-icon`.
+- **Every card of the eight templates has an icon** (`nervure/templates`): `template(name)` gives each card the name of a `@nervure/icons` icon, `templateIcons` lists them, and each entry of `templates` has an `icon` of its own. The [dashboards pages](https://nervurejs.github.io/dashboards/) show them.
+
 ## 0.14.0 - 2026-12-03
 
 ### Added

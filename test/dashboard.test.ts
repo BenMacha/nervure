@@ -97,3 +97,58 @@ it('has templates that can all be drawn', async () => {
   }
   expect(() => template('nope')).toThrow(/nope/);
 });
+
+it('puts an icon before the title, from a name or an element, and draws it again on play', () => {
+  const h = host();
+  const made = vi.fn((name: string) => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.dataset.name = name;
+    return s;
+  });
+  const own = document.createElement('i');
+  const d = createDashboard(h, {
+    animation: false,
+    icon: made,
+    items: [
+      { id: 'a', title: 'A', icon: 'bell', spec: bars() },
+      { id: 'b', title: 'B', icon: own, spec: bars() },
+      { id: 'c', title: 'C', spec: bars() },
+      { id: 'd', icon: 'heart', spec: bars() },
+    ],
+  });
+  const card = (id: string) => h.querySelector<HTMLElement>(`[data-id="${id}"]`)!;
+  expect(card('a').querySelector('.nervure-card-title .nervure-card-icon svg')!.getAttribute('data-name')).toBe('bell');
+  expect(card('a').querySelector('.nervure-card-icon')!.getAttribute('aria-hidden')).toBe('true');
+  expect(card('a').querySelector('.nervure-card-title')!.textContent).toBe('A');
+  expect(card('a').classList.contains('nv-icon-trigger')).toBe(true);
+  expect(card('b').querySelector('.nervure-card-icon i')).toBe(own);
+  expect(card('c').querySelector('.nervure-card-icon')).toBeNull();
+  expect(card('c').classList.contains('nv-icon-trigger')).toBe(false);
+  expect(card('d').querySelector('.nervure-card-title svg')).not.toBeNull();
+  expect(made).toHaveBeenCalledWith('bell', expect.objectContaining({ id: 'a' }));
+  const before = card('a').querySelector('.nervure-card-icon');
+  d.play();
+  expect(made).toHaveBeenCalledTimes(4);
+  expect(card('a').querySelector('.nervure-card-icon')).not.toBe(before);
+  expect(card('b').querySelector('.nervure-card-icon i')).toBe(own);
+  d.destroy();
+});
+it('shows no icon for a name without the icon option', () => {
+  const h = host();
+  createDashboard(h, { animation: false, items: [{ id: 'a', title: 'A', icon: 'bell', spec: bars() }] });
+  expect(h.querySelector('.nervure-card-icon')).toBeNull();
+  expect(h.querySelector('.nervure-card-title')!.textContent).toBe('A');
+});
+it('gives every template card an icon that @nervure/icons has', async () => {
+  const { existsSync } = await import('node:fs');
+  const { template, templates, templateIcons } = await import('../src/templates.ts');
+  for (const name of Object.keys(templates)) {
+    const items = template(name, 7);
+    expect(Object.keys(templateIcons[name]).sort()).toEqual(items.map((i) => i.id).sort());
+    for (const item of items) {
+      const name = item.icon as string;
+      expect(typeof name).toBe('string');
+      expect(existsSync(`${process.cwd()}/packages/icons/src/icons/${name}.ts`), name).toBe(true);
+    }
+  }
+});
