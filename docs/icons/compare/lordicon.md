@@ -12,7 +12,7 @@ Lordicon is a large library of animated icons made with Lottie: about 9,700 free
 
 | | @nervure/icons | Lordicon |
 |---|---|---|
-| Icons | 551, growing to 1,000 | about 9,700 free, 39,200 paid |
+| Icons | 846, growing to 1,000 | about 9,700 free, 39,200 paid |
 | License | MIT, no credit asked | free with a credit, or paid |
 | Animation | CSS on the SVG paths, 26 motions | Lottie, frame by frame |
 | What it loads | the SVG and one stylesheet | their player element and a JSON file per icon |

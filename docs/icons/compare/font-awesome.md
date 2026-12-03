@@ -12,7 +12,7 @@ Font Awesome is the most known icon set. The free package 7.3 has 2,001 solid, 2
 
 | | @nervure/icons | Font Awesome |
 |---|---|---|
-| Icons | 551, growing to 1,000 | 2,883 free, many more in Pro |
+| Icons | 846, growing to 1,000 | 2,883 free, many more in Pro |
 | License | MIT | icons CC BY 4.0, code MIT |
 | Animation | 26 motions drawn for each icon, four triggers | CSS classes for any icon: spin, beat, bounce, fade, beat-fade, flip, shake |
 | Colours | mono, two colours, four tints | one colour free, duotone in Pro |

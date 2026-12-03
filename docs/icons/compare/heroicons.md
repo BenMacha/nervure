@@ -12,7 +12,7 @@ Heroicons is the set of Tailwind Labs: 324 icons drawn in four styles (outline 2
 
 | | @nervure/icons | Heroicons |
 |---|---|---|
-| Icons | 551, growing to 1,000 | 324, in four styles |
+| Icons | 846, growing to 1,000 | 324, in four styles |
 | License | MIT | MIT |
 | Animation | 26 motions, CSS only | none |
 | Colours | mono, two colours, four tints | one colour |
