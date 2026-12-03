@@ -5,9 +5,5 @@ export const fryingPan: IconDef = {
   category: 'food',
   tags: ['pan', 'cooking', 'kitchen', 'fry'],
   motion: 'shake',
-  shapes: [
-    '*~o9.5 11.5 6',
-    '~M15.5 13l6 3',
-    '!#~e9.5 11.5 2 1.5',
-  ],
+  shapes: ['*~o9.5 11.5 6', '~M15.5 13l6 3', '!#~e9.5 11.5 2 1.5'],
 };

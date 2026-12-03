@@ -6,8 +6,5 @@ export const commandPrompt: IconDef = {
   tags: ['prompt', 'command', 'cli', 'shell'],
   motion: 'nudge',
   dir: 'r',
-  shapes: [
-    '!~M5 7l5 5-5 5',
-    '~M12 17h7',
-  ],
+  shapes: ['!~M5 7l5 5-5 5', '~M12 17h7'],
 };

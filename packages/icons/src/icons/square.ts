@@ -5,7 +5,5 @@ export const square: IconDef = {
   category: 'ui',
   tags: ['square', 'box', 'shape', 'checkbox'],
   motion: 'pop',
-  shapes: [
-    '*~r4 4 16 16 2.5',
-  ],
+  shapes: ['*~r4 4 16 16 2.5'],
 };

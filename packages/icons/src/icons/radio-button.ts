@@ -5,8 +5,5 @@ export const radioButton: IconDef = {
   category: 'ui',
   tags: ['option', 'select', 'choice', 'form'],
   motion: 'pop',
-  shapes: [
-    '*o12 12 8.5',
-    '!#^o12 12 4',
-  ],
+  shapes: ['*o12 12 8.5', '!#^o12 12 4'],
 };

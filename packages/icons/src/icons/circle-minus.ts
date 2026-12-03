@@ -5,8 +5,5 @@ export const circleMinus: IconDef = {
   category: 'status',
   tags: ['remove', 'minus', 'less'],
   motion: 'pop',
-  shapes: [
-    '*o12 12 9',
-    '!~M8 12h8',
-  ],
+  shapes: ['*o12 12 9', '!~M8 12h8'],
 };

@@ -6,10 +6,5 @@ export const alignRight: IconDef = {
   tags: ['paragraph', 'alignment', 'right', 'text'],
   motion: 'nudge',
   dir: 'r',
-  shapes: [
-    'M4 6h16',
-    '~M10 10h10',
-    'M4 14h16',
-    '~M10 18h10',
-  ],
+  shapes: ['M4 6h16', '~M10 10h10', 'M4 14h16', '~M10 18h10'],
 };

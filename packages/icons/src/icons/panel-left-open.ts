@@ -6,9 +6,5 @@ export const panelLeftOpen: IconDef = {
   tags: ['sidebar', 'open panel', 'expand'],
   motion: 'nudge',
   dir: 'r',
-  shapes: [
-    'r3 4 18 16 2',
-    'M9 4v16',
-    '!~M13.5 10l2 2-2 2',
-  ],
+  shapes: ['r3 4 18 16 2', 'M9 4v16', '!~M13.5 10l2 2-2 2'],
 };

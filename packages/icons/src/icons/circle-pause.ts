@@ -5,9 +5,5 @@ export const circlePause: IconDef = {
   category: 'status',
   tags: ['paused', 'on hold', 'pause'],
   motion: 'pulse',
-  shapes: [
-    '*o12 12 9',
-    '!~M10 9v6',
-    '!~M14 9v6',
-  ],
+  shapes: ['*o12 12 9', '!~M10 9v6', '!~M14 9v6'],
 };

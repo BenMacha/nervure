@@ -5,7 +5,5 @@ export const circle: IconDef = {
   category: 'ui',
   tags: ['circle', 'round', 'shape', 'dot'],
   motion: 'pop',
-  shapes: [
-    '*~o12 12 8.5',
-  ],
+  shapes: ['*~o12 12 8.5'],
 };

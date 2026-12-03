@@ -5,8 +5,5 @@ export const houseCheck: IconDef = {
   category: 'realestate',
   tags: ['sold', 'approved', 'done', 'home'],
   motion: 'write',
-  shapes: [
-    '*M4 11.5L12 5l8 6.5V20H4z',
-    '!~M9 14l2 2 4-4',
-  ],
+  shapes: ['*M4 11.5L12 5l8 6.5V20H4z', '!~M9 14l2 2 4-4'],
 };

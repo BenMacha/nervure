@@ -6,8 +6,5 @@ export const chevronsRight: IconDef = {
   tags: ['double', 'fast forward', 'next', 'skip'],
   motion: 'nudge',
   dir: 'r',
-  shapes: [
-    '~M6 6l6 6-6 6',
-    '!~M13 6l6 6-6 6',
-  ],
+  shapes: ['~M6 6l6 6-6 6', '!~M13 6l6 6-6 6'],
 };

@@ -6,9 +6,5 @@ export const mouse: IconDef = {
   tags: ['mouse', 'click', 'computer', 'pointer'],
   motion: 'nudge',
   dir: 'd',
-  shapes: [
-    '*r6.5 3 11 18 5.5',
-    'M12 3v6',
-    '!~M12 6v1.5',
-  ],
+  shapes: ['*r6.5 3 11 18 5.5', 'M12 3v6', '!~M12 6v1.5'],
 };
