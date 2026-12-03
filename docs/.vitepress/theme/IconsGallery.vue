@@ -68,7 +68,7 @@ const snippets = computed(() => {
   const v = (vue: boolean) => (vue ? a : attrs(false)).map((x) => ` ${vue && x.startsWith('size=') ? `:${x}` : x}`).join('');
   return [
     { name: 'HTML', code: `<script type="module">\n  import { icon } from '@nervure/icons';\n  document.querySelector('#here').append(icon('${i.name}'${options()}));\n<\/script>` },
-    { name: 'Web component', code: `<script type="module" src="https://cdn.jsdelivr.net/npm/@nervure/icons@0.1.0/cdn/nervure-icons.min.js"><\/script>\n<nv-icon name="${i.name}"${a.map((x) => ` ${x}`).join('')}></nv-icon>` },
+    { name: 'Web component', code: `<script type="module" src="https://cdn.jsdelivr.net/npm/@nervure/icons@0.2/cdn/nervure-icons.min.js"><\/script>\n<nv-icon name="${i.name}"${a.map((x) => ` ${x}`).join('')}></nv-icon>` },
     { name: 'React', code: `import { Icon } from '@nervure/icons/react';\n\n<Icon name="${i.name}"${v(false)} />` },
     { name: 'Vue', code: `<script setup>\nimport { NvIcon } from '@nervure/icons/vue';\n<\/script>\n\n<NvIcon name="${i.name}"${v(true)} />` },
     { name: 'One icon', code: `import { icon } from '@nervure/icons/core';\nimport { ${camel(i.name)} } from '@nervure/icons/icons/${i.name}';\n\nicon(${camel(i.name)}${options()});` },
@@ -85,13 +85,13 @@ async function pick(i: IconDef) { picked.value = i; await copy(); }
 <template>
   <div class="nv-wide nv-page icons">
     <h1>{{ all.length }} animated icons</h1>
-    <p class="nv-lead">Drawn by hand on a 24 grid with a 2 px round stroke. Each one draws itself in and has a motion of its own: the bell rings, the heart beats, the download drops. One colour or two, for HTML, web components, React and Vue, with no dependency. Click an icon to copy its code.</p>
+    <p class="nv-lead">Drawn by hand on a 24 grid with a 2 px round stroke. Each one draws itself in and has a motion of its own: the bell rings, the heart beats, the download drops. One colour, two colours or four tints of their own, for HTML, web components, React and Vue, with no dependency. Click an icon to copy its code; each one has its page.</p>
     <div class="icons-start">
       <div>
         <h2>Install</h2>
         <pre><code>npm install @nervure/icons</code></pre>
         <p>No dependency. Also with pnpm, yarn, bun, or one script tag:</p>
-        <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@nervure/icons@0.1/cdn/nervure-icons.min.js"&gt;&lt;/script&gt;</code></pre>
+        <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@nervure/icons@0.2/cdn/nervure-icons.min.js"&gt;&lt;/script&gt;</code></pre>
       </div>
       <div>
         <h2>Use</h2>
@@ -99,13 +99,13 @@ async function pick(i: IconDef) { picked.value = i; await copy(); }
           <button v-for="s in starts" :key="s.name" type="button" role="tab" :aria-selected="s.name === start.name" @click="startTab = s.name">{{ s.name }}</button>
         </div>
         <pre><code>{{ start.code }}</code></pre>
-        <p><a :href="withBase('/icons/guide')">Full guide</a>: options, animation triggers, colours, accessibility, one icon per import. Click any icon below to get its code.</p>
+        <p><a :href="withBase('/icons/guide')">Full guide</a> · <a :href="withBase('/icons/compare/')">Compared with other sets</a>. The guide covers options, animation triggers, colours, accessibility and one icon per import. Click any icon below to get its code.</p>
       </div>
     </div>
     <div class="nv-form icons-tools" :style="{ color: color || undefined, '--nv-icon-accent': accent }">
       <input v-model="search" type="search" placeholder="Find an icon" aria-label="Find an icon" size="22">
       <label>Family <select v-model="family"><option value="all">All</option><option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option></select></label>
-      <label>Colouring <select v-model="variant"><option value="mono">Mono</option><option value="duo">Duo</option></select></label>
+      <label>Colouring <select v-model="variant"><option value="mono">Mono</option><option value="duo">Duo</option><option value="color">Colour</option></select></label>
       <label>Animation <select v-model="animate"><option value="none">None</option><option value="load">On load</option><option value="hover">On hover</option><option value="click">On click</option><option value="loop">Loop</option></select></label>
       <label>Size <input v-model.number="size" type="range" min="16" max="64" step="4" aria-label="Size"> {{ size }}</label>
       <label>Stroke <input v-model.number="stroke" type="range" min="1" max="3" step=".25" aria-label="Stroke width"> {{ stroke }}</label>
@@ -118,6 +118,7 @@ async function pick(i: IconDef) { picked.value = i; await copy(); }
       <div class="icons-code-head">
         <NvIcon :name="picked" :size="40" :variant="variant" animate="loop" :stroke-width="stroke" :color="color || undefined" :accent="accent" />
         <strong>{{ picked.name }}</strong><span class="icons-tags">{{ picked.tags.join(', ') }} · motion: {{ picked.motion }}</span>
+        <a class="icons-page" :href="withBase(`/icons/${picked.name}`)">Its page: motion, timing, colours</a>
         <button type="button" class="icons-close" @click="picked = null">Close</button>
       </div>
       <div class="icons-bar" role="tablist" aria-label="Code">
@@ -153,6 +154,7 @@ async function pick(i: IconDef) { picked.value = i; await copy(); }
 .icons-code-head { display: flex; gap: 12px; align-items: center; padding: 10px 14px; flex-wrap: wrap; }
 .icons-tags { color: var(--vp-c-text-2); font-size: 13px; }
 .icons-close { margin-left: auto; color: var(--sap-ink); }
+.icons-page { color: var(--sap-ink); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
 .icons-bar { display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; }
 .icons-bar button { padding: 3px 10px; border-radius: 4px; color: var(--vp-c-text-2); }
 .icons-bar button[aria-selected='true'] { background: var(--vp-c-bg); color: var(--vp-c-text-1); }

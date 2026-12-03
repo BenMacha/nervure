@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitepress';
 import { groups } from './data/catalog';
+import { categories as iconFamilies, icons as iconSet } from '../../packages/icons/src/index.ts';
 import pkg from '../../package.json';
 
 const description = 'Open source SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. MIT.';
@@ -46,12 +47,12 @@ export default defineConfig({
     const p = page.params;
     if (p?.title) { page.title = page.relativePath.startsWith('maps/') ? `${p.title} in SVG` : p.title; page.description = p.description; }
     const path = clean(page.relativePath);
-    const title = page.frontmatter.titleTemplate === false ? page.title : `${page.title} | nervure charts`;
+    const title = page.frontmatter.titleTemplate === false ? page.title : `${page.title} | nervure ${path.startsWith('icons/') ? 'icons' : 'charts'}`;
     const image = `${url}/og/${path.startsWith('charts/') && path !== 'charts/' ? `chart-${path.slice(7)}` : path.startsWith('maps/') ? 'maps' : 'nervure'}.png`;
     const crumbs = path.split('/').filter(Boolean);
     const data: object[] = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'nervure', item: `${url}/` }, ...crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 2, name: i === crumbs.length - 1 ? page.title : c, item: `${url}/${crumbs.slice(0, i + 1).join('/')}${i < crumbs.length - 1 ? '/' : ''}` }))] }];
     if (!path) data.push({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: 'nervure', description, url, codeRepository: 'https://github.com/nervurejs/nervure', programmingLanguage: 'TypeScript', runtimePlatform: 'Web', license: 'https://opensource.org/licenses/MIT', image: `${url}/og/nervure.png`, author: person });
-    else if (p?.title && path.startsWith('charts/')) data.push({ '@context': 'https://schema.org', '@type': 'TechArticle', headline: page.title, description: page.description, image, author: person, isPartOf: { '@type': 'WebSite', name: 'nervure', url } });
+    else if (p?.title && (path.startsWith('charts/') || path.startsWith('icons/'))) data.push({ '@context': 'https://schema.org', '@type': 'TechArticle', headline: page.title, description: page.description, image, author: person, isPartOf: { '@type': 'WebSite', name: 'nervure', url } });
     page.frontmatter.head = [...(page.frontmatter.head ?? []),
       ['link', { rel: 'canonical', href: `${url}/${path}` }], ['meta', { property: 'og:url', content: `${url}/${path}` }], ['meta', { property: 'og:title', content: title }], ['meta', { property: 'og:description', content: page.description || description }], ['meta', { property: 'og:image', content: image }], ['meta', { property: 'og:image:alt', content: title }], ['meta', { name: 'twitter:image', content: image }],
       ...data.map((d): [string, Record<string, string>, string] => ['script', { type: 'application/ld+json' }, JSON.stringify(d)]),
@@ -72,7 +73,10 @@ export default defineConfig({
       },
     ],
     sidebar: {
-      '/icons/': [{ text: 'Icons', items: [{ text: 'Every icon', link: '/icons/' }, { text: 'Guide', link: '/icons/guide' }] }],
+      '/icons/': [
+        { text: 'Icons', items: [{ text: 'Every icon', link: '/icons/' }, { text: 'Guide', link: '/icons/guide' }, { text: 'Compared with other sets', link: '/icons/compare/' }] },
+        ...iconFamilies.map((f) => ({ text: f.name, collapsed: true, items: Object.values(iconSet).filter((i) => i.category === f.id).map((i) => ({ text: i.name, link: `/icons/${i.name}` })) })),
+      ],
       '/charts/': groups.map((g) => ({ text: g.name, collapsed: true, items: g.entries.map((e) => ({ text: e.title, link: `/charts/${e.id}` })) })),
       '/maps/': [{ text: 'Maps', items: [{ text: 'Every map', link: '/maps/' }, { text: 'World', link: '/maps/world' }, { text: 'Continents', link: '/maps/continents' }, { text: 'True size', link: '/maps/true-size' }, { text: 'French departments', link: '/maps/france-departments' }, { text: 'How maps work', link: '/guide/maps' }] }],
       '/': [
