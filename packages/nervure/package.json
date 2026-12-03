@@ -150,7 +150,7 @@
   },
   "dependencies": {
     "@nervure/chart": "0.15.0",
-    "@nervure/icons": "0.1.1"
+    "@nervure/icons": "0.2.0"
   },
   "sideEffects": [
     "./dist/figure.js",

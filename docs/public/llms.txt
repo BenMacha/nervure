@@ -16,7 +16,7 @@ Types: xy, pie, radar, gauge, scatter, heatmap, timeline, treemap, pack, funnel,
 - [Size and lazy loading](https://nervurejs.github.io/guide/size)
 - [CSS](https://nervurejs.github.io/guide/css), [colours](https://nervurejs.github.io/guide/colours), [animation](https://nervurejs.github.io/guide/animation), [export](https://nervurejs.github.io/guide/export)
 - [Live data](https://nervurejs.github.io/guide/live): polling, server-sent events, WebSocket; [server side](https://nervurejs.github.io/guide/server)
-- [Maps of every country](https://nervurejs.github.io/maps/), [dashboards](https://nervurejs.github.io/guide/dashboards)
+- [Maps of every country](https://nervurejs.github.io/maps/), [dashboards](https://nervurejs.github.io/guide/dashboards): `createDashboard(host, { items, icon })` from `nervure/dashboard`; a card `{ id, spec, title, subtitle, icon, width, height }` takes an `icon` (a name, turned into an element by the `icon` option, e.g. `(name) => icon(name, { animate: 'load' })` from `@nervure/icons`, or an element); [templates by trade](https://nervurejs.github.io/dashboards/) from `nervure/templates`, with an icon on every card
 - [API, every field](https://nervurejs.github.io/api)
 - [Comparison with other libraries](https://nervurejs.github.io/compare/)
 - [MCP server, skill and plugin](https://nervurejs.github.io/ai/): `npx -y nervure`
