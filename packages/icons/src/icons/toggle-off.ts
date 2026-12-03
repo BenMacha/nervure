@@ -6,8 +6,5 @@ export const toggleOff: IconDef = {
   tags: ['switch', 'disabled', 'off', 'setting'],
   motion: 'nudge',
   dir: 'l',
-  shapes: [
-    'r2.5 7 19 10 5',
-    '#~o7.5 12 3',
-  ],
+  shapes: ['r2.5 7 19 10 5', '#~o7.5 12 3'],
 };

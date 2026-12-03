@@ -6,8 +6,5 @@ export const arrowDownLeft: IconDef = {
   tags: ['diagonal', 'arrow', 'corner', 'down'],
   motion: 'nudge',
   dir: 'dl',
-  shapes: [
-    '~M17 7L7 17',
-    '~M7 9v8h8',
-  ],
+  shapes: ['~M17 7L7 17', '~M7 9v8h8'],
 };

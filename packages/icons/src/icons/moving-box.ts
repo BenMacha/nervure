@@ -5,10 +5,5 @@ export const movingBox: IconDef = {
   category: 'realestate',
   tags: ['moving', 'carton', 'relocation', 'box'],
   motion: 'pop',
-  shapes: [
-    '*M4 8l8-4 8 4v10l-8 4-8-4z',
-    'M4 8l8 4 8-4',
-    'M12 12v10',
-    '!^M8 6l8 4',
-  ],
+  shapes: ['*M4 8l8-4 8 4v10l-8 4-8-4z', 'M4 8l8 4 8-4', 'M12 12v10', '!^M8 6l8 4'],
 };

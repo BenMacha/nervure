@@ -5,9 +5,5 @@ export const voicemail: IconDef = {
   category: 'communication',
   tags: ['message', 'recording', 'tape', 'phone'],
   motion: 'write',
-  shapes: [
-    'o6.5 12.5 3.5',
-    'o17.5 12.5 3.5',
-    '!~M6.5 16h11',
-  ],
+  shapes: ['o6.5 12.5 3.5', 'o17.5 12.5 3.5', '!~M6.5 16h11'],
 };

@@ -12,7 +12,7 @@ Lucide is a large, clean and well maintained set, fork of Feather, on the same 2
 
 | | @nervure/icons | Lucide |
 |---|---|---|
-| Icons | 551, growing to 1,000 | 2,177 |
+| Icons | 846, growing to 1,000 | 2,177 |
 | License | MIT | ISC |
 | Animation | 26 motions, CSS only, four triggers | none built in |
 | Colours | mono, two colours, four tints per icon | one colour |

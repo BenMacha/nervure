@@ -12,7 +12,7 @@ Phosphor has 1,512 icons in six weights (thin, light, regular, bold, fill, duoto
 
 | | @nervure/icons | Phosphor |
 |---|---|---|
-| Icons | 551, growing to 1,000 | 1,512, in six weights |
+| Icons | 846, growing to 1,000 | 1,512, in six weights |
 | License | MIT | MIT |
 | Animation | 26 motions, CSS only | none |
 | Colours | mono, two colours, four tints | one colour; the duotone weight adds a lighter area |

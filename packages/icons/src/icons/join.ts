@@ -6,10 +6,5 @@ export const join: IconDef = {
   tags: ['merge', 'combine', 'gather', 'route'],
   motion: 'nudge',
   dir: 'r',
-  shapes: [
-    '~M3.5 6H10l4 6',
-    '~M3.5 18H10l4-6',
-    'M14 12h6.5',
-    '!~M18 10l2.5 2-2.5 2',
-  ],
+  shapes: ['~M3.5 6H10l4 6', '~M3.5 18H10l4-6', 'M14 12h6.5', '!~M18 10l2.5 2-2.5 2'],
 };
