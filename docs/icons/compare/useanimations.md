@@ -12,7 +12,7 @@ useAnimations is a set of 300 animated icons for React (react-useanimations 3.1,
 
 | | @nervure/icons | useAnimations |
 |---|---|---|
-| Icons | 250, growing to 1,000 | 300 |
+| Icons | 551, growing to 1,000 | 300 |
 | License | MIT | MIT |
 | Frameworks | HTML, web component, JavaScript, React, Vue | React |
 | Colours | mono, two colours, four tints | one colour |

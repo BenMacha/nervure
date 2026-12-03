@@ -10,7 +10,7 @@ Good icon sets exist, many larger than this one. This page says what each is mad
 
 | | @nervure/icons | [Lucide](/icons/compare/lucide) | [Heroicons](/icons/compare/heroicons) | [Font Awesome Free](/icons/compare/font-awesome) | [Material Symbols](/icons/compare/material-symbols) | [Phosphor](/icons/compare/phosphor) | [Tabler](/icons/compare/tabler) |
 |---|---|---|---|---|---|---|---|
-| Icons | 250, growing to 1,000 | 2,177 | 324, in 4 styles | 2,001 solid, 273 regular, 609 brands | 3,945, in 3 styles | 1,512, in 6 weights | 5,525 outline, 1,373 filled |
+| Icons | 551, growing to 1,000 | 2,177 | 324, in 4 styles | 2,001 solid, 273 regular, 609 brands | 3,945, in 3 styles | 1,512, in 6 weights | 5,525 outline, 1,373 filled |
 | License | MIT | ISC | MIT | icons CC BY 4.0, code MIT | Apache 2.0 | MIT | MIT |
 | Grid, stroke | 24, 2 px round | 24, 2 px round | 24, 20 and 16 | font or SVG | 24, variable weight | 256, 6 weights | 24, 2 px round |
 | Colours | mono, two colours, or four tints of its own per icon | one | one | one; duotone in Pro | one, filled or not | one; a duotone weight | one |
@@ -23,7 +23,7 @@ And the animated sets:
 
 | | @nervure/icons | [Lordicon](/icons/compare/lordicon) | [useAnimations](/icons/compare/useanimations) |
 |---|---|---|---|
-| Icons | 250, growing to 1,000 | about 9,700 free and 39,200 paid, as their pricing page says | 300 |
+| Icons | 551, growing to 1,000 | about 9,700 free and 39,200 paid, as their pricing page says | 300 |
 | License | MIT | free with a credit on your site, or paid | MIT |
 | How it moves | CSS on SVG paths | Lottie animations, played by their element | its own animation code |
 | Frameworks | HTML, web component, JavaScript, React, Vue | web component, JavaScript | React |
@@ -31,7 +31,7 @@ And the animated sets:
 
 ## Choose another set when
 
-- **You need an icon this set does not have yet.** Tabler, Material Symbols, Lucide and Font Awesome have thousands. 250 is a start.
+- **You need an icon this set does not have yet.** Tabler, Material Symbols, Lucide and Font Awesome have thousands. 551 is a start.
 - **You need brand logos.** Font Awesome Free has 609. nervure draws no brand logo.
 - **You want very rich animation.** Lordicon animates with Lottie, frame by frame, with effects CSS cannot do.
 - **You need a variable weight or optical size.** Material Symbols is a variable font.
