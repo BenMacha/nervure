@@ -2,7 +2,8 @@ import { icon as iconOf, iconSvg as iconSvgOf } from './core.ts';
 import { icons, type IconName } from './icons/index.ts';
 import type { Category, IconDef, IconOptions } from './types.ts';
 
-export { iconCss, injectStyles, play, reducedMotion, iconTree, toMarkup, ACCENT } from './core.ts';
+export { iconCss, injectStyles, play, reducedMotion, iconTree, toMarkup, timing, ACCENT } from './core.ts';
+export { PALETTES, colorsOf } from './palette.ts';
 export type { IconNode } from './core.ts';
 export type * from './types.ts';
 export * from './icons/index.ts';
@@ -16,6 +17,15 @@ export const categories: readonly { readonly id: Category; readonly name: string
   { id: 'transport', name: 'Transport' },
   { id: 'communication', name: 'Communication' },
   { id: 'status', name: 'Status' },
+  { id: 'files', name: 'Files and documents' },
+  { id: 'dev', name: 'Development' },
+  { id: 'commerce', name: 'Shopping and money' },
+  { id: 'health', name: 'Health' },
+  { id: 'food', name: 'Food and drink' },
+  { id: 'nature', name: 'Nature and animals' },
+  { id: 'sport', name: 'Sport and games' },
+  { id: 'media', name: 'Media' },
+  { id: 'security', name: 'Security' },
 ];
 
 /** The names of every icon, sorted. */

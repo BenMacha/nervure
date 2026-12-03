@@ -1,6 +1,6 @@
 # @nervure/icons
 
-Animated SVG icons from the [nervure](https://nervurejs.github.io) family: 134 icons drawn by hand on a 24 grid, one colour or two, that draw themselves in and move: the bell rings, the heart beats, the download drops. Plain JavaScript, web component, React and Vue. MIT, no dependency.
+Animated SVG icons from the [nervure](https://nervurejs.github.io) family: 250 icons drawn by hand on a 24 grid, in one colour, two colours or four tints of their own, that draw themselves in and move: the bell rings, the heart beats, the download drops. Plain JavaScript, web component, React and Vue. MIT, no dependency.
 
 **[See every icon](https://nervurejs.github.io/icons/)** · [Guide](https://nervurejs.github.io/icons/guide)
 
@@ -30,9 +30,9 @@ import { Icon } from '@nervure/icons/react';
 <NvIcon name="sun" animate="loop" />
 ```
 
-Options: `size`, `color`, `accent`, `fill`, `variant` (`mono`, `duo`), `animate` (`none`, `load`, `hover`, `click`, `loop`), `strokeWidth`, `title`. Without a `title`, an icon is decorative (`aria-hidden`). Readers who ask for less motion get still icons.
+Options: `size`, `color`, `accent`, `fill`, `colors` (four tints), `variant` (`mono`, `duo`, `color`), `animate` (`none`, `load`, `hover`, `click`, `loop`), `strokeWidth`, `title`. Without a `title`, an icon is decorative (`aria-hidden`). Readers who ask for less motion get still icons.
 
-Static files for design tools are in `svg/` and `svg/duo/`.
+Static files for design tools are in `svg/`, `svg/duo/` and `svg/color/`. Each icon has its page, with its motion, its timing, its colours and its code: https://nervurejs.github.io/icons/bell.
 
 ## Develop
 

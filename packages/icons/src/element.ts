@@ -2,14 +2,25 @@ import { icon, resolveIcon } from './index.ts';
 import type { IconName } from './icons/index.ts';
 import type { IconOptions, Trigger, Variant } from './types.ts';
 
-const ATTRS = ['name', 'size', 'color', 'accent', 'fill', 'variant', 'animate', 'stroke-width', 'label'] as const;
+const ATTRS = [
+  'name',
+  'size',
+  'color',
+  'accent',
+  'fill',
+  'colors',
+  'variant',
+  'animate',
+  'stroke-width',
+  'label',
+] as const;
 
 // On the server there is no HTMLElement: the class is defined but never registered.
 const Base: typeof HTMLElement =
   typeof HTMLElement === 'undefined' ? (Object as unknown as typeof HTMLElement) : HTMLElement;
 
 /**
- * `<nv-icon name="bell" animate="hover" variant="duo" label="Notifications">`.
+ * `<nv-icon name="bell" animate="hover" variant="duo" label="Notifications">`; `variant="color" colors="#e03131,#1098ad"`.
  * Draws in the light DOM, so the colours and the CSS custom properties of the page apply.
  */
 export class NvIcon extends Base {
@@ -53,6 +64,9 @@ export class NvIcon extends Base {
       color: get('color'),
       accent: get('accent'),
       fill: get('fill'),
+      colors: get('colors')
+        ?.split(',')
+        .map((c) => c.trim()),
       variant: (get('variant') as Variant | undefined) ?? 'mono',
       animate: (get('animate') as Trigger | undefined) ?? 'none',
       strokeWidth: stroke ? Number(stroke) : undefined,

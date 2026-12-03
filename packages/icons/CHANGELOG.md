@@ -2,6 +2,17 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may rename an icon or an option.
 
+## 0.2.0 - unreleased
+
+### Added
+- **116 new icons**, 250 in all, in nine new families: files and documents, development, shopping and money, health, food and drink, nature and animals, sport and games, media, security. Each has its motion.
+- **Colour colouring**, `variant: 'color'`: four tints per icon (outline, accent, areas, detail), from the palette of its family or its own (`colors` in the definition). Change them with the `colors` option, the `colors` attribute of `<nv-icon>`, or the CSS properties `--nv-icon-c1` to `--nv-icon-c4`. Shapes take a tint with the flags `1` to `4`.
+- `timing(def)`: the motion of an icon, the length of one play and of one turn of the loop, whether its moving part comes in or moves in place, and whether the loop turns at a steady speed.
+- `PALETTES` and `colorsOf(def)`; static files in `svg/color/`.
+
+### Changed
+- Size budgets follow the set: on average under 80 bytes of data and 110 bytes of CDN file per icon, gzipped. The CDN file with the 250 icons is 22 kB gzipped.
+
 ## 0.1.1 - 2026-12-03
 
 ### Changed

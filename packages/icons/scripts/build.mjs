@@ -1,4 +1,4 @@
-// After tsc: the one-file CDN build and the static SVG files (svg/ and svg/duo/).
+// After tsc: the one-file CDN build and the static SVG files (svg/, svg/duo/ and svg/color/).
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
@@ -18,6 +18,7 @@ const { icons, iconTree, toMarkup } = await import(new URL('dist/index.js', pkg)
 for (const [dir, variant] of [
   ['svg', 'mono'],
   ['svg/duo', 'duo'],
+  ['svg/color', 'color'],
 ]) {
   const out = new URL(`${dir}/`, pkg);
   mkdirSync(out, { recursive: true });
@@ -25,4 +26,4 @@ for (const [dir, variant] of [
   for (const [name, def] of Object.entries(icons))
     writeFileSync(new URL(`${name}.svg`, out), `${toMarkup(iconTree(def, { variant }, { fixed: true }))}\n`);
 }
-console.log(`cdn/nervure-icons.min.js, ${Object.keys(icons).length} files in svg/ and svg/duo/`);
+console.log(`cdn/nervure-icons.min.js, ${Object.keys(icons).length} files in svg/, svg/duo/ and svg/color/`);
