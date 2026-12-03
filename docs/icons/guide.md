@@ -71,7 +71,7 @@ Attributes: `name`, `size`, `color`, `accent`, `fill`, `variant`, `animate`, `st
 Without a build tool, from a CDN (pin the version):
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@nervure/icons@0.1.0/cdn/nervure-icons.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nervure/icons@0.1/cdn/nervure-icons.min.js"></script>
 <nv-icon name="download" animate="hover"></nv-icon>
 <script>
   document.body.append(nervureIcons.icon('sun', { animate: 'loop' }));

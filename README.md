@@ -1,8 +1,8 @@
 <p align="center"><img src="https://raw.githubusercontent.com/nervurejs/nervure/main/docs/public/wordmark.svg" alt="nervure" width="360"></p>
 
-<p align="center"><b>nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML.</b><br>295 animated SVG charts, maps and diagrams (272 types), live data, dashboards, SVG, PNG and CSV export. No dependency. Symfony and Laravel too.</p>
+<p align="center"><b>nervure, JavaScript charts for React, Vue, Svelte, Angular and HTML.</b><br>295 animated SVG charts, maps and diagrams (272 types), live data, dashboards, SVG, PNG and CSV export. No dependency. Animated icons, Symfony and Laravel too.</p>
 
-<p align="center"><a href="https://nervurejs.github.io">Documentation</a> · <a href="https://nervurejs.github.io/charts/">Charts</a> · <a href="https://nervurejs.github.io/editor">Editor</a> · <a href="https://nervurejs.github.io/ai/">AI assistants</a> · <a href="https://nervurejs.github.io/guide/live">Live data</a></p>
+<p align="center"><a href="https://nervurejs.github.io">Documentation</a> · <a href="https://nervurejs.github.io/charts/">Charts</a> · <a href="https://nervurejs.github.io/icons/">Icons</a> · <a href="https://nervurejs.github.io/editor">Editor</a> · <a href="https://nervurejs.github.io/ai/">AI assistants</a> · <a href="https://nervurejs.github.io/guide/live">Live data</a></p>
 
 <p align="center">
   <a href="https://github.com/nervurejs/nervure/actions/workflows/ci.yml"><img src="https://github.com/nervurejs/nervure/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -21,6 +21,31 @@
 - **Safe and accessible.** Data is never parsed as HTML. Charts are described to screen readers, and clickable marks work with the keyboard.
 - **Exports.** SVG and PNG, including your own header or watermark.
 
+## The nervure family
+
+| Package | What it gives | Install |
+|---|---|---|
+| [`nervure`](https://www.npmjs.com/package/nervure) | Charts, maps and diagrams in plain SVG, for JavaScript, React, Vue, Svelte, Angular and HTML ([docs](https://nervurejs.github.io/charts/)) | `npm install nervure` |
+| [`@nervure/icons`](https://www.npmjs.com/package/@nervure/icons) | 134 animated SVG icons drawn by hand, mono or two-tone, for HTML, web components, React and Vue ([gallery](https://nervurejs.github.io/icons/), [guide](https://nervurejs.github.io/icons/guide)) | `npm install @nervure/icons` |
+| [`nervure/symfony`](https://packagist.org/packages/nervure/symfony) | Symfony UX bundle: Twig component and function, Stimulus, Turbo, Live Components ([guide](https://nervurejs.github.io/guide/symfony-laravel#symfony-nervure-symfony), [source](https://github.com/nervurejs/symfony)) | `composer require nervure/symfony` |
+| [`nervure/laravel`](https://packagist.org/packages/nervure/laravel) | Blade component and directive, Livewire ([guide](https://nervurejs.github.io/guide/symfony-laravel#laravel-nervure-laravel), [source](https://github.com/nervurejs/laravel)) | `composer require nervure/laravel` |
+
+Each one installs on its own and has no dependency. The icons:
+
+```html
+<script type="module">
+  import '@nervure/icons/element';
+</script>
+
+<nv-icon name="bell" animate="hover"></nv-icon>
+```
+
+```jsx
+import { Icon } from '@nervure/icons/react'; // or { NvIcon } from '@nervure/icons/vue'
+
+<Icon name="download" variant="duo" animate="hover" />
+```
+
 ## Install
 
 ```bash
@@ -34,8 +59,8 @@ deno add npm:nervure
 Or one script tag:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/nervure@0.4"></script>
-<script src="https://unpkg.com/nervure@0.4"></script>
+<script src="https://cdn.jsdelivr.net/npm/nervure@0.14"></script>
+<script src="https://unpkg.com/nervure@0.14"></script>
 ```
 
 ## Use
