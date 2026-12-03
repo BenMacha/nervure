@@ -27,10 +27,15 @@ jobs:
           gh release create "$GITHUB_REF_NAME" cdn/nervure.min.js nervure-*.tgz --title "${GITHUB_REF_NAME#v}" --notes-file notes.md
       # No token: npm trusts this workflow (npmjs.com, settings of each package, Trusted publisher:
       # nervurejs/nervure, release.yml). @nervure/chart first: `nervure` depends on it.
+      # A version already on npm (a first publish made by hand) is left as it is: the release goes on with the next one.
       - name: npm, @nervure/chart
         if: vars.NPM_PUBLISH == 'true'
-        run: npm publish --access public
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "@nervure/chart@$v" version >/dev/null 2>&1; then echo "@nervure/chart $v is already on npm"; else npm publish --access public; fi
       - name: npm, nervure
         if: vars.NPM_PUBLISH == 'true'
         working-directory: packages/nervure
-        run: npm publish --access public
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "nervure@$v" version >/dev/null 2>&1; then echo "nervure $v is already on npm"; else npm publish --access public; fi
