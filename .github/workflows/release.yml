@@ -12,7 +12,7 @@ jobs:
       - run: npm ci
       - run: npm test
       # The `nervure` package (packages/nervure) re-exports @nervure/chart and @nervure/icons
-      - run: npm --prefix packages/icons ci && npm --prefix packages/icons run build
+      - run: npm --prefix packages/icons run build
       - run: npm run build && npm run umbrella
       - name: The icons it names are on npm
         run: npm view "@nervure/icons@$(node -p "require('./packages/icons/package.json').version")" version
