@@ -1,0 +1,41 @@
+# GitHub keeps the traffic of a repository (views, clones, referrers, popular pages) for 14 days only.
+# Every day this copies it for each repository of nervurejs to the `traffic` branch, under
+# traffic/<repository>/<date>.json, so the history stays. Reading traffic needs the secret TRAFFIC_TOKEN:
+# a fine-grained token of the nervurejs organisation, permission Administration read-only, nothing else.
+name: Traffic history
+on:
+  schedule: [{ cron: '41 5 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: traffic, cancel-in-progress: false }
+jobs:
+  save:
+    if: github.repository == 'nervurejs/nervure'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: traffic }
+      - name: Copy today's figures
+        env: { GH_TOKEN: '${{ secrets.TRAFFIC_TOKEN }}' }
+        run: |
+          test -n "$GH_TOKEN" || { echo "::error::The secret TRAFFIC_TOKEN is missing."; exit 1; }
+          day=$(date -u +%F)
+          for repo in $(gh repo list nervurejs --no-archived --limit 100 --json name --jq '.[].name'); do
+            mkdir -p "traffic/$repo"
+            jq -n \
+              --argjson views "$(gh api "repos/nervurejs/$repo/traffic/views")" \
+              --argjson clones "$(gh api "repos/nervurejs/$repo/traffic/clones")" \
+              --argjson referrers "$(gh api "repos/nervurejs/$repo/traffic/popular/referrers")" \
+              --argjson paths "$(gh api "repos/nervurejs/$repo/traffic/popular/paths")" \
+              --argjson repo "$(gh api "repos/nervurejs/$repo" --jq '{stars: .stargazers_count, forks: .forks_count, watchers: .subscribers_count}')" \
+              '{views: $views, clones: $clones, referrers: $referrers, paths: $paths} + $repo' > "traffic/$repo/$day.json"
+            echo "$repo: $(jq -c '{views: .views.count, uniques: .views.uniques, clones: .clones.count, stars}' "traffic/$repo/$day.json")"
+          done
+      - name: Keep them
+        run: |
+          git config user.name "Ali Ben Macha"
+          git config user.email "contact@benmacha.tn"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "traffic: $(date -u +%F)"
+          git push -q origin HEAD:traffic
