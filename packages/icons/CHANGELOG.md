@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may rename an icon or an option.
 
+## 0.1.1 - 2026-12-03
+
+### Changed
+- Repository and issue links point to `nervurejs/nervure`, where the package now lives. First version published from GitHub Actions with provenance.
+
 ## 0.1.0 - 2026-12-02
 
 ### Added

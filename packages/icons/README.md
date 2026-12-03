@@ -48,4 +48,4 @@ Each icon is one file of `src/icons`. Draw new ones by hand: no path is copied f
 
 ## Publish
 
-A tag `icons-v0.1.0` runs `.github/workflows/icons.yml`, which tests the package, makes a GitHub release and publishes to npm with provenance. Once: create the `@nervure` organisation on npmjs.com, publish a first version by hand or add the package, then add a trusted publisher for `BenMacha/nervure`, workflow `icons.yml`.
+A tag `icons-v1.2.3` runs `.github/workflows/icons.yml`, which tests the package, makes a GitHub release and publishes to npm with provenance. Once: create the `@nervure` organisation on npmjs.com, publish a first version by hand or add the package, then add a trusted publisher for `nervurejs/nervure`, workflow `icons.yml`.
