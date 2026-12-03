@@ -18,7 +18,7 @@
     },
     "importmap": {
       "@hotwired/stimulus": "^3.0.0",
-      "nervure": "^0.14.0"
+      "@nervure/chart": "^0.15.0"
     }
   },
   "scripts": {
@@ -26,12 +26,12 @@
   },
   "peerDependencies": {
     "@hotwired/stimulus": "^3.0.0",
-    "nervure": ">=0.8.0"
+    "@nervure/chart": ">=0.15.0"
   },
   "devDependencies": {
     "@hotwired/stimulus": "^3.2.2",
+    "@nervure/chart": "npm:nervure@>=0.8.0 <1",
     "jsdom": "^26.1.0",
-    "nervure": ">=0.8.0 <1",
     "vitest": "^3.2.4"
   },
   "files": [

@@ -13,8 +13,8 @@ A beating heart, a trace, oxygen, a check-up on a body, and the activity of a se
 ## Code
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
-import { template } from 'nervure/templates';
+import { createDashboard } from '@nervure/chart/dashboard';
+import { template } from '@nervure/chart/templates';
 import { icon, type IconName } from '@nervure/icons'; // optional: npm install @nervure/icons
 
 const board = createDashboard(host, {

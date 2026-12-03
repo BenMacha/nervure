@@ -53,20 +53,20 @@ Written from the source at each release. The fields of each chart are on [its pa
 |---|---|---|
 | \`createChart(host, spec, options?)\` | \`nervure\` | draws a chart and returns its handle |
 | \`registerChart(type, definition)\` | \`nervure\` | adds [your own type](/guide/custom) |
-| \`createChart\`, \`load\` | \`nervure/lazy\` | [fetches each type when drawn](/guide/size) |
-| \`Chart\` | \`nervure/react\` | React component |
-| \`NervureChart\` | \`nervure/vue\` | Vue component |
-| \`chart\` | \`nervure/svelte\` | Svelte action |
-| \`<nervure-chart>\` | \`nervure/element\` | web component |
-| \`chartController\` | \`nervure/stimulus\` | Stimulus controller |
-| \`live\`, \`poll\`, \`events\`, \`socket\`, \`append\` | \`nervure/live\` | [live data](/guide/live) |
-| \`eventStream\` | \`nervure/server\` | event stream for your server |
-| \`createDashboard\` | \`nervure/dashboard\` | [dashboards](/guide/dashboards) |
-| \`loadMap\`, \`listMaps\` | \`nervure/maps\` | [map files](/guide/maps) |
-| \`sample\`, \`samples\` | \`nervure/samples\` | made-up data |
-| \`fromMermaid\`, \`parseMermaid\` | \`nervure/mermaid\` | [Mermaid text as a spec](/guide/mermaid) |
-| \`types3d\` | \`nervure/3d\` | registers the [3D charts](/guide/3d) when imported |
-| \`typesThemes\` | \`nervure/themes\` | registers the [theme charts](/guide/themes) when imported |
+| \`createChart\`, \`load\` | \`@nervure/chart/lazy\` | [fetches each type when drawn](/guide/size) |
+| \`Chart\` | \`@nervure/chart/react\` | React component |
+| \`NervureChart\` | \`@nervure/chart/vue\` | Vue component |
+| \`chart\` | \`@nervure/chart/svelte\` | Svelte action |
+| \`<nervure-chart>\` | \`@nervure/chart/element\` | web component |
+| \`chartController\` | \`@nervure/chart/stimulus\` | Stimulus controller |
+| \`live\`, \`poll\`, \`events\`, \`socket\`, \`append\` | \`@nervure/chart/live\` | [live data](/guide/live) |
+| \`eventStream\` | \`@nervure/chart/server\` | event stream for your server |
+| \`createDashboard\` | \`@nervure/chart/dashboard\` | [dashboards](/guide/dashboards) |
+| \`loadMap\`, \`listMaps\` | \`@nervure/chart/maps\` | [map files](/guide/maps) |
+| \`sample\`, \`samples\` | \`@nervure/chart/samples\` | made-up data |
+| \`fromMermaid\`, \`parseMermaid\` | \`@nervure/chart/mermaid\` | [Mermaid text as a spec](/guide/mermaid) |
+| \`types3d\` | \`@nervure/chart/3d\` | registers the [3D charts](/guide/3d) when imported |
+| \`typesThemes\` | \`@nervure/chart/themes\` | registers the [theme charts](/guide/themes) when imported |
 
 ## Options, handle and basic charts
 

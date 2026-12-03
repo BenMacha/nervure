@@ -8,7 +8,7 @@ description: Build a dashboard of linked charts that readers can move, with nerv
 <ClientOnly><DashboardDemo /></ClientOnly>
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
+import { createDashboard } from '@nervure/chart/dashboard';
 import { icon, type IconName } from '@nervure/icons'; // optional
 
 const board = createDashboard(host, {

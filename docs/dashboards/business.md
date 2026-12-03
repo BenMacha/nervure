@@ -13,8 +13,8 @@ Revenue, margin, customers, goals, flows and a plan. The figures are made up. Ca
 ## Code
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
-import { template } from 'nervure/templates';
+import { createDashboard } from '@nervure/chart/dashboard';
+import { template } from '@nervure/chart/templates';
 import { icon, type IconName } from '@nervure/icons'; // optional: npm install @nervure/icons
 
 const board = createDashboard(host, {

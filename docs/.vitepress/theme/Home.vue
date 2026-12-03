@@ -15,7 +15,7 @@ import { ref } from 'vue';
 
 const wall: [kind: string, w: number, h: number][] = [['candlestick', 7, 2], ['sunburst', 5, 2], ['pipeline', 5, 2], ['stream', 7, 2], ['chord', 4, 2], ['bars3d', 4, 2], ['flowchart', 4, 2], ['bump', 6, 2], ['hexmap', 6, 2]];
 const titleOf = (kind: string) => catalog.find((e) => e.kind === kind)!;
-const copied = ref(false); const command = 'npm install nervure';
+const copied = ref(false); const command = 'npm install @nervure/chart';
 async function copy() { await navigator.clipboard.writeText(command); copied.value = true; setTimeout(() => { copied.value = false; }, 1500); }
 const frameworks = ['React', 'Next.js', 'Vue', 'Nuxt', 'Svelte', 'SvelteKit', 'Angular', 'Solid', 'Astro', 'Remix', 'Symfony UX', 'Turbo', 'Laravel', 'Livewire', 'Rails', 'plain HTML'];
 const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === name)!.gzip / 1024);

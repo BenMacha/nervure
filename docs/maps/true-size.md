@@ -13,8 +13,8 @@ A sphere cannot be laid flat without stretching something. Mercator keeps angles
 ## In your page
 
 ```ts
-import { createChart } from 'nervure';
-import { loadMap } from 'nervure/maps';
+import { createChart } from '@nervure/chart';
+import { loadMap } from '@nervure/chart/maps';
 
 createChart(host, { type: 'map', geo: await loadMap('world'), projection: 'equalEarth', area: true, zoom: true });
 ```

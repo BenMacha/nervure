@@ -13,8 +13,8 @@ Pupils, marks, attendance and the top of the class. The figures are made up. Car
 ## Code
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
-import { template } from 'nervure/templates';
+import { createDashboard } from '@nervure/chart/dashboard';
+import { template } from '@nervure/chart/templates';
 import { icon, type IconName } from '@nervure/icons'; // optional: npm install @nervure/icons
 
 const board = createDashboard(host, {

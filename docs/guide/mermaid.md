@@ -7,12 +7,12 @@ description: Turn Mermaid diagram text into a nervure chart spec, so Mermaid blo
 `fromMermaid` reads Mermaid text and gives back a nervure spec, or `null` when it does not know the diagram. An app that receives Mermaid blocks, from a person or from an assistant, can draw them with nervure and keep Mermaid itself for everything else.
 
 ```bash
-npm install nervure
+npm install @nervure/chart
 ```
 
 ```ts
-import { createChart } from 'nervure';
-import { fromMermaid } from 'nervure/mermaid';
+import { createChart } from '@nervure/chart';
+import { fromMermaid } from '@nervure/chart/mermaid';
 
 const text = `pie title Pets
   "Dogs" : 386
@@ -22,15 +22,15 @@ const text = `pie title Pets
 createChart(document.querySelector('#chart')!, fromMermaid(text)!);
 ```
 
-The reader is a separate entry, `nervure/mermaid` (about 8 kB gzipped): it does not grow the main bundle. It has no dependency and never throws.
+The reader is a separate entry, `@nervure/chart/mermaid` (about 8 kB gzipped): it does not grow the main bundle. It has no dependency and never throws.
 
 ## The fallback
 
 `fromMermaid` returns `null` for a kind of diagram it does not know (class, state, git graph…) and for any line it does not understand. Mermaid then draws the block as it would have:
 
 ```ts
-import { createChart } from 'nervure';
-import { fromMermaid } from 'nervure/mermaid';
+import { createChart } from '@nervure/chart';
+import { fromMermaid } from '@nervure/chart/mermaid';
 
 async function drawWithMermaid(host: HTMLElement, text: string) {
   const { default: mermaid } = await import('mermaid');
@@ -70,7 +70,7 @@ Around every diagram: a Markdown fence, front matter (its `title` becomes the he
 `parseMermaid` gives the spec, the kind of diagram and what was left out:
 
 ```ts
-import { parseMermaid } from 'nervure/mermaid';
+import { parseMermaid } from '@nervure/chart/mermaid';
 
 const result = parseMermaid(text);
 if (result) {
@@ -87,8 +87,8 @@ An app can choose Mermaid when there are warnings, or show them beside the chart
 Load `cdn/nervure.mermaid.min.js` after the main file: `nervure.fromMermaid` and `nervure.parseMermaid` are then there.
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/nervure@0.14.0/cdn/nervure.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/nervure@0.14.0/cdn/nervure.mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nervure/chart@0.15.0/cdn/nervure.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nervure/chart@0.15.0/cdn/nervure.mermaid.min.js"></script>
 <script>
   const spec = nervure.fromMermaid('pie\n  "Yes" : 3\n  "No" : 1');
   if (spec) nervure.createChart(document.getElementById('chart'), spec);
@@ -97,11 +97,11 @@ Load `cdn/nervure.mermaid.min.js` after the main file: `nervure.fromMermaid` and
 
 ## On a server
 
-With [`nervure/render`](/guide/server), a Mermaid block becomes an SVG string without a browser:
+With [`@nervure/chart/render`](/guide/server), a Mermaid block becomes an SVG string without a browser:
 
 ```ts
-import { fromMermaid } from 'nervure/mermaid';
-import { renderToSVG } from 'nervure/render';
+import { fromMermaid } from '@nervure/chart/mermaid';
+import { renderToSVG } from '@nervure/chart/render';
 
 const spec = fromMermaid(text);
 const svg = spec ? renderToSVG(spec, { width: 800, height: 400 }) : null;

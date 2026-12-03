@@ -14,7 +14,7 @@ type Base = abstract new (...args: never[]) => object;
  * Stimulus controller, for Symfony UX, Rails and Laravel:
  *
  *     import { Controller } from '@hotwired/stimulus';
- *     import { chartController } from 'nervure/stimulus';
+ *     import { chartController } from '@nervure/chart/stimulus';
  *     export default chartController(Controller);
  *
  *     <div data-controller="chart" data-chart-spec-value="{…}" style="height: 300px"></div>

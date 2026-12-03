@@ -10,9 +10,15 @@ interface Member { name: string; what: string; install: string; links: [text: st
 const members: Member[] = [
   {
     name: 'nervure',
-    what: 'Charts, maps and diagrams in plain SVG, for JavaScript, React, Vue, Svelte, Angular and HTML.',
+    what: 'The whole family in one package: the charts and the icons, at the version of the same release. nervure/icons, nervure/react…',
     install: 'npm install nervure',
-    links: [['Charts', '/charts/'], ['Guide', '/guide/install'], ['npm', 'https://www.npmjs.com/package/nervure']],
+    links: [['What it holds', '/guide/install#the-whole-family-nervure'], ['npm', 'https://www.npmjs.com/package/nervure']],
+  },
+  {
+    name: '@nervure/chart',
+    what: 'Charts, maps and diagrams in plain SVG, for JavaScript, React, Vue, Svelte, Angular and HTML.',
+    install: 'npm install @nervure/chart',
+    links: [['Charts', '/charts/'], ['Guide', '/guide/install'], ['npm', 'https://www.npmjs.com/package/@nervure/chart']],
   },
   {
     name: '@nervure/icons',
@@ -48,7 +54,7 @@ onMounted(() => injectStyles(document));
 <template>
   <section class="nv-wide family" aria-labelledby="family">
     <h2 id="family">The nervure family</h2>
-    <p>One look, several packages. Take the ones you need: each installs on its own, without any dependency.</p>
+    <p>One look, several packages. Take the one you need, each installs on its own without any dependency, or all of them with <code>npm install nervure</code>.</p>
     <div class="family-grid">
       <article v-for="m in members" :key="m.name" class="family-card">
         <h3><code>{{ m.name }}</code></h3>

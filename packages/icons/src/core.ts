@@ -41,13 +41,17 @@ const onClick = (event: Event): void => {
  */
 export function injectStyles(root: Document | ShadowRoot | undefined = globalThis.document): void {
   if (!root || ready.has(root)) return;
+  // A document is told by its node type, not `instanceof Document`: under jsdom or from another window (iframe),
+  // the document does not come from this realm's `Document`, and a shadow root would then have no `ownerDocument`.
+  const isDoc = (root as Node).nodeType === 9;
+  const doc = isDoc ? (root as Document) : root.ownerDocument;
+  if (!doc) return;
   ready.add(root);
-  const doc = root instanceof Document ? root : root.ownerDocument;
   if (!root.querySelector(`#${STYLE_ID}`)) {
     const style = doc.createElement('style');
     style.id = STYLE_ID;
     style.textContent = iconCss;
-    (root instanceof Document ? (root.head ?? root.documentElement) : root).append(style);
+    (isDoc ? ((root as Document).head ?? (root as Document).documentElement) : root).append(style);
   }
   root.addEventListener('click', onClick);
 }

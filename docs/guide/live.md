@@ -11,7 +11,7 @@ description: Real-time charts with nervure. Poll an API, listen to server-sent e
 <ClientOnly><LiveDemo kind="price" /></ClientOnly>
 
 ```ts
-import { append, live, poll } from 'nervure/live';
+import { append, live, poll } from '@nervure/chart/live';
 
 const spec = { type: 'xy', categories: [], series: [{ name: 'Price', data: [], dots: false }] };
 const chart = createChart(host, spec);

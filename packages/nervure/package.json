@@ -1,0 +1,182 @@
+{
+  "name": "nervure",
+  "version": "0.15.0",
+  "description": "The nervure family in one package: animated SVG charts, maps and diagrams (@nervure/chart) and animated SVG icons (@nervure/icons), for React, Vue, Svelte, Angular and HTML. No code of its own, no other dependency.",
+  "keywords": [
+    "nervure",
+    "charts",
+    "svg",
+    "icons",
+    "animated-icons",
+    "data-visualization",
+    "react",
+    "vue",
+    "svelte",
+    "web-components",
+    "dashboard",
+    "maps"
+  ],
+  "license": "MIT",
+  "author": "Ali Ben Macha <contact@benmacha.tn>",
+  "homepage": "https://nervurejs.github.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nervurejs/nervure.git",
+    "directory": "packages/nervure"
+  },
+  "bugs": "https://github.com/nervurejs/nervure/issues",
+  "funding": "https://github.com/sponsors/BenMacha",
+  "type": "module",
+  "bin": {
+    "nervure": "./bin/nervure.mjs"
+  },
+  "unpkg": "./cdn/nervure.min.js",
+  "jsdelivr": "./cdn/nervure.min.js",
+  "files": [
+    "dist",
+    "cdn",
+    "bin"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "default": "./dist/svelte.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./live": {
+      "types": "./dist/live.d.ts",
+      "default": "./dist/live.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./render": {
+      "types": "./dist/render.d.ts",
+      "default": "./dist/render.js"
+    },
+    "./maps": {
+      "types": "./dist/maps.d.ts",
+      "default": "./dist/maps.js"
+    },
+    "./samples": {
+      "types": "./dist/samples.d.ts",
+      "default": "./dist/samples.js"
+    },
+    "./mermaid": {
+      "types": "./dist/mermaid.d.ts",
+      "default": "./dist/mermaid.js"
+    },
+    "./3d": {
+      "types": "./dist/3d.d.ts",
+      "default": "./dist/3d.js"
+    },
+    "./themes": {
+      "types": "./dist/themes.d.ts",
+      "default": "./dist/themes.js"
+    },
+    "./dashboard": {
+      "types": "./dist/dashboard.d.ts",
+      "default": "./dist/dashboard.js"
+    },
+    "./stimulus": {
+      "types": "./dist/stimulus.d.ts",
+      "default": "./dist/stimulus.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./react/core": {
+      "types": "./dist/react/core.d.ts",
+      "default": "./dist/react/core.js"
+    },
+    "./vue/core": {
+      "types": "./dist/vue/core.d.ts",
+      "default": "./dist/vue/core.js"
+    },
+    "./svelte/core": {
+      "types": "./dist/svelte/core.d.ts",
+      "default": "./dist/svelte/core.js"
+    },
+    "./lazy": {
+      "types": "./dist/lazy.d.ts",
+      "default": "./dist/lazy.js"
+    },
+    "./figure": {
+      "types": "./dist/figure.d.ts",
+      "default": "./dist/figure.js"
+    },
+    "./templates": {
+      "types": "./dist/templates.d.ts",
+      "default": "./dist/templates.js"
+    },
+    "./plugins": {
+      "types": "./dist/plugins.d.ts",
+      "default": "./dist/plugins.js"
+    },
+    "./charts/*": {
+      "types": "./dist/charts/*.d.ts",
+      "default": "./dist/charts/*.js"
+    },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@nervure/chart": "0.15.0",
+    "@nervure/icons": "0.2.1"
+  },
+  "sideEffects": [
+    "./dist/figure.js",
+    "./dist/charts/**/index.js",
+    "./dist/index.js",
+    "./dist/react.js",
+    "./dist/vue.js",
+    "./dist/svelte.js",
+    "./dist/element.js",
+    "./dist/global.js",
+    "./dist/3d.js",
+    "./dist/themes.js",
+    "./dist/icons/index.js",
+    "./dist/icons/element.js",
+    "./cdn/*"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  }
+}
