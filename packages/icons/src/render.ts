@@ -1,3 +1,4 @@
+import { colorsOf } from './palette.ts';
 import { entering } from './styles.ts';
 import type { Direction, IconDef, IconOptions, Trigger } from './types.ts';
 
@@ -24,7 +25,7 @@ const DIRS: Readonly<Record<Direction, readonly [number, number]>> = {
   dl: [-0.7, 0.7],
 };
 
-const FLAGS = '*!#%~^';
+const FLAGS = '*!#%~^1234';
 
 /** A colour given by the user goes in a style attribute: it may not close it. */
 const safe = (value: string): string => value.replace(/[;{}<>"\\]/g, '');
@@ -57,6 +58,10 @@ export interface TreeMode {
 /** Builds the tree of an icon. `animate` is the trigger already settled (reduced motion included). */
 export function iconTree(def: IconDef, options: IconOptions = {}, mode: TreeMode = {}): IconNode {
   const duo = options.variant === 'duo';
+  const colour = options.variant === 'color';
+  const tints = colour ? colorsOf(def) : [];
+  /** Tint n (1 to 4) of the colour colouring: a custom property with the icon's own as fallback. */
+  const tint = (n: number): string => (mode.fixed ? tints[n - 1] : `var(--nv-icon-c${n},${tints[n - 1]})`);
   const animate: Trigger = options.animate ?? 'none';
   const live = animate !== 'none';
   const enter = entering(def.motion);
@@ -93,7 +98,21 @@ export function iconTree(def: IconDef, options: IconOptions = {}, mode: TreeMode
     const solid = flags.includes('#');
     const accented = duo && flags.includes('!');
     const style: string[] = [];
-    if (solid) {
+    const slot = /[1-4]/.exec(flags)?.[0];
+    const put = (key: 'fill' | 'stroke', value: string): void => {
+      if (mode.fixed) attrs[key] = value;
+      else style.push(`${key}:${value}`);
+    };
+    if (colour) {
+      const marked = flags.includes('!') ? 2 : 1;
+      if (solid) {
+        attrs.stroke = 'none';
+        put('fill', tint(slot ? Number(slot) : marked));
+      } else if (flags.includes('*')) {
+        put('fill', tint(slot ? Number(slot) : 3));
+        put('stroke', tint(marked));
+      } else put('stroke', tint(slot ? Number(slot) : marked));
+    } else if (solid) {
       attrs.stroke = 'none';
       if (accented) {
         if (mode.fixed) attrs.fill = ACCENT;
@@ -158,11 +177,14 @@ export function iconTree(def: IconDef, options: IconOptions = {}, mode: TreeMode
     attrs['data-animate'] = animate;
     attrs.overflow = 'visible';
   }
-  if (duo) attrs['data-variant'] = 'duo';
+  if (duo || colour) attrs['data-variant'] = options.variant as string;
   const style: string[] = [];
   if (options.color) style.push(`color:${safe(options.color)}`);
   if (options.accent) style.push(`--nv-icon-accent:${safe(options.accent)}`);
   if (options.fill) style.push(`--nv-icon-fill:${safe(options.fill)}`);
+  options.colors?.forEach((c, i) => {
+    if (c && i < 4) style.push(`--nv-icon-c${i + 1}:${safe(c)}`);
+  });
   if (live && (animate === 'load' || animate === 'loop'))
     style.push(`--nvi-w:${enter ? 250 : Math.min(drawn, 8) * 60 + 450}ms`);
   if (style.length) attrs.style = style.join(';');

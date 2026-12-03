@@ -1,4 +1,4 @@
-import type { Motion } from './types.ts';
+import type { IconDef, IconTiming, Motion } from './types.ts';
 
 interface MotionSpec {
   /** Keyframes, in percents only, ending on the resting state. */
@@ -156,3 +156,27 @@ const build = (): string => {
 
 /** The stylesheet of the animations: added once per document by `icon()`, or by hand with `iconSvg()`. */
 export const iconCss: string = build();
+
+/**
+ * How long an icon moves. `draw` and `write` draw their strokes one after the other (60 ms apart, 0.7 s each);
+ * the others play their motion once on load, hover and click, and over and over with `loop`.
+ */
+export function timing(def: IconDef): IconTiming {
+  const strokes = Math.min(def.shapes.length, 9);
+  if (def.motion === 'draw' || def.motion === 'write') {
+    const marked =
+      def.motion === 'write'
+        ? Math.max(1, def.shapes.filter((s) => /[~^]/.test(/^[*!#%~^1-4]*/.exec(s)?.[0] ?? '')).length)
+        : strokes;
+    const duration = def.motion === 'write' ? 800 + (marked - 1) * 110 : 700 + (strokes - 1) * 60;
+    return { motion: def.motion, duration, loop: 2600, enters: false, steady: false };
+  }
+  const m = MOTIONS[def.motion];
+  return {
+    motion: def.motion,
+    duration: m.t,
+    loop: m.steady ? Math.round(m.t * 1.2) : Math.round(m.t / REST),
+    enters: m.enter === true,
+    steady: m.steady === true,
+  };
+}

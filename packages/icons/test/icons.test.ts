@@ -15,7 +15,8 @@ import {
   toMarkup,
   type IconDef,
 } from '../src/index.ts';
-import { MOTIONS } from '../src/styles.ts';
+import { MOTIONS, timing } from '../src/styles.ts';
+import { PALETTES, colorsOf } from '../src/palette.ts';
 
 /** The package folder, wherever vitest runs from. */
 const PKG = join(import.meta.dirname, '..');
@@ -27,8 +28,8 @@ const parse = (markup: string): SVGSVGElement => {
 };
 
 describe('the set', () => {
-  it('has at least 120 icons, in every family', () => {
-    expect(defs.length).toBeGreaterThanOrEqual(120);
+  it('has at least 240 icons, in every family', () => {
+    expect(defs.length).toBeGreaterThanOrEqual(240);
     for (const c of categories)
       expect(
         defs.some((d) => d.category === c.id),
@@ -53,13 +54,14 @@ describe('the set', () => {
     for (const d of defs) expect(JSON.stringify(d).length, d.name).toBeLessThan(900);
     const all = gzipSync(JSON.stringify(defs)).length;
     console.log(`${defs.length} icons, ${(all / 1024).toFixed(1)} kB of data gzipped`);
-    expect(all).toBeLessThan(12 * 1024);
+    // The set grows towards a thousand icons: the budget is an average, 80 bytes gzipped per icon
+    expect(all / defs.length).toBeLessThan(80);
   });
 });
 
 describe.each(defs.map((d) => [d.name, d] as const))('%s', (_, def) => {
-  it('is valid SVG on the 24 grid, mono and duo, still and animated', () => {
-    for (const variant of ['mono', 'duo'] as const)
+  it('is valid SVG on the 24 grid, mono, duo and colour, still and animated', () => {
+    for (const variant of ['mono', 'duo', 'color'] as const)
       for (const animate of ['none', 'load', 'loop'] as const) {
         const markup = iconSvg(def, { variant, animate });
         expect(markup).not.toMatch(/NaN|undefined|Infinity/);
@@ -81,10 +83,28 @@ describe.each(defs.map((d) => [d.name, d] as const))('%s', (_, def) => {
     if (def.shapes.some((s) => /[*!]/.test(/^[*!#%~^]*/.exec(s)![0]))) expect(duo).toContain('--nv-icon');
   });
 
+  it('tints every shape in colour, from its palette, and lets each tint be changed', () => {
+    const svg = parse(iconSvg(def, { variant: 'color' }));
+    expect(svg.getAttribute('data-variant')).toBe('color');
+    for (const el of svg.querySelectorAll('path,circle,rect,ellipse'))
+      expect(el.getAttribute('style') ?? '', def.name).toMatch(/var\(--nv-icon-c[1-4],#[0-9a-f]{6}\)/);
+    expect(colorsOf(def)).toHaveLength(4);
+    for (const c of colorsOf(def)) expect(c).toMatch(/^#[0-9a-f]{6}$/);
+  });
+
+  it('says how long it moves', () => {
+    const t = timing(def);
+    expect(t.motion).toBe(def.motion);
+    expect(t.duration).toBeGreaterThan(300);
+    expect(t.duration).toBeLessThan(2000);
+    expect(t.loop).toBeGreaterThanOrEqual(t.duration);
+  });
+
   it('matches its static files', () => {
     for (const [dir, variant] of [
       ['svg', 'mono'],
       ['svg/duo', 'duo'],
+      ['svg/color', 'color'],
     ] as const) {
       const file = readFileSync(join(PKG, dir, `${def.name}.svg`), 'utf8');
       expect(file).toBe(`${toMarkup(iconTree(def, { variant }, { fixed: true }))}\n`);
@@ -115,6 +135,15 @@ describe('options', () => {
     expect(svg.getAttribute('style')).toContain('--nv-icon-accent:#123456');
     expect(svg.getAttribute('style')).toContain('--nv-icon-fill:pink');
     expect(parse(iconSvg('heart', { size: '2em' })).getAttribute('height')).toBe('2em');
+  });
+
+  it('takes the tints of the colour colouring, one to four', () => {
+    const svg = parse(iconSvg('heart', { variant: 'color', colors: ['#111111', '', '#333333'] }));
+    const style = svg.getAttribute('style') ?? '';
+    expect(style).toContain('--nv-icon-c1:#111111');
+    expect(style).not.toContain('--nv-icon-c2');
+    expect(style).toContain('--nv-icon-c3:#333333');
+    expect(Object.keys(PALETTES)).toEqual(categories.map((c) => c.id));
   });
 
   it('cannot break out of its style attribute', () => {

@@ -2,7 +2,8 @@ import { iconTree, toDom, toMarkup } from './render.ts';
 import { iconCss } from './styles.ts';
 import type { IconDef, IconOptions } from './types.ts';
 
-export { iconCss } from './styles.ts';
+export { iconCss, timing } from './styles.ts';
+export { PALETTES, colorsOf } from './palette.ts';
 export { iconTree, toMarkup, ACCENT } from './render.ts';
 export type { IconNode } from './render.ts';
 export type * from './types.ts';
