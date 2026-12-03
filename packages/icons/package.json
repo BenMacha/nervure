@@ -1,6 +1,6 @@
 {
   "name": "@nervure/icons",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Animated SVG icons from the nervure family: 134 hand-drawn icons on a 24 grid, mono or two-tone, with draw-in and a motion of their own. Framework-free, web component, React and Vue. No dependency.",
   "keywords": [
     "icons",
