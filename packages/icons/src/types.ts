@@ -9,11 +9,16 @@ export type Category =
   | 'weather'
   | 'transport'
   | 'traffic'
+  | 'places'
   | 'communication'
+  | 'people'
   | 'workplace'
+  | 'education'
   | 'status'
   | 'files'
+  | 'tools'
   | 'dev'
+  | 'infra'
   | 'flow'
   | 'commerce'
   | 'finance'
@@ -22,6 +27,7 @@ export type Category =
   | 'nature'
   | 'sport'
   | 'media'
+  | 'events'
   | 'security';
 
 /**

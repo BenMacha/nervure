@@ -1,6 +1,11 @@
 // Written by scripts/generate.mjs from the files of this folder. Do not edit.
+import { abacus } from './abacus.ts';
+import { accessibility } from './accessibility.ts';
+import { acorn } from './acorn.ts';
 import { activity } from './activity.ts';
 import { afterwork } from './afterwork.ts';
+import { aiChat } from './ai-chat.ts';
+import { aiChip } from './ai-chip.ts';
 import { airConditioning } from './air-conditioning.ts';
 import { alarmClock } from './alarm-clock.ts';
 import { alignCenter } from './align-center.ts';
@@ -9,10 +14,12 @@ import { alignLeft } from './align-left.ts';
 import { alignRight } from './align-right.ts';
 import { ambulance } from './ambulance.ts';
 import { antenna } from './antenna.ts';
+import { antivirus } from './antivirus.ts';
 import { apartment } from './apartment.ts';
 import { api } from './api.ts';
 import { appWindow } from './app-window.ts';
 import { apple } from './apple.ts';
+import { approval } from './approval.ts';
 import { archive } from './archive.ts';
 import { arrowCircleRight } from './arrow-circle-right.ts';
 import { arrowCircleUp } from './arrow-circle-up.ts';
@@ -27,12 +34,19 @@ import { arrowUp } from './arrow-up.ts';
 import { atSign } from './at-sign.ts';
 import { atm } from './atm.ts';
 import { atom } from './atom.ts';
+import { avocado } from './avocado.ts';
+import { axe } from './axe.ts';
 import { babyBottle } from './baby-bottle.ts';
+import { baby } from './baby.ts';
+import { backpack } from './backpack.ts';
+import { backup } from './backup.ts';
 import { badgePercent } from './badge-percent.ts';
 import { bag } from './bag.ts';
 import { balanceScale } from './balance-scale.ts';
+import { balloon } from './balloon.ts';
 import { balloons } from './balloons.ts';
 import { ban } from './ban.ts';
+import { banana } from './banana.ts';
 import { bandage } from './bandage.ts';
 import { bank } from './bank.ts';
 import { barcode } from './barcode.ts';
@@ -44,18 +58,27 @@ import { basketball } from './basketball.ts';
 import { bathtub } from './bathtub.ts';
 import { batteryCharging } from './battery-charging.ts';
 import { battery } from './battery.ts';
+import { beach } from './beach.ts';
+import { beaker } from './beaker.ts';
+import { bear } from './bear.ts';
+import { bedDouble } from './bed-double.ts';
 import { bed } from './bed.ts';
+import { bee } from './bee.ts';
 import { beer } from './beer.ts';
 import { bell } from './bell.ts';
+import { bench } from './bench.ts';
 import { bike } from './bike.ts';
+import { binary } from './binary.ts';
 import { bird } from './bird.ts';
 import { blockchain } from './blockchain.ts';
 import { blood } from './blood.ts';
+import { blueprint } from './blueprint.ts';
 import { bold } from './bold.ts';
 import { bolt } from './bolt.ts';
 import { bookOpen } from './book-open.ts';
 import { book } from './book.ts';
 import { bookmark } from './bookmark.ts';
+import { books } from './books.ts';
 import { bowlingPin } from './bowling-pin.ts';
 import { boxing } from './boxing.ts';
 import { braces } from './braces.ts';
@@ -65,39 +88,59 @@ import { bridge } from './bridge.ts';
 import { briefcase } from './briefcase.ts';
 import { broadcast } from './broadcast.ts';
 import { bug } from './bug.ts';
+import { build } from './build.ts';
 import { building } from './building.ts';
 import { burger } from './burger.ts';
 import { bus } from './bus.ts';
 import { butterfly } from './butterfly.ts';
+import { cableCar } from './cable-car.ts';
+import { cache } from './cache.ts';
 import { cactus } from './cactus.ts';
 import { cake } from './cake.ts';
 import { calculator } from './calculator.ts';
+import { calendarCheck } from './calendar-check.ts';
+import { calendarEvent } from './calendar-event.ts';
+import { calendarHeart } from './calendar-heart.ts';
 import { calendarPlus } from './calendar-plus.ts';
+import { calendarRange } from './calendar-range.ts';
+import { calendarX } from './calendar-x.ts';
 import { calendar } from './calendar.ts';
 import { camera } from './camera.ts';
+import { campfire } from './campfire.ts';
+import { candle } from './candle.ts';
 import { candlestick } from './candlestick.ts';
 import { car } from './car.ts';
 import { card } from './card.ts';
 import { care } from './care.ts';
 import { carpool } from './carpool.ts';
+import { carrot } from './carrot.ts';
+import { cartCheck } from './cart-check.ts';
+import { cartPlus } from './cart-plus.ts';
 import { cart } from './cart.ts';
 import { cashRegister } from './cash-register.ts';
 import { cash } from './cash.ts';
 import { castle } from './castle.ts';
 import { cat } from './cat.ts';
 import { cctv } from './cctv.ts';
+import { cdn } from './cdn.ts';
+import { chalkboard } from './chalkboard.ts';
+import { champagne } from './champagne.ts';
 import { chargingStation } from './charging-station.ts';
 import { chartArea } from './chart-area.ts';
 import { chartBar } from './chart-bar.ts';
+import { chartCombo } from './chart-combo.ts';
 import { chartDonut } from './chart-donut.ts';
 import { chartFunnel } from './chart-funnel.ts';
 import { chartLine } from './chart-line.ts';
 import { chartPie } from './chart-pie.ts';
+import { chartRadar } from './chart-radar.ts';
 import { chartScatter } from './chart-scatter.ts';
 import { chat } from './chat.ts';
 import { check } from './check.ts';
 import { checkbox } from './checkbox.ts';
 import { checkeredFlag } from './checkered-flag.ts';
+import { cheese } from './cheese.ts';
+import { chefHat } from './chef-hat.ts';
 import { cheque } from './cheque.ts';
 import { cherry } from './cherry.ts';
 import { chevronDown } from './chevron-down.ts';
@@ -106,18 +149,38 @@ import { chevronRight } from './chevron-right.ts';
 import { chevronUp } from './chevron-up.ts';
 import { chevronsLeft } from './chevrons-left.ts';
 import { chevronsRight } from './chevrons-right.ts';
+import { chevronsUpDown } from './chevrons-up-down.ts';
+import { chili } from './chili.ts';
+import { christmasTree } from './christmas-tree.ts';
+import { circleHalf } from './circle-half.ts';
+import { circleMinus } from './circle-minus.ts';
+import { circlePause } from './circle-pause.ts';
+import { circlePlus } from './circle-plus.ts';
+import { circle } from './circle.ts';
 import { city } from './city.ts';
+import { clapperboard } from './clapperboard.ts';
 import { cleaning } from './cleaning.ts';
 import { clipboardCheck } from './clipboard-check.ts';
+import { clipboardList } from './clipboard-list.ts';
 import { clipboard } from './clipboard.ts';
+import { clockAlert } from './clock-alert.ts';
 import { clock } from './clock.ts';
 import { close } from './close.ts';
+import { cloudAlert } from './cloud-alert.ts';
+import { cloudCheck } from './cloud-check.ts';
 import { cloudDownload } from './cloud-download.ts';
+import { cloudLightning } from './cloud-lightning.ts';
 import { cloudMoon } from './cloud-moon.ts';
+import { cloudOff } from './cloud-off.ts';
+import { cloudServer } from './cloud-server.ts';
 import { cloudSnow } from './cloud-snow.ts';
 import { cloudSun } from './cloud-sun.ts';
+import { cloudSync } from './cloud-sync.ts';
 import { cloudUpload } from './cloud-upload.ts';
 import { cloud } from './cloud.ts';
+import { clover } from './clover.ts';
+import { cluster } from './cluster.ts';
+import { cocktail } from './cocktail.ts';
 import { code } from './code.ts';
 import { coffee } from './coffee.ts';
 import { coinStack } from './coin-stack.ts';
@@ -125,40 +188,72 @@ import { coins } from './coins.ts';
 import { coldWallet } from './cold-wallet.ts';
 import { collapse } from './collapse.ts';
 import { columns } from './columns.ts';
+import { commandPrompt } from './command-prompt.ts';
 import { compass } from './compass.ts';
 import { connector } from './connector.ts';
+import { console } from './console.ts';
 import { contactless } from './contactless.ts';
 import { contacts } from './contacts.ts';
+import { container } from './container.ts';
 import { contractSigned } from './contract-signed.ts';
 import { contract } from './contract.ts';
 import { conversation } from './conversation.ts';
+import { cookie } from './cookie.ts';
+import { cookingPot } from './cooking-pot.ts';
 import { copy } from './copy.ts';
 import { cornerDownRight } from './corner-down-right.ts';
+import { cow } from './cow.ts';
 import { cpu } from './cpu.ts';
 import { crane } from './crane.ts';
+import { croissant } from './croissant.ts';
 import { crop } from './crop.ts';
 import { crosswalk } from './crosswalk.ts';
+import { crown } from './crown.ts';
 import { cryptoCoin } from './crypto-coin.ts';
+import { cupcake } from './cupcake.ts';
 import { cursor } from './cursor.ts';
 import { cutlery } from './cutlery.ts';
 import { cycle } from './cycle.ts';
 import { dashboard } from './dashboard.ts';
+import { dataCenter } from './data-center.ts';
+import { dataSettings } from './data-settings.ts';
 import { database } from './database.ts';
+import { debug } from './debug.ts';
 import { decision } from './decision.ts';
 import { defibrillator } from './defibrillator.ts';
+import { delivery } from './delivery.ts';
+import { dependencies } from './dependencies.ts';
+import { deploy } from './deploy.ts';
+import { deskLamp } from './desk-lamp.ts';
+import { desk } from './desk.ts';
+import { devices } from './devices.ts';
 import { dice } from './dice.ts';
+import { diploma } from './diploma.ts';
+import { discoBall } from './disco-ball.ts';
 import { dna } from './dna.ts';
+import { dns } from './dns.ts';
+import { doctor } from './doctor.ts';
+import { dog } from './dog.ts';
 import { dollarCircle } from './dollar-circle.ts';
 import { dollar } from './dollar.ts';
+import { donut } from './donut.ts';
+import { doorOpen } from './door-open.ts';
 import { door } from './door.ts';
 import { download } from './download.ts';
+import { drawingCompass } from './drawing-compass.ts';
+import { drill } from './drill.ts';
+import { drone } from './drone.ts';
 import { drop } from './drop.ts';
 import { dumbbell } from './dumbbell.ts';
+import { eReader } from './e-reader.ts';
+import { eSignature } from './e-signature.ts';
 import { ear } from './ear.ts';
 import { earthquake } from './earthquake.ts';
+import { easterEgg } from './easter-egg.ts';
 import { ecg } from './ecg.ts';
 import { edit } from './edit.ts';
 import { egg } from './egg.ts';
+import { elderly } from './elderly.ts';
 import { elevator } from './elevator.ts';
 import { emergencyExit } from './emergency-exit.ts';
 import { energyRating } from './energy-rating.ts';
@@ -166,6 +261,7 @@ import { equalizer } from './equalizer.ts';
 import { eraser } from './eraser.ts';
 import { error } from './error.ts';
 import { estimate } from './estimate.ts';
+import { ethernet } from './ethernet.ts';
 import { euroCircle } from './euro-circle.ts';
 import { euro } from './euro.ts';
 import { exchange } from './exchange.ts';
@@ -175,60 +271,101 @@ import { eyeOff } from './eye-off.ts';
 import { eye } from './eye.ts';
 import { faceId } from './face-id.ts';
 import { faceMask } from './face-mask.ts';
+import { factory } from './factory.ts';
+import { family } from './family.ts';
+import { fan } from './fan.ts';
+import { feather } from './feather.ts';
+import { feedback } from './feedback.ts';
 import { fence } from './fence.ts';
+import { ferrisWheel } from './ferris-wheel.ts';
+import { fileAudio } from './file-audio.ts';
 import { fileCheck } from './file-check.ts';
 import { fileCode } from './file-code.ts';
+import { fileDown } from './file-down.ts';
+import { fileImage } from './file-image.ts';
 import { filePlus } from './file-plus.ts';
+import { fileSpreadsheet } from './file-spreadsheet.ts';
 import { fileText } from './file-text.ts';
+import { fileType } from './file-type.ts';
+import { fileVideo } from './file-video.ts';
+import { fileZip } from './file-zip.ts';
 import { file } from './file.ts';
 import { film } from './film.ts';
 import { filter } from './filter.ts';
 import { fingerprint } from './fingerprint.ts';
 import { fireExtinguisher } from './fire-extinguisher.ts';
+import { fireplace } from './fireplace.ts';
+import { firewall } from './firewall.ts';
+import { fireworks } from './fireworks.ts';
 import { firstAid } from './first-aid.ts';
 import { fish } from './fish.ts';
 import { flag } from './flag.ts';
 import { flame } from './flame.ts';
+import { flashlight } from './flashlight.ts';
 import { flask } from './flask.ts';
 import { flood } from './flood.ts';
 import { floorLamp } from './floor-lamp.ts';
 import { floorPlan } from './floor-plan.ts';
 import { flower } from './flower.ts';
 import { fog } from './fog.ts';
+import { folderLock } from './folder-lock.ts';
 import { folderOpen } from './folder-open.ts';
 import { folderPlus } from './folder-plus.ts';
+import { folderSearch } from './folder-search.ts';
 import { folder } from './folder.ts';
 import { font } from './font.ts';
 import { football } from './football.ts';
 import { forRentSign } from './for-rent-sign.ts';
 import { forSaleSign } from './for-sale-sign.ts';
+import { forest } from './forest.ts';
+import { forklift } from './forklift.ts';
 import { forward } from './forward.ts';
+import { fox } from './fox.ts';
 import { fridge } from './fridge.ts';
+import { fries } from './fries.ts';
+import { frog } from './frog.ts';
 import { fruitBowl } from './fruit-bowl.ts';
+import { fryingPan } from './frying-pan.ts';
 import { fuel } from './fuel.ts';
+import { functionFx } from './function-fx.ts';
 import { gamepad } from './gamepad.ts';
 import { gantt } from './gantt.ts';
 import { garage } from './garage.ts';
 import { garden } from './garden.ts';
 import { gauge } from './gauge.ts';
 import { gavel } from './gavel.ts';
+import { gears } from './gears.ts';
 import { gem } from './gem.ts';
+import { giftCard } from './gift-card.ts';
 import { gift } from './gift.ts';
+import { gitBranchPlus } from './git-branch-plus.ts';
 import { gitBranch } from './git-branch.ts';
+import { gitCommit } from './git-commit.ts';
+import { gitFork } from './git-fork.ts';
 import { gitMerge } from './git-merge.ts';
+import { gitPullRequest } from './git-pull-request.ts';
 import { glassWater } from './glass-water.ts';
 import { glasses } from './glasses.ts';
+import { globeStand } from './globe-stand.ts';
 import { globe } from './globe.ts';
 import { goal } from './goal.ts';
 import { gold } from './gold.ts';
 import { golf } from './golf.ts';
+import { gps } from './gps.ts';
+import { graduationCap } from './graduation-cap.ts';
+import { grapes } from './grapes.ts';
 import { grid } from './grid.ts';
 import { grip } from './grip.ts';
+import { group } from './group.ts';
 import { growth } from './growth.ts';
 import { hail } from './hail.ts';
+import { hammer } from './hammer.ts';
 import { handCoin } from './hand-coin.ts';
+import { handPointer } from './hand-pointer.ts';
 import { handSanitizer } from './hand-sanitizer.ts';
+import { hand } from './hand.ts';
 import { handshake } from './handshake.ts';
+import { hardDrive } from './hard-drive.ts';
 import { hardHat } from './hard-hat.ts';
 import { hash } from './hash.ts';
 import { heading } from './heading.ts';
@@ -248,11 +385,15 @@ import { hockey } from './hockey.ts';
 import { holidays } from './holidays.ts';
 import { hospitalBed } from './hospital-bed.ts';
 import { hospital } from './hospital.ts';
+import { hotAirBalloon } from './hot-air-balloon.ts';
+import { hotDog } from './hot-dog.ts';
+import { hotel } from './hotel.ts';
 import { hourglass } from './hourglass.ts';
 import { houseCheck } from './house-check.ts';
 import { houseEuro } from './house-euro.ts';
 import { houseHeart } from './house-heart.ts';
 import { houseKey } from './house-key.ts';
+import { housePlus } from './house-plus.ts';
 import { houseSearch } from './house-search.ts';
 import { house } from './house.ts';
 import { hrFile } from './hr-file.ts';
@@ -260,7 +401,10 @@ import { hub } from './hub.ts';
 import { humidity } from './humidity.ts';
 import { hurricane } from './hurricane.ts';
 import { iceCream } from './ice-cream.ts';
+import { idBadge } from './id-badge.ts';
 import { idCard } from './id-card.ts';
+import { imageDown } from './image-down.ts';
+import { imageOff } from './image-off.ts';
 import { image } from './image.ts';
 import { inbox } from './inbox.ts';
 import { indent } from './indent.ts';
@@ -268,109 +412,187 @@ import { infinity } from './infinity.ts';
 import { info } from './info.ts';
 import { insurance } from './insurance.ts';
 import { interview } from './interview.ts';
+import { inventory } from './inventory.ts';
 import { invoice } from './invoice.ts';
+import { island } from './island.ts';
 import { italic } from './italic.ts';
 import { jar } from './jar.ts';
 import { jersey } from './jersey.ts';
 import { join } from './join.ts';
+import { juice } from './juice.ts';
 import { kanban } from './kanban.ts';
 import { kettlebell } from './kettlebell.ts';
+import { keyRound } from './key-round.ts';
 import { key } from './key.ts';
 import { keyboard } from './keyboard.ts';
 import { keycard } from './keycard.ts';
 import { kitchen } from './kitchen.ts';
+import { kpi } from './kpi.ts';
+import { ladder } from './ladder.ts';
+import { ladybug } from './ladybug.ts';
 import { land } from './land.ts';
+import { lantern } from './lantern.ts';
 import { laptop } from './laptop.ts';
 import { layers } from './layers.ts';
 import { leaf } from './leaf.ts';
 import { ledger } from './ledger.ts';
+import { lemon } from './lemon.ts';
+import { level } from './level.ts';
 import { licensePlate } from './license-plate.ts';
 import { lightOff } from './light-off.ts';
 import { lightbulb } from './lightbulb.ts';
+import { lighthouse } from './lighthouse.ts';
 import { link } from './link.ts';
+import { listChecks } from './list-checks.ts';
 import { listOrdered } from './list-ordered.ts';
 import { list } from './list.ts';
 import { loadBalancer } from './load-balancer.ts';
 import { loader } from './loader.ts';
+import { lockKeyhole } from './lock-keyhole.ts';
 import { lock } from './lock.ts';
+import { locker } from './locker.ts';
 import { login } from './login.ts';
 import { logout } from './logout.ts';
+import { logs } from './logs.ts';
+import { lollipop } from './lollipop.ts';
 import { lungs } from './lungs.ts';
 import { magicWand } from './magic-wand.ts';
+import { magnet } from './magnet.ts';
 import { mailOpen } from './mail-open.ts';
 import { mail } from './mail.ts';
 import { mailbox } from './mailbox.ts';
+import { manager } from './manager.ts';
 import { map } from './map.ts';
+import { mask } from './mask.ts';
+import { math } from './math.ts';
+import { maximize } from './maximize.ts';
 import { mealVoucher } from './meal-voucher.ts';
 import { measureTape } from './measure-tape.ts';
 import { medal } from './medal.ts';
 import { megaphone } from './megaphone.ts';
+import { memory } from './memory.ts';
 import { menu } from './menu.ts';
+import { messageCheck } from './message-check.ts';
+import { messagePlus } from './message-plus.ts';
+import { messages } from './messages.ts';
 import { mic } from './mic.ts';
 import { microscope } from './microscope.ts';
+import { microservices } from './microservices.ts';
 import { microwave } from './microwave.ts';
+import { milk } from './milk.ts';
+import { minimize } from './minimize.ts';
 import { minus } from './minus.ts';
+import { molecule } from './molecule.ts';
 import { moneyBag } from './money-bag.ts';
+import { monitor } from './monitor.ts';
+import { monitoring } from './monitoring.ts';
 import { moonStars } from './moon-stars.ts';
 import { moon } from './moon.ts';
 import { more } from './more.ts';
 import { mortgage } from './mortgage.ts';
 import { motorbike } from './motorbike.ts';
+import { mountainFlag } from './mountain-flag.ts';
 import { mountain } from './mountain.ts';
+import { mouse } from './mouse.ts';
 import { moveOut } from './move-out.ts';
 import { move } from './move.ts';
 import { movingBox } from './moving-box.ts';
+import { museum } from './museum.ts';
 import { mushroom } from './mushroom.ts';
 import { music } from './music.ts';
 import { navigation } from './navigation.ts';
 import { neighborhood } from './neighborhood.ts';
+import { networkSwitch } from './network-switch.ts';
 import { network } from './network.ts';
+import { neuralNetwork } from './neural-network.ts';
 import { newHire } from './new-hire.ts';
 import { newsletter } from './newsletter.ts';
 import { noEntry } from './no-entry.ts';
 import { noSmoking } from './no-smoking.ts';
+import { notebook } from './notebook.ts';
+import { nut } from './nut.ts';
+import { octagonAlert } from './octagon-alert.ts';
+import { octopus } from './octopus.ts';
+import { officeChair } from './office-chair.ts';
 import { oneWay } from './one-way.ts';
+import { onlineStore } from './online-store.ts';
+import { online } from './online.ts';
+import { orgChart } from './org-chart.ts';
 import { outdent } from './outdent.ts';
+import { owl } from './owl.ts';
+import { packageBox } from './package-box.ts';
 import { paintRoller } from './paint-roller.ts';
+import { paintbrush } from './paintbrush.ts';
+import { palette } from './palette.ts';
+import { palmTree } from './palm-tree.ts';
+import { panelLeftClose } from './panel-left-close.ts';
+import { panelLeftOpen } from './panel-left-open.ts';
+import { panelRightClose } from './panel-right-close.ts';
+import { panelRightOpen } from './panel-right-open.ts';
 import { paperclip } from './paperclip.ts';
 import { paragraph } from './paragraph.ts';
 import { parcel } from './parcel.ts';
 import { parkingMeter } from './parking-meter.ts';
 import { parking } from './parking.ts';
+import { partyPopper } from './party-popper.ts';
 import { password } from './password.ts';
 import { pause } from './pause.ts';
 import { paw } from './paw.ts';
 import { pawn } from './pawn.ts';
+import { payslip } from './payslip.ts';
 import { penTool } from './pen-tool.ts';
+import { pencil } from './pencil.ts';
+import { pending } from './pending.ts';
+import { penguin } from './penguin.ts';
 import { percent } from './percent.ts';
+import { person } from './person.ts';
+import { pharmacy } from './pharmacy.ts';
 import { phishing } from './phishing.ts';
 import { phone } from './phone.ts';
+import { photos } from './photos.ts';
 import { pickaxe } from './pickaxe.ts';
+import { pig } from './pig.ts';
 import { piggyBank } from './piggy-bank.ts';
 import { pillBottle } from './pill-bottle.ts';
 import { pill } from './pill.ts';
+import { pinCheck } from './pin-check.ts';
+import { pinOff } from './pin-off.ts';
+import { pinPlus } from './pin-plus.ts';
 import { pin } from './pin.ts';
+import { pineTree } from './pine-tree.ts';
 import { pingPong } from './ping-pong.ts';
+import { pins } from './pins.ts';
 import { pipeline } from './pipeline.ts';
 import { pizza } from './pizza.ts';
 import { plane } from './plane.ts';
+import { planet } from './planet.ts';
+import { planner } from './planner.ts';
 import { play } from './play.ts';
 import { playingCards } from './playing-cards.ts';
 import { playlist } from './playlist.ts';
 import { plug } from './plug.ts';
 import { plus } from './plus.ts';
+import { podcast } from './podcast.ts';
 import { podium } from './podium.ts';
 import { pool } from './pool.ts';
+import { popcorn } from './popcorn.ts';
 import { pottedPlant } from './potted-plant.ts';
 import { pound } from './pound.ts';
 import { powerSocket } from './power-socket.ts';
 import { power } from './power.ts';
+import { presentation } from './presentation.ts';
+import { presenter } from './presenter.ts';
 import { printer } from './printer.ts';
+import { prospect } from './prospect.ts';
+import { protractor } from './protractor.ts';
+import { pumpkin } from './pumpkin.ts';
 import { pushpin } from './pushpin.ts';
 import { puzzle } from './puzzle.ts';
 import { qrCode } from './qr-code.ts';
 import { queue } from './queue.ts';
+import { quoteRequest } from './quote-request.ts';
 import { quote } from './quote.ts';
+import { rabbit } from './rabbit.ts';
 import { radioButton } from './radio-button.ts';
 import { radio } from './radio.ts';
 import { rain } from './rain.ts';
@@ -382,34 +604,57 @@ import { refund } from './refund.ts';
 import { remoteWork } from './remote-work.ts';
 import { repeat } from './repeat.ts';
 import { reply } from './reply.ts';
+import { report } from './report.ts';
 import { requestMoney } from './request-money.ts';
+import { restore } from './restore.ts';
 import { resume } from './resume.ts';
+import { ring } from './ring.ts';
 import { road } from './road.ts';
 import { robot } from './robot.ts';
 import { rocket } from './rocket.ts';
+import { rotateCcw } from './rotate-ccw.ts';
 import { roundabout } from './roundabout.ts';
 import { route } from './route.ts';
 import { router } from './router.ts';
 import { rugby } from './rugby.ts';
+import { ruler } from './ruler.ts';
 import { running } from './running.ts';
 import { sailboat } from './sailboat.ts';
+import { salad } from './salad.ts';
+import { salesPipeline } from './sales-pipeline.ts';
+import { sandwich } from './sandwich.ts';
 import { sankey } from './sankey.ts';
 import { satelliteDish } from './satellite-dish.ts';
 import { save } from './save.ts';
+import { scan } from './scan.ts';
+import { schedule } from './schedule.ts';
+import { school } from './school.ts';
+import { scissors } from './scissors.ts';
 import { scooter } from './scooter.ts';
 import { scoreboard } from './scoreboard.ts';
+import { screwdriver } from './screwdriver.ts';
 import { search } from './search.ts';
+import { seashell } from './seashell.ts';
 import { sendMoney } from './send-money.ts';
 import { send } from './send.ts';
+import { serverCheck } from './server-check.ts';
+import { serverError } from './server-error.ts';
+import { serverLock } from './server-lock.ts';
+import { serverRack } from './server-rack.ts';
 import { server } from './server.ts';
 import { setSquare } from './set-square.ts';
 import { settings } from './settings.ts';
 import { share } from './share.ts';
+import { sharkFin } from './shark-fin.ts';
 import { shieldAlert } from './shield-alert.ts';
 import { shieldCheck } from './shield-check.ts';
 import { shieldLock } from './shield-lock.ts';
+import { shieldOff } from './shield-off.ts';
+import { shieldUser } from './shield-user.ts';
 import { shieldX } from './shield-x.ts';
+import { shipWheel } from './ship-wheel.ts';
 import { ship } from './ship.ts';
+import { shovel } from './shovel.ts';
 import { shuffle } from './shuffle.ts';
 import { sidebar } from './sidebar.ts';
 import { signalBars } from './signal-bars.ts';
@@ -420,13 +665,18 @@ import { skateboard } from './skateboard.ts';
 import { ski } from './ski.ts';
 import { skipBack } from './skip-back.ts';
 import { skipForward } from './skip-forward.ts';
+import { skyscraper } from './skyscraper.ts';
 import { sliders } from './sliders.ts';
+import { smartHome } from './smart-home.ts';
 import { smartphone } from './smartphone.ts';
+import { smartwatch } from './smartwatch.ts';
 import { smile } from './smile.ts';
 import { smokeDetector } from './smoke-detector.ts';
+import { snail } from './snail.ts';
 import { sneaker } from './sneaker.ts';
 import { snow } from './snow.ts';
 import { snowflake } from './snowflake.ts';
+import { snowman } from './snowman.ts';
 import { sofa } from './sofa.ts';
 import { solarPanel } from './solar-panel.ts';
 import { soldSign } from './sold-sign.ts';
@@ -434,11 +684,17 @@ import { sort } from './sort.ts';
 import { sortingBins } from './sorting-bins.ts';
 import { soup } from './soup.ts';
 import { sparkles } from './sparkles.ts';
+import { speaker } from './speaker.ts';
+import { speaking } from './speaking.ts';
 import { speedCamera } from './speed-camera.ts';
 import { spellCheck } from './spell-check.ts';
 import { spinner } from './spinner.ts';
 import { split } from './split.ts';
 import { sprout } from './sprout.ts';
+import { square } from './square.ts';
+import { ssh } from './ssh.ts';
+import { sslCertificate } from './ssl-certificate.ts';
+import { stadium } from './stadium.ts';
 import { stairs } from './stairs.ts';
 import { stamp } from './stamp.ts';
 import { star } from './star.ts';
@@ -450,41 +706,58 @@ import { stockUp } from './stock-up.ts';
 import { stopSign } from './stop-sign.ts';
 import { stop } from './stop.ts';
 import { stopwatch } from './stopwatch.ts';
+import { storageBucket } from './storage-bucket.ts';
 import { store } from './store.ts';
+import { strawberry } from './strawberry.ts';
 import { stream } from './stream.ts';
 import { strikethrough } from './strikethrough.ts';
+import { student } from './student.ts';
+import { subway } from './subway.ts';
 import { success } from './success.ts';
 import { sun } from './sun.ts';
 import { sunrise } from './sunrise.ts';
 import { sunset } from './sunset.ts';
 import { surf } from './surf.ts';
 import { surface } from './surface.ts';
+import { survey } from './survey.ts';
 import { swapVertical } from './swap-vertical.ts';
 import { swimming } from './swimming.ts';
 import { syringe } from './syringe.ts';
 import { table } from './table.ts';
+import { tablet } from './tablet.ts';
+import { taco } from './taco.ts';
 import { tag } from './tag.ts';
 import { tap } from './tap.ts';
 import { target } from './target.ts';
 import { tasks } from './tasks.ts';
+import { tax } from './tax.ts';
 import { taxi } from './taxi.ts';
+import { tea } from './tea.ts';
 import { teamMeeting } from './team-meeting.ts';
+import { telescope } from './telescope.ts';
+import { template } from './template.ts';
 import { tennis } from './tennis.ts';
+import { tent } from './tent.ts';
 import { terminal } from './terminal.ts';
+import { testPassed } from './test-passed.ts';
 import { testTube } from './test-tube.ts';
 import { textCursor } from './text-cursor.ts';
 import { textSize } from './text-size.ts';
 import { text } from './text.ts';
+import { theater } from './theater.ts';
 import { thermometer } from './thermometer.ts';
 import { thermostat } from './thermostat.ts';
+import { thumbsDown } from './thumbs-down.ts';
 import { thumbsUp } from './thumbs-up.ts';
 import { thunder } from './thunder.ts';
 import { ticket } from './ticket.ts';
+import { timesheet } from './timesheet.ts';
 import { tire } from './tire.ts';
 import { toggleOff } from './toggle-off.ts';
 import { toggleOn } from './toggle-on.ts';
 import { toilets } from './toilets.ts';
 import { token } from './token.ts';
+import { toolbox } from './toolbox.ts';
 import { tooth } from './tooth.ts';
 import { tornado } from './tornado.ts';
 import { trafficCone } from './traffic-cone.ts';
@@ -500,10 +773,12 @@ import { trendUp } from './trend-up.ts';
 import { trigger } from './trigger.ts';
 import { trophy } from './trophy.ts';
 import { truck } from './truck.ts';
+import { tulip } from './tulip.ts';
 import { tunnel } from './tunnel.ts';
 import { turnLeft } from './turn-left.ts';
 import { turnRight } from './turn-right.ts';
 import { turnstile } from './turnstile.ts';
+import { turtle } from './turtle.ts';
 import { tv } from './tv.ts';
 import { twoFactor } from './two-factor.ts';
 import { typing } from './typing.ts';
@@ -513,29 +788,48 @@ import { underline } from './underline.ts';
 import { undo } from './undo.ts';
 import { unlock } from './unlock.ts';
 import { upload } from './upload.ts';
+import { usbDrive } from './usb-drive.ts';
+import { userCheck } from './user-check.ts';
+import { userCircle } from './user-circle.ts';
+import { userCog } from './user-cog.ts';
+import { userHeart } from './user-heart.ts';
+import { userLock } from './user-lock.ts';
+import { userMinus } from './user-minus.ts';
+import { userPlus } from './user-plus.ts';
+import { userSearch } from './user-search.ts';
+import { userX } from './user-x.ts';
 import { user } from './user.ts';
 import { users } from './users.ts';
+import { van } from './van.ts';
 import { vault } from './vault.ts';
 import { videoCall } from './video-call.ts';
 import { video } from './video.ts';
 import { villa } from './villa.ts';
+import { vinyl } from './vinyl.ts';
 import { virus } from './virus.ts';
 import { visit } from './visit.ts';
 import { voicemail } from './voicemail.ts';
+import { volcano } from './volcano.ts';
 import { volleyball } from './volleyball.ts';
 import { volumeOff } from './volume-off.ts';
 import { volume } from './volume.ts';
+import { vpn } from './vpn.ts';
 import { walk } from './walk.ts';
 import { wallet } from './wallet.ts';
 import { warehouse } from './warehouse.ts';
 import { warning } from './warning.ts';
 import { waterBottle } from './water-bottle.ts';
+import { watermelon } from './watermelon.ts';
+import { wave } from './wave.ts';
 import { waves } from './waves.ts';
+import { webcam } from './webcam.ts';
 import { webhook } from './webhook.ts';
 import { weightScale } from './weight-scale.ts';
 import { wellbeing } from './wellbeing.ts';
+import { whale } from './whale.ts';
 import { wheelchair } from './wheelchair.ts';
 import { whistle } from './whistle.ts';
+import { wifiOff } from './wifi-off.ts';
 import { wifi } from './wifi.ts';
 import { windSock } from './wind-sock.ts';
 import { windTurbine } from './wind-turbine.ts';
@@ -544,6 +838,7 @@ import { window } from './window.ts';
 import { wine } from './wine.ts';
 import { wordWrap } from './word-wrap.ts';
 import { workflow } from './workflow.ts';
+import { worldPin } from './world-pin.ts';
 import { wrench } from './wrench.ts';
 import { yen } from './yen.ts';
 import { yieldSign } from './yield-sign.ts';
@@ -551,8 +846,13 @@ import { yoga } from './yoga.ts';
 import { zoomIn } from './zoom-in.ts';
 import { zoomOut } from './zoom-out.ts';
 
+export { abacus } from './abacus.ts';
+export { accessibility } from './accessibility.ts';
+export { acorn } from './acorn.ts';
 export { activity } from './activity.ts';
 export { afterwork } from './afterwork.ts';
+export { aiChat } from './ai-chat.ts';
+export { aiChip } from './ai-chip.ts';
 export { airConditioning } from './air-conditioning.ts';
 export { alarmClock } from './alarm-clock.ts';
 export { alignCenter } from './align-center.ts';
@@ -561,10 +861,12 @@ export { alignLeft } from './align-left.ts';
 export { alignRight } from './align-right.ts';
 export { ambulance } from './ambulance.ts';
 export { antenna } from './antenna.ts';
+export { antivirus } from './antivirus.ts';
 export { apartment } from './apartment.ts';
 export { api } from './api.ts';
 export { appWindow } from './app-window.ts';
 export { apple } from './apple.ts';
+export { approval } from './approval.ts';
 export { archive } from './archive.ts';
 export { arrowCircleRight } from './arrow-circle-right.ts';
 export { arrowCircleUp } from './arrow-circle-up.ts';
@@ -579,12 +881,19 @@ export { arrowUp } from './arrow-up.ts';
 export { atSign } from './at-sign.ts';
 export { atm } from './atm.ts';
 export { atom } from './atom.ts';
+export { avocado } from './avocado.ts';
+export { axe } from './axe.ts';
 export { babyBottle } from './baby-bottle.ts';
+export { baby } from './baby.ts';
+export { backpack } from './backpack.ts';
+export { backup } from './backup.ts';
 export { badgePercent } from './badge-percent.ts';
 export { bag } from './bag.ts';
 export { balanceScale } from './balance-scale.ts';
+export { balloon } from './balloon.ts';
 export { balloons } from './balloons.ts';
 export { ban } from './ban.ts';
+export { banana } from './banana.ts';
 export { bandage } from './bandage.ts';
 export { bank } from './bank.ts';
 export { barcode } from './barcode.ts';
@@ -596,18 +905,27 @@ export { basketball } from './basketball.ts';
 export { bathtub } from './bathtub.ts';
 export { batteryCharging } from './battery-charging.ts';
 export { battery } from './battery.ts';
+export { beach } from './beach.ts';
+export { beaker } from './beaker.ts';
+export { bear } from './bear.ts';
+export { bedDouble } from './bed-double.ts';
 export { bed } from './bed.ts';
+export { bee } from './bee.ts';
 export { beer } from './beer.ts';
 export { bell } from './bell.ts';
+export { bench } from './bench.ts';
 export { bike } from './bike.ts';
+export { binary } from './binary.ts';
 export { bird } from './bird.ts';
 export { blockchain } from './blockchain.ts';
 export { blood } from './blood.ts';
+export { blueprint } from './blueprint.ts';
 export { bold } from './bold.ts';
 export { bolt } from './bolt.ts';
 export { bookOpen } from './book-open.ts';
 export { book } from './book.ts';
 export { bookmark } from './bookmark.ts';
+export { books } from './books.ts';
 export { bowlingPin } from './bowling-pin.ts';
 export { boxing } from './boxing.ts';
 export { braces } from './braces.ts';
@@ -617,39 +935,59 @@ export { bridge } from './bridge.ts';
 export { briefcase } from './briefcase.ts';
 export { broadcast } from './broadcast.ts';
 export { bug } from './bug.ts';
+export { build } from './build.ts';
 export { building } from './building.ts';
 export { burger } from './burger.ts';
 export { bus } from './bus.ts';
 export { butterfly } from './butterfly.ts';
+export { cableCar } from './cable-car.ts';
+export { cache } from './cache.ts';
 export { cactus } from './cactus.ts';
 export { cake } from './cake.ts';
 export { calculator } from './calculator.ts';
+export { calendarCheck } from './calendar-check.ts';
+export { calendarEvent } from './calendar-event.ts';
+export { calendarHeart } from './calendar-heart.ts';
 export { calendarPlus } from './calendar-plus.ts';
+export { calendarRange } from './calendar-range.ts';
+export { calendarX } from './calendar-x.ts';
 export { calendar } from './calendar.ts';
 export { camera } from './camera.ts';
+export { campfire } from './campfire.ts';
+export { candle } from './candle.ts';
 export { candlestick } from './candlestick.ts';
 export { car } from './car.ts';
 export { card } from './card.ts';
 export { care } from './care.ts';
 export { carpool } from './carpool.ts';
+export { carrot } from './carrot.ts';
+export { cartCheck } from './cart-check.ts';
+export { cartPlus } from './cart-plus.ts';
 export { cart } from './cart.ts';
 export { cashRegister } from './cash-register.ts';
 export { cash } from './cash.ts';
 export { castle } from './castle.ts';
 export { cat } from './cat.ts';
 export { cctv } from './cctv.ts';
+export { cdn } from './cdn.ts';
+export { chalkboard } from './chalkboard.ts';
+export { champagne } from './champagne.ts';
 export { chargingStation } from './charging-station.ts';
 export { chartArea } from './chart-area.ts';
 export { chartBar } from './chart-bar.ts';
+export { chartCombo } from './chart-combo.ts';
 export { chartDonut } from './chart-donut.ts';
 export { chartFunnel } from './chart-funnel.ts';
 export { chartLine } from './chart-line.ts';
 export { chartPie } from './chart-pie.ts';
+export { chartRadar } from './chart-radar.ts';
 export { chartScatter } from './chart-scatter.ts';
 export { chat } from './chat.ts';
 export { check } from './check.ts';
 export { checkbox } from './checkbox.ts';
 export { checkeredFlag } from './checkered-flag.ts';
+export { cheese } from './cheese.ts';
+export { chefHat } from './chef-hat.ts';
 export { cheque } from './cheque.ts';
 export { cherry } from './cherry.ts';
 export { chevronDown } from './chevron-down.ts';
@@ -658,18 +996,38 @@ export { chevronRight } from './chevron-right.ts';
 export { chevronUp } from './chevron-up.ts';
 export { chevronsLeft } from './chevrons-left.ts';
 export { chevronsRight } from './chevrons-right.ts';
+export { chevronsUpDown } from './chevrons-up-down.ts';
+export { chili } from './chili.ts';
+export { christmasTree } from './christmas-tree.ts';
+export { circleHalf } from './circle-half.ts';
+export { circleMinus } from './circle-minus.ts';
+export { circlePause } from './circle-pause.ts';
+export { circlePlus } from './circle-plus.ts';
+export { circle } from './circle.ts';
 export { city } from './city.ts';
+export { clapperboard } from './clapperboard.ts';
 export { cleaning } from './cleaning.ts';
 export { clipboardCheck } from './clipboard-check.ts';
+export { clipboardList } from './clipboard-list.ts';
 export { clipboard } from './clipboard.ts';
+export { clockAlert } from './clock-alert.ts';
 export { clock } from './clock.ts';
 export { close } from './close.ts';
+export { cloudAlert } from './cloud-alert.ts';
+export { cloudCheck } from './cloud-check.ts';
 export { cloudDownload } from './cloud-download.ts';
+export { cloudLightning } from './cloud-lightning.ts';
 export { cloudMoon } from './cloud-moon.ts';
+export { cloudOff } from './cloud-off.ts';
+export { cloudServer } from './cloud-server.ts';
 export { cloudSnow } from './cloud-snow.ts';
 export { cloudSun } from './cloud-sun.ts';
+export { cloudSync } from './cloud-sync.ts';
 export { cloudUpload } from './cloud-upload.ts';
 export { cloud } from './cloud.ts';
+export { clover } from './clover.ts';
+export { cluster } from './cluster.ts';
+export { cocktail } from './cocktail.ts';
 export { code } from './code.ts';
 export { coffee } from './coffee.ts';
 export { coinStack } from './coin-stack.ts';
@@ -677,40 +1035,72 @@ export { coins } from './coins.ts';
 export { coldWallet } from './cold-wallet.ts';
 export { collapse } from './collapse.ts';
 export { columns } from './columns.ts';
+export { commandPrompt } from './command-prompt.ts';
 export { compass } from './compass.ts';
 export { connector } from './connector.ts';
+export { console } from './console.ts';
 export { contactless } from './contactless.ts';
 export { contacts } from './contacts.ts';
+export { container } from './container.ts';
 export { contractSigned } from './contract-signed.ts';
 export { contract } from './contract.ts';
 export { conversation } from './conversation.ts';
+export { cookie } from './cookie.ts';
+export { cookingPot } from './cooking-pot.ts';
 export { copy } from './copy.ts';
 export { cornerDownRight } from './corner-down-right.ts';
+export { cow } from './cow.ts';
 export { cpu } from './cpu.ts';
 export { crane } from './crane.ts';
+export { croissant } from './croissant.ts';
 export { crop } from './crop.ts';
 export { crosswalk } from './crosswalk.ts';
+export { crown } from './crown.ts';
 export { cryptoCoin } from './crypto-coin.ts';
+export { cupcake } from './cupcake.ts';
 export { cursor } from './cursor.ts';
 export { cutlery } from './cutlery.ts';
 export { cycle } from './cycle.ts';
 export { dashboard } from './dashboard.ts';
+export { dataCenter } from './data-center.ts';
+export { dataSettings } from './data-settings.ts';
 export { database } from './database.ts';
+export { debug } from './debug.ts';
 export { decision } from './decision.ts';
 export { defibrillator } from './defibrillator.ts';
+export { delivery } from './delivery.ts';
+export { dependencies } from './dependencies.ts';
+export { deploy } from './deploy.ts';
+export { deskLamp } from './desk-lamp.ts';
+export { desk } from './desk.ts';
+export { devices } from './devices.ts';
 export { dice } from './dice.ts';
+export { diploma } from './diploma.ts';
+export { discoBall } from './disco-ball.ts';
 export { dna } from './dna.ts';
+export { dns } from './dns.ts';
+export { doctor } from './doctor.ts';
+export { dog } from './dog.ts';
 export { dollarCircle } from './dollar-circle.ts';
 export { dollar } from './dollar.ts';
+export { donut } from './donut.ts';
+export { doorOpen } from './door-open.ts';
 export { door } from './door.ts';
 export { download } from './download.ts';
+export { drawingCompass } from './drawing-compass.ts';
+export { drill } from './drill.ts';
+export { drone } from './drone.ts';
 export { drop } from './drop.ts';
 export { dumbbell } from './dumbbell.ts';
+export { eReader } from './e-reader.ts';
+export { eSignature } from './e-signature.ts';
 export { ear } from './ear.ts';
 export { earthquake } from './earthquake.ts';
+export { easterEgg } from './easter-egg.ts';
 export { ecg } from './ecg.ts';
 export { edit } from './edit.ts';
 export { egg } from './egg.ts';
+export { elderly } from './elderly.ts';
 export { elevator } from './elevator.ts';
 export { emergencyExit } from './emergency-exit.ts';
 export { energyRating } from './energy-rating.ts';
@@ -718,6 +1108,7 @@ export { equalizer } from './equalizer.ts';
 export { eraser } from './eraser.ts';
 export { error } from './error.ts';
 export { estimate } from './estimate.ts';
+export { ethernet } from './ethernet.ts';
 export { euroCircle } from './euro-circle.ts';
 export { euro } from './euro.ts';
 export { exchange } from './exchange.ts';
@@ -727,60 +1118,101 @@ export { eyeOff } from './eye-off.ts';
 export { eye } from './eye.ts';
 export { faceId } from './face-id.ts';
 export { faceMask } from './face-mask.ts';
+export { factory } from './factory.ts';
+export { family } from './family.ts';
+export { fan } from './fan.ts';
+export { feather } from './feather.ts';
+export { feedback } from './feedback.ts';
 export { fence } from './fence.ts';
+export { ferrisWheel } from './ferris-wheel.ts';
+export { fileAudio } from './file-audio.ts';
 export { fileCheck } from './file-check.ts';
 export { fileCode } from './file-code.ts';
+export { fileDown } from './file-down.ts';
+export { fileImage } from './file-image.ts';
 export { filePlus } from './file-plus.ts';
+export { fileSpreadsheet } from './file-spreadsheet.ts';
 export { fileText } from './file-text.ts';
+export { fileType } from './file-type.ts';
+export { fileVideo } from './file-video.ts';
+export { fileZip } from './file-zip.ts';
 export { file } from './file.ts';
 export { film } from './film.ts';
 export { filter } from './filter.ts';
 export { fingerprint } from './fingerprint.ts';
 export { fireExtinguisher } from './fire-extinguisher.ts';
+export { fireplace } from './fireplace.ts';
+export { firewall } from './firewall.ts';
+export { fireworks } from './fireworks.ts';
 export { firstAid } from './first-aid.ts';
 export { fish } from './fish.ts';
 export { flag } from './flag.ts';
 export { flame } from './flame.ts';
+export { flashlight } from './flashlight.ts';
 export { flask } from './flask.ts';
 export { flood } from './flood.ts';
 export { floorLamp } from './floor-lamp.ts';
 export { floorPlan } from './floor-plan.ts';
 export { flower } from './flower.ts';
 export { fog } from './fog.ts';
+export { folderLock } from './folder-lock.ts';
 export { folderOpen } from './folder-open.ts';
 export { folderPlus } from './folder-plus.ts';
+export { folderSearch } from './folder-search.ts';
 export { folder } from './folder.ts';
 export { font } from './font.ts';
 export { football } from './football.ts';
 export { forRentSign } from './for-rent-sign.ts';
 export { forSaleSign } from './for-sale-sign.ts';
+export { forest } from './forest.ts';
+export { forklift } from './forklift.ts';
 export { forward } from './forward.ts';
+export { fox } from './fox.ts';
 export { fridge } from './fridge.ts';
+export { fries } from './fries.ts';
+export { frog } from './frog.ts';
 export { fruitBowl } from './fruit-bowl.ts';
+export { fryingPan } from './frying-pan.ts';
 export { fuel } from './fuel.ts';
+export { functionFx } from './function-fx.ts';
 export { gamepad } from './gamepad.ts';
 export { gantt } from './gantt.ts';
 export { garage } from './garage.ts';
 export { garden } from './garden.ts';
 export { gauge } from './gauge.ts';
 export { gavel } from './gavel.ts';
+export { gears } from './gears.ts';
 export { gem } from './gem.ts';
+export { giftCard } from './gift-card.ts';
 export { gift } from './gift.ts';
+export { gitBranchPlus } from './git-branch-plus.ts';
 export { gitBranch } from './git-branch.ts';
+export { gitCommit } from './git-commit.ts';
+export { gitFork } from './git-fork.ts';
 export { gitMerge } from './git-merge.ts';
+export { gitPullRequest } from './git-pull-request.ts';
 export { glassWater } from './glass-water.ts';
 export { glasses } from './glasses.ts';
+export { globeStand } from './globe-stand.ts';
 export { globe } from './globe.ts';
 export { goal } from './goal.ts';
 export { gold } from './gold.ts';
 export { golf } from './golf.ts';
+export { gps } from './gps.ts';
+export { graduationCap } from './graduation-cap.ts';
+export { grapes } from './grapes.ts';
 export { grid } from './grid.ts';
 export { grip } from './grip.ts';
+export { group } from './group.ts';
 export { growth } from './growth.ts';
 export { hail } from './hail.ts';
+export { hammer } from './hammer.ts';
 export { handCoin } from './hand-coin.ts';
+export { handPointer } from './hand-pointer.ts';
 export { handSanitizer } from './hand-sanitizer.ts';
+export { hand } from './hand.ts';
 export { handshake } from './handshake.ts';
+export { hardDrive } from './hard-drive.ts';
 export { hardHat } from './hard-hat.ts';
 export { hash } from './hash.ts';
 export { heading } from './heading.ts';
@@ -800,11 +1232,15 @@ export { hockey } from './hockey.ts';
 export { holidays } from './holidays.ts';
 export { hospitalBed } from './hospital-bed.ts';
 export { hospital } from './hospital.ts';
+export { hotAirBalloon } from './hot-air-balloon.ts';
+export { hotDog } from './hot-dog.ts';
+export { hotel } from './hotel.ts';
 export { hourglass } from './hourglass.ts';
 export { houseCheck } from './house-check.ts';
 export { houseEuro } from './house-euro.ts';
 export { houseHeart } from './house-heart.ts';
 export { houseKey } from './house-key.ts';
+export { housePlus } from './house-plus.ts';
 export { houseSearch } from './house-search.ts';
 export { house } from './house.ts';
 export { hrFile } from './hr-file.ts';
@@ -812,7 +1248,10 @@ export { hub } from './hub.ts';
 export { humidity } from './humidity.ts';
 export { hurricane } from './hurricane.ts';
 export { iceCream } from './ice-cream.ts';
+export { idBadge } from './id-badge.ts';
 export { idCard } from './id-card.ts';
+export { imageDown } from './image-down.ts';
+export { imageOff } from './image-off.ts';
 export { image } from './image.ts';
 export { inbox } from './inbox.ts';
 export { indent } from './indent.ts';
@@ -820,109 +1259,187 @@ export { infinity } from './infinity.ts';
 export { info } from './info.ts';
 export { insurance } from './insurance.ts';
 export { interview } from './interview.ts';
+export { inventory } from './inventory.ts';
 export { invoice } from './invoice.ts';
+export { island } from './island.ts';
 export { italic } from './italic.ts';
 export { jar } from './jar.ts';
 export { jersey } from './jersey.ts';
 export { join } from './join.ts';
+export { juice } from './juice.ts';
 export { kanban } from './kanban.ts';
 export { kettlebell } from './kettlebell.ts';
+export { keyRound } from './key-round.ts';
 export { key } from './key.ts';
 export { keyboard } from './keyboard.ts';
 export { keycard } from './keycard.ts';
 export { kitchen } from './kitchen.ts';
+export { kpi } from './kpi.ts';
+export { ladder } from './ladder.ts';
+export { ladybug } from './ladybug.ts';
 export { land } from './land.ts';
+export { lantern } from './lantern.ts';
 export { laptop } from './laptop.ts';
 export { layers } from './layers.ts';
 export { leaf } from './leaf.ts';
 export { ledger } from './ledger.ts';
+export { lemon } from './lemon.ts';
+export { level } from './level.ts';
 export { licensePlate } from './license-plate.ts';
 export { lightOff } from './light-off.ts';
 export { lightbulb } from './lightbulb.ts';
+export { lighthouse } from './lighthouse.ts';
 export { link } from './link.ts';
+export { listChecks } from './list-checks.ts';
 export { listOrdered } from './list-ordered.ts';
 export { list } from './list.ts';
 export { loadBalancer } from './load-balancer.ts';
 export { loader } from './loader.ts';
+export { lockKeyhole } from './lock-keyhole.ts';
 export { lock } from './lock.ts';
+export { locker } from './locker.ts';
 export { login } from './login.ts';
 export { logout } from './logout.ts';
+export { logs } from './logs.ts';
+export { lollipop } from './lollipop.ts';
 export { lungs } from './lungs.ts';
 export { magicWand } from './magic-wand.ts';
+export { magnet } from './magnet.ts';
 export { mailOpen } from './mail-open.ts';
 export { mail } from './mail.ts';
 export { mailbox } from './mailbox.ts';
+export { manager } from './manager.ts';
 export { map } from './map.ts';
+export { mask } from './mask.ts';
+export { math } from './math.ts';
+export { maximize } from './maximize.ts';
 export { mealVoucher } from './meal-voucher.ts';
 export { measureTape } from './measure-tape.ts';
 export { medal } from './medal.ts';
 export { megaphone } from './megaphone.ts';
+export { memory } from './memory.ts';
 export { menu } from './menu.ts';
+export { messageCheck } from './message-check.ts';
+export { messagePlus } from './message-plus.ts';
+export { messages } from './messages.ts';
 export { mic } from './mic.ts';
 export { microscope } from './microscope.ts';
+export { microservices } from './microservices.ts';
 export { microwave } from './microwave.ts';
+export { milk } from './milk.ts';
+export { minimize } from './minimize.ts';
 export { minus } from './minus.ts';
+export { molecule } from './molecule.ts';
 export { moneyBag } from './money-bag.ts';
+export { monitor } from './monitor.ts';
+export { monitoring } from './monitoring.ts';
 export { moonStars } from './moon-stars.ts';
 export { moon } from './moon.ts';
 export { more } from './more.ts';
 export { mortgage } from './mortgage.ts';
 export { motorbike } from './motorbike.ts';
+export { mountainFlag } from './mountain-flag.ts';
 export { mountain } from './mountain.ts';
+export { mouse } from './mouse.ts';
 export { moveOut } from './move-out.ts';
 export { move } from './move.ts';
 export { movingBox } from './moving-box.ts';
+export { museum } from './museum.ts';
 export { mushroom } from './mushroom.ts';
 export { music } from './music.ts';
 export { navigation } from './navigation.ts';
 export { neighborhood } from './neighborhood.ts';
+export { networkSwitch } from './network-switch.ts';
 export { network } from './network.ts';
+export { neuralNetwork } from './neural-network.ts';
 export { newHire } from './new-hire.ts';
 export { newsletter } from './newsletter.ts';
 export { noEntry } from './no-entry.ts';
 export { noSmoking } from './no-smoking.ts';
+export { notebook } from './notebook.ts';
+export { nut } from './nut.ts';
+export { octagonAlert } from './octagon-alert.ts';
+export { octopus } from './octopus.ts';
+export { officeChair } from './office-chair.ts';
 export { oneWay } from './one-way.ts';
+export { onlineStore } from './online-store.ts';
+export { online } from './online.ts';
+export { orgChart } from './org-chart.ts';
 export { outdent } from './outdent.ts';
+export { owl } from './owl.ts';
+export { packageBox } from './package-box.ts';
 export { paintRoller } from './paint-roller.ts';
+export { paintbrush } from './paintbrush.ts';
+export { palette } from './palette.ts';
+export { palmTree } from './palm-tree.ts';
+export { panelLeftClose } from './panel-left-close.ts';
+export { panelLeftOpen } from './panel-left-open.ts';
+export { panelRightClose } from './panel-right-close.ts';
+export { panelRightOpen } from './panel-right-open.ts';
 export { paperclip } from './paperclip.ts';
 export { paragraph } from './paragraph.ts';
 export { parcel } from './parcel.ts';
 export { parkingMeter } from './parking-meter.ts';
 export { parking } from './parking.ts';
+export { partyPopper } from './party-popper.ts';
 export { password } from './password.ts';
 export { pause } from './pause.ts';
 export { paw } from './paw.ts';
 export { pawn } from './pawn.ts';
+export { payslip } from './payslip.ts';
 export { penTool } from './pen-tool.ts';
+export { pencil } from './pencil.ts';
+export { pending } from './pending.ts';
+export { penguin } from './penguin.ts';
 export { percent } from './percent.ts';
+export { person } from './person.ts';
+export { pharmacy } from './pharmacy.ts';
 export { phishing } from './phishing.ts';
 export { phone } from './phone.ts';
+export { photos } from './photos.ts';
 export { pickaxe } from './pickaxe.ts';
+export { pig } from './pig.ts';
 export { piggyBank } from './piggy-bank.ts';
 export { pillBottle } from './pill-bottle.ts';
 export { pill } from './pill.ts';
+export { pinCheck } from './pin-check.ts';
+export { pinOff } from './pin-off.ts';
+export { pinPlus } from './pin-plus.ts';
 export { pin } from './pin.ts';
+export { pineTree } from './pine-tree.ts';
 export { pingPong } from './ping-pong.ts';
+export { pins } from './pins.ts';
 export { pipeline } from './pipeline.ts';
 export { pizza } from './pizza.ts';
 export { plane } from './plane.ts';
+export { planet } from './planet.ts';
+export { planner } from './planner.ts';
 export { play } from './play.ts';
 export { playingCards } from './playing-cards.ts';
 export { playlist } from './playlist.ts';
 export { plug } from './plug.ts';
 export { plus } from './plus.ts';
+export { podcast } from './podcast.ts';
 export { podium } from './podium.ts';
 export { pool } from './pool.ts';
+export { popcorn } from './popcorn.ts';
 export { pottedPlant } from './potted-plant.ts';
 export { pound } from './pound.ts';
 export { powerSocket } from './power-socket.ts';
 export { power } from './power.ts';
+export { presentation } from './presentation.ts';
+export { presenter } from './presenter.ts';
 export { printer } from './printer.ts';
+export { prospect } from './prospect.ts';
+export { protractor } from './protractor.ts';
+export { pumpkin } from './pumpkin.ts';
 export { pushpin } from './pushpin.ts';
 export { puzzle } from './puzzle.ts';
 export { qrCode } from './qr-code.ts';
 export { queue } from './queue.ts';
+export { quoteRequest } from './quote-request.ts';
 export { quote } from './quote.ts';
+export { rabbit } from './rabbit.ts';
 export { radioButton } from './radio-button.ts';
 export { radio } from './radio.ts';
 export { rain } from './rain.ts';
@@ -934,34 +1451,57 @@ export { refund } from './refund.ts';
 export { remoteWork } from './remote-work.ts';
 export { repeat } from './repeat.ts';
 export { reply } from './reply.ts';
+export { report } from './report.ts';
 export { requestMoney } from './request-money.ts';
+export { restore } from './restore.ts';
 export { resume } from './resume.ts';
+export { ring } from './ring.ts';
 export { road } from './road.ts';
 export { robot } from './robot.ts';
 export { rocket } from './rocket.ts';
+export { rotateCcw } from './rotate-ccw.ts';
 export { roundabout } from './roundabout.ts';
 export { route } from './route.ts';
 export { router } from './router.ts';
 export { rugby } from './rugby.ts';
+export { ruler } from './ruler.ts';
 export { running } from './running.ts';
 export { sailboat } from './sailboat.ts';
+export { salad } from './salad.ts';
+export { salesPipeline } from './sales-pipeline.ts';
+export { sandwich } from './sandwich.ts';
 export { sankey } from './sankey.ts';
 export { satelliteDish } from './satellite-dish.ts';
 export { save } from './save.ts';
+export { scan } from './scan.ts';
+export { schedule } from './schedule.ts';
+export { school } from './school.ts';
+export { scissors } from './scissors.ts';
 export { scooter } from './scooter.ts';
 export { scoreboard } from './scoreboard.ts';
+export { screwdriver } from './screwdriver.ts';
 export { search } from './search.ts';
+export { seashell } from './seashell.ts';
 export { sendMoney } from './send-money.ts';
 export { send } from './send.ts';
+export { serverCheck } from './server-check.ts';
+export { serverError } from './server-error.ts';
+export { serverLock } from './server-lock.ts';
+export { serverRack } from './server-rack.ts';
 export { server } from './server.ts';
 export { setSquare } from './set-square.ts';
 export { settings } from './settings.ts';
 export { share } from './share.ts';
+export { sharkFin } from './shark-fin.ts';
 export { shieldAlert } from './shield-alert.ts';
 export { shieldCheck } from './shield-check.ts';
 export { shieldLock } from './shield-lock.ts';
+export { shieldOff } from './shield-off.ts';
+export { shieldUser } from './shield-user.ts';
 export { shieldX } from './shield-x.ts';
+export { shipWheel } from './ship-wheel.ts';
 export { ship } from './ship.ts';
+export { shovel } from './shovel.ts';
 export { shuffle } from './shuffle.ts';
 export { sidebar } from './sidebar.ts';
 export { signalBars } from './signal-bars.ts';
@@ -972,13 +1512,18 @@ export { skateboard } from './skateboard.ts';
 export { ski } from './ski.ts';
 export { skipBack } from './skip-back.ts';
 export { skipForward } from './skip-forward.ts';
+export { skyscraper } from './skyscraper.ts';
 export { sliders } from './sliders.ts';
+export { smartHome } from './smart-home.ts';
 export { smartphone } from './smartphone.ts';
+export { smartwatch } from './smartwatch.ts';
 export { smile } from './smile.ts';
 export { smokeDetector } from './smoke-detector.ts';
+export { snail } from './snail.ts';
 export { sneaker } from './sneaker.ts';
 export { snow } from './snow.ts';
 export { snowflake } from './snowflake.ts';
+export { snowman } from './snowman.ts';
 export { sofa } from './sofa.ts';
 export { solarPanel } from './solar-panel.ts';
 export { soldSign } from './sold-sign.ts';
@@ -986,11 +1531,17 @@ export { sort } from './sort.ts';
 export { sortingBins } from './sorting-bins.ts';
 export { soup } from './soup.ts';
 export { sparkles } from './sparkles.ts';
+export { speaker } from './speaker.ts';
+export { speaking } from './speaking.ts';
 export { speedCamera } from './speed-camera.ts';
 export { spellCheck } from './spell-check.ts';
 export { spinner } from './spinner.ts';
 export { split } from './split.ts';
 export { sprout } from './sprout.ts';
+export { square } from './square.ts';
+export { ssh } from './ssh.ts';
+export { sslCertificate } from './ssl-certificate.ts';
+export { stadium } from './stadium.ts';
 export { stairs } from './stairs.ts';
 export { stamp } from './stamp.ts';
 export { star } from './star.ts';
@@ -1002,41 +1553,58 @@ export { stockUp } from './stock-up.ts';
 export { stopSign } from './stop-sign.ts';
 export { stop } from './stop.ts';
 export { stopwatch } from './stopwatch.ts';
+export { storageBucket } from './storage-bucket.ts';
 export { store } from './store.ts';
+export { strawberry } from './strawberry.ts';
 export { stream } from './stream.ts';
 export { strikethrough } from './strikethrough.ts';
+export { student } from './student.ts';
+export { subway } from './subway.ts';
 export { success } from './success.ts';
 export { sun } from './sun.ts';
 export { sunrise } from './sunrise.ts';
 export { sunset } from './sunset.ts';
 export { surf } from './surf.ts';
 export { surface } from './surface.ts';
+export { survey } from './survey.ts';
 export { swapVertical } from './swap-vertical.ts';
 export { swimming } from './swimming.ts';
 export { syringe } from './syringe.ts';
 export { table } from './table.ts';
+export { tablet } from './tablet.ts';
+export { taco } from './taco.ts';
 export { tag } from './tag.ts';
 export { tap } from './tap.ts';
 export { target } from './target.ts';
 export { tasks } from './tasks.ts';
+export { tax } from './tax.ts';
 export { taxi } from './taxi.ts';
+export { tea } from './tea.ts';
 export { teamMeeting } from './team-meeting.ts';
+export { telescope } from './telescope.ts';
+export { template } from './template.ts';
 export { tennis } from './tennis.ts';
+export { tent } from './tent.ts';
 export { terminal } from './terminal.ts';
+export { testPassed } from './test-passed.ts';
 export { testTube } from './test-tube.ts';
 export { textCursor } from './text-cursor.ts';
 export { textSize } from './text-size.ts';
 export { text } from './text.ts';
+export { theater } from './theater.ts';
 export { thermometer } from './thermometer.ts';
 export { thermostat } from './thermostat.ts';
+export { thumbsDown } from './thumbs-down.ts';
 export { thumbsUp } from './thumbs-up.ts';
 export { thunder } from './thunder.ts';
 export { ticket } from './ticket.ts';
+export { timesheet } from './timesheet.ts';
 export { tire } from './tire.ts';
 export { toggleOff } from './toggle-off.ts';
 export { toggleOn } from './toggle-on.ts';
 export { toilets } from './toilets.ts';
 export { token } from './token.ts';
+export { toolbox } from './toolbox.ts';
 export { tooth } from './tooth.ts';
 export { tornado } from './tornado.ts';
 export { trafficCone } from './traffic-cone.ts';
@@ -1052,10 +1620,12 @@ export { trendUp } from './trend-up.ts';
 export { trigger } from './trigger.ts';
 export { trophy } from './trophy.ts';
 export { truck } from './truck.ts';
+export { tulip } from './tulip.ts';
 export { tunnel } from './tunnel.ts';
 export { turnLeft } from './turn-left.ts';
 export { turnRight } from './turn-right.ts';
 export { turnstile } from './turnstile.ts';
+export { turtle } from './turtle.ts';
 export { tv } from './tv.ts';
 export { twoFactor } from './two-factor.ts';
 export { typing } from './typing.ts';
@@ -1065,29 +1635,48 @@ export { underline } from './underline.ts';
 export { undo } from './undo.ts';
 export { unlock } from './unlock.ts';
 export { upload } from './upload.ts';
+export { usbDrive } from './usb-drive.ts';
+export { userCheck } from './user-check.ts';
+export { userCircle } from './user-circle.ts';
+export { userCog } from './user-cog.ts';
+export { userHeart } from './user-heart.ts';
+export { userLock } from './user-lock.ts';
+export { userMinus } from './user-minus.ts';
+export { userPlus } from './user-plus.ts';
+export { userSearch } from './user-search.ts';
+export { userX } from './user-x.ts';
 export { user } from './user.ts';
 export { users } from './users.ts';
+export { van } from './van.ts';
 export { vault } from './vault.ts';
 export { videoCall } from './video-call.ts';
 export { video } from './video.ts';
 export { villa } from './villa.ts';
+export { vinyl } from './vinyl.ts';
 export { virus } from './virus.ts';
 export { visit } from './visit.ts';
 export { voicemail } from './voicemail.ts';
+export { volcano } from './volcano.ts';
 export { volleyball } from './volleyball.ts';
 export { volumeOff } from './volume-off.ts';
 export { volume } from './volume.ts';
+export { vpn } from './vpn.ts';
 export { walk } from './walk.ts';
 export { wallet } from './wallet.ts';
 export { warehouse } from './warehouse.ts';
 export { warning } from './warning.ts';
 export { waterBottle } from './water-bottle.ts';
+export { watermelon } from './watermelon.ts';
+export { wave } from './wave.ts';
 export { waves } from './waves.ts';
+export { webcam } from './webcam.ts';
 export { webhook } from './webhook.ts';
 export { weightScale } from './weight-scale.ts';
 export { wellbeing } from './wellbeing.ts';
+export { whale } from './whale.ts';
 export { wheelchair } from './wheelchair.ts';
 export { whistle } from './whistle.ts';
+export { wifiOff } from './wifi-off.ts';
 export { wifi } from './wifi.ts';
 export { windSock } from './wind-sock.ts';
 export { windTurbine } from './wind-turbine.ts';
@@ -1096,6 +1685,7 @@ export { window } from './window.ts';
 export { wine } from './wine.ts';
 export { wordWrap } from './word-wrap.ts';
 export { workflow } from './workflow.ts';
+export { worldPin } from './world-pin.ts';
 export { wrench } from './wrench.ts';
 export { yen } from './yen.ts';
 export { yieldSign } from './yield-sign.ts';
@@ -1105,8 +1695,13 @@ export { zoomOut } from './zoom-out.ts';
 
 /** Every icon, by name. */
 export const icons = {
+  'abacus': abacus,
+  'accessibility': accessibility,
+  'acorn': acorn,
   'activity': activity,
   'afterwork': afterwork,
+  'ai-chat': aiChat,
+  'ai-chip': aiChip,
   'air-conditioning': airConditioning,
   'alarm-clock': alarmClock,
   'align-center': alignCenter,
@@ -1115,10 +1710,12 @@ export const icons = {
   'align-right': alignRight,
   'ambulance': ambulance,
   'antenna': antenna,
+  'antivirus': antivirus,
   'apartment': apartment,
   'api': api,
   'app-window': appWindow,
   'apple': apple,
+  'approval': approval,
   'archive': archive,
   'arrow-circle-right': arrowCircleRight,
   'arrow-circle-up': arrowCircleUp,
@@ -1133,12 +1730,19 @@ export const icons = {
   'at-sign': atSign,
   'atm': atm,
   'atom': atom,
+  'avocado': avocado,
+  'axe': axe,
   'baby-bottle': babyBottle,
+  'baby': baby,
+  'backpack': backpack,
+  'backup': backup,
   'badge-percent': badgePercent,
   'bag': bag,
   'balance-scale': balanceScale,
+  'balloon': balloon,
   'balloons': balloons,
   'ban': ban,
+  'banana': banana,
   'bandage': bandage,
   'bank': bank,
   'barcode': barcode,
@@ -1150,18 +1754,27 @@ export const icons = {
   'bathtub': bathtub,
   'battery-charging': batteryCharging,
   'battery': battery,
+  'beach': beach,
+  'beaker': beaker,
+  'bear': bear,
+  'bed-double': bedDouble,
   'bed': bed,
+  'bee': bee,
   'beer': beer,
   'bell': bell,
+  'bench': bench,
   'bike': bike,
+  'binary': binary,
   'bird': bird,
   'blockchain': blockchain,
   'blood': blood,
+  'blueprint': blueprint,
   'bold': bold,
   'bolt': bolt,
   'book-open': bookOpen,
   'book': book,
   'bookmark': bookmark,
+  'books': books,
   'bowling-pin': bowlingPin,
   'boxing': boxing,
   'braces': braces,
@@ -1171,39 +1784,59 @@ export const icons = {
   'briefcase': briefcase,
   'broadcast': broadcast,
   'bug': bug,
+  'build': build,
   'building': building,
   'burger': burger,
   'bus': bus,
   'butterfly': butterfly,
+  'cable-car': cableCar,
+  'cache': cache,
   'cactus': cactus,
   'cake': cake,
   'calculator': calculator,
+  'calendar-check': calendarCheck,
+  'calendar-event': calendarEvent,
+  'calendar-heart': calendarHeart,
   'calendar-plus': calendarPlus,
+  'calendar-range': calendarRange,
+  'calendar-x': calendarX,
   'calendar': calendar,
   'camera': camera,
+  'campfire': campfire,
+  'candle': candle,
   'candlestick': candlestick,
   'car': car,
   'card': card,
   'care': care,
   'carpool': carpool,
+  'carrot': carrot,
+  'cart-check': cartCheck,
+  'cart-plus': cartPlus,
   'cart': cart,
   'cash-register': cashRegister,
   'cash': cash,
   'castle': castle,
   'cat': cat,
   'cctv': cctv,
+  'cdn': cdn,
+  'chalkboard': chalkboard,
+  'champagne': champagne,
   'charging-station': chargingStation,
   'chart-area': chartArea,
   'chart-bar': chartBar,
+  'chart-combo': chartCombo,
   'chart-donut': chartDonut,
   'chart-funnel': chartFunnel,
   'chart-line': chartLine,
   'chart-pie': chartPie,
+  'chart-radar': chartRadar,
   'chart-scatter': chartScatter,
   'chat': chat,
   'check': check,
   'checkbox': checkbox,
   'checkered-flag': checkeredFlag,
+  'cheese': cheese,
+  'chef-hat': chefHat,
   'cheque': cheque,
   'cherry': cherry,
   'chevron-down': chevronDown,
@@ -1212,18 +1845,38 @@ export const icons = {
   'chevron-up': chevronUp,
   'chevrons-left': chevronsLeft,
   'chevrons-right': chevronsRight,
+  'chevrons-up-down': chevronsUpDown,
+  'chili': chili,
+  'christmas-tree': christmasTree,
+  'circle-half': circleHalf,
+  'circle-minus': circleMinus,
+  'circle-pause': circlePause,
+  'circle-plus': circlePlus,
+  'circle': circle,
   'city': city,
+  'clapperboard': clapperboard,
   'cleaning': cleaning,
   'clipboard-check': clipboardCheck,
+  'clipboard-list': clipboardList,
   'clipboard': clipboard,
+  'clock-alert': clockAlert,
   'clock': clock,
   'close': close,
+  'cloud-alert': cloudAlert,
+  'cloud-check': cloudCheck,
   'cloud-download': cloudDownload,
+  'cloud-lightning': cloudLightning,
   'cloud-moon': cloudMoon,
+  'cloud-off': cloudOff,
+  'cloud-server': cloudServer,
   'cloud-snow': cloudSnow,
   'cloud-sun': cloudSun,
+  'cloud-sync': cloudSync,
   'cloud-upload': cloudUpload,
   'cloud': cloud,
+  'clover': clover,
+  'cluster': cluster,
+  'cocktail': cocktail,
   'code': code,
   'coffee': coffee,
   'coin-stack': coinStack,
@@ -1231,40 +1884,72 @@ export const icons = {
   'cold-wallet': coldWallet,
   'collapse': collapse,
   'columns': columns,
+  'command-prompt': commandPrompt,
   'compass': compass,
   'connector': connector,
+  'console': console,
   'contactless': contactless,
   'contacts': contacts,
+  'container': container,
   'contract-signed': contractSigned,
   'contract': contract,
   'conversation': conversation,
+  'cookie': cookie,
+  'cooking-pot': cookingPot,
   'copy': copy,
   'corner-down-right': cornerDownRight,
+  'cow': cow,
   'cpu': cpu,
   'crane': crane,
+  'croissant': croissant,
   'crop': crop,
   'crosswalk': crosswalk,
+  'crown': crown,
   'crypto-coin': cryptoCoin,
+  'cupcake': cupcake,
   'cursor': cursor,
   'cutlery': cutlery,
   'cycle': cycle,
   'dashboard': dashboard,
+  'data-center': dataCenter,
+  'data-settings': dataSettings,
   'database': database,
+  'debug': debug,
   'decision': decision,
   'defibrillator': defibrillator,
+  'delivery': delivery,
+  'dependencies': dependencies,
+  'deploy': deploy,
+  'desk-lamp': deskLamp,
+  'desk': desk,
+  'devices': devices,
   'dice': dice,
+  'diploma': diploma,
+  'disco-ball': discoBall,
   'dna': dna,
+  'dns': dns,
+  'doctor': doctor,
+  'dog': dog,
   'dollar-circle': dollarCircle,
   'dollar': dollar,
+  'donut': donut,
+  'door-open': doorOpen,
   'door': door,
   'download': download,
+  'drawing-compass': drawingCompass,
+  'drill': drill,
+  'drone': drone,
   'drop': drop,
   'dumbbell': dumbbell,
+  'e-reader': eReader,
+  'e-signature': eSignature,
   'ear': ear,
   'earthquake': earthquake,
+  'easter-egg': easterEgg,
   'ecg': ecg,
   'edit': edit,
   'egg': egg,
+  'elderly': elderly,
   'elevator': elevator,
   'emergency-exit': emergencyExit,
   'energy-rating': energyRating,
@@ -1272,6 +1957,7 @@ export const icons = {
   'eraser': eraser,
   'error': error,
   'estimate': estimate,
+  'ethernet': ethernet,
   'euro-circle': euroCircle,
   'euro': euro,
   'exchange': exchange,
@@ -1281,60 +1967,101 @@ export const icons = {
   'eye': eye,
   'face-id': faceId,
   'face-mask': faceMask,
+  'factory': factory,
+  'family': family,
+  'fan': fan,
+  'feather': feather,
+  'feedback': feedback,
   'fence': fence,
+  'ferris-wheel': ferrisWheel,
+  'file-audio': fileAudio,
   'file-check': fileCheck,
   'file-code': fileCode,
+  'file-down': fileDown,
+  'file-image': fileImage,
   'file-plus': filePlus,
+  'file-spreadsheet': fileSpreadsheet,
   'file-text': fileText,
+  'file-type': fileType,
+  'file-video': fileVideo,
+  'file-zip': fileZip,
   'file': file,
   'film': film,
   'filter': filter,
   'fingerprint': fingerprint,
   'fire-extinguisher': fireExtinguisher,
+  'fireplace': fireplace,
+  'firewall': firewall,
+  'fireworks': fireworks,
   'first-aid': firstAid,
   'fish': fish,
   'flag': flag,
   'flame': flame,
+  'flashlight': flashlight,
   'flask': flask,
   'flood': flood,
   'floor-lamp': floorLamp,
   'floor-plan': floorPlan,
   'flower': flower,
   'fog': fog,
+  'folder-lock': folderLock,
   'folder-open': folderOpen,
   'folder-plus': folderPlus,
+  'folder-search': folderSearch,
   'folder': folder,
   'font': font,
   'football': football,
   'for-rent-sign': forRentSign,
   'for-sale-sign': forSaleSign,
+  'forest': forest,
+  'forklift': forklift,
   'forward': forward,
+  'fox': fox,
   'fridge': fridge,
+  'fries': fries,
+  'frog': frog,
   'fruit-bowl': fruitBowl,
+  'frying-pan': fryingPan,
   'fuel': fuel,
+  'function-fx': functionFx,
   'gamepad': gamepad,
   'gantt': gantt,
   'garage': garage,
   'garden': garden,
   'gauge': gauge,
   'gavel': gavel,
+  'gears': gears,
   'gem': gem,
+  'gift-card': giftCard,
   'gift': gift,
+  'git-branch-plus': gitBranchPlus,
   'git-branch': gitBranch,
+  'git-commit': gitCommit,
+  'git-fork': gitFork,
   'git-merge': gitMerge,
+  'git-pull-request': gitPullRequest,
   'glass-water': glassWater,
   'glasses': glasses,
+  'globe-stand': globeStand,
   'globe': globe,
   'goal': goal,
   'gold': gold,
   'golf': golf,
+  'gps': gps,
+  'graduation-cap': graduationCap,
+  'grapes': grapes,
   'grid': grid,
   'grip': grip,
+  'group': group,
   'growth': growth,
   'hail': hail,
+  'hammer': hammer,
   'hand-coin': handCoin,
+  'hand-pointer': handPointer,
   'hand-sanitizer': handSanitizer,
+  'hand': hand,
   'handshake': handshake,
+  'hard-drive': hardDrive,
   'hard-hat': hardHat,
   'hash': hash,
   'heading': heading,
@@ -1354,11 +2081,15 @@ export const icons = {
   'holidays': holidays,
   'hospital-bed': hospitalBed,
   'hospital': hospital,
+  'hot-air-balloon': hotAirBalloon,
+  'hot-dog': hotDog,
+  'hotel': hotel,
   'hourglass': hourglass,
   'house-check': houseCheck,
   'house-euro': houseEuro,
   'house-heart': houseHeart,
   'house-key': houseKey,
+  'house-plus': housePlus,
   'house-search': houseSearch,
   'house': house,
   'hr-file': hrFile,
@@ -1366,7 +2097,10 @@ export const icons = {
   'humidity': humidity,
   'hurricane': hurricane,
   'ice-cream': iceCream,
+  'id-badge': idBadge,
   'id-card': idCard,
+  'image-down': imageDown,
+  'image-off': imageOff,
   'image': image,
   'inbox': inbox,
   'indent': indent,
@@ -1374,109 +2108,187 @@ export const icons = {
   'info': info,
   'insurance': insurance,
   'interview': interview,
+  'inventory': inventory,
   'invoice': invoice,
+  'island': island,
   'italic': italic,
   'jar': jar,
   'jersey': jersey,
   'join': join,
+  'juice': juice,
   'kanban': kanban,
   'kettlebell': kettlebell,
+  'key-round': keyRound,
   'key': key,
   'keyboard': keyboard,
   'keycard': keycard,
   'kitchen': kitchen,
+  'kpi': kpi,
+  'ladder': ladder,
+  'ladybug': ladybug,
   'land': land,
+  'lantern': lantern,
   'laptop': laptop,
   'layers': layers,
   'leaf': leaf,
   'ledger': ledger,
+  'lemon': lemon,
+  'level': level,
   'license-plate': licensePlate,
   'light-off': lightOff,
   'lightbulb': lightbulb,
+  'lighthouse': lighthouse,
   'link': link,
+  'list-checks': listChecks,
   'list-ordered': listOrdered,
   'list': list,
   'load-balancer': loadBalancer,
   'loader': loader,
+  'lock-keyhole': lockKeyhole,
   'lock': lock,
+  'locker': locker,
   'login': login,
   'logout': logout,
+  'logs': logs,
+  'lollipop': lollipop,
   'lungs': lungs,
   'magic-wand': magicWand,
+  'magnet': magnet,
   'mail-open': mailOpen,
   'mail': mail,
   'mailbox': mailbox,
+  'manager': manager,
   'map': map,
+  'mask': mask,
+  'math': math,
+  'maximize': maximize,
   'meal-voucher': mealVoucher,
   'measure-tape': measureTape,
   'medal': medal,
   'megaphone': megaphone,
+  'memory': memory,
   'menu': menu,
+  'message-check': messageCheck,
+  'message-plus': messagePlus,
+  'messages': messages,
   'mic': mic,
   'microscope': microscope,
+  'microservices': microservices,
   'microwave': microwave,
+  'milk': milk,
+  'minimize': minimize,
   'minus': minus,
+  'molecule': molecule,
   'money-bag': moneyBag,
+  'monitor': monitor,
+  'monitoring': monitoring,
   'moon-stars': moonStars,
   'moon': moon,
   'more': more,
   'mortgage': mortgage,
   'motorbike': motorbike,
+  'mountain-flag': mountainFlag,
   'mountain': mountain,
+  'mouse': mouse,
   'move-out': moveOut,
   'move': move,
   'moving-box': movingBox,
+  'museum': museum,
   'mushroom': mushroom,
   'music': music,
   'navigation': navigation,
   'neighborhood': neighborhood,
+  'network-switch': networkSwitch,
   'network': network,
+  'neural-network': neuralNetwork,
   'new-hire': newHire,
   'newsletter': newsletter,
   'no-entry': noEntry,
   'no-smoking': noSmoking,
+  'notebook': notebook,
+  'nut': nut,
+  'octagon-alert': octagonAlert,
+  'octopus': octopus,
+  'office-chair': officeChair,
   'one-way': oneWay,
+  'online-store': onlineStore,
+  'online': online,
+  'org-chart': orgChart,
   'outdent': outdent,
+  'owl': owl,
+  'package-box': packageBox,
   'paint-roller': paintRoller,
+  'paintbrush': paintbrush,
+  'palette': palette,
+  'palm-tree': palmTree,
+  'panel-left-close': panelLeftClose,
+  'panel-left-open': panelLeftOpen,
+  'panel-right-close': panelRightClose,
+  'panel-right-open': panelRightOpen,
   'paperclip': paperclip,
   'paragraph': paragraph,
   'parcel': parcel,
   'parking-meter': parkingMeter,
   'parking': parking,
+  'party-popper': partyPopper,
   'password': password,
   'pause': pause,
   'paw': paw,
   'pawn': pawn,
+  'payslip': payslip,
   'pen-tool': penTool,
+  'pencil': pencil,
+  'pending': pending,
+  'penguin': penguin,
   'percent': percent,
+  'person': person,
+  'pharmacy': pharmacy,
   'phishing': phishing,
   'phone': phone,
+  'photos': photos,
   'pickaxe': pickaxe,
+  'pig': pig,
   'piggy-bank': piggyBank,
   'pill-bottle': pillBottle,
   'pill': pill,
+  'pin-check': pinCheck,
+  'pin-off': pinOff,
+  'pin-plus': pinPlus,
   'pin': pin,
+  'pine-tree': pineTree,
   'ping-pong': pingPong,
+  'pins': pins,
   'pipeline': pipeline,
   'pizza': pizza,
   'plane': plane,
+  'planet': planet,
+  'planner': planner,
   'play': play,
   'playing-cards': playingCards,
   'playlist': playlist,
   'plug': plug,
   'plus': plus,
+  'podcast': podcast,
   'podium': podium,
   'pool': pool,
+  'popcorn': popcorn,
   'potted-plant': pottedPlant,
   'pound': pound,
   'power-socket': powerSocket,
   'power': power,
+  'presentation': presentation,
+  'presenter': presenter,
   'printer': printer,
+  'prospect': prospect,
+  'protractor': protractor,
+  'pumpkin': pumpkin,
   'pushpin': pushpin,
   'puzzle': puzzle,
   'qr-code': qrCode,
   'queue': queue,
+  'quote-request': quoteRequest,
   'quote': quote,
+  'rabbit': rabbit,
   'radio-button': radioButton,
   'radio': radio,
   'rain': rain,
@@ -1488,34 +2300,57 @@ export const icons = {
   'remote-work': remoteWork,
   'repeat': repeat,
   'reply': reply,
+  'report': report,
   'request-money': requestMoney,
+  'restore': restore,
   'resume': resume,
+  'ring': ring,
   'road': road,
   'robot': robot,
   'rocket': rocket,
+  'rotate-ccw': rotateCcw,
   'roundabout': roundabout,
   'route': route,
   'router': router,
   'rugby': rugby,
+  'ruler': ruler,
   'running': running,
   'sailboat': sailboat,
+  'salad': salad,
+  'sales-pipeline': salesPipeline,
+  'sandwich': sandwich,
   'sankey': sankey,
   'satellite-dish': satelliteDish,
   'save': save,
+  'scan': scan,
+  'schedule': schedule,
+  'school': school,
+  'scissors': scissors,
   'scooter': scooter,
   'scoreboard': scoreboard,
+  'screwdriver': screwdriver,
   'search': search,
+  'seashell': seashell,
   'send-money': sendMoney,
   'send': send,
+  'server-check': serverCheck,
+  'server-error': serverError,
+  'server-lock': serverLock,
+  'server-rack': serverRack,
   'server': server,
   'set-square': setSquare,
   'settings': settings,
   'share': share,
+  'shark-fin': sharkFin,
   'shield-alert': shieldAlert,
   'shield-check': shieldCheck,
   'shield-lock': shieldLock,
+  'shield-off': shieldOff,
+  'shield-user': shieldUser,
   'shield-x': shieldX,
+  'ship-wheel': shipWheel,
   'ship': ship,
+  'shovel': shovel,
   'shuffle': shuffle,
   'sidebar': sidebar,
   'signal-bars': signalBars,
@@ -1526,13 +2361,18 @@ export const icons = {
   'ski': ski,
   'skip-back': skipBack,
   'skip-forward': skipForward,
+  'skyscraper': skyscraper,
   'sliders': sliders,
+  'smart-home': smartHome,
   'smartphone': smartphone,
+  'smartwatch': smartwatch,
   'smile': smile,
   'smoke-detector': smokeDetector,
+  'snail': snail,
   'sneaker': sneaker,
   'snow': snow,
   'snowflake': snowflake,
+  'snowman': snowman,
   'sofa': sofa,
   'solar-panel': solarPanel,
   'sold-sign': soldSign,
@@ -1540,11 +2380,17 @@ export const icons = {
   'sorting-bins': sortingBins,
   'soup': soup,
   'sparkles': sparkles,
+  'speaker': speaker,
+  'speaking': speaking,
   'speed-camera': speedCamera,
   'spell-check': spellCheck,
   'spinner': spinner,
   'split': split,
   'sprout': sprout,
+  'square': square,
+  'ssh': ssh,
+  'ssl-certificate': sslCertificate,
+  'stadium': stadium,
   'stairs': stairs,
   'stamp': stamp,
   'star': star,
@@ -1556,41 +2402,58 @@ export const icons = {
   'stop-sign': stopSign,
   'stop': stop,
   'stopwatch': stopwatch,
+  'storage-bucket': storageBucket,
   'store': store,
+  'strawberry': strawberry,
   'stream': stream,
   'strikethrough': strikethrough,
+  'student': student,
+  'subway': subway,
   'success': success,
   'sun': sun,
   'sunrise': sunrise,
   'sunset': sunset,
   'surf': surf,
   'surface': surface,
+  'survey': survey,
   'swap-vertical': swapVertical,
   'swimming': swimming,
   'syringe': syringe,
   'table': table,
+  'tablet': tablet,
+  'taco': taco,
   'tag': tag,
   'tap': tap,
   'target': target,
   'tasks': tasks,
+  'tax': tax,
   'taxi': taxi,
+  'tea': tea,
   'team-meeting': teamMeeting,
+  'telescope': telescope,
+  'template': template,
   'tennis': tennis,
+  'tent': tent,
   'terminal': terminal,
+  'test-passed': testPassed,
   'test-tube': testTube,
   'text-cursor': textCursor,
   'text-size': textSize,
   'text': text,
+  'theater': theater,
   'thermometer': thermometer,
   'thermostat': thermostat,
+  'thumbs-down': thumbsDown,
   'thumbs-up': thumbsUp,
   'thunder': thunder,
   'ticket': ticket,
+  'timesheet': timesheet,
   'tire': tire,
   'toggle-off': toggleOff,
   'toggle-on': toggleOn,
   'toilets': toilets,
   'token': token,
+  'toolbox': toolbox,
   'tooth': tooth,
   'tornado': tornado,
   'traffic-cone': trafficCone,
@@ -1606,10 +2469,12 @@ export const icons = {
   'trigger': trigger,
   'trophy': trophy,
   'truck': truck,
+  'tulip': tulip,
   'tunnel': tunnel,
   'turn-left': turnLeft,
   'turn-right': turnRight,
   'turnstile': turnstile,
+  'turtle': turtle,
   'tv': tv,
   'two-factor': twoFactor,
   'typing': typing,
@@ -1619,29 +2484,48 @@ export const icons = {
   'undo': undo,
   'unlock': unlock,
   'upload': upload,
+  'usb-drive': usbDrive,
+  'user-check': userCheck,
+  'user-circle': userCircle,
+  'user-cog': userCog,
+  'user-heart': userHeart,
+  'user-lock': userLock,
+  'user-minus': userMinus,
+  'user-plus': userPlus,
+  'user-search': userSearch,
+  'user-x': userX,
   'user': user,
   'users': users,
+  'van': van,
   'vault': vault,
   'video-call': videoCall,
   'video': video,
   'villa': villa,
+  'vinyl': vinyl,
   'virus': virus,
   'visit': visit,
   'voicemail': voicemail,
+  'volcano': volcano,
   'volleyball': volleyball,
   'volume-off': volumeOff,
   'volume': volume,
+  'vpn': vpn,
   'walk': walk,
   'wallet': wallet,
   'warehouse': warehouse,
   'warning': warning,
   'water-bottle': waterBottle,
+  'watermelon': watermelon,
+  'wave': wave,
   'waves': waves,
+  'webcam': webcam,
   'webhook': webhook,
   'weight-scale': weightScale,
   'wellbeing': wellbeing,
+  'whale': whale,
   'wheelchair': wheelchair,
   'whistle': whistle,
+  'wifi-off': wifiOff,
   'wifi': wifi,
   'wind-sock': windSock,
   'wind-turbine': windTurbine,
@@ -1650,6 +2534,7 @@ export const icons = {
   'wine': wine,
   'word-wrap': wordWrap,
   'workflow': workflow,
+  'world-pin': worldPin,
   'wrench': wrench,
   'yen': yen,
   'yield-sign': yieldSign,

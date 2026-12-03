@@ -5,14 +5,15 @@ Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor v
 ## 0.2.0 - unreleased
 
 ### Added
-- **417 new icons**, 551 in all, each with its motion, in 16 new families: files and documents, development, shopping and money, health, food and drink, nature and animals, sport and games, media, security, text and editing, real estate and home, building and facilities, traffic and roads, workplace and HR, money and crypto, flows and networks. Existing families grow too: interface (arrows, toggles, zoom, sparkles), weather and energy (fog, hail, sunrise, wind turbine, solar panel), communication (reply, typing, video call).
+- **712 new icons**, 846 in all, each with its motion, in 22 new families: files and documents, development, servers and cloud, shopping and money, health, food and drink, nature and animals, sport and games, media, security, text and editing, real estate and home, building and facilities, traffic and roads, places and maps, workplace and HR, education and science, people and gestures, tools and devices, holidays and events, money and crypto, flows and networks. Existing families grow too: interface (arrows, toggles, zoom, sparkles, panels, checklists), weather and energy (fog, hail, sunrise, wind turbine, solar panel), communication (reply, typing, video call).
 - **Colour colouring**, `variant: 'color'`: four tints per icon (outline, accent, areas, detail), from the palette of its family or its own (`colors` in the definition). Change them with the `colors` option, the `colors` attribute of `<nv-icon>`, or the CSS properties `--nv-icon-c1` to `--nv-icon-c4`. Shapes take a tint with the flags `1` to `4`.
 - `timing(def)`: the motion of an icon, the length of one play and of one turn of the loop, whether its moving part comes in or moves in place, and whether the loop turns at a steady speed.
 - `PALETTES` and `colorsOf(def)`; static files in `svg/color/`.
+- Servers and cloud, development and trades: server, rack, data center, cloud sync, SSH, console, prompt, git commit, fork and pull request, container, cluster, firewall, VPN, DNS, CDN, cache, logs, monitoring, backup, restore, memory, hard drive, debug, deploy, build, tests, packages, schedule, AI chip, neural network; presentation, organisation chart, sales pipeline, inventory, payslip, tax, e-signature, planner, report, KPI, survey, timesheet.
 
 ### Changed
 - `house` and `building` move to the new family « Real estate and home », and « Business and real estate » becomes « Business ».
-- Size budgets follow the set: on average under 80 bytes of data and 110 bytes of CDN file per icon, gzipped. The CDN file with the 551 icons is 42 kB gzipped.
+- Size budgets follow the set: on average under 80 bytes of data and 110 bytes of CDN file per icon, gzipped. The CDN file with the 846 icons is 62 kB gzipped.
 
 ## 0.1.1 - 2026-12-03
 
