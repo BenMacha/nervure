@@ -1,5 +1,33 @@
+# Every robot is welcome, search engines and AI assistants alike: the whole site is open.
 User-agent: *
 Allow: /
 
-# AI assistants are welcome: /llms.txt and /llms-full.txt
+# AI crawlers and assistants, named so that no default rule of theirs keeps them out
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: Diffbot
+Allow: /
+
+# Summaries for assistants: /llms.txt, and everything in one file: /llms-full.txt
 Sitemap: https://nervurejs.github.io/sitemap.xml
