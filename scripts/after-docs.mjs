@@ -32,6 +32,22 @@ guides.push(
     .replace(/<script setup>[\s\S]*?<\/script>\n?/g, '')
     .replace(/\{\{ count \}\}/g, String(readdirSync('packages/icons/svg').filter((f) => f.endsWith('.svg')).length)),
 );
+// Every icon, with its page
+const iconsBundle = await build({
+  entryPoints: ['packages/icons/src/index.ts'],
+  bundle: true,
+  format: 'esm',
+  write: false,
+});
+const iconLib = await import(
+  `data:text/javascript;base64,${Buffer.from(iconsBundle.outputFiles[0].contents).toString('base64')}`
+);
+const iconList = iconLib.categories
+  .map((f) => {
+    const list = Object.values(iconLib.icons).filter((i) => i.category === f.id);
+    return `## Icons: ${f.name}\n\n${list.map((i) => `- [${i.name}](${url}/icons/${i.name}): ${i.tags.join(', ')}; motion ${i.motion}, ${iconLib.timing(i).duration} ms`).join('\n')}`;
+  })
+  .join('\n\n');
 const charts = groups
   .map(
     (g) =>
@@ -40,6 +56,6 @@ const charts = groups
   .join('\n\n');
 writeFileSync(
   `${dist}/llms-full.txt`,
-  `${readFileSync('docs/public/llms.txt', 'utf8')}\n# Charts\n\n${charts}\n\n${guides.join('\n\n')}\n\n# Types\n\n\`\`\`ts\n${readFileSync('src/types.ts', 'utf8')}\`\`\`\n`,
+  `${readFileSync('docs/public/llms.txt', 'utf8')}\n# Charts\n\n${charts}\n\n${guides.join('\n\n')}\n\n# Icons (@nervure/icons)\n\n${iconList}\n\n# Types\n\n\`\`\`ts\n${readFileSync('src/types.ts', 'utf8')}\`\`\`\n`,
 );
 console.log(`${(sitemap.match(/<loc>/g) ?? []).length} pages in the sitemap`);

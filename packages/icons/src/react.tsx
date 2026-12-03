@@ -5,7 +5,7 @@ import type { IconName } from './icons/index.ts';
 import type { IconDef, IconOptions } from './types.ts';
 
 export type { IconName } from './icons/index.ts';
-export type { IconDef, IconOptions, Trigger, Variant } from './types.ts';
+export type { IconDef, IconOptions, IconTiming, Trigger, Variant } from './types.ts';
 
 export interface IconProps
   extends Omit<IconOptions, 'class' | 'css'>, Omit<SVGProps<SVGSVGElement>, keyof IconOptions | 'name' | 'ref'> {
@@ -47,7 +47,7 @@ const toReact = (node: IconNode, extra: object = {}): ReactElement => {
 
 /** `<Icon name="bell" animate="hover" />`. */
 export function Icon(props: IconProps): ReactElement {
-  const { name, size, color, accent, fill, variant, animate, strokeWidth, title, className, ...rest } = props;
+  const { name, size, color, accent, fill, colors, variant, animate, strokeWidth, title, className, ...rest } = props;
   useEffect(() => {
     if (animate && animate !== 'none') injectStyles(document);
   }, [animate]);
@@ -56,6 +56,7 @@ export function Icon(props: IconProps): ReactElement {
     color,
     accent,
     fill,
+    colors,
     variant,
     animate,
     strokeWidth,

@@ -4,6 +4,7 @@ import { groups } from '../data/catalog';
 import { data } from '../data/maps.data';
 import Signature from './Signature.vue';
 import Squares from './Squares.vue';
+import { categories as iconFamilies, icons as iconSet } from '@nervure/icons';
 
 type Link = [text: string, path: string];
 // The packages of the family, outside the site
@@ -19,7 +20,8 @@ const family: Link[] = [
   ['Releases', 'https://github.com/nervurejs/nervure/releases'],
   ['The nervurejs organisation', 'https://github.com/nervurejs'],
 ];
-const icons: Link[] = [['Every icon', 'icons/'], ['Icons guide', 'icons/guide']];
+const icons: Link[] = [['Every icon', 'icons/'], ['Icons guide', 'icons/guide'], ['Icon sets compared', 'icons/compare/'], ...['lucide', 'heroicons', 'font-awesome', 'material-symbols', 'phosphor', 'tabler', 'lordicon', 'useanimations'].map((c): Link => [`Icons: nervure or ${c.replace('-', ' ')}`, `icons/compare/${c}`])];
+const iconPages = iconFamilies.map((f) => ({ name: f.name, links: Object.values(iconSet).filter((i) => i.category === f.id).map((i): Link => [i.name, `icons/${i.name}`]) }));
 const start: Link[] = [['Home', ''], ['Install', 'guide/install'], ['First chart', 'guide/start'], ['Frameworks', 'guide/frameworks'], ['Symfony and Laravel', 'guide/symfony-laravel'], ['CDN and plain HTML', 'guide/cdn'], ['Size and lazy loading', 'guide/size']];
 const look: Link[] = [['Colours', 'guide/colours'], ['CSS', 'guide/css'], ['Figures', 'guide/figures'], ['Zoom', 'guide/zoom'], ['Labels and notes', 'guide/labels'], ['Series and bars', 'guide/series'], ['Axes', 'guide/axes'], ['Lines, gaps and segments', 'guide/lines'], ['Animation', 'guide/animation'], ['Accessibility', 'guide/accessibility']];
 const dataGuides: Link[] = [['Live data', 'guide/live'], ['Time axis', 'guide/time'], ['Linked charts', 'guide/linked'], ['Events', 'guide/events'], ['Tooltip', 'guide/tooltip'], ['Legend', 'guide/legend'], ['Plugins', 'guide/plugins'], ['Server side', 'guide/server'], ['Mermaid', 'guide/mermaid'], ['3D charts', 'guide/3d'], ['Theme charts', 'guide/themes'], ['Maps', 'guide/maps'], ['Dashboards', 'guide/dashboards'], ['Export', 'guide/export'], ['Your own chart', 'guide/custom']];
@@ -36,6 +38,8 @@ const sections: [title: string, links: Link[]][] = [['Start', start], ['Icons', 
     <div class="nv-wide sm">
       <section><h2>The nervure family</h2><p><a v-for="[t, p] in family" :key="p" :href="p">{{ t }}</a></p></section>
       <section v-for="[title, links] in sections" :key="title"><h2>{{ title }}</h2><p><a v-for="[t, p] in links" :key="p" :href="withBase(`/${p}`)">{{ t }}</a></p></section>
+      <h2 class="sm-group">Icons, one page each</h2>
+      <section v-for="f in iconPages" :key="f.name"><h2>{{ f.name }}</h2><p><a v-for="[t, p] in f.links" :key="p" :href="withBase(`/${p}`)">{{ t }}</a></p></section>
       <h2 class="sm-group">Charts</h2>
       <section v-for="g in groups" :key="g.id"><h2>{{ g.name }}</h2><p><a v-for="e in g.entries" :key="e.id" :href="withBase(`/charts/${e.id}`)">{{ e.title }}</a></p></section>
       <section><h2>Maps</h2><p><a v-for="m in data.pages" :key="m.slug" :href="withBase(`/maps/${m.slug}`)">{{ m.name }}</a></p></section>

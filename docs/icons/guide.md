@@ -1,4 +1,5 @@
 ---
+titleTemplate: ":title | nervure icons"
 description: Install and use @nervure/icons, the animated SVG icons of nervure, in plain HTML, as a web component, in React and in Vue. Animation triggers, colours, sizes and accessibility.
 ---
 
@@ -28,7 +29,7 @@ No dependency. React and Vue are optional peers, used only by their own entries.
 | `@nervure/icons/react` | `<Icon>` |
 | `@nervure/icons/vue` | `<NvIcon>` |
 | `@nervure/icons/cdn/nervure-icons.min.js` | one file for a `<script>` tag: `<nv-icon>` and `window.nervureIcons` |
-| `@nervure/icons/svg/<name>.svg`, `svg/duo/<name>.svg` | static files, for design tools |
+| `@nervure/icons/svg/<name>.svg`, `svg/duo/<name>.svg`, `svg/color/<name>.svg` | static files, for design tools |
 
 ## Plain JavaScript
 
@@ -66,12 +67,12 @@ The main entry is tree-shakeable too for named icons (`import { bell } from '@ne
 <nv-icon name="heart" variant="duo" size="32" accent="#d1495b" label="Favourites"></nv-icon>
 ```
 
-Attributes: `name`, `size`, `color`, `accent`, `fill`, `variant`, `animate`, `stroke-width`, `label`. The element draws in its light DOM, so the colour of the text and your CSS custom properties apply. `element.play()` plays the animation again.
+Attributes: `name`, `size`, `color`, `accent`, `fill`, `colors` (tints separated by commas), `variant`, `animate`, `stroke-width`, `label`. The element draws in its light DOM, so the colour of the text and your CSS custom properties apply. `element.play()` plays the animation again.
 
 Without a build tool, from a CDN (pin the version):
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@nervure/icons@0.1/cdn/nervure-icons.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nervure/icons@0.2/cdn/nervure-icons.min.js"></script>
 <nv-icon name="download" animate="hover"></nv-icon>
 <script>
   document.body.append(nervureIcons.icon('sun', { animate: 'loop' }));
@@ -113,9 +114,10 @@ import { NvIcon } from '@nervure/icons/vue';
 | `size` | `24` | pixels, or any CSS length (`'1em'`) |
 | `strokeWidth` | `2` | in grid units: `1.5` reads better at 16 px and below, `2.5` at 64 px and above |
 | `color` | `currentColor` | colour of the strokes |
-| `variant` | `'mono'` | `'mono'` or `'duo'` |
+| `variant` | `'mono'` | `'mono'`, `'duo'` or `'color'` |
 | `accent` | nervure green `#2a9d8f` | marks of the duo colouring (`--nv-icon-accent`) |
 | `fill` | the accent at 28 % | areas of the duo colouring (`--nv-icon-fill`) |
+| `colors` | the icon's own | the four tints of the colour colouring, in order: outline, accent, areas, detail (`--nv-icon-c1` to `--nv-icon-c4`); an empty one keeps the icon's own |
 | `animate` | `'none'` | `'none'`, `'load'`, `'hover'`, `'loop'` or `'click'` |
 | `title` | none | accessible name |
 | `class` | | extra classes on the `<svg>` |
@@ -134,6 +136,14 @@ The motions are CSS keyframes on `stroke-dashoffset`, `transform` and `opacity`:
 
 For `loading`, use `loader` or `spinner` with `animate="loop"`: they turn without a rest.
 
+Each icon says how long it moves: `timing(def)` gives its motion, the length of one play and of one turn of the loop, and whether its moving part comes in or moves in place. [The page of each icon](/icons/) shows it in words.
+
+```js
+import { icons, timing } from '@nervure/icons';
+
+timing(icons.bell); // { motion: 'ring', duration: 1000, loop: 1667, enters: false, steady: false }
+```
+
 ### Less motion
 
 When the reader asks for less motion (`prefers-reduced-motion: reduce`), nothing moves: the stylesheet turns every animation off and `icon()` draws a still icon, already finished.
@@ -150,6 +160,25 @@ The strokes take `currentColor`: the icon follows the colour of the text. The `d
 }
 ```
 
+### Colour
+
+`variant: 'color'` gives each icon four tints of its own: an outline, an accent, a light tint for the areas and a detail. Each family has its palette, some icons their own (the apple is red, the fish blue). Change one tint for one icon with `colors`, or for a whole part of the page in CSS:
+
+```js
+icon('apple', { variant: 'color', colors: ['#2b8a3e', '', '#b2f2bb'] }); // a green apple
+```
+
+```css
+.shop {
+  --nv-icon-c1: #5f3dc4; /* outline */
+  --nv-icon-c2: #f08c00; /* accent */
+  --nv-icon-c3: #e5dbff; /* areas */
+  --nv-icon-c4: #2a9d8f; /* detail */
+}
+```
+
+`PALETTES` holds the palettes by family and `colorsOf(def)` the four tints of an icon.
+
 ## Accessibility
 
 An icon without `title` (or `label` on `<nv-icon>`) is decorative: `aria-hidden="true"`, as it should be next to a text. Give a title when the icon stands alone, in a button without text for example: the `<svg>` gets `role="img"`, an `aria-label` and a `<title>`.
@@ -160,7 +189,7 @@ icon('trash', { title: 'Delete the row' });
 
 ## Size
 
-Each icon module is under 1 kB as shipped; the renderer and its stylesheet are about 5 kB gzipped; the CDN file with every icon is about 13 kB gzipped. The test suite and `npm run size` in `packages/icons` keep these budgets. The main `nervure` bundle does not include the icons.
+Each icon module is under 1 kB as shipped; the renderer and its stylesheet are about 5 kB gzipped; the CDN file with every icon is about 62 kB gzipped for 846 icons. The test suite and `npm run size` in `packages/icons` keep these budgets: under 1 kB per icon module, and on average under 110 bytes gzipped per icon in the CDN file, so the set can grow to a thousand icons and stay small. The main `nervure` bundle does not include the icons.
 
 ## Draw your own
 
@@ -180,4 +209,4 @@ const ticket = {
 icon(ticket, { animate: 'hover' });
 ```
 
-A shape is a path (`M…`), a circle (`o cx cy r`), a rectangle (`r x y width height radius`) or an ellipse (`e cx cy rx ry`), after optional flags: `*` area tinted in duo, `!` mark in the accent colour, `#` solid shape, `%` faint, `~` part of the moving group, `^` moves on its own, after the previous one.
+A shape is a path (`M…`), a circle (`o cx cy r`), a rectangle (`r x y width height radius`) or an ellipse (`e cx cy rx ry`), after optional flags: `*` area tinted in duo and colour, `!` mark in the accent colour, `#` solid shape, `%` faint, `~` part of the moving group, `^` moves on its own, after the previous one, `1` to `4` tint of the shape in the colour colouring. `colors` gives the icon its own four tints.
