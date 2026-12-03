@@ -2,7 +2,7 @@ import type { IconDef } from '../types.ts';
 
 export const building: IconDef = {
   name: 'building',
-  category: 'business',
+  category: 'realestate',
   tags: ['office', 'apartment', 'company', 'real estate'],
   motion: 'pop',
   shapes: [
