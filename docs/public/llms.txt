@@ -2,7 +2,7 @@
 
 > Animated SVG charts, maps, diagrams and dashboards for every JavaScript framework. 295 charts (272 types), no dependency, MIT license. Also animated SVG icons (`@nervure/icons`) and packages for Symfony and Laravel. By Ali Ben Macha.
 
-Install: `npm install nervure`. Use: `import { createChart } from 'nervure'; createChart(element, spec, options)`. The element must have a height.
+Install: `npm install @nervure/chart`. Use: `import { createChart } from '@nervure/chart'; createChart(element, spec, options)`. The element must have a height.
 
 A spec is one object with a `type`. Options: `theme`, `locale`, `animation` (false, or `{ speed, duration, delay, stagger, easing, effect, start }`), `toolbar` (export menu).
 
@@ -16,7 +16,7 @@ Types: xy, pie, radar, gauge, scatter, heatmap, timeline, treemap, pack, funnel,
 - [Size and lazy loading](https://nervurejs.github.io/guide/size)
 - [CSS](https://nervurejs.github.io/guide/css), [colours](https://nervurejs.github.io/guide/colours), [animation](https://nervurejs.github.io/guide/animation), [export](https://nervurejs.github.io/guide/export)
 - [Live data](https://nervurejs.github.io/guide/live): polling, server-sent events, WebSocket; [server side](https://nervurejs.github.io/guide/server)
-- [Maps of every country](https://nervurejs.github.io/maps/), [dashboards](https://nervurejs.github.io/guide/dashboards)
+- [Maps of every country](https://nervurejs.github.io/maps/), [dashboards](https://nervurejs.github.io/guide/dashboards): `createDashboard(host, { items, icon })` from `nervure/dashboard`; a card `{ id, spec, title, subtitle, icon, width, height }` takes an `icon` (a name, turned into an element by the `icon` option, e.g. `(name) => icon(name, { animate: 'load' })` from `@nervure/icons`, or an element); [templates by trade](https://nervurejs.github.io/dashboards/) from `nervure/templates`, with an icon on every card
 - [API, every field](https://nervurejs.github.io/api)
 - [Comparison with other libraries](https://nervurejs.github.io/compare/)
 - [MCP server, skill and plugin](https://nervurejs.github.io/ai/): `npx -y nervure`
@@ -24,8 +24,9 @@ Types: xy, pie, radar, gauge, scatter, heatmap, timeline, treemap, pack, funnel,
 
 ## The nervure family
 
-- `nervure` (npm): charts, maps, diagrams, dashboards. `npm install nervure`. [Charts](https://nervurejs.github.io/charts/)
+- `@nervure/chart` (npm): charts, maps, diagrams, dashboards. `npm install @nervure/chart`. [Charts](https://nervurejs.github.io/charts/)
 - `@nervure/icons` (npm): 846 animated SVG icons drawn by hand, mono, two colours or four tints of their own (`variant: "color"`), each with its page (https://nervurejs.github.io/icons/<name>) that gives its motion and timing, for HTML (`<nv-icon name="bell" animate="hover">`, from `@nervure/icons/element`), JavaScript (`icon('bell', { animate: 'hover' })`), React (`<Icon>` from `@nervure/icons/react`) and Vue (`<NvIcon>` from `@nervure/icons/vue`). `npm install @nervure/icons`. [Every icon](https://nervurejs.github.io/icons/), [guide](https://nervurejs.github.io/icons/guide), [compared with Lucide, Font Awesome, Tabler and others](https://nervurejs.github.io/icons/compare/)
 - `nervure/symfony` (Composer): Symfony UX bundle, Twig component `<twig:Nervure:Chart :spec="spec" />`, Stimulus, Turbo, Live Components. `composer require nervure/symfony`. [Guide](https://nervurejs.github.io/guide/symfony-laravel), [source](https://github.com/nervurejs/symfony)
 - `nervure/laravel` (Composer): Blade component and directive, Livewire. `composer require nervure/laravel`. [Guide](https://nervurejs.github.io/guide/symfony-laravel), [source](https://github.com/nervurejs/laravel)
+- `nervure` (npm): the whole JavaScript family in one package; `nervure` and `nervure/react`… re-export `@nervure/chart`, `nervure/icons…` re-exports `@nervure/icons`. `npm install nervure`. Code written for `nervure` before 0.15 keeps working.
 - [Every page](https://nervurejs.github.io/sitemap), [sitemap.xml](https://nervurejs.github.io/sitemap.xml)

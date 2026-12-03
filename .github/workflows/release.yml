@@ -11,15 +11,31 @@ jobs:
         with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
       - run: npm ci
       - run: npm test
+      # The `nervure` package (packages/nervure) re-exports @nervure/chart and @nervure/icons
+      - run: npm --prefix packages/icons ci && npm --prefix packages/icons run build
+      - run: npm run build && npm run umbrella
+      - name: The icons it names are on npm
+        run: npm view "@nervure/icons@$(node -p "require('./packages/icons/package.json').version")" version
       - name: The tag matches package.json
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - name: GitHub release
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           awk -v v="## ${GITHUB_REF_NAME#v} " 'index($0, v) == 1 { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md > notes.md
-          npm pack
+          npm pack --ignore-scripts
+          (cd packages/nervure && npm pack --pack-destination ../..)
           gh release create "$GITHUB_REF_NAME" cdn/nervure.min.js nervure-*.tgz --title "${GITHUB_REF_NAME#v}" --notes-file notes.md
-      # No token: npm trusts this workflow (npmjs.com, package settings, Trusted publisher).
-      - name: npm
+      # No token: npm trusts this workflow (npmjs.com, settings of each package, Trusted publisher:
+      # nervurejs/nervure, release.yml). @nervure/chart first: `nervure` depends on it.
+      # A version already on npm (a first publish made by hand) is left as it is: the release goes on with the next one.
+      - name: npm, @nervure/chart
         if: vars.NPM_PUBLISH == 'true'
-        run: npm publish --access public
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "@nervure/chart@$v" version >/dev/null 2>&1; then echo "@nervure/chart $v is already on npm"; else npm publish --access public; fi
+      - name: npm, nervure
+        if: vars.NPM_PUBLISH == 'true'
+        working-directory: packages/nervure
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "nervure@$v" version >/dev/null 2>&1; then echo "nervure $v is already on npm"; else npm publish --access public; fi

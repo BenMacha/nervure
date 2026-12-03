@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="https://github.com/nervurejs/nervure/actions/workflows/ci.yml"><img src="https://github.com/nervurejs/nervure/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://www.npmjs.com/package/nervure"><img src="https://img.shields.io/npm/v/nervure.svg?color=2a9d8f" alt="npm"></a>
+  <a href="https://www.npmjs.com/package/@nervure/chart"><img src="https://img.shields.io/npm/v/@nervure/chart.svg?label=%40nervure%2Fchart&color=2a9d8f" alt="@nervure/chart on npm"></a>
+  <a href="https://www.npmjs.com/package/nervure"><img src="https://img.shields.io/npm/v/nervure.svg?label=nervure&color=2a9d8f" alt="nervure on npm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2a9d8f.svg" alt="MIT license"></a>
 </p>
 
@@ -25,12 +26,13 @@
 
 | Package | What it gives | Install |
 |---|---|---|
-| [`nervure`](https://www.npmjs.com/package/nervure) | Charts, maps and diagrams in plain SVG, for JavaScript, React, Vue, Svelte, Angular and HTML ([docs](https://nervurejs.github.io/charts/)) | `npm install nervure` |
+| [`@nervure/chart`](https://www.npmjs.com/package/@nervure/chart) | Charts, maps and diagrams in plain SVG, for JavaScript, React, Vue, Svelte, Angular and HTML ([docs](https://nervurejs.github.io/charts/)) | `npm install @nervure/chart` |
 | [`@nervure/icons`](https://www.npmjs.com/package/@nervure/icons) | 846 animated SVG icons drawn by hand, mono, two colours or four tints of their own, each with its page, for HTML, web components, React and Vue ([gallery](https://nervurejs.github.io/icons/), [guide](https://nervurejs.github.io/icons/guide)) | `npm install @nervure/icons` |
 | [`nervure/symfony`](https://packagist.org/packages/nervure/symfony) | Symfony UX bundle: Twig component and function, Stimulus, Turbo, Live Components ([guide](https://nervurejs.github.io/guide/symfony-laravel#symfony-nervure-symfony), [source](https://github.com/nervurejs/symfony)) | `composer require nervure/symfony` |
 | [`nervure/laravel`](https://packagist.org/packages/nervure/laravel) | Blade component and directive, Livewire ([guide](https://nervurejs.github.io/guide/symfony-laravel#laravel-nervure-laravel), [source](https://github.com/nervurejs/laravel)) | `composer require nervure/laravel` |
+| [`nervure`](https://www.npmjs.com/package/nervure) | The whole JavaScript family in one package: `nervure` is `@nervure/chart`, `nervure/icons` is `@nervure/icons`, `npx -y nervure` the MCP server ([details](https://nervurejs.github.io/guide/install#the-whole-family-nervure)) | `npm install nervure` |
 
-Each one installs on its own and has no dependency. The icons:
+Each one installs on its own and has no dependency (`nervure` only brings the two others). Projects that import from `nervure` keep working: since 0.15 the charts are published as `@nervure/chart`, and `nervure` re-exports them. The icons:
 
 ```html
 <script type="module">
@@ -49,24 +51,26 @@ import { Icon } from '@nervure/icons/react'; // or { NvIcon } from '@nervure/ico
 ## Install
 
 ```bash
-npm install nervure
-yarn add nervure
-pnpm add nervure
-bun add nervure
-deno add npm:nervure
+npm install @nervure/chart
+yarn add @nervure/chart
+pnpm add @nervure/chart
+bun add @nervure/chart
+deno add npm:@nervure/chart
 ```
+
+Or the whole family, charts and icons, in one package: `npm install nervure` (`import { createChart } from 'nervure'` keeps working).
 
 Or one script tag:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/nervure@0.14"></script>
-<script src="https://unpkg.com/nervure@0.14"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nervure/chart@0.15"></script>
+<script src="https://unpkg.com/@nervure/chart@0.15"></script>
 ```
 
 ## Use
 
 ```ts
-import { createChart } from 'nervure';
+import { createChart } from '@nervure/chart';
 
 const chart = createChart(document.querySelector('#chart'), {
   type: 'xy',
@@ -84,15 +88,15 @@ The element needs a height; the chart follows its size.
 | Framework | Import |
 |---|---|
 | JavaScript, TypeScript | `nervure` |
-| React, Next.js, Remix, Gatsby | `nervure/react` |
-| Vue 3, Nuxt | `nervure/vue` |
-| Svelte, SvelteKit | `nervure/svelte` |
-| Angular, Solid, Astro, Lit, plain HTML | `nervure/element`: `<nervure-chart>` |
-| Symfony UX and Turbo, Rails, Laravel | `nervure/stimulus`, or `<nervure-chart>` |
-| Live data | `nervure/live`, and `nervure/server` on your server |
-| Dashboards | `nervure/dashboard` |
-| Maps | `nervure/maps` |
-| Mermaid text | `nervure/mermaid`: `fromMermaid(text)` gives a spec ([guide](https://nervurejs.github.io/guide/mermaid)) |
+| React, Next.js, Remix, Gatsby | `@nervure/chart/react` |
+| Vue 3, Nuxt | `@nervure/chart/vue` |
+| Svelte, SvelteKit | `@nervure/chart/svelte` |
+| Angular, Solid, Astro, Lit, plain HTML | `@nervure/chart/element`: `<nervure-chart>` |
+| Symfony UX and Turbo, Rails, Laravel | `@nervure/chart/stimulus`, or `<nervure-chart>` |
+| Live data | `@nervure/chart/live`, and `@nervure/chart/server` on your server |
+| Dashboards | `@nervure/chart/dashboard` |
+| Maps | `@nervure/chart/maps` |
+| Mermaid text | `@nervure/chart/mermaid`: `fromMermaid(text)` gives a spec ([guide](https://nervurejs.github.io/guide/mermaid)) |
 
 Guides: [frameworks](https://nervurejs.github.io/guide/frameworks), [Symfony and Laravel](https://nervurejs.github.io/guide/symfony-laravel), [CDN](https://nervurejs.github.io/guide/cdn).
 
@@ -156,7 +160,7 @@ Every mark is plain SVG, and what your stylesheet changes is kept in exports. `t
 ## Figures
 
 ```ts
-import { createFigure } from 'nervure/figure';
+import { createFigure } from '@nervure/chart/figure';
 
 createFigure(host, {
   value: 1284500,
@@ -170,19 +174,19 @@ Any chart takes the same `format`. [More](https://nervurejs.github.io/guide/figu
 ## Live data
 
 ```ts
-import { append, live, poll } from 'nervure/live';
+import { append, live, poll } from '@nervure/chart/live';
 
 live(chart, spec, poll('/api/price', { every: 1000 }), {
   apply: (data, previous) => append(previous, data.time, { Price: data.price }, 60),
 });
 ```
 
-`events` reads server-sent events and `socket` a WebSocket. Retries, hidden tabs and bursts are handled. `nervure/server` streams from your own server.
+`events` reads server-sent events and `socket` a WebSocket. Retries, hidden tabs and bursts are handled. `@nervure/chart/server` streams from your own server.
 
 ## Maps
 
 ```ts
-import { loadMap } from 'nervure/maps';
+import { loadMap } from '@nervure/chart/maps';
 
 createChart(host, { type: 'map', geo: await loadMap('countries/tn'), values: { 'TN-11': 1056 }, legend: true, zoom: true });
 ```
@@ -192,7 +196,7 @@ World, continents, regions of every country, French departments and municipaliti
 ## Dashboards
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
+import { createDashboard } from '@nervure/chart/dashboard';
 
 createDashboard(host, { link: true, editable: true, items: [
   { id: 'revenue', title: 'Revenue', width: 8, spec: revenue },
@@ -231,16 +235,16 @@ You only ship what you draw.
 
 ```ts
 // Pick your charts
-import { createChart, registerChart } from 'nervure/core';
-import { pie } from 'nervure/charts/basic/pie';
+import { createChart, registerChart } from '@nervure/chart/core';
+import { pie } from '@nervure/chart/charts/basic/pie';
 registerChart('pie', pie);
 
 // Or fetch each type the first time it is drawn: 12 kB at the start
-import { createChart } from 'nervure/lazy';
+import { createChart } from '@nervure/chart/lazy';
 const chart = await createChart(host, spec);
 ```
 
-In a framework, `nervure/react/core`, `nervure/vue/core` and `nervure/svelte/core` come without any chart. Measure again with `npm run bench`.
+In a framework, `@nervure/chart/react/core`, `@nervure/chart/vue/core` and `@nervure/chart/svelte/core` come without any chart. Measure again with `npm run bench`.
 
 ## Limits
 

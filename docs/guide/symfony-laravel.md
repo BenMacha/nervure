@@ -14,7 +14,7 @@ PHP 8.2+, Symfony 6.4, 7 or 8, AssetMapper or Webpack Encore.
 composer require nervure/symfony
 ```
 
-Symfony Flex enables the bundle, adds its Stimulus controller to `assets/controllers.json` and, with AssetMapper, adds `nervure` to `importmap.php`. Without Flex: add `BenMacha\UxNervure\NervureBundle::class => ['all' => true]` to `config/bundles.php`, run `php bin/console importmap:require nervure`, and enable `"@nervure/symfony": { "chart": { "enabled": true, "fetch": "eager" } }` in `assets/controllers.json`. With Webpack Encore, `npm install nervure` as well.
+Symfony Flex enables the bundle, adds its Stimulus controller to `assets/controllers.json` and, with AssetMapper, adds `@nervure/chart` to `importmap.php` (since 0.15; an `importmap.php` that still names `nervure` keeps working). Without Flex: add `BenMacha\UxNervure\NervureBundle::class => ['all' => true]` to `config/bundles.php`, run `php bin/console importmap:require @nervure/chart`, and enable `"@nervure/symfony": { "chart": { "enabled": true, "fetch": "eager" } }` in `assets/controllers.json`. With Webpack Encore, `npm install @nervure/chart` as well.
 
 ### Configure
 
@@ -129,7 +129,7 @@ document.addEventListener('nervure--symfony--chart:connect', (event) => {
 For a chart that moves with your data:
 
 ```js
-import { append, events, live } from 'nervure/live';
+import { append, events, live } from '@nervure/chart/live';
 
 document.addEventListener('nervure--symfony--chart:connect', ({ detail: { chart } }) => {
   live(chart, spec, events('https://example.com/.well-known/mercure?topic=prices'), {
@@ -159,8 +159,8 @@ return [
     'zoom' => false,
     'height' => 300,
     'assets' => env('NERVURE_ASSETS', 'cdn'), // cdn or vite
-    'version' => '0.14.0',   // nervure version loaded from the CDN
-    'cdn' => 'https://cdn.jsdelivr.net/npm/nervure@{version}/cdn/nervure.min.js',
+    'version' => '0.15.0',   // @nervure/chart version loaded from the CDN
+    'cdn' => 'https://cdn.jsdelivr.net/npm/@nervure/chart@{version}/cdn/nervure.min.js',
 ];
 ```
 
@@ -172,11 +172,11 @@ From the CDN, at the version pinned in the configuration, once in the layout:
 @nervureScripts
 ```
 
-With Vite, set `NERVURE_ASSETS=vite`, `npm install nervure`, and:
+With Vite, set `NERVURE_ASSETS=vite`, `npm install @nervure/chart`, and:
 
 ```js
 // resources/js/app.js
-import 'nervure/element';
+import '@nervure/chart/element';
 import '../../vendor/nervure/laravel/resources/js/nervure-blade.js';
 ```
 
@@ -240,12 +240,12 @@ The `<nervure-chart>` web component needs no build tool and follows Turbo and Li
 ### Symfony
 
 ```bash
-php bin/console importmap:require nervure/element
+php bin/console importmap:require @nervure/chart/element
 ```
 
 ```js
 // assets/app.js
-import 'nervure/element';
+import '@nervure/chart/element';
 ```
 
 ```twig
@@ -257,7 +257,7 @@ Your own Stimulus controller, with Webpack Encore or AssetMapper:
 ```js
 // assets/controllers/chart_controller.js
 import { Controller } from '@hotwired/stimulus';
-import { chartController } from 'nervure/stimulus';
+import { chartController } from '@nervure/chart/stimulus';
 
 export default chartController(Controller);
 ```
@@ -272,7 +272,7 @@ It draws again when its value changes, and dispatches `chart:ready` with the cha
 
 ```js
 // resources/js/app.js
-import 'nervure/element';
+import '@nervure/chart/element';
 ```
 
 ```blade

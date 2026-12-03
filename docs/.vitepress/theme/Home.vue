@@ -11,11 +11,16 @@ import Sample from './Sample.vue';
 import Signature from './Signature.vue';
 import Squares from './Squares.vue';
 import HeroLeaf from './HeroLeaf.vue';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
+import { iconNames, injectStyles } from '@nervure/icons';
+import { NvIcon } from '@nervure/icons/vue';
 
 const wall: [kind: string, w: number, h: number][] = [['candlestick', 7, 2], ['sunburst', 5, 2], ['pipeline', 5, 2], ['stream', 7, 2], ['chord', 4, 2], ['bars3d', 4, 2], ['flowchart', 4, 2], ['bump', 6, 2], ['hexmap', 6, 2]];
 const titleOf = (kind: string) => catalog.find((e) => e.kind === kind)!;
 const copied = ref(false); const command = 'npm install nervure';
+// A strip of icons under the title, in colour, each with its own motion
+const strip = ['bell', 'heart', 'cloud-sync', 'server', 'terminal', 'house', 'key', 'rocket', 'chart-line', 'wallet', 'sun', 'bicycle', 'stethoscope', 'map-pin', 'calendar', 'sparkles'].filter((n) => (iconNames as readonly string[]).includes(n));
+onMounted(() => injectStyles(document));
 async function copy() { await navigator.clipboard.writeText(command); copied.value = true; setTimeout(() => { copied.value = false; }, 1500); }
 const frameworks = ['React', 'Next.js', 'Vue', 'Nuxt', 'Svelte', 'SvelteKit', 'Angular', 'Solid', 'Astro', 'Remix', 'Symfony UX', 'Turbo', 'Laravel', 'Livewire', 'Rails', 'plain HTML'];
 const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === name)!.gzip / 1024);
@@ -28,15 +33,27 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
       <HeroLeaf />
       <div class="hero-in">
         <Signature class="hero-name" />
-        <h1>JavaScript charts, maps and diagrams in plain SVG</h1>
-        <p>Give it an object, it draws. {{ catalog.length }} kinds of charts, live data, dashboards and exports, without any dependency.</p>
+        <h1>Charts, icons and diagrams in plain SVG</h1>
+        <p>One family, no dependency: {{ catalog.length }} kinds of charts, maps and dashboards, {{ iconNames.length }} animated icons in one, two or many colours, and packages for Symfony and Laravel.</p>
         <div class="hero-go">
           <a class="nv-button" :href="withBase('/charts/')">See the charts</a>
+          <a class="nv-button" :href="withBase('/icons/')">See the icons</a>
           <a class="nv-button nv-button-plain" :href="withBase('/editor')">Open the editor</a>
           <button type="button" class="hero-npm" @click="copy"><code>{{ command }}</code> <span>{{ copied ? 'copied' : 'copy' }}</span></button>
         </div>
       </div>
     </section>
+
+    <section class="nv-wide strip" aria-labelledby="strip">
+      <h2 id="strip">{{ iconNames.length }} animated icons</h2>
+      <p>Drawn by hand, mono, two-tone or in colour, each with a motion of its own. For HTML, React and Vue: <code>npm install @nervure/icons</code>.</p>
+      <div class="strip-row">
+        <a v-for="n in strip" :key="n" :href="withBase(`/icons/${n}`)" :title="n" class="nv-icon-trigger"><NvIcon :name="n" :size="40" variant="color" animate="loop" /></a>
+      </div>
+      <p><a :href="withBase('/icons/')">Every icon</a> · <a :href="withBase('/icons/guide')">Guide</a> · <a :href="withBase('/icons/compare/')">Compared with other icon sets</a></p>
+    </section>
+
+    <Family />
 
     <section class="nv-wide wall" aria-labelledby="wall">
       <div class="wall-head"><h2 id="wall">Drawn on this page, right now</h2><Note to="down">hover, click the legends</Note></div>
@@ -45,8 +62,6 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
       </div>
       <p class="wall-more"><template v-for="(g, i) in groups" :key="g.id"><a :href="withBase(`/charts/#${g.id}`)">{{ g.name }} <sup>{{ g.entries.length }}</sup></a>{{ i < groups.length - 1 ? ', ' : '' }}</template></p>
     </section>
-
-    <Family />
 
     <section class="live"><div class="nv-wide live-in">
       <div><h2>Follows your data</h2><p>Call an API every second, or listen to a stream. When the server goes away nervure waits, tries again, and draws only the last message.</p><p><a :href="withBase('/guide/live')">Live data guide</a></p><Note to="right">made up in your browser</Note></div>
@@ -89,6 +104,9 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
 .hero .nv-button:not(.nv-button-plain) { background: var(--pollen); color: #1c1a10 !important; }
 .hero-npm { display: inline-flex; gap: 14px; padding: 10px 16px; border-radius: 6px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 14px; }
 .hero-npm span { color: var(--pollen); font-family: 'Caveat', cursive; font-weight: 700; font-size: 21px; }
+.strip { padding-top: 56px; }
+.strip-row { display: flex; flex-wrap: wrap; gap: 18px 26px; margin: 18px 0 14px; }
+.strip-row a { display: inline-flex; color: var(--vp-c-text-1); }
 .wall { padding-top: 72px; padding-bottom: 72px; }
 .wall-head { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: flex-end; margin-bottom: 26px; }
 .wall-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 34px; }

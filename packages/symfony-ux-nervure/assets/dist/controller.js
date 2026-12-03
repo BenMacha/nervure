@@ -1,5 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
-import { createChart } from 'nervure';
+import { createChart } from '@nervure/chart';
 
 /**
  * Draws a nervure chart with the `spec` and `options` values, and draws it again when they change:

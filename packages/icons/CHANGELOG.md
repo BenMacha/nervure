@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may rename an icon or an option.
 
+## 0.2.1 - 2026-12-03
+
+### Fixed
+- `injectStyles()` (and `icon()` with an animation) no longer throws when the document comes from another realm, as under jsdom in tests (Vitest, Jest) or from an iframe: the document is told by its node type instead of `instanceof Document`.
+
 ## 0.2.0 - 2026-12-03
 
 ### Added

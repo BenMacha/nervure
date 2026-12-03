@@ -7,7 +7,7 @@ description: 'Clicks and hovers on the marks of a nervure chart: bars, slices, p
 `onClick` and `onHover` tell you which mark the reader points at: a bar, a slice, a point, a cell, a category of a line.
 
 ```ts
-import { createChart } from 'nervure';
+import { createChart } from '@nervure/chart';
 
 createChart(host, spec, {
   onClick: (p) => openDetails(p.series, p.label, p.value),

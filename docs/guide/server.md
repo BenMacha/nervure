@@ -11,7 +11,7 @@ description: Stream data to nervure charts from Next.js, Nuxt, SvelteKit, Hono, 
 ```ts
 // app/api/cpu/route.ts
 import os from 'node:os';
-import { eventStream } from 'nervure/server';
+import { eventStream } from '@nervure/chart/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -63,10 +63,10 @@ PHP, Python, Go or any other language: send `text/event-stream` with one `data: 
 
 ## SVG on the server
 
-`nervure/render` draws a chart without a browser and returns a standalone SVG string. It runs in Node, Deno, Bun and edge workers, with no dependency: a small document of its own stands in for the DOM while the chart is drawn, then goes away.
+`@nervure/chart/render` draws a chart without a browser and returns a standalone SVG string. It runs in Node, Deno, Bun and edge workers, with no dependency: a small document of its own stands in for the DOM while the chart is drawn, then goes away.
 
 ```ts
-import { renderToSVG, toMarkdown } from 'nervure/render';
+import { renderToSVG, toMarkdown } from '@nervure/chart/render';
 
 const svg = renderToSVG(
   { type: 'xy', title: 'Orders', categories: ['Jan', 'Feb', 'Mar'], series: [{ name: 'Orders', kind: 'bar', data: [120, 180, 150] }] },
@@ -90,7 +90,7 @@ Every chart type renders, maps included when you pass their GeoJSON or TopoJSON.
 ```js
 // charts.mjs: writes one file for each chart of the report
 import { writeFileSync } from 'node:fs';
-import { renderToSVG } from 'nervure/render';
+import { renderToSVG } from '@nervure/chart/render';
 
 for (const [name, spec] of Object.entries(report)) writeFileSync(`out/${name}.svg`, renderToSVG(spec, { width: 800, height: 400 }));
 ```
@@ -102,7 +102,7 @@ PHP, Python or Ruby call a small Node service that turns a spec into an SVG. Kee
 ```js
 // chart-service.mjs: node chart-service.mjs
 import { createServer } from 'node:http';
-import { renderToSVG } from 'nervure/render';
+import { renderToSVG } from '@nervure/chart/render';
 
 createServer(async (request, response) => {
   let body = '';

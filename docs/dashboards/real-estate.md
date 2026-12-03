@@ -13,10 +13,16 @@ Fees, sales, a building floor by floor, the plan of a flat and the top advisers.
 ## Code
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
-import { template } from 'nervure/templates';
+import { createDashboard } from '@nervure/chart/dashboard';
+import { template } from '@nervure/chart/templates';
+import { icon, type IconName } from '@nervure/icons'; // optional: npm install @nervure/icons
 
-const board = createDashboard(host, { items: template('real-estate'), link: true, editable: true });
+const board = createDashboard(host, {
+  items: template('real-estate'), // each card carries the name of its icon
+  link: true,
+  editable: true,
+  icon: (name) => icon(name as IconName, { animate: 'load' }),
+});
 
 // Then your own figures, card by card; order() gives their names
 board.update(board.order()[0], { type: 'kpi', label: 'This year', value: 1284500 });

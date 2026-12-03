@@ -31,7 +31,7 @@ describe.runIf(existsSync('mcp/data.json'))('MCP server', async () => {
   it('finds charts, fields, code, guides and maps', () => {
     expect(text('find_chart', { need: 'stock price' })).toContain('candlestick');
     expect(text('get_chart', { chart: 'sankey' })).toContain('links');
-    expect(text('get_framework', { framework: 'vue' })).toContain('nervure/vue');
+    expect(text('get_framework', { framework: 'vue' })).toContain('@nervure/chart/vue');
     expect(text('get_guide', { topic: 'live' })).toContain('poll');
     expect(text('find_map', { place: 'تونس' })).toContain('countries/tn');
     expect(text('find_map', { place: 'palestine' })).toContain('countries/ps');

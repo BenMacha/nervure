@@ -1,7 +1,7 @@
 import type { Base, Item, LegendOptions } from '../types.ts';
 import type { FeatureCollection, Topology } from './map.ts';
 
-/** What every chart of the 3D family takes (`import 'nervure/3d'`, or cdn/nervure.3d.min.js after nervure.min.js). */
+/** What every chart of the 3D family takes (`import '@nervure/chart/3d'`, or cdn/nervure.3d.min.js after nervure.min.js). */
 export interface Base3D extends Base {
   /** Where the eye stands, in degrees: `azimuth` turns around the vertical axis, `elevation` rises from the floor (0) to straight above (90). */
   view?: { azimuth?: number; elevation?: number };

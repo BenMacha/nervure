@@ -2,7 +2,7 @@ import type { Base, LegendOptions } from '../types.ts';
 import type { Base3D } from './3d.ts';
 
 // Theme charts of everyday life: transport, cars, real estate, financing, crypto, money and products.
-// `import 'nervure/themes'`, or cdn/nervure.themes.min.js after nervure.min.js. The rules they draw (classes,
+// `import '@nervure/chart/themes'`, or cdn/nervure.themes.min.js after nervure.min.js. The rules they draw (classes,
 // ratios, reference prices) are examples to read a picture by, not financial, legal or technical advice.
 
 // Transport

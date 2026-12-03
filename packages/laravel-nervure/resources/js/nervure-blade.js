@@ -5,7 +5,7 @@
  * Livewire morphs the wrapper (its data-nervure-spec changes) and leaves the drawing alone: this script
  * passes the new spec to the chart, which draws it again. It works the same with Turbo or any morphing.
  *
- * With Vite: import 'nervure/element'; import '../../vendor/nervure/laravel/resources/js/nervure-blade.js';
+ * With Vite: import '@nervure/chart/element'; import '../../vendor/nervure/laravel/resources/js/nervure-blade.js';
  */
 (function () {
   if (typeof window === 'undefined' || window.__nervureBlade) return;

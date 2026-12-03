@@ -5,7 +5,7 @@ description: Draw a first chart with nervure in a few lines.
 # First chart
 
 ```ts
-import { createChart } from 'nervure';
+import { createChart } from '@nervure/chart';
 
 const chart = createChart(document.querySelector('#chart')!, {
   type: 'xy',

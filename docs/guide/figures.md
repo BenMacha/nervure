@@ -12,7 +12,7 @@ A figure counts, stops exactly where you said, and compares itself.
 ## In the text of a page
 
 ```ts
-import { createFigure } from 'nervure/figure';
+import { createFigure } from '@nervure/chart/figure';
 
 const sales = createFigure(host, {
   value: 1284500,
@@ -34,7 +34,7 @@ sales.update({ value: 1310000 });  // counts from the figure shown
 ```
 
 ```tsx
-import { Figure } from 'nervure/react';
+import { Figure } from '@nervure/chart/react';
 
 <Figure value={sales} format={{ currency: 'EUR', compact: true }} compare={{ value: lastYear, label: 'last year' }} />
 ```
@@ -70,7 +70,7 @@ createChart(host, { ...spec, format: { currency: 'TND' }, axes: [{ format: { com
 | `locale: 'fr'` | another language than the chart |
 
 ```ts
-import { formatter } from 'nervure';
+import { formatter } from '@nervure/chart';
 
 const euros = formatter({ currency: 'EUR', compact: true }, 'fr');
 euros(12400);  // 12,4 k €

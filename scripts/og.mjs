@@ -70,6 +70,7 @@ const squares = Array.from({ length: 12 * 22 }, (_, i) => {
   const rib = Math.abs(y - 12 * (0.85 - (x / 22) * 0.7));
   return `<rect x="${x * 55 + 2}" y="${y * 53 + 2}" width="50" height="48" rx="4" fill="#3fb8a8" opacity="${(0.05 + Math.max(0, 0.16 - rib * 0.03)).toFixed(2)}"/>`;
 }).join('');
+// `spec` is a chart, or markup ready to place in the white frame
 const page = (title, text, spec) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Atkinson Hyperlegible"><rect width="1200" height="630" fill="#0c3b34"/>${squares}<g transform="translate(56 34) scale(.5)" fill="none" stroke-linecap="round"><path d="${tail}" stroke="#edb73b" stroke-width="6"/><path d="${word}" stroke="#fff" stroke-width="8"/></g>${wrap(
     title,
@@ -84,7 +85,7 @@ const page = (title, text, spec) =>
     )
     .join(
       '',
-    )}<text x="56" y="586" font-size="24" fill="#edb73b">nervurejs.github.io</text><rect x="580" y="60" width="570" height="510" rx="14" fill="#fff"/><svg x="612" y="92" width="506" height="446" viewBox="0 0 506 446">${draw(spec, 506, 446)}</svg></svg>`;
+    )}<text x="56" y="586" font-size="24" fill="#edb73b">nervurejs.github.io</text><rect x="580" y="60" width="570" height="510" rx="14" fill="#fff"/><svg x="612" y="92" width="506" height="446" viewBox="0 0 506 446">${typeof spec === 'string' ? spec : draw(spec, 506, 446)}</svg></svg>`;
 const save = (name, svg) =>
   writeFileSync(
     `${out}/${name}.png`,
@@ -112,4 +113,63 @@ save(
     sample('candlestick', 4),
   ),
 );
-console.log(`${catalog.length + 2} images`);
+
+// One image by section of the site
+const iconsBundle = await build({
+  entryPoints: ['packages/icons/src/index.ts'],
+  bundle: true,
+  format: 'esm',
+  write: false,
+});
+const { iconSvg } = await import(
+  `data:text/javascript;base64,${Buffer.from(iconsBundle.outputFiles[0].contents).toString('base64')}`
+);
+const shown = [
+  'bell',
+  'heart',
+  'chart-pie',
+  'rocket',
+  'house',
+  'truck',
+  'coffee',
+  'trophy',
+  'sun',
+  'cloud',
+  'lock',
+  'map',
+  'camera',
+  'music',
+  'leaf',
+  'gift',
+  'calendar',
+  'users',
+  'mail',
+  'star',
+];
+const grid = shown
+  .map((name, i) =>
+    iconSvg(name, { size: 72, color: '#0c3b34' }).replace(
+      '<svg ',
+      `<svg x="${(i % 5) * 104 + 9}" y="${Math.floor(i / 5) * 108 + 7}" `,
+    ),
+  )
+  .join('');
+const sections = [
+  ['icons', 'Animated icons in SVG', '846 icons drawn by hand, for HTML, React and Vue.', grid],
+  [
+    'dashboards',
+    'Dashboard templates',
+    'Real estate, restaurants, sport, health, business, finance and more.',
+    sample('mixed', 4),
+  ],
+  ['guide', 'The nervure guide', 'Install, frameworks, colours, animation, live data and export.', sample('radar', 4)],
+  ['compare', 'nervure compared', 'With Chart.js, ECharts, ApexCharts, Highcharts and Recharts.', sample('ranking', 4)],
+  [
+    'ai',
+    'Charts from AI assistants',
+    'An MCP server, a skill and a plugin for Claude, ChatGPT and others.',
+    sample('network', 4),
+  ],
+];
+for (const [name, title, text, spec] of sections) save(name, page(title, text, spec));
+console.log(`${catalog.length + 2 + sections.length} images`);

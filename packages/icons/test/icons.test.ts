@@ -10,6 +10,7 @@ import {
   icons,
   iconSvg,
   iconTree,
+  injectStyles,
   play,
   resolveIcon,
   toMarkup,
@@ -263,5 +264,25 @@ describe('Vue', () => {
     expect(svg.getAttribute('data-variant')).toBe('duo');
     expect(svg.getAttribute('aria-label')).toBe('Like');
     expect(svg.querySelector('.nvi-beat')).not.toBeNull();
+  });
+});
+
+describe('injectStyles', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('adds the stylesheet to a document from another realm (jsdom, iframe)', () => {
+    // A `Document` of this realm that the document is not an instance of, as under jsdom or from an iframe
+    vi.stubGlobal('Document', Object.create(null) as object);
+    const doc = document.implementation.createHTMLDocument('other');
+    expect(() => injectStyles(doc)).not.toThrow();
+    expect(doc.head.querySelector('style')?.textContent).toBe(iconCss);
+  });
+
+  it('adds it to a shadow root, once', () => {
+    const host = document.createElement('div');
+    const root = host.attachShadow({ mode: 'open' });
+    injectStyles(root);
+    injectStyles(root);
+    expect(root.querySelectorAll('style')).toHaveLength(1);
   });
 });

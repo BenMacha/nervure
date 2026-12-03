@@ -13,8 +13,8 @@ Theme charts are made for one domain: they know its words, its usual scales and 
 They are a separate entry, so they do not grow the main file:
 
 ```ts
-import { createChart } from 'nervure';
-import 'nervure/themes'; // registers the theme types
+import { createChart } from '@nervure/chart';
+import '@nervure/chart/themes'; // registers the theme types
 
 createChart(host, { type: 'amortization', amount: 250000, rate: 3.4, years: 20 });
 createChart(other, { type: 'barometer', value: 1013.2, previous: 1009.8 });
@@ -27,7 +27,7 @@ In a page without a bundler, load the browser file after the main one:
 <script src="https://cdn.jsdelivr.net/npm/nervure/cdn/nervure.themes.min.js"></script>
 ```
 
-`nervure/lazy` knows them too: `createChart` from `nervure/lazy` fetches the code of a theme type the first time it is drawn.
+`@nervure/chart/lazy` knows them too: `createChart` from `@nervure/chart/lazy` fetches the code of a theme type the first time it is drawn.
 
 ::: warning Examples, not advice
 Some charts draw a rule of their domain: a debt ratio limit (35 % by default, a common French rule), a reference price before a promotion (the lowest of the 30 days before, as European rules ask), a supply schedule with halvings. They are there to read a picture by. They are not financial, legal or technical advice, and every one of them can be changed in the spec.

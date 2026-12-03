@@ -6,10 +6,10 @@ license: MIT
 
 # nervure
 
-One object in, one SVG out. Install with `npm install nervure`.
+One object in, one SVG out. Install with `npm install @nervure/chart`.
 
 ```ts
-import { createChart } from 'nervure';
+import { createChart } from '@nervure/chart';
 
 const chart = createChart(host, {
   type: 'xy',
@@ -24,13 +24,13 @@ The host element must have a height.
 
 1. Choose the type from what the reader must see: trend → `xy` line; amounts → `xy` bar; shares → `pie`, `treemap`; prices → `candlestick`; flow → `sankey`; steps → `funnel`; goal → `gauge`, `bullet`; distribution → `histogram`, `boxplot`; places → `map`; process → `flowchart`; team → `orgchart`.
 2. Read its fields before you write: the `nervure` MCP server (`get_chart`), or https://nervurejs.github.io/charts/, or `node_modules/nervure/dist/specs/*.d.ts`. Never invent a field.
-3. Use the adapter of the project: `nervure/react`, `nervure/vue`, `nervure/svelte`, `nervure/element` (Angular, HTML, Symfony, Laravel), `nervure/stimulus`.
+3. Use the adapter of the project: `@nervure/chart/react`, `@nervure/chart/vue`, `@nervure/chart/svelte`, `@nervure/chart/element` (Angular, HTML, Symfony, Laravel), `@nervure/chart/stimulus`.
 4. Keep the spec stable between renders (`useMemo`, `computed`): a new object draws again.
-5. Small bundle: `nervure/core` with `registerChart`, or `nervure/lazy`.
+5. Small bundle: `@nervure/chart/core` with `registerChart`, or `@nervure/chart/lazy`.
 
 ## Types
 
-xy, pie, radar, gauge, scatter, heatmap, timeline, treemap, pack, funnel, waterfall, tree, candlestick, ohlc, heikinashi, renko, violin, beeswarm, ridgeline, histogram, errorbar, boxplot, hexbin, lollipop, dumbbell, bullet, slope, bump, pareto, likert, population, marimekko, pictogram, waffle, progress, bars3d, stream, horizon, parallel, kpi, rose, radialbar, polar, chord, liquid, thermometer, speedometer, venn, sankey, arc, network, pipeline, tunnel, sunburst, icicle, dendrogram, flowchart, orgchart, mindmap, sequence, er, quadrant, fishbone, cycle, triangle, steps, events, hexmap, ternary, calendar, punchcard, wordcloud, triangles, pitch, circuit, barrace, ranking, podium, bracket, body, organ, ecg, floorplan, building, tables, parliament, map; with `nervure/3d` (or `cdn/nervure.3d.min.js`): pie3d, donut3d, columns3d, stacked3d, ribbon3d, surface3d, scatter3d, pyramid3d, funnel3d, map3d, bubbles3d, area3d, line3d, histogram3d, waterfall3d, gauge3d, cylinder3d, cone3d, polar3d, heatmap3d, globe3d, building3d, treemap3d, flow3d, radar3d, progress3d, pictorial3d, candles3d, timeline3d, wall3d; with `nervure/themes` (or `cdn/nervure.themes.min.js`): meteogram, windrose, sunpath, barometer, treerings, riverlevel, airquality, species, loadcurve, genmix, plantboard, powermeter, tariffclock, reactor, doserate, reactorfleet, crudespread, tankfarm, refinery, gasstorage, degreedays, delays, modeshare, journeys, carcluster, evcharge, carservice, priceladder, yieldgrid, lots3d, amortization, debtratio, borrowing, halving, volcone, wallet, compound, envelopes, fxboard, specmatrix, ratings, pricetrack, stocklevel.
+xy, pie, radar, gauge, scatter, heatmap, timeline, treemap, pack, funnel, waterfall, tree, candlestick, ohlc, heikinashi, renko, violin, beeswarm, ridgeline, histogram, errorbar, boxplot, hexbin, lollipop, dumbbell, bullet, slope, bump, pareto, likert, population, marimekko, pictogram, waffle, progress, bars3d, stream, horizon, parallel, kpi, rose, radialbar, polar, chord, liquid, thermometer, speedometer, venn, sankey, arc, network, pipeline, tunnel, sunburst, icicle, dendrogram, flowchart, orgchart, mindmap, sequence, er, quadrant, fishbone, cycle, triangle, steps, events, hexmap, ternary, calendar, punchcard, wordcloud, triangles, pitch, circuit, barrace, ranking, podium, bracket, body, organ, ecg, floorplan, building, tables, parliament, map; with `@nervure/chart/3d` (or `cdn/nervure.3d.min.js`): pie3d, donut3d, columns3d, stacked3d, ribbon3d, surface3d, scatter3d, pyramid3d, funnel3d, map3d, bubbles3d, area3d, line3d, histogram3d, waterfall3d, gauge3d, cylinder3d, cone3d, polar3d, heatmap3d, globe3d, building3d, treemap3d, flow3d, radar3d, progress3d, pictorial3d, candles3d, timeline3d, wall3d; with `@nervure/chart/themes` (or `cdn/nervure.themes.min.js`): meteogram, windrose, sunpath, barometer, treerings, riverlevel, airquality, species, loadcurve, genmix, plantboard, powermeter, tariffclock, reactor, doserate, reactorfleet, crudespread, tankfarm, refinery, gasstorage, degreedays, delays, modeshare, journeys, carcluster, evcharge, carservice, priceladder, yieldgrid, lots3d, amortization, debtratio, borrowing, halving, volcone, wallet, compound, envelopes, fxboard, specmatrix, ratings, pricetrack, stocklevel.
 
 ## Often needed
 
@@ -43,17 +43,17 @@ chart.update(next); chart.setPalette([...]); chart.download('png'); chart.destro
 ```
 
 ```ts
-import { append, live, poll } from 'nervure/live';
+import { append, live, poll } from '@nervure/chart/live';
 live(chart, spec, poll('/api/price', { every: 1000 }), { apply: (d, previous) => append(previous, d.time, { Price: d.price }, 60) });
 ```
 
 ```ts
-import { loadMap } from 'nervure/maps';
+import { loadMap } from '@nervure/chart/maps';
 createChart(host, { type: 'map', geo: await loadMap('countries/tn'), values: { 'TN-11': 1056 }, legend: true });
 ```
 
 ```ts
-import { createFigure } from 'nervure/figure';
+import { createFigure } from '@nervure/chart/figure';
 createFigure(host, { value: 1284500, format: { currency: 'EUR', compact: true }, compare: { value: 1100000, label: 'last year' } });
 ```
 

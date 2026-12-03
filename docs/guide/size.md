@@ -11,9 +11,9 @@ You ship what you draw. nervure has no dependency, and each chart is a module of
 ## Pick your charts
 
 ```ts
-import { createChart, registerChart } from 'nervure/core';
-import { pie } from 'nervure/charts/basic/pie';
-import { xy } from 'nervure/charts/basic/xy/index';
+import { createChart, registerChart } from '@nervure/chart/core';
+import { pie } from '@nervure/chart/charts/basic/pie';
+import { xy } from '@nervure/chart/charts/basic/xy/index';
 
 registerChart('pie', pie);
 registerChart('xy', xy);
@@ -24,7 +24,7 @@ The rest never enters your bundle. The [source folder](https://github.com/nervur
 ## Load when drawn
 
 ```ts
-import { createChart, load } from 'nervure/lazy';
+import { createChart, load } from '@nervure/chart/lazy';
 
 const chart = await createChart(host, spec);  // fetches the code of its type, once
 await load('sankey', 'map');                  // ahead of time
@@ -34,12 +34,12 @@ Vite, webpack, Rollup, esbuild and Parcel make a small file of each type. Before
 
 ## In a framework
 
-`nervure/react`, `nervure/vue` and `nervure/svelte` hold every chart. `nervure/react/core`, `nervure/vue/core` and `nervure/svelte/core` hold none: register those you draw.
+`@nervure/chart/react`, `@nervure/chart/vue` and `@nervure/chart/svelte` hold every chart. `@nervure/chart/react/core`, `@nervure/chart/vue/core` and `@nervure/chart/svelte/core` hold none: register those you draw.
 
 ```tsx
-import { registerChart } from 'nervure/core';
-import { gauge } from 'nervure/charts/basic/gauge';
-import { Chart } from 'nervure/react/core';
+import { registerChart } from '@nervure/chart/core';
+import { gauge } from '@nervure/chart/charts/basic/gauge';
+import { Chart } from '@nervure/chart/react/core';
 
 registerChart('gauge', gauge);
 ```

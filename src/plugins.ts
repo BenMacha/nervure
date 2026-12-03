@@ -1,4 +1,4 @@
-// Plugins ready to use, kept out of the main bundle: `import { centerLabel } from 'nervure/plugins'`.
+// Plugins ready to use, kept out of the main bundle: `import { centerLabel } from '@nervure/chart/plugins'`.
 import type { NervurePlugin, PluginContext } from './types.ts';
 
 const font = (c: PluginContext) => c.theme.font;
