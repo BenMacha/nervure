@@ -7,15 +7,6 @@ const description = 'Open source SVG charts, maps, diagrams and dashboards for R
 const url = 'https://nervurejs.github.io';
 const person = { '@type': 'Person', name: 'Ali Ben Macha', url: 'https://benmacha.tn' };
 const icons = (file: string) => fileURLToPath(new URL(`../../packages/icons/src/${file}`, import.meta.url));
-// Google Analytics 4 (public measurement ID, G-…). Page changes inside the site are counted by the
-// enhanced measurement of the stream (browser history events). Empty: no tag on the site.
-const analytics = '';
-const gtag: [string, Record<string, string>, string?][] = analytics
-  ? [
-      ['script', { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${analytics}` }],
-      ['script', {}, `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${analytics}');`],
-    ]
-  : [];
 const clean = (path: string) => path.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
 
 export default defineConfig({
@@ -41,7 +32,6 @@ export default defineConfig({
     },
   },
   head: [
-    ...gtag,
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'nervure for AI assistants' }],
     ['meta', { name: 'theme-color', content: '#0c3b34' }],
@@ -100,6 +90,6 @@ export default defineConfig({
           ? `https://github.com/nervurejs/nervure/${String(params.source).endsWith('.json') ? 'blob' : 'edit'}/dev/${params.source}`
           : `https://github.com/nervurejs/nervure/edit/dev/docs/${relativePath}`,
     },
-    footer: { message: 'MIT License. <a href="https://github.com/sponsors/BenMacha">Sponsor</a> <a href="/sitemap">Sitemap</a>', copyright: '© <a href="https://benmacha.tn">Ali Ben Macha</a>' },
+    footer: { message: 'MIT License. <a href="https://github.com/sponsors/BenMacha">Sponsor</a> <a href="/sitemap">Sitemap</a> <a href="#cookies">Cookies</a>', copyright: '© <a href="https://benmacha.tn">Ali Ben Macha</a>' },
   },
 });
