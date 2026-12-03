@@ -25,6 +25,13 @@ const guides = readdirSync('docs/guide')
       .replace(/^---[\s\S]*?---\n/, '')
       .replace(/<ClientOnly>[\s\S]*?<\/ClientOnly>\n?/g, ''),
   );
+// The icons guide goes with the chart guides
+guides.push(
+  readFileSync('docs/icons/guide.md', 'utf8')
+    .replace(/^---[\s\S]*?---\n/, '')
+    .replace(/<script setup>[\s\S]*?<\/script>\n?/g, '')
+    .replace(/\{\{ count \}\}/g, String(readdirSync('packages/icons/svg').filter((f) => f.endsWith('.svg')).length)),
+);
 const charts = groups
   .map(
     (g) =>

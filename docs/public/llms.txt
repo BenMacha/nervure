@@ -1,6 +1,6 @@
 # nervure
 
-> Animated SVG charts, maps, diagrams and dashboards for every JavaScript framework. 214 charts (199 types), no dependency, MIT license. By Ali Ben Macha.
+> Animated SVG charts, maps, diagrams and dashboards for every JavaScript framework. 295 charts (272 types), no dependency, MIT license. Also animated SVG icons (`@nervure/icons`) and packages for Symfony and Laravel. By Ali Ben Macha.
 
 Install: `npm install nervure`. Use: `import { createChart } from 'nervure'; createChart(element, spec, options)`. The element must have a height.
 
@@ -21,3 +21,11 @@ Types: xy, pie, radar, gauge, scatter, heatmap, timeline, treemap, pack, funnel,
 - [Comparison with other libraries](https://nervurejs.github.io/compare/)
 - [MCP server, skill and plugin](https://nervurejs.github.io/ai/): `npx -y nervure`
 - [Source](https://github.com/nervurejs/nervure)
+
+## The nervure family
+
+- `nervure` (npm): charts, maps, diagrams, dashboards. `npm install nervure`. [Charts](https://nervurejs.github.io/charts/)
+- `@nervure/icons` (npm): 134 animated SVG icons drawn by hand, mono or two-tone, for HTML (`<nv-icon name="bell" animate="hover">`, from `@nervure/icons/element`), JavaScript (`icon('bell', { animate: 'hover' })`), React (`<Icon>` from `@nervure/icons/react`) and Vue (`<NvIcon>` from `@nervure/icons/vue`). `npm install @nervure/icons`. [Every icon](https://nervurejs.github.io/icons/), [guide](https://nervurejs.github.io/icons/guide)
+- `nervure/symfony` (Composer): Symfony UX bundle, Twig component `<twig:Nervure:Chart :spec="spec" />`, Stimulus, Turbo, Live Components. `composer require nervure/symfony`. [Guide](https://nervurejs.github.io/guide/symfony-laravel), [source](https://github.com/nervurejs/symfony)
+- `nervure/laravel` (Composer): Blade component and directive, Livewire. `composer require nervure/laravel`. [Guide](https://nervurejs.github.io/guide/symfony-laravel), [source](https://github.com/nervurejs/laravel)
+- [Every page](https://nervurejs.github.io/sitemap), [sitemap.xml](https://nervurejs.github.io/sitemap.xml)
