@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may rename an icon or an option.
 
-## 0.2.0 - unreleased
+## 0.2.0 - 2026-12-03
 
 ### Added
 - **712 new icons**, 846 in all, each with its motion, in 22 new families: files and documents, development, servers and cloud, shopping and money, health, food and drink, nature and animals, sport and games, media, security, text and editing, real estate and home, building and facilities, traffic and roads, places and maps, workplace and HR, education and science, people and gestures, tools and devices, holidays and events, money and crypto, flows and networks. Existing families grow too: interface (arrows, toggles, zoom, sparkles, panels, checklists), weather and energy (fog, hail, sunrise, wind turbine, solar panel), communication (reply, typing, video call).
