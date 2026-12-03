@@ -7,6 +7,15 @@ const description = 'Open source SVG charts, maps, diagrams and dashboards for R
 const url = 'https://nervurejs.github.io';
 const person = { '@type': 'Person', name: 'Ali Ben Macha', url: 'https://benmacha.tn' };
 const icons = (file: string) => fileURLToPath(new URL(`../../packages/icons/src/${file}`, import.meta.url));
+// Google Analytics 4 (public measurement ID, G-…). Page changes inside the site are counted by the
+// enhanced measurement of the stream (browser history events). Empty: no tag on the site.
+const analytics = '';
+const gtag: [string, Record<string, string>, string?][] = analytics
+  ? [
+      ['script', { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${analytics}` }],
+      ['script', {}, `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${analytics}');`],
+    ]
+  : [];
 const clean = (path: string) => path.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
 
 export default defineConfig({
@@ -18,7 +27,9 @@ export default defineConfig({
   lastUpdated: true,
   // Files of the repository, linked from the pages that include them
   ignoreDeadLinks: [/AGENTS/, /CODE_OF_CONDUCT/, /SECURITY/, /LICENSE/],
-  sitemap: { hostname: url },
+  // The README of the map files in public/ is not a page; the playground only sends to the editor
+  srcExclude: ['public/**'],
+  sitemap: { hostname: url, transformItems: (items) => items.filter((i) => !/^playground$/.test(i.url)) },
   vite: {
     build: { chunkSizeWarningLimit: 900 },
     // The icons are read from their folder, not from npm: the site shows the code of the branch
@@ -30,6 +41,7 @@ export default defineConfig({
     },
   },
   head: [
+    ...gtag,
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['link', { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'nervure for AI assistants' }],
     ['meta', { name: 'theme-color', content: '#0c3b34' }],
