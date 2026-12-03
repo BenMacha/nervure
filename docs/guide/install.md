@@ -50,3 +50,11 @@ React and Vue are optional: they are needed only by `nervure/react` and `nervure
 | `nervure/maps` | map files |
 | `nervure/lazy`, `nervure/core`, `nervure/charts/*` | [only what you draw](/guide/size) |
 | `nervure/samples` | made-up data for each chart |
+
+## Other packages of the family
+
+| Package | Install | Read |
+|---|---|---|
+| `@nervure/icons`, animated SVG icons | `npm install @nervure/icons` | [Icons guide](/icons/guide), [every icon](/icons/) |
+| `nervure/symfony`, Symfony UX bundle | `composer require nervure/symfony` | [Symfony](/guide/symfony-laravel#symfony-nervure-symfony) |
+| `nervure/laravel`, Blade and Livewire | `composer require nervure/laravel` | [Laravel](/guide/symfony-laravel#laravel-nervure-laravel) |

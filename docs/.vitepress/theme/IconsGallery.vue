@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
+import { withBase } from 'vitepress';
 import { categories, icons, injectStyles, type IconDef, type Trigger, type Variant } from '@nervure/icons';
 import { NvIcon } from '@nervure/icons/vue';
 
@@ -17,6 +18,15 @@ const tab = ref('HTML');
 const copied = ref(false);
 // Replays the load animation when the choices change
 const round = ref(0);
+// First steps, by framework
+const starts = [
+  { name: 'HTML', code: `<script type="module">\n  import '@nervure/icons/element';\n<\/script>\n\n<nv-icon name="bell" animate="hover"></nv-icon>` },
+  { name: 'JavaScript', code: `import { icon } from '@nervure/icons';\n\ndocument.querySelector('#bell').append(icon('bell', { animate: 'hover' }));` },
+  { name: 'React', code: `import { Icon } from '@nervure/icons/react';\n\n<Icon name="bell" animate="hover" />` },
+  { name: 'Vue', code: `import { NvIcon } from '@nervure/icons/vue';\n\n<NvIcon name="bell" animate="hover" />` },
+];
+const startTab = ref('HTML');
+const start = computed(() => starts.find((s) => s.name === startTab.value)!);
 watch([animate, variant], () => round.value++);
 onMounted(() => injectStyles(document));
 
@@ -76,7 +86,22 @@ async function pick(i: IconDef) { picked.value = i; await copy(); }
   <div class="nv-wide nv-page icons">
     <h1>{{ all.length }} animated icons</h1>
     <p class="nv-lead">Drawn by hand on a 24 grid with a 2 px round stroke. Each one draws itself in and has a motion of its own: the bell rings, the heart beats, the download drops. One colour or two, for HTML, web components, React and Vue, with no dependency. Click an icon to copy its code.</p>
-    <p><a :href="'/icons/guide'">Guide</a> · <code>npm install @nervure/icons</code></p>
+    <div class="icons-start">
+      <div>
+        <h2>Install</h2>
+        <pre><code>npm install @nervure/icons</code></pre>
+        <p>No dependency. Also with pnpm, yarn, bun, or one script tag:</p>
+        <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@nervure/icons@0.1/cdn/nervure-icons.min.js"&gt;&lt;/script&gt;</code></pre>
+      </div>
+      <div>
+        <h2>Use</h2>
+        <div class="icons-bar" role="tablist" aria-label="Framework">
+          <button v-for="s in starts" :key="s.name" type="button" role="tab" :aria-selected="s.name === start.name" @click="startTab = s.name">{{ s.name }}</button>
+        </div>
+        <pre><code>{{ start.code }}</code></pre>
+        <p><a :href="withBase('/icons/guide')">Full guide</a>: options, animation triggers, colours, accessibility, one icon per import. Click any icon below to get its code.</p>
+      </div>
+    </div>
     <div class="nv-form icons-tools" :style="{ color: color || undefined, '--nv-icon-accent': accent }">
       <input v-model="search" type="search" placeholder="Find an icon" aria-label="Find an icon" size="22">
       <label>Family <select v-model="family"><option value="all">All</option><option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option></select></label>
@@ -111,7 +136,7 @@ async function pick(i: IconDef) { picked.value = i; await copy(); }
         </button>
       </div>
     </section>
-    <p v-if="!found.length">No icon matches. <a href="https://github.com/BenMacha/nervure/issues/new/choose">Ask for it</a>.</p>
+    <p v-if="!found.length">No icon matches. <a href="https://github.com/nervurejs/nervure/issues/new/choose">Ask for it</a>.</p>
   </div>
 </template>
 
@@ -134,4 +159,9 @@ async function pick(i: IconDef) { picked.value = i; await copy(); }
 .icons-copy { margin-left: auto; color: var(--sap-ink) !important; }
 pre { margin: 0; padding: 12px 14px; overflow: auto; font: 13px/1.55 var(--vp-font-family-mono); }
 @media (max-width: 760px) { .icons-tools, .icons-code { position: static; } }
+.icons-start { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 40px; margin: 24px 0 32px; }
+.icons-start h2 { margin: 0 0 8px; font-size: 18px; border: 0; padding: 0; }
+.icons-start pre { margin: 8px 0; padding: 12px 14px; border-radius: 6px; background: var(--vp-c-bg-soft); overflow-x: auto; font-size: 13px; }
+.icons-start p { margin: 6px 0; color: var(--vp-c-text-2); }
+.icons-start a { color: var(--sap-ink); text-decoration: underline; text-underline-offset: 3px; }
 </style>
