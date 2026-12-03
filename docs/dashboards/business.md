@@ -13,8 +13,8 @@ Revenue, margin, customers, goals, flows and a plan. The figures are made up. Ca
 ## Code
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
-import { template } from 'nervure/templates';
+import { createDashboard } from '@nervure/chart/dashboard';
+import { template } from '@nervure/chart/templates';
 
 const board = createDashboard(host, { items: template('business'), link: true, editable: true });
 

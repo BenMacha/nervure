@@ -18,8 +18,8 @@ BenMacha\UxNervure\NervureBundle::class => ['all' => true],
 ```
 
 ```bash
-php bin/console importmap:require nervure                          # AssetMapper
-npm install nervure --save-dev && npm install ./vendor/nervure/symfony/assets   # Webpack Encore
+php bin/console importmap:require @nervure/chart                          # AssetMapper
+npm install @nervure/chart --save-dev && npm install ./vendor/nervure/symfony/assets   # Webpack Encore
 ```
 
 and in `assets/controllers.json`:

@@ -13,8 +13,8 @@ A football line-up, a race, a cup bracket, a podium and the top scorers. The fig
 ## Code
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
-import { template } from 'nervure/templates';
+import { createDashboard } from '@nervure/chart/dashboard';
+import { template } from '@nervure/chart/templates';
 
 const board = createDashboard(host, { items: template('sport'), link: true, editable: true });
 

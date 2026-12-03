@@ -1,7 +1,7 @@
 import type { Base, LegendOptions } from '../types.ts';
 
 // Theme charts for weather, nature, electricity, nuclear power, oil and gas. They are a separate entry:
-// `import 'nervure/themes'`, or cdn/nervure.themes.min.js after nervure.min.js.
+// `import '@nervure/chart/themes'`, or cdn/nervure.themes.min.js after nervure.min.js.
 
 // Weather
 

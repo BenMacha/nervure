@@ -13,8 +13,8 @@ Fees, sales, a building floor by floor, the plan of a flat and the top advisers.
 ## Code
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
-import { template } from 'nervure/templates';
+import { createDashboard } from '@nervure/chart/dashboard';
+import { template } from '@nervure/chart/templates';
 
 const board = createDashboard(host, { items: template('real-estate'), link: true, editable: true });
 

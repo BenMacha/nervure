@@ -106,7 +106,7 @@ function compound(text: string): Simple {
         if (op === '*=') return v.includes(want);
         return v.split(/\s+/).includes(want);
       });
-    } else throw new Error(`nervure/render: selector not understood: ${text}`);
+    } else throw new Error(`@nervure/chart/render: selector not understood: ${text}`);
     s = s.slice((id ?? cls ?? attr)![0].length);
   }
   return out;

@@ -8,7 +8,8 @@ import Squares from './Squares.vue';
 type Link = [text: string, path: string];
 // The packages of the family, outside the site
 const family: Link[] = [
-  ['nervure on npm', 'https://www.npmjs.com/package/nervure'],
+  ['@nervure/chart on npm', 'https://www.npmjs.com/package/@nervure/chart'],
+  ['nervure on npm, the whole family', 'https://www.npmjs.com/package/nervure'],
   ['@nervure/icons on npm', 'https://www.npmjs.com/package/@nervure/icons'],
   ['nervure/symfony on Packagist', 'https://packagist.org/packages/nervure/symfony'],
   ['nervure/laravel on Packagist', 'https://packagist.org/packages/nervure/laravel'],

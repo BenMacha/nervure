@@ -6,8 +6,8 @@ description: Draw choropleth maps, points and routes with nervure, from GeoJSON 
 # Maps
 
 ```ts
-import { createChart } from 'nervure';
-import { loadMap } from 'nervure/maps';
+import { createChart } from '@nervure/chart';
+import { loadMap } from '@nervure/chart/maps';
 
 const geo = await loadMap('countries/tn');
 createChart(host, { type: 'map', geo, values: { 'TN-11': 1056, 'TN-61': 955 }, legend: true, zoom: true });

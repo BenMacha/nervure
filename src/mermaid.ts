@@ -1,5 +1,5 @@
 // Mermaid diagram text turned into a nervure spec, so that diagrams written by people or by assistants draw
-// with nervure. Kept out of the main entry: import it from `nervure/mermaid`.
+// with nervure. Kept out of the main entry: import it from `@nervure/chart/mermaid`.
 import type { ChartSpec } from './types.ts';
 import { prepare, warn, type Context, type FamilyParser } from './mermaid/common.ts';
 import { parseFlowchart } from './mermaid/flowchart.ts';

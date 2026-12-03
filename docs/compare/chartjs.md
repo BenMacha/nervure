@@ -17,8 +17,8 @@ Chart.js is the most used open source chart library: MIT, well documented, with 
 | Export | menu, SVG, PNG, CSV, Markdown, Figma | PNG of the canvas |
 | Long series | thinning for lines, canvas for dense scatter plots | [decimation](https://www.chartjs.org/docs/latest/configuration/decimation.html) for lines |
 | Size, everything | 173 kB gzipped for 199 types, 3D in a 15 kB file; 13 to 15 kB for one chart alone | 70 kB gzipped (4.6.2), less with tree shaking |
-| Server rendering | SVG strings without a browser (`nervure/render`) | needs a canvas (node-canvas) |
-| Mermaid text | read and drawn (`nervure/mermaid`) | no |
+| Server rendering | SVG strings without a browser (`@nervure/chart/render`) | needs a canvas (node-canvas) |
+| Mermaid text | read and drawn (`@nervure/chart/mermaid`) | no |
 | Community | new | very large |
 
 ## Moving

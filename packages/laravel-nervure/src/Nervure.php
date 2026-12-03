@@ -114,11 +114,11 @@ final class Nervure
         $nonce = null !== $nonce && '' !== $nonce ? ' nonce="'.e($nonce).'"' : '';
 
         if ('vite' === ($this->config['assets'] ?? 'cdn')) {
-            return "<!-- nervure: import 'nervure/element' and vendor/nervure/laravel/resources/js/nervure-blade.js in resources/js/app.js -->";
+            return "<!-- nervure: import '@nervure/chart/element' and vendor/nervure/laravel/resources/js/nervure-blade.js in resources/js/app.js -->";
         }
 
-        $version = (string) ($this->config['version'] ?? '0.14.0');
-        $url = str_replace('{version}', rawurlencode($version), (string) ($this->config['cdn'] ?? 'https://cdn.jsdelivr.net/npm/nervure@{version}/cdn/nervure.min.js'));
+        $version = (string) ($this->config['version'] ?? '0.15.0');
+        $url = str_replace('{version}', rawurlencode($version), (string) ($this->config['cdn'] ?? 'https://cdn.jsdelivr.net/npm/@nervure/chart@{version}/cdn/nervure.min.js'));
 
         return '<script src="'.e($url).'"'.$nonce.'></script>'."\n".'<script'.$nonce.'>'.$glue.'</script>';
     }

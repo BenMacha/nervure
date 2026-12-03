@@ -7,8 +7,8 @@ description: 'Plugins for nervure charts: draw behind or above the marks of ever
 A plugin draws something more on a chart, at each drawing: a frame, a text in the hole of a donut, a message when there is no data.
 
 ```ts
-import { createChart, registerPlugin } from 'nervure';
-import { centerLabel, emptyState, plotAreaBorder } from 'nervure/plugins';
+import { createChart, registerPlugin } from '@nervure/chart';
+import { centerLabel, emptyState, plotAreaBorder } from '@nervure/chart/plugins';
 
 // on one chart
 createChart(host, donut, { plugins: [centerLabel({ text: '1,284', sub: 'orders' })] });
@@ -18,7 +18,7 @@ const remove = registerPlugin(emptyState({ text: 'Nothing to show yet' }));
 remove(); // when no longer wanted
 ```
 
-`nervure/plugins` is a file of its own: the main bundle does not grow when you do not use it.
+`@nervure/chart/plugins` is a file of its own: the main bundle does not grow when you do not use it.
 
 ## Ready-made
 
@@ -33,7 +33,7 @@ remove(); // when no longer wanted
 A plugin is an object with an `id` and up to three hooks:
 
 ```ts
-import type { NervurePlugin } from 'nervure';
+import type { NervurePlugin } from '@nervure/chart';
 
 const watermark: NervurePlugin = {
   id: 'watermark',

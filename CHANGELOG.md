@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
+## 0.15.0 - unreleased
+
+### Changed
+- **The charts are published as `@nervure/chart`**: `npm install @nervure/chart`, `import { createChart } from '@nervure/chart'`, and the same entries as before (`@nervure/chart/react`, `/vue`, `/svelte`, `/element`, `/live`, `/server`, `/dashboard`, `/maps`, `/mermaid`, `/3d`, `/themes`, `/stimulus`, `/lazy`, `/core`, `/charts/*`…). One script tag: `cdn.jsdelivr.net/npm/@nervure/chart@0.15`. The MCP server is `npx -y @nervure/chart` (bin `nervure-chart`), or `npx -y nervure` as before.
+- **`nervure` becomes the whole family in one package**: it depends on `@nervure/chart` and `@nervure/icons` at the version of the same release and re-exports them, without any code of its own. **Nothing breaks**: `import … from 'nervure'` and every `nervure/…` entry still work, with the same types; `cdn.jsdelivr.net/npm/nervure@0.x/cdn/*.min.js` still answers; `npx -y nervure` still starts the MCP server. New: `nervure/icons`, `nervure/icons/react`, `nervure/icons/vue`, `nervure/icons/element` and `nervure/icons/<name>`.
+- The PHP packages load `@nervure/chart`: the Symfony bundle adds it to `importmap.php` (an `importmap.php` that names `nervure` keeps working), and the Laravel CDN address is `cdn.jsdelivr.net/npm/@nervure/chart@{version}` (`'version' => '0.15.0'`).
+
 ## 0.14.0 - 2026-12-03
 
 ### Added

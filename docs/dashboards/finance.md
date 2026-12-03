@@ -13,8 +13,8 @@ Candlesticks, a portfolio, gains and risks. The figures are made up. Cards move 
 ## Code
 
 ```ts
-import { createDashboard } from 'nervure/dashboard';
-import { template } from 'nervure/templates';
+import { createDashboard } from '@nervure/chart/dashboard';
+import { template } from '@nervure/chart/templates';
 
 const board = createDashboard(host, { items: template('finance'), link: true, editable: true });
 

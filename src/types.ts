@@ -247,7 +247,7 @@ export interface PluginContext {
     text?: string,
   ) => SVGElement;
 }
-/** Draws something more on every chart it is given to. See `nervure/plugins`. */
+/** Draws something more on every chart it is given to. See `@nervure/chart/plugins`. */
 export interface NervurePlugin {
   /** Name, unique: a plugin registered twice runs once. */
   id: string;
@@ -506,9 +506,9 @@ export type ChartSpec =
   // Health
   | HealthCharts
   | SportCharts
-  // 3D, drawn once `nervure/3d` is imported
+  // 3D, drawn once `@nervure/chart/3d` is imported
   | ThreeDCharts
-  // Theme charts (weather, nature, energy; everyday life), drawn once `nervure/themes` is imported
+  // Theme charts (weather, nature, energy; everyday life), drawn once `@nervure/chart/themes` is imported
   | EnergyThemeCharts
   | LivingCharts
   | CustomSpec;

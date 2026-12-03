@@ -25,8 +25,8 @@ return [
     'zoom' => false,
     'height' => 300,        // pixels, or any CSS length
     'assets' => env('NERVURE_ASSETS', 'cdn'), // cdn or vite
-    'version' => '0.14.0',   // nervure version loaded from the CDN
-    'cdn' => 'https://cdn.jsdelivr.net/npm/nervure@{version}/cdn/nervure.min.js',
+    'version' => '0.15.0',   // @nervure/chart version loaded from the CDN
+    'cdn' => 'https://cdn.jsdelivr.net/npm/@nervure/chart@{version}/cdn/nervure.min.js',
 ];
 ```
 
@@ -43,12 +43,12 @@ With the CDN (default), once in your layout:
 With Vite, set `NERVURE_ASSETS=vite`, then:
 
 ```bash
-npm install nervure
+npm install @nervure/chart
 ```
 
 ```js
 // resources/js/app.js
-import 'nervure/element';
+import '@nervure/chart/element';
 import '../../vendor/nervure/laravel/resources/js/nervure-blade.js';
 ```
 

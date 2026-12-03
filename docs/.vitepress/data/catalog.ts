@@ -267,7 +267,7 @@ const families: [string, string, Row[]][] = [
     ['pinmap', 'Pin map', 'Pins that gather into numbered circles when close; a circle opens on zoom, a pin opens a card.', 'Shops, agencies and sites to find on a map.'],
     ['piemap', 'Pie chart map', 'A small pie at each place, as large as its total, cut by its parts.', 'The mix of each place: energy, votes, sales by product.'],
   ]],
-  // 3D: `import 'nervure/3d'`, or cdn/nervure.3d.min.js after nervure.min.js (bars3d is in the main file)
+  // 3D: `import '@nervure/chart/3d'`, or cdn/nervure.3d.min.js after nervure.min.js (bars3d is in the main file)
   ['3D', 'three-d', [
     ['bars3d', '3D bar chart', 'Isometric columns on a floor of rows and columns.', 'A few values on two dimensions, when the picture has to strike.'],
     ['columns3d', '3D column chart', 'Columns standing on a floor, the series side by side, with a grid on the back walls; drag to turn it.', 'A cover page or a slide, with few categories and few series.'],
@@ -307,7 +307,7 @@ const families: [string, string, Row[]][] = [
     ['timeline3d', '3D timeline', 'Events on posts along a road that goes away from the eye.', 'A roadmap or the story of a project, on a slide.'],
     ['wall3d', '3D calendar wall', 'A calendar heatmap as an isometric wall: one block for each day, as high as its value.', 'Activity day by day over months, in the style of a contributions graph.'],
   ]],
-  // Themes: `import 'nervure/themes'`, or cdn/nervure.themes.min.js after nervure.min.js
+  // Themes: `import '@nervure/chart/themes'`, or cdn/nervure.themes.min.js after nervure.min.js
   ['Weather', 'weather', [
     ['meteogram', 'Meteogram', 'Temperature, rain and wind on one time axis: a line, bars and an arrow for each step.', 'Forecasts for a place over a few days, the way weather services draw them.'],
     ['windrose', 'Wind rose', 'How often the wind blows from each direction, petals split by speed, with the calm in the middle.', 'Airports, wind farms, sailing, building sites: where the wind comes from and how strong.'],
@@ -339,7 +339,7 @@ const families: [string, string, Row[]][] = [
     ['gasstorage', 'Gas storage', 'How full the gas storage is over the year, against the range of past years and a target.', 'Following the filling before winter, for a country or a site.'],
     ['degreedays', 'Degree days', 'Heating degree days against the normal, with the gas used each month.', 'Energy bills and building management: was it colder, or did we use more?'],
   ]],
-  // Theme charts: `import 'nervure/themes'`, or cdn/nervure.themes.min.js after nervure.min.js
+  // Theme charts: `import '@nervure/chart/themes'`, or cdn/nervure.themes.min.js after nervure.min.js
   ['Transport', 'transport', [
     ['delays', 'Delay heat strip', 'Lines down the side and hours across, each cell coloured by the average delay, with the share on time.', 'Punctuality of a network by hour or by day, and where the rush hours hurt.'],
     ['modeshare', 'Mode share', 'How people travel, split by mode with an icon for each, against a target or another year.', 'Mobility plans, commuter surveys and city reports.'],

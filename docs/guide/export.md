@@ -37,7 +37,7 @@ Headings, notes, what `decorate` adds and what your CSS changed are kept; toolti
 
 ## Markdown
 
-`chart.toMarkdown()` writes the data of the chart as a Markdown table, under the title of the chart as a heading: the same rows as the CSV, with the figures written as on the chart (its `format` and `locale`) and numbers aligned to the right. Paste it in a README, an issue, a wiki or a message to a language model. On a server, without a chart, `toMarkdown(spec)` from `nervure/render` does the same.
+`chart.toMarkdown()` writes the data of the chart as a Markdown table, under the title of the chart as a heading: the same rows as the CSV, with the figures written as on the chart (its `format` and `locale`) and numbers aligned to the right. Paste it in a README, an issue, a wiki or a message to a language model. On a server, without a chart, `toMarkdown(spec)` from `@nervure/chart/render` does the same.
 
 ## Figma
 

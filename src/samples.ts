@@ -2595,7 +2595,7 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
     data: CITIES.map((name) => ({ name, gold: r(0, 9), silver: r(0, 9), bronze: r(0, 10) })),
     top: 8,
   }),
-  // Themes: transport, cars, real estate, financing, crypto, money, products (`import 'nervure/themes'`)
+  // Themes: transport, cars, real estate, financing, crypto, money, products (`import '@nervure/chart/themes'`)
   delays: (r) => {
     const hours = Array.from({ length: 18 }, (_, i) => String(i + 6).padStart(2, '0'));
     const rush = (h: number) => (h === 8 || h === 9 || h === 17 || h === 18 ? 1 : 0);
@@ -2953,7 +2953,7 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       orders: orders.filter((o) => o.received <= at(89)),
     };
   },
-  // 3D (`import 'nervure/3d'`)
+  // 3D (`import '@nervure/chart/3d'`)
   pie3d: (r) => ({ type: 'pie3d', data: items(r, 5), explode: [0] }),
   donut3d: (r) => ({ type: 'donut3d', data: items(r, 6) }),
   columns3d: (r) => ({
@@ -3197,7 +3197,7 @@ export const samples: Record<string, (r: Rand) => ChartSpec> = {
       return { date: day.toISOString().slice(0, 10), value: r(0, rest ? 3 : 12) };
     }),
   }),
-  // Themes: weather, nature, energy (`import 'nervure/themes'`)
+  // Themes: weather, nature, energy (`import '@nervure/chart/themes'`)
   meteogram: (r) => {
     const base = r(8, 16);
     const wind0 = r(8, 20);

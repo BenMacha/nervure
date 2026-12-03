@@ -56,7 +56,7 @@ const tools = [
     ({ chart }) => {
       const c = find(chart);
       if (!c) throw new Error(`No chart "${chart}". Use find_chart.`);
-      return `# ${c.title}\n\n${c.what} Good for: ${c.when}\nhttps://nervurejs.github.io/charts/${c.id}\n\n## Fields\n\n\`\`\`ts\n${data.specs[c.type]}\n\`\`\`\n\n## Example\n\n\`\`\`ts\nimport { createChart } from 'nervure';\n\ncreateChart(host, ${c.spec});\n\`\`\`\n\nThe host element needs a height. Lists are cut to eight items here.`;
+      return `# ${c.title}\n\n${c.what} Good for: ${c.when}\nhttps://nervurejs.github.io/charts/${c.id}\n\n## Fields\n\n\`\`\`ts\n${data.specs[c.type]}\n\`\`\`\n\n## Example\n\n\`\`\`ts\nimport { createChart } from '@nervure/chart';\n\ncreateChart(host, ${c.spec});\n\`\`\`\n\nThe host element needs a height. Lists are cut to eight items here.`;
     },
   ),
   tool(
@@ -68,7 +68,7 @@ const tools = [
     ({ framework }) => {
       const code = data.frameworks[framework];
       if (!code) throw new Error(`Unknown framework. One of: ${Object.keys(data.frameworks).join(', ')}`);
-      return `npm install nervure\n\n\`\`\`\n${code}\n\`\`\`\n\n${framework === 'symfony' || framework === 'laravel' ? data.guides['symfony-laravel'] : ''}`;
+      return `npm install @nervure/chart\n\n\`\`\`\n${code}\n\`\`\`\n\n${framework === 'symfony' || framework === 'laravel' ? data.guides['symfony-laravel'] : ''}`;
     },
   ),
   tool(
@@ -179,10 +179,8 @@ export function answer(message) {
   }
 }
 
-if (
-  process.argv[1] &&
-  import.meta.url === pathToFileURL((await import('node:fs')).realpathSync(process.argv[1])).href
-) {
+// Reads JSON-RPC messages on stdin, one per line. Exported so that the `nervure` package can start it.
+export function serve() {
   if (process.stdin.isTTY)
     process.stderr.write('nervure MCP server. Add it to your assistant: https://nervurejs.github.io/ai/\n');
   createInterface({ input: process.stdin }).on('line', (line) => {
@@ -200,3 +198,6 @@ if (
     if (reply) process.stdout.write(`${JSON.stringify(reply)}\n`);
   });
 }
+
+if (process.argv[1] && import.meta.url === pathToFileURL((await import('node:fs')).realpathSync(process.argv[1])).href)
+  serve();

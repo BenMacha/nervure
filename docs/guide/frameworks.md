@@ -10,7 +10,7 @@ The host element must have a height, and the spec should be memoised: a new obje
 
 ```tsx
 import { useMemo, useRef } from 'react';
-import { Chart } from 'nervure/react';
+import { Chart } from '@nervure/chart/react';
 
 export function Orders({ rows }) {
   const chart = useRef(null);
@@ -24,11 +24,11 @@ export function Orders({ rows }) {
 
 ## Next.js
 
-The same component. `nervure/react` is already marked `'use client'`, so it can be imported from a server component as long as the spec holds no function.
+The same component. `@nervure/chart/react` is already marked `'use client'`, so it can be imported from a server component as long as the spec holds no function.
 
 ```tsx
 // app/page.tsx
-import { Chart } from 'nervure/react';
+import { Chart } from '@nervure/chart/react';
 
 export default async function Page() {
   const data = await getOrders();
@@ -40,7 +40,7 @@ export default async function Page() {
 
 ```vue
 <script setup>
-import { NervureChart } from 'nervure/vue';
+import { NervureChart } from '@nervure/chart/vue';
 const spec = { type: 'gauge', value: 64, unit: ' %' };
 </script>
 
@@ -59,7 +59,7 @@ const spec = { type: 'gauge', value: 64, unit: ' %' };
 
 ```svelte
 <script>
-  import { chart } from 'nervure/svelte';
+  import { chart } from '@nervure/chart/svelte';
   let { spec } = $props();
 </script>
 
@@ -70,7 +70,7 @@ const spec = { type: 'gauge', value: 64, unit: ' %' };
 
 ```ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import 'nervure/element';
+import '@nervure/chart/element';
 
 @Component({
   selector: 'app-orders',
@@ -87,7 +87,7 @@ export class OrdersComponent {
 Use the web component:
 
 ```html
-<script type="module">import 'nervure/element';</script>
+<script type="module">import '@nervure/chart/element';</script>
 <nervure-chart style="height: 300px" spec='{"type":"gauge","value":64,"unit":" %"}'></nervure-chart>
 ```
 

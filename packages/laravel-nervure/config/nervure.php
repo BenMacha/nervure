@@ -25,7 +25,7 @@ return [
     'assets' => env('NERVURE_ASSETS', 'cdn'),
 
     // Version of nervure loaded from the CDN: pinned, so that a new release changes nothing by itself.
-    'version' => '0.14.0',
+    'version' => '0.15.0',
 
-    'cdn' => 'https://cdn.jsdelivr.net/npm/nervure@{version}/cdn/nervure.min.js',
+    'cdn' => 'https://cdn.jsdelivr.net/npm/@nervure/chart@{version}/cdn/nervure.min.js',
 ];
