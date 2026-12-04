@@ -12,6 +12,7 @@ const family: Link[] = [
   ['@nervure/chart on npm', 'https://www.npmjs.com/package/@nervure/chart'],
   ['nervure on npm, the whole family', 'https://www.npmjs.com/package/nervure'],
   ['@nervure/icons on npm', 'https://www.npmjs.com/package/@nervure/icons'],
+  ['@nervure/datetime on npm', 'https://www.npmjs.com/package/@nervure/datetime'],
   ['nervure/symfony on Packagist', 'https://packagist.org/packages/nervure/symfony'],
   ['nervure/laravel on Packagist', 'https://packagist.org/packages/nervure/laravel'],
   ['Source of nervure and the icons', 'https://github.com/nervurejs/nervure'],
@@ -29,7 +30,7 @@ const dashboards: Link[] = [['Dashboard templates', 'dashboards/'], ['Business',
 const ai: Link[] = [['AI assistants', 'ai/'], ['Claude', 'ai/claude'], ['ChatGPT and Codex', 'ai/chatgpt'], ['Gemini', 'ai/gemini'], ['VS Code and Copilot', 'ai/copilot'], ['Cursor, Windsurf, Zed, JetBrains', 'ai/editors'], ['Perplexity', 'ai/perplexity'], ['OpenCode and others', 'ai/open'], ['llms.txt', 'llms.txt'], ['llms-full.txt', 'llms-full.txt']];
 const compare: Link[] = [['Compare', 'compare/'], ['amCharts', 'compare/amcharts'], ['ApexCharts', 'compare/apexcharts'], ['Chart.js', 'compare/chartjs'], ['ECharts', 'compare/echarts'], ['Highcharts', 'compare/highcharts'], ['Recharts', 'compare/recharts']];
 const project: Link[] = [['Editor', 'editor'], ['API', 'api'], ['Roadmap', 'roadmap'], ['Contribute', 'contribute'], ['Logo', 'logo'], ['Changelog', 'changelog'], ['sitemap.xml', 'sitemap.xml']];
-const sections: [title: string, links: Link[]][] = [['Start', start], ['Icons', icons], ['Look', look], ['Data', dataGuides], ['Dashboards', dashboards], ['AI assistants', ai], ['Compare', compare], ['Project', project]];
+const sections: [title: string, links: Link[]][] = [['Start', start], ['Icons', icons], ['Dates', [['Date and time picker, examples', 'datetime/'], ['Date and time picker, guide', 'datetime/guide']]], ['Look', look], ['Data', dataGuides], ['Dashboards', dashboards], ['AI assistants', ai], ['Compare', compare], ['Project', project]];
 </script>
 
 <template>

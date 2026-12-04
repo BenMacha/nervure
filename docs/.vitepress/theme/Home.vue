@@ -53,7 +53,14 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
       <p><a :href="withBase('/icons/')">Every icon</a> · <a :href="withBase('/icons/guide')">Guide</a> · <a :href="withBase('/icons/compare/')">Compared with other icon sets</a></p>
     </section>
 
-    <Family />
+    <section class="nv-wide dates" aria-labelledby="dates">
+      <div>
+        <h2 id="dates">A date picker for every calendar habit</h2>
+        <p>One day, a range, a week, a month, a quarter or an hour, in any time zone and in {{ 28 }} languages, right to left too. No dependency, your CSS, your colours: <code>npm install @nervure/datetime</code>.</p>
+        <p><a :href="withBase('/datetime/')">Every example</a> · <a :href="withBase('/datetime/guide')">Guide</a></p>
+      </div>
+      <ClientOnly><DateTimeDemos only="range" /></ClientOnly>
+    </section>
 
     <section class="nv-wide wall" aria-labelledby="wall">
       <div class="wall-head"><h2 id="wall">Drawn on this page, right now</h2><Note to="down">hover, click the legends</Note></div>
@@ -77,6 +84,8 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
     <section class="nv-wide split weight" aria-labelledby="w"><div><h2 id="w">You ship what you draw</h2><p>Import one chart and the rest stays out of your bundle. Or let nervure fetch each type the first time it is drawn.</p><p><a :href="withBase('/guide/size')">Measures</a></p></div>
       <dl><div><dt>One chart</dt><dd><b>{{ size('One chart: gauge') }} kB</b></dd></div><div><dt>Lines and bars</dt><dd><b>{{ size('Lines and bars') }} kB</b></dd></div><div><dt>All of them</dt><dd><b>{{ size('Every chart') }} kB</b></dd></div></dl>
     </section>
+
+    <Family />
 
     <section class="nv-wide used" aria-labelledby="used"><h2 id="used">Used by</h2><p class="used-logos"><a href="https://pepprio.com" aria-label="Pepprio"><img :src="withBase('/used-by/pepprio.svg')" alt="" height="44">Pepprio</a><a href="https://pignelle.com" aria-label="Pignelle"><img class="used-light" :src="withBase('/used-by/pignelle.svg')" alt="Pignelle" height="44"><img class="used-dark" :src="withBase('/used-by/pignelle-clair.svg')" alt="Pignelle" height="44"></a></p><p class="used-note">They use nervure in their products and pay for the time it takes. <a href="https://github.com/nervurejs/nervure#sponsors">Sponsors</a></p></section>
 
@@ -105,6 +114,10 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
 .hero-npm { display: inline-flex; gap: 14px; padding: 10px 16px; border-radius: 6px; background: rgba(255, 255, 255, .1); color: #fff; font-size: 14px; }
 .hero-npm span { color: var(--pollen); font-family: 'Caveat', cursive; font-weight: 700; font-size: 21px; }
 .strip { padding-top: 56px; }
+.dates { padding-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.dates :deep(.dt-demos) { margin: 8px 0 0; }
+.dates :deep(.dt-card) { border: 0; padding: 0; }
+.dates :deep(.dt-card header) { display: none; }
 .strip-row { display: flex; flex-wrap: wrap; gap: 18px 26px; margin: 18px 0 14px; }
 .strip-row a { display: inline-flex; color: var(--vp-c-text-1); }
 .wall { padding-top: 72px; padding-bottom: 72px; }
