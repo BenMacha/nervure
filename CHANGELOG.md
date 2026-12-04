@@ -2,7 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may change the spec.
 
-## 0.15.0 - unreleased
+## 0.15.1 - 2026-12-04
+
+### Changed
+- `nervure` brings `@nervure/icons` 0.3.0: 1,003 animated icons (157 new).
+- Documentation: the hand-written pages follow Simplified Technical English more closely (no semicolons, one idea per sentence).
+
+### Fixed
+- The Stimulus controller of the Symfony bundle is tested against `@nervure/chart`, not the old `nervure` alias.
+
+## 0.15.0 - 2026-12-03
 
 ### Changed
 - **The charts are published as `@nervure/chart`**: `npm install @nervure/chart`, `import { createChart } from '@nervure/chart'`, and the same entries as before (`@nervure/chart/react`, `/vue`, `/svelte`, `/element`, `/live`, `/server`, `/dashboard`, `/maps`, `/mermaid`, `/3d`, `/themes`, `/stimulus`, `/lazy`, `/core`, `/charts/*`…). One script tag: `cdn.jsdelivr.net/npm/@nervure/chart@0.15`. The MCP server is `npx -y @nervure/chart` (bin `nervure-chart`), or `npx -y nervure` as before.
