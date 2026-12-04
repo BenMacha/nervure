@@ -2,6 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may rename an icon or an option.
 
+## 0.3.0 - 2026-12-04
+
+### Added
+- **157 new icons**, 1,003 in all, each with its motion. Shops and logistics (`coupon`, `pos-terminal`, `pallet`, `package-check`), the home (`washing-machine`, `oven`, `shower`, `balcony`, `wardrobe`), real estate (`house-lock`, `house-star`, `house-clock`, `tour-360`, `area-m2`, `open-house`), travel (`ferry`, `suitcase`, `passport`, `boarding-pass`, `ev-car`), events (`guitar`, `piano`, `spotlight`, `ribbon-cutting`), charts (`chart-bubble`, `chart-treemap`, `chart-heatmap`, `chart-waterfall`, `chart-boxplot`, `chart-sparkline`), development (`regex`, `json`, `sql`, `markdown`, `feature-flag`, `code-review`, `merge-conflict`, `cron`), servers (`serverless`, `uptime`, `latency`, `rate-limit`, `autoscale`, `failover`, `rollback`, `snapshot`), security (`passkey`, `encryption`, `audit-log`, `privacy`, `consent`, `permissions`), status (`verified`, `draft`, `in-progress`, `priority-high`, `snooze`, `unread`), people (`couple`, `user-star`, `user-key`, `user-edit`), learning (`quiz`, `exam`, `flashcards`, `e-learning`), media (`record`, `subtitles`, `picture-in-picture`, `mic-off`, `screen-share`, `waveform`, `cast`) and tools (`saw`, `pliers`, `bucket`, `wheelbarrow`, `multimeter`).
+
+### Changed
+- The CDN file with the 1,003 icons is 73 kB gzipped (62 kB with 846).
+
 ## 0.2.1 - 2026-12-03
 
 ### Fixed
