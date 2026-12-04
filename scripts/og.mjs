@@ -155,7 +155,7 @@ const grid = shown
   )
   .join('');
 const sections = [
-  ['icons', 'Animated icons in SVG', '846 icons drawn by hand, for HTML, React and Vue.', grid],
+  ['icons', 'Animated icons in SVG', '1003 icons drawn by hand, for HTML, React and Vue.', grid],
   [
     'dashboards',
     'Dashboard templates',
