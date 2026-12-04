@@ -18,7 +18,7 @@ createChart(orders, ordersSpec, options);
 - Categories are matched by name, so the charts may have them in another order, or only some of them.
 - On a [time axis](/guide/time), the nearest date is shown, even when the charts have different dates.
 - A `scatter` shares its x value: the nearest point of the others is shown.
-- `syncZoom: true`: dragging to zoom an `xy` chart with `zoom` shows the same categories in the others; a double click brings them all back.
+- `syncZoom: true`: dragging to zoom an `xy` chart with `zoom` shows the same categories in the others. A double click brings them all back.
 - `destroy()` leaves the group. Groups live in the page only: nothing is global.
 
 In a [dashboard](/guide/dashboards), `sync: true` links every card.

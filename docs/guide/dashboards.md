@@ -43,7 +43,7 @@ Cards are plain HTML: style `.nervure-dashboard`, `.nervure-card`, `.nervure-car
 
 ## Icons
 
-A card can show an icon before its title, a KPI tile as well as a chart. Its `icon` is either an element of your own, or a name that the `icon` option of the dashboard turns into an element. nervure draws no icon and depends on no icon set: the names of the [templates](/dashboards/) are those of [@nervure/icons](/icons/), but any set works.
+A card can show an icon before its title, a KPI tile as well as a chart. Its `icon` is an element of your own, or a name that the `icon` option of the dashboard turns into an element. nervure draws no icon and depends on no icon set. The [templates](/dashboards/) use the names of [@nervure/icons](/icons/), but any set works.
 
 ```ts
 import { icon, type IconName } from '@nervure/icons';
@@ -57,7 +57,7 @@ createDashboard(host, {
 });
 ```
 
-- `animate: 'load'` draws the icon in with its card; `play()` draws every icon again, as it plays the charts again.
+- `animate: 'load'` draws the icon in with its card. `play()` draws every icon again, as it plays the charts again.
 - `animate: 'hover'` moves the icon when the pointer comes over its card: a card with an icon has the class `nv-icon-trigger` of `@nervure/icons`.
 - The icon is decorative (`aria-hidden`): the title says what the card is.
 - Without the `icon` option, names are ignored and cards show their title alone.

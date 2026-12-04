@@ -4,7 +4,7 @@ description: Theme charts in nervure — charts made for one domain, such as wea
 
 # Theme charts
 
-Theme charts are made for one domain: they know its words, its usual scales and what people look for in it. They are plain SVG like the others, with tooltips, keyboard reading, legends where they help, the light and dark themes, reduced motion and the SVG, PNG, CSV and Markdown exports.
+Theme charts are made for one domain: they know its words, its usual scales and what people look for in it. They are plain SVG like the others. They have tooltips, keyboard reading, legends where they help, the light and dark themes and reduced motion. They export to SVG, PNG, CSV and Markdown.
 
 <ClientOnly><Plot :height="300" :spec="{ type: 'debtratio', format: { currency: 'EUR' }, income: 4200, charges: [{ name: 'Home loan', value: 1080 }, { name: 'Car loan', value: 240 }] }" /></ClientOnly>
 
@@ -35,7 +35,7 @@ Some charts draw a rule of their domain: a debt ratio limit (35 % by default, a 
 
 ## Weather, nature and energy
 
-The data are yours: nervure draws them and does not compute the weather, an index or a price. Units are written as you give them (`unit`, `priceUnit`…); the defaults are said below.
+The data are yours: nervure draws them and does not compute the weather, an index or a price. Units are written as you give them (`unit`, `priceUnit`…). The defaults are said below.
 
 ### Weather
 

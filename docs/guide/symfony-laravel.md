@@ -14,7 +14,7 @@ PHP 8.2+, Symfony 6.4, 7 or 8, AssetMapper or Webpack Encore.
 composer require nervure/symfony
 ```
 
-Symfony Flex enables the bundle, adds its Stimulus controller to `assets/controllers.json` and, with AssetMapper, adds `@nervure/chart` to `importmap.php` (since 0.15; an `importmap.php` that still names `nervure` keeps working). Without Flex: add `BenMacha\UxNervure\NervureBundle::class => ['all' => true]` to `config/bundles.php`, run `php bin/console importmap:require @nervure/chart`, and enable `"@nervure/symfony": { "chart": { "enabled": true, "fetch": "eager" } }` in `assets/controllers.json`. With Webpack Encore, `npm install @nervure/chart` as well.
+Symfony Flex enables the bundle, adds its Stimulus controller to `assets/controllers.json` and, with AssetMapper, adds `@nervure/chart` to `importmap.php` (since 0.15). An `importmap.php` that still names `nervure` keeps working. Without Flex: add `BenMacha\UxNervure\NervureBundle::class => ['all' => true]` to `config/bundles.php`, run `php bin/console importmap:require @nervure/chart`, and enable `"@nervure/symfony": { "chart": { "enabled": true, "fetch": "eager" } }` in `assets/controllers.json`. With Webpack Encore, `npm install @nervure/chart` as well.
 
 ### Configure
 
@@ -78,7 +78,7 @@ Chart::of('sankey', ['nodes' => [...], 'links' => [...]]);
 
 ### Turbo
 
-A Turbo Frame or a Turbo Stream that replaces the element replaces the chart; the controller removes the old one. A Turbo Stream that only changes the spec draws the new data on the same chart. A Turbo 8 page refresh with morphing draws the chart again.
+A Turbo Frame or a Turbo Stream that replaces the element replaces the chart. The controller removes the old one. A Turbo Stream that only changes the spec draws the new data on the same chart. A Turbo 8 page refresh with morphing draws the chart again.
 
 ### Live Components
 
@@ -112,7 +112,7 @@ final class Sales
 </div>
 ```
 
-The drawing sits in a `data-live-ignore` element; on each re-render, Live Components update the spec of its parent and the chart draws the new data.
+The drawing sits in a `data-live-ignore` element. On each re-render, Live Components update the spec of its parent and the chart draws the new data.
 
 ### Events
 
@@ -180,7 +180,7 @@ import '@nervure/chart/element';
 import '../../vendor/nervure/laravel/resources/js/nervure-blade.js';
 ```
 
-`@nervureScripts('nonce')` adds a CSP nonce; with `Vite::useCspNonce()` it is added by itself.
+`@nervureScripts('nonce')` adds a CSP nonce. With `Vite::useCspNonce()` it is added by itself.
 
 ### The Blade component
 

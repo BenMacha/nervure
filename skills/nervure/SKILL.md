@@ -22,7 +22,7 @@ The host element must have a height.
 
 ## Steps
 
-1. Choose the type from what the reader must see: trend → `xy` line; amounts → `xy` bar; shares → `pie`, `treemap`; prices → `candlestick`; flow → `sankey`; steps → `funnel`; goal → `gauge`, `bullet`; distribution → `histogram`, `boxplot`; places → `map`; process → `flowchart`; team → `orgchart`.
+1. Choose the type from what the reader must see: trend → `xy` line, amounts → `xy` bar, shares → `pie` or `treemap`, prices → `candlestick`, flow → `sankey`, steps → `funnel`, goal → `gauge` or `bullet`, distribution → `histogram` or `boxplot`, places → `map`, process → `flowchart`, team → `orgchart`.
 2. Read its fields before you write: the `nervure` MCP server (`get_chart`), or https://nervurejs.github.io/charts/, or `node_modules/nervure/dist/specs/*.d.ts`. Never invent a field.
 3. Use the adapter of the project: `@nervure/chart/react`, `@nervure/chart/vue`, `@nervure/chart/svelte`, `@nervure/chart/element` (Angular, HTML, Symfony, Laravel), `@nervure/chart/stimulus`.
 4. Keep the spec stable between renders (`useMemo`, `computed`): a new object draws again.
@@ -61,5 +61,5 @@ createFigure(host, { value: 1284500, format: { currency: 'EUR', compact: true },
 
 - One message for each chart. Say it in `heading`.
 - Start bars at zero. No pie with more than five slices. No 3D where values must be compared.
-- Write a `description` for screen readers; colour is never the only clue.
+- Write a `description` for screen readers. Colour is never the only clue.
 - Keep API keys on the server: the browser reads your own endpoint.

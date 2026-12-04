@@ -67,4 +67,4 @@ For charts with one list of marks (`pie`, `treemap`, `funnel`…), any series na
 
 ## Scatter
 
-The `tooltip` field of a `scatter` spec still writes its lines; the `format` or `html` of the option wins when both are given.
+The `tooltip` field of a `scatter` spec still writes its lines. The `format` or `html` of the option wins when both are given.

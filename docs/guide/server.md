@@ -63,7 +63,7 @@ PHP, Python, Go or any other language: send `text/event-stream` with one `data: 
 
 ## SVG on the server
 
-`@nervure/chart/render` draws a chart without a browser and returns a standalone SVG string. It runs in Node, Deno, Bun and edge workers, with no dependency: a small document of its own stands in for the DOM while the chart is drawn, then goes away.
+`@nervure/chart/render` draws a chart without a browser and returns a standalone SVG string. It runs in Node, Deno, Bun and edge workers, with no dependency. A small document of its own stands in for the DOM while the chart is drawn, then goes away.
 
 ```ts
 import { renderToSVG, toMarkdown } from '@nervure/chart/render';

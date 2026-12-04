@@ -36,7 +36,7 @@ Axes are drawn again for the part shown, which a plain enlargement cannot do.
 
 ## Maps
 
-`zoom: true` in the spec of a [map](/guide/maps): buttons, drag, ctrl and wheel; a globe turns.
+`zoom: true` in the spec of a [map](/guide/maps): buttons, drag, ctrl and wheel. A globe turns.
 
 ## In the component
 

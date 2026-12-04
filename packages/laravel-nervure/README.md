@@ -38,7 +38,7 @@ With the CDN (default), once in your layout:
 @nervureScripts
 ```
 
-`@nervureScripts('nonce')` adds a CSP nonce; with Vite's `Vite::useCspNonce()` the nonce is added by itself.
+`@nervureScripts('nonce')` adds a CSP nonce. With Vite's `Vite::useCspNonce()` the nonce is added by itself.
 
 With Vite, set `NERVURE_ASSETS=vite`, then:
 
@@ -67,7 +67,7 @@ $spec = Nervure::xy()
 <x-nervure-chart :spec="$spec" height="300" theme="dark" toolbar />
 ```
 
-A spec is a PHP array or a builder. The builder knows `xy`, `pie`, `gauge`, `kpi`, `map` and `timeline`; `Nervure::of('sankey', [...])` and `->with('field', $value)` reach every other type and field. The specs of the 89 chart types: https://nervurejs.github.io/charts/
+A spec is a PHP array or a builder. The builder knows `xy`, `pie`, `gauge`, `kpi`, `map` and `timeline`. `Nervure::of('sankey', [...])` and `->with('field', $value)` reach every other type and field. The specs of the 89 chart types: https://nervurejs.github.io/charts/
 
 Other attributes (`class`, `id`, `wire:key`) go on the wrapper of the chart.
 
