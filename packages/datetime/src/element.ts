@@ -1,5 +1,5 @@
 import { createDatePicker } from './core.ts';
-import type { Mode, Picker, PickerOptions, PickerValue, Selection } from './types.ts';
+import type { Comparison, Granularity, Mode, Picker, PickerOptions, PickerValue, Selection } from './types.ts';
 
 const ATTRS = [
   'mode',
@@ -17,6 +17,10 @@ const ATTRS = [
   'first-day',
   'week-numbers',
   'presets',
+  'granularity',
+  'granularities',
+  'compare',
+  'orientation',
   'inline',
   'placeholder',
   'accent',
@@ -125,6 +129,18 @@ export class NvDateTime extends Base {
       firstDay: number('first-day'),
       weekNumbers: flag('week-numbers'),
       presets: flag('presets'),
+      granularity: get('granularity') as Granularity | undefined,
+      granularities: get('granularities')
+        ?.split(',')
+        .map((g) => g.trim() as Granularity)
+        .filter(Boolean),
+      // compare, compare="true": the reader chooses; compare="previousPeriod": fixed
+      compare: !this.hasAttribute('compare')
+        ? undefined
+        : ['', 'true'].includes(get('compare') ?? '')
+          ? true
+          : (get('compare') as Comparison),
+      orientation: get('orientation') as PickerOptions['orientation'],
       inline: flag('inline'),
       placeholder: get('placeholder'),
       accent: get('accent'),

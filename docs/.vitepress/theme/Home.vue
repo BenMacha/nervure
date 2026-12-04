@@ -57,9 +57,9 @@ const size = (name: string) => Math.round(bench.bundles.find((b) => b.name === n
       <div>
         <h2 id="dates">A date picker for every calendar habit</h2>
         <p>One day, a range, a week, a month, a quarter or an hour, in any time zone and in {{ 28 }} languages, right to left too. No dependency, your CSS, your colours: <code>npm install @nervure/datetime</code>.</p>
-        <p><a :href="withBase('/datetime/')">Every example</a> · <a :href="withBase('/datetime/guide')">Guide</a></p>
+        <p><a :href="withBase('/datetime/')">Every example</a> · <a :href="withBase('/datetime/period-picker')">The period block</a> · <a :href="withBase('/datetime/guide')">Guide</a></p>
       </div>
-      <ClientOnly><DateTimeDemos only="range" /></ClientOnly>
+      <ClientOnly><DateTimeDemos only="period" /></ClientOnly>
     </section>
 
     <section class="nv-wide wall" aria-labelledby="wall">

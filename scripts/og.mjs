@@ -154,7 +154,24 @@ const grid = shown
     ),
   )
   .join('');
+// A month with a range picked, for the page of the date picker
+const calendar = Array.from({ length: 35 }, (_, i) => {
+  const x = (i % 7) * 72 + 5;
+  const y = Math.floor(i / 7) * 86 + 60;
+  const day = i - 1;
+  if (day < 1 || day > 31) return '';
+  const inRange = day >= 9 && day <= 19;
+  const end = day === 9 || day === 19;
+  return `<rect x="${x}" y="${y}" width="${inRange && !end ? 72 : 64}" height="64" rx="${end ? 14 : 0}" fill="${end ? '#e04f39' : inRange ? '#f8d9d3' : 'none'}"/><text x="${x + 32}" y="${y + 42}" font-size="26" font-weight="${end ? 700 : 400}" text-anchor="middle" fill="${end ? '#fff' : '#0c3b34'}">${day}</text>`;
+}).join('');
+const calendarHead = `<text x="253" y="34" font-size="30" font-weight="700" text-anchor="middle" fill="#0c3b34">December 2026</text>`;
 const sections = [
+  [
+    'datetime',
+    'Date and time picker',
+    'Day, range, week, month, quarter, year or hour, in any time zone and 28 languages.',
+    calendarHead + calendar,
+  ],
   ['icons', 'Animated icons in SVG', '1003 icons drawn by hand, for HTML, React and Vue.', grid],
   [
     'dashboards',

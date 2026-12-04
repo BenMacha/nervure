@@ -2,7 +2,7 @@ import { defineComponent, h, onBeforeUnmount, onMounted, ref, watch, type PropTy
 import { createDatePicker } from './core.ts';
 import type { Mode, Picker, PickerOptions, PickerValue, Selection } from './types.ts';
 
-export type { Mode, Picker, PickerOptions, PickerValue, Selection } from './types.ts';
+export type { Comparison, Granularity, Mode, Picker, PickerOptions, PickerValue, Selection } from './types.ts';
 
 /** `<NvDateTime v-model="period" mode="range" presets locale="fr" />`. `change` gives the whole selection. */
 export const NvDateTime = defineComponent({

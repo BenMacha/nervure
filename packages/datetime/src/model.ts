@@ -4,6 +4,7 @@ import {
   addMonths,
   compare,
   dateText,
+  dayNumber,
   daysInMonth,
   fromIsoWeek,
   isoWeek,
@@ -19,7 +20,7 @@ import {
   type PlainTime,
 } from './calendar.ts';
 import type { Labels } from './i18n.ts';
-import type { Mode, PickerOptions, PickerValue, Selection } from './types.ts';
+import type { Comparison, Granularity, Mode, PickerOptions, PickerValue, Selection } from './types.ts';
 import { instant, offsetText, wallClock } from './zone.ts';
 
 export const MIDNIGHT: PlainTime = { h: 0, mi: 0, s: 0 };
@@ -259,3 +260,66 @@ export function selectionOf(pick: Pick, shape: Shape, labels: Labels, format?: P
 
 /** Last day of a month, for the grids. */
 export const lastOfMonth = (y: number, m: number): PlainDate => ({ y, m, d: daysInMonth(y, m) });
+
+// ── The period mode: tabs that always give a first and a last day ──────────────────────────────────────────────
+
+const INNER: Record<Granularity, Mode> = {
+  day: 'date',
+  week: 'week',
+  month: 'month',
+  quarter: 'quarter',
+  year: 'year',
+  custom: 'range',
+};
+
+/** The mode a tab of the period block picks with. */
+export const innerMode = (granularity: Granularity): Mode => INNER[granularity];
+
+/** First and last day (both included) of a pick, whatever its mode. Null while the pick is not whole. */
+export function spanOf(pick: Pick, mode: Mode): [PlainDate, PlainDate] | null {
+  const [first, last] = pick.dates;
+  if (!first || (mode === 'range' && !last)) return null;
+  switch (mode) {
+    case 'range':
+      return [first, last];
+    case 'week': {
+      const monday = startOfWeek(first, 0);
+      return [monday, addDays(monday, 6)];
+    }
+    case 'month':
+      return [{ ...first, d: 1 }, lastOfMonth(first.y, first.m)];
+    case 'quarter': {
+      const m = (quarterOf(first.m) - 1) * 3 + 1;
+      return [{ y: first.y, m, d: 1 }, lastOfMonth(first.y, m + 2)];
+    }
+    case 'year':
+      return [
+        { y: first.y, m: 1, d: 1 },
+        { y: first.y, m: 12, d: 31 },
+      ];
+    default:
+      return [first, first];
+  }
+}
+
+/** The tab that fits a first and a last day: a whole year, quarter, month or ISO week, one day, else a free range. */
+export function granularityOf(first: PlainDate, last: PlainDate): Granularity {
+  if (compare(first, last) === 0) return 'day';
+  const whole = (months: number): boolean =>
+    first.d === 1 && compare(last, addDays(addMonths({ ...first, d: 1 }, months), -1)) === 0;
+  if (first.m === 1 && whole(12)) return 'year';
+  if ((first.m - 1) % 3 === 0 && whole(3)) return 'quarter';
+  if (whole(1)) return 'month';
+  if (compare(first, startOfWeek(first, 0)) === 0 && dayNumber(last) - dayNumber(first) === 6) return 'week';
+  return 'custom';
+}
+
+/** The period to compare with: the same days one year before, or as many days just before. */
+export function comparedSpan(first: PlainDate, last: PlainDate, kind: Comparison): [PlainDate, PlainDate] | null {
+  if (kind === 'previousYear') return [addMonths(first, -12), addMonths(last, -12)];
+  if (kind === 'previousPeriod') {
+    const days = dayNumber(last) - dayNumber(first) + 1;
+    return [addDays(first, -days), addDays(first, -1)];
+  }
+  return null;
+}
