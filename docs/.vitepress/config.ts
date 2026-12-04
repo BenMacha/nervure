@@ -7,6 +7,7 @@ import pkg from '../../package.json';
 const description = 'Open source SVG charts, maps, diagrams and dashboards for React, Next.js, Vue, Svelte, Angular, Symfony, Laravel and plain HTML. MIT.';
 const url = 'https://nervurejs.github.io';
 const person = { '@type': 'Person', name: 'Ali Ben Macha', url: 'https://benmacha.tn' };
+const datetime = (file: string) => fileURLToPath(new URL(`../../packages/datetime/src/${file}`, import.meta.url));
 const icons = (file: string) => fileURLToPath(new URL(`../../packages/icons/src/${file}`, import.meta.url));
 /** Sections with an image of their own when shared: docs/public/og/<section>.png. */
 const ogSections = ['maps', 'icons', 'dashboards', 'guide', 'compare', 'ai'];
@@ -31,6 +32,8 @@ export default defineConfig({
       alias: [
         { find: /^@nervure\/icons$/, replacement: icons('index.ts') },
         { find: /^@nervure\/icons\/vue$/, replacement: icons('vue.ts') },
+        { find: /^@nervure\/datetime$/, replacement: datetime('index.ts') },
+        { find: /^@nervure\/datetime\/vue$/, replacement: datetime('vue.ts') },
       ],
     },
   },
@@ -65,7 +68,7 @@ export default defineConfig({
   themeConfig: {
     logo: { light: '/wordmark.svg', dark: '/wordmark-dark.svg', alt: 'nervure' },
     search: { provider: 'local', options: { _render(src, env, md) { const html = md.render(src, env); return env.relativePath?.startsWith('maps/') ? html.split('<h2')[0] : html; } } },
-    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Dashboards', link: '/dashboards/' }, { text: 'Maps', link: '/maps/' }, { text: 'Icons', link: '/icons/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' },
+    nav: [{ text: 'Charts', link: '/charts/' }, { text: 'Dashboards', link: '/dashboards/' }, { text: 'Maps', link: '/maps/' }, { text: 'Icons', link: '/icons/' }, { text: 'Dates', link: '/datetime/' }, { text: 'Editor', link: '/editor' }, { text: 'Guide', link: '/guide/install' }, { text: 'AI', link: '/ai/' }, { text: 'Compare', link: '/compare/' }, { text: 'API', link: '/api' },
       // the version of package.json, so the bar follows each release
       {
         text: `v${pkg.version}`,
@@ -77,6 +80,7 @@ export default defineConfig({
       },
     ],
     sidebar: {
+      '/datetime/': [{ text: 'Date and time picker', items: [{ text: 'Examples', link: '/datetime/' }, { text: 'Guide', link: '/datetime/guide' }] }],
       '/icons/': [
         { text: 'Icons', items: [{ text: 'Every icon', link: '/icons/' }, { text: 'Guide', link: '/icons/guide' }, { text: 'Compared with other sets', link: '/icons/compare/' }] },
         ...iconFamilies.map((f) => ({ text: f.name, collapsed: true, items: Object.values(iconSet).filter((i) => i.category === f.id).map((i) => ({ text: i.name, link: `/icons/${i.name}` })) })),

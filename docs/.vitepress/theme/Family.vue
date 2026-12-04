@@ -21,6 +21,12 @@ const members: Member[] = [
     links: [['Charts', '/charts/'], ['Guide', '/guide/install'], ['npm', 'https://www.npmjs.com/package/@nervure/chart']],
   },
   {
+    name: '@nervure/datetime',
+    what: 'A date and time picker: day, range, week, month, quarter, year or hour, in any time zone and language. HTML, web component, React and Vue.',
+    install: 'npm install @nervure/datetime',
+    links: [['Examples', '/datetime/'], ['Guide', '/datetime/guide'], ['npm', 'https://www.npmjs.com/package/@nervure/datetime']],
+  },
+  {
     name: '@nervure/icons',
     what: 'Animated SVG icons drawn by hand, mono or two-tone, for HTML, web components, React and Vue.',
     install: 'npm install @nervure/icons',

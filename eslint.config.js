@@ -1,11 +1,22 @@
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  // packages/icons is TypeScript too: it follows the same rules.
+  // packages/icons and packages/datetime are TypeScript too: they follow the same rules.
   {
-    ignores: ['dist', 'cdn', 'docs', 'demo', 'scripts', 'mcp', 'packages/*', '!packages/icons', '**/*.config.*'],
+    ignores: [
+      'dist',
+      'cdn',
+      'docs',
+      'demo',
+      'scripts',
+      'mcp',
+      'packages/*',
+      '!packages/icons',
+      '!packages/datetime',
+      '**/*.config.*',
+    ],
   },
-  { ignores: ['packages/icons/{dist,cdn,scripts,svg}'] },
+  { ignores: ['packages/icons/{dist,cdn,scripts,svg}', 'packages/datetime/{dist,cdn,scripts}'] },
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
   {
