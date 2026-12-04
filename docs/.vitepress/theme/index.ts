@@ -22,7 +22,7 @@ import SiteMap from './SiteMap.vue';
 import Consent from './Consent.vue';
 
 // What needs a browser is fetched there, when its page opens.
-const later = { Plot: () => import('./Plot.vue'), Try: () => import('./Try.vue'), LiveDemo: () => import('./LiveDemo.vue'), Editor: () => import('./Editor.vue'), AnimationBench: () => import('./AnimationBench.vue'), DenseBench: () => import('./DenseBench.vue'), Templates: () => import('./Templates.vue'), TrueSize: () => import('./TrueSize.vue'), FigureDemo: () => import('./FigureDemo.vue'), DashboardDemo: () => import('./DashboardDemo.vue'), IconsGallery: () => import('./IconsGallery.vue'), IconPage: () => import('./IconPage.vue'), DashIcon: () => import('./DashIcon.vue'), DateTimeDemos: () => import('./DateTimeDemos.vue') };
+const later = { Plot: () => import('./Plot.vue'), Try: () => import('./Try.vue'), LiveDemo: () => import('./LiveDemo.vue'), Editor: () => import('./Editor.vue'), AnimationBench: () => import('./AnimationBench.vue'), DenseBench: () => import('./DenseBench.vue'), Templates: () => import('./Templates.vue'), TrueSize: () => import('./TrueSize.vue'), FigureDemo: () => import('./FigureDemo.vue'), DashboardDemo: () => import('./DashboardDemo.vue'), IconsGallery: () => import('./IconsGallery.vue'), IconPage: () => import('./IconPage.vue'), DashIcon: () => import('./DashIcon.vue'), DateTimeDemos: () => import('./DateTimeDemos.vue'), DateTimeCode: () => import('./DateTimeCode.vue') };
 
 export default {
   extends: DefaultTheme,

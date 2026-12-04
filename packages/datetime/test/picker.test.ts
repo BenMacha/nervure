@@ -214,6 +214,129 @@ describe('the picker', () => {
   });
 });
 
+describe('the period block', () => {
+  const tabs = (p: Picker) => [...p.element.querySelectorAll<HTMLButtonElement>('.nv-dt-tabs button')];
+  const tab = (p: Picker, g: string) =>
+    p.element.querySelector<HTMLButtonElement>(`.nv-dt-tabs [data-granularity="${g}"]`)!;
+
+  it('opens on the tab that fits the value and always gives a first and a last day', () => {
+    const onChange = vi.fn<(s: Selection) => void>();
+    picker = createDatePicker(box(), {
+      mode: 'period',
+      value: { start: '2026-10-01', end: '2026-12-31' },
+      locale: 'fr',
+      zone: 'UTC',
+      onChange,
+    });
+    expect(tabs(picker).map((t) => t.textContent)).toEqual([
+      'jour',
+      'semaine',
+      'mois',
+      'trimestre',
+      'année',
+      'Personnalisé',
+    ]);
+    expect(tab(picker, 'quarter').getAttribute('aria-selected')).toBe('true');
+    expect(picker.getSelection()).toMatchObject({
+      mode: 'period',
+      granularity: 'quarter',
+      text: 'T4 2026',
+      value: { start: '2026-10-01', end: '2026-12-31' },
+    });
+    picker.element.querySelectorAll<HTMLButtonElement>('.nv-dt-cell')[0].click();
+    expect(onChange.mock.calls.at(-1)![0]).toMatchObject({
+      granularity: 'quarter',
+      value: { start: '2026-01-01', end: '2026-03-31' },
+    });
+    expect(onChange.mock.calls.at(-1)![0].end?.toISOString()).toBe('2026-04-01T00:00:00.000Z');
+  });
+
+  it('keeps the pick when the tab changes, as the period that holds its first day', () => {
+    picker = createDatePicker(box(), {
+      mode: 'period',
+      value: { start: '2026-12-04', end: '2026-12-04' },
+      locale: 'en',
+      zone: 'UTC',
+    });
+    expect(picker.getSelection().granularity).toBe('day');
+    tab(picker, 'month').click();
+    expect(picker.getValue()).toEqual({ start: '2026-12-01', end: '2026-12-31' });
+    tab(picker, 'year').click();
+    expect(picker.getValue()).toEqual({ start: '2026-01-01', end: '2026-12-31' });
+    tab(picker, 'custom').click();
+    expect(picker.getValue()).toEqual({ start: '2026-01-01', end: '2026-12-31' });
+    expect(picker.element.querySelectorAll('.nv-dt-grid').length).toBe(2);
+    tab(picker, 'week').click();
+    expect(picker.getValue()).toEqual({ start: '2025-12-29', end: '2026-01-04' });
+  });
+
+  it('sends a ready-made period to its tab', () => {
+    picker = createDatePicker(box(), { mode: 'period', locale: 'en', zone: 'UTC' });
+    expect(picker.getSelection()).toMatchObject({ value: null, granularity: 'month' });
+    const preset = (name: string) =>
+      [...picker!.element.querySelectorAll<HTMLButtonElement>('.nv-dt-presets button')].find(
+        (b) => b.textContent === name,
+      )!;
+    preset('Last year').click();
+    expect(picker.getSelection().granularity).toBe('year');
+    preset('Last 7 days').click();
+    expect(picker.getSelection().granularity).toBe('custom');
+    expect(preset('Last 7 days').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('compares with the same period last year or the period before', () => {
+    const onChange = vi.fn<(s: Selection) => void>();
+    picker = createDatePicker(box(), {
+      mode: 'period',
+      compare: true,
+      value: { start: '2026-12-01', end: '2026-12-31' },
+      locale: 'fr',
+      zone: 'UTC',
+      onChange,
+    });
+    expect(picker.getSelection().compare).toMatchObject({
+      with: 'previousYear',
+      value: { start: '2025-12-01', end: '2025-12-31' },
+    });
+    const select = picker.element.querySelector<HTMLSelectElement>('.nv-dt-compare select')!;
+    expect([...select.options].map((o) => o.textContent)).toEqual(['Même période N-1', 'Période précédente', 'Aucune']);
+    select.value = 'previousPeriod';
+    select.dispatchEvent(new Event('change'));
+    expect(onChange.mock.calls.at(-1)![0].compare).toMatchObject({
+      with: 'previousPeriod',
+      value: { start: '2026-10-31', end: '2026-11-30' },
+    });
+    expect(onChange.mock.calls.at(-1)![0].compare!.end.toISOString()).toBe('2026-12-01T00:00:00.000Z');
+    select.value = 'none';
+    select.dispatchEvent(new Event('change'));
+    expect(picker.getSelection().compare).toBeNull();
+    picker.update({ compare: 'previousPeriod' });
+    expect(picker.element.querySelector('.nv-dt-compare')).toBeNull();
+    expect(picker.getSelection().compare?.with).toBe('previousPeriod');
+  });
+
+  it('shows only the tabs asked for, and stacks when vertical', () => {
+    picker = createDatePicker(box(), {
+      mode: 'period',
+      granularities: ['month', 'quarter', 'year'],
+      granularity: 'quarter',
+      orientation: 'vertical',
+      presets: false,
+      locale: 'en',
+    });
+    expect(tabs(picker).map((t) => t.dataset.granularity)).toEqual(['month', 'quarter', 'year']);
+    expect(tab(picker, 'quarter').getAttribute('aria-selected')).toBe('true');
+    expect(picker.element.classList.contains('nv-dt-vertical')).toBe(true);
+    expect(picker.element.querySelector('.nv-dt-presets')).toBeNull();
+    picker.setValue({ start: '2026-12-04', end: '2026-12-10' });
+    // No free-range tab: the value falls back to the first tab, on the month of its first day
+    expect(picker.getSelection()).toMatchObject({
+      granularity: 'month',
+      value: { start: '2026-12-01', end: '2026-12-31' },
+    });
+  });
+});
+
 describe('<nv-datetime>', () => {
   it('draws a field, reads its attributes and fires change', () => {
     const node = document.createElement('nv-datetime');

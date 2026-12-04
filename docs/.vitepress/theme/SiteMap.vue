@@ -5,6 +5,7 @@ import { data } from '../data/maps.data';
 import Signature from './Signature.vue';
 import Squares from './Squares.vue';
 import { categories as iconFamilies, icons as iconSet } from '@nervure/icons';
+import { dateUses } from '../../datetime/uses';
 
 type Link = [text: string, path: string];
 // The packages of the family, outside the site
@@ -30,7 +31,7 @@ const dashboards: Link[] = [['Dashboard templates', 'dashboards/'], ['Business',
 const ai: Link[] = [['AI assistants', 'ai/'], ['Claude', 'ai/claude'], ['ChatGPT and Codex', 'ai/chatgpt'], ['Gemini', 'ai/gemini'], ['VS Code and Copilot', 'ai/copilot'], ['Cursor, Windsurf, Zed, JetBrains', 'ai/editors'], ['Perplexity', 'ai/perplexity'], ['OpenCode and others', 'ai/open'], ['llms.txt', 'llms.txt'], ['llms-full.txt', 'llms-full.txt']];
 const compare: Link[] = [['Compare', 'compare/'], ['amCharts', 'compare/amcharts'], ['ApexCharts', 'compare/apexcharts'], ['Chart.js', 'compare/chartjs'], ['ECharts', 'compare/echarts'], ['Highcharts', 'compare/highcharts'], ['Recharts', 'compare/recharts']];
 const project: Link[] = [['Editor', 'editor'], ['API', 'api'], ['Roadmap', 'roadmap'], ['Contribute', 'contribute'], ['Logo', 'logo'], ['Changelog', 'changelog'], ['sitemap.xml', 'sitemap.xml']];
-const sections: [title: string, links: Link[]][] = [['Start', start], ['Icons', icons], ['Dates', [['Date and time picker, examples', 'datetime/'], ['Date and time picker, guide', 'datetime/guide']]], ['Look', look], ['Data', dataGuides], ['Dashboards', dashboards], ['AI assistants', ai], ['Compare', compare], ['Project', project]];
+const sections: [title: string, links: Link[]][] = [['Start', start], ['Icons', icons], ['Dates', [['Date and time picker, examples', 'datetime/'], ['Date and time picker, guide', 'datetime/guide'], ['Date pickers compared', 'datetime/compare'], ...dateUses.map((u): Link => [u.title, `datetime/${u.slug}`])]], ['Look', look], ['Data', dataGuides], ['Dashboards', dashboards], ['AI assistants', ai], ['Compare', compare], ['Project', project]];
 </script>
 
 <template>

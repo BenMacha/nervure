@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LANGUAGES, firstDayOf, isRtl, labelsFor, monthNames, weekdayNames } from '../src/i18n.ts';
-import { readValue, selectionOf, writeValue, type Shape } from '../src/model.ts';
+import { comparedSpan, granularityOf, readValue, selectionOf, spanOf, writeValue, type Shape } from '../src/model.ts';
+import { dateText, parseDate } from '../src/calendar.ts';
 import type { Mode } from '../src/types.ts';
 
 const shape = (mode: Mode, more: Partial<Shape> = {}): Shape => ({
@@ -114,6 +115,7 @@ describe('languages', () => {
         ...Object.values(l.periods),
       ];
       expect(words, lang).toHaveLength(26);
+      for (const w of [l.custom, l.compareTo, l.previousYear, l.previousPeriod, l.none]) expect(w, lang).toBeTruthy();
       for (const w of words) expect(w, lang).toBeTruthy();
     }
     expect(labelsFor('fr-CA').today).toBe("Aujourd'hui");
@@ -133,5 +135,44 @@ describe('languages', () => {
     expect(monthNames('ar')).toHaveLength(12);
     expect(weekdayNames('fr', 0, 'long')[0]).toBe('lundi');
     expect(weekdayNames('en-US', 6, 'long')[0]).toBe('Sunday');
+  });
+});
+
+describe('the period block', () => {
+  const d = (text: string) => parseDate(text)!;
+  const fit = (a: string, b: string) => granularityOf(d(a), d(b));
+
+  it('finds the tab that fits two days', () => {
+    expect(fit('2026-12-04', '2026-12-04')).toBe('day');
+    expect(fit('2026-11-30', '2026-12-06')).toBe('week');
+    expect(fit('2026-12-01', '2026-12-31')).toBe('month');
+    expect(fit('2024-02-01', '2024-02-29')).toBe('month');
+    expect(fit('2026-10-01', '2026-12-31')).toBe('quarter');
+    expect(fit('2026-01-01', '2026-12-31')).toBe('year');
+    expect(fit('2026-12-01', '2026-12-30')).toBe('custom');
+    expect(fit('2026-12-01', '2026-12-07')).toBe('custom'); // seven days, but not from a Monday
+    expect(fit('2026-11-01', '2027-01-31')).toBe('custom'); // three months, but not a quarter
+  });
+
+  it('gives the first and last day of each kind of pick', () => {
+    const span = (mode: Mode, value: Parameters<typeof readValue>[0]) =>
+      spanOf(readValue(value, shape(mode)), mode)?.map(dateText);
+    expect(span('date', '2026-12-04')).toEqual(['2026-12-04', '2026-12-04']);
+    expect(span('week', '2026-W49')).toEqual(['2026-11-30', '2026-12-06']);
+    expect(span('month', '2026-02')).toEqual(['2026-02-01', '2026-02-28']);
+    expect(span('quarter', '2026-Q4')).toEqual(['2026-10-01', '2026-12-31']);
+    expect(span('year', '2026')).toEqual(['2026-01-01', '2026-12-31']);
+    expect(span('range', { start: '2026-12-03', end: '2026-12-09' })).toEqual(['2026-12-03', '2026-12-09']);
+    expect(span('month', '')).toBeUndefined();
+  });
+
+  it('gives the period to compare with', () => {
+    const other = (a: string, b: string, kind: Parameters<typeof comparedSpan>[2]) =>
+      comparedSpan(d(a), d(b), kind)?.map(dateText);
+    expect(other('2026-12-01', '2026-12-31', 'previousYear')).toEqual(['2025-12-01', '2025-12-31']);
+    expect(other('2026-12-01', '2026-12-31', 'previousPeriod')).toEqual(['2026-10-31', '2026-11-30']);
+    expect(other('2024-02-29', '2024-02-29', 'previousYear')).toEqual(['2023-02-28', '2023-02-28']);
+    expect(other('2026-10-01', '2026-12-31', 'previousPeriod')).toEqual(['2026-07-01', '2026-09-30']);
+    expect(other('2026-12-01', '2026-12-31', 'none')).toBeUndefined();
   });
 });

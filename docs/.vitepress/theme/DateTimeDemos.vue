@@ -25,6 +25,15 @@ const shared = computed<PickerOptions>(() => ({ locale: look.locale, zone: look.
 
 const examples: Example[] = [
   {
+    id: 'period',
+    title: 'The period block: tabs, periods and comparison',
+    about: 'For a dashboard. The reader chooses the kind of period on a tab, then the period. The value is always a first and a last day; the selection also gives the period to compare with.',
+    inline: true,
+    value: { start: '2026-10-01', end: '2026-12-31' },
+    options: { mode: 'period', compare: true },
+    code: `createDatePicker('#period', {\n  mode: 'period',\n  compare: true,\n  onChange: ({ value, granularity, start, end, compare }) => load(start, end, compare),\n});`,
+  },
+  {
     id: 'date',
     title: 'One day',
     about: 'A text field with its panel. Type an ISO date or pick one. The form receives 2026-12-04.',
@@ -114,6 +123,24 @@ const examples: Example[] = [
     code: `createDatePicker('#visit', {\n  min: '2026-12-03',\n  max: '2027-01-15',\n  disable: (date, weekday) => weekday >= 5, // 0 Monday to 6 Sunday\n});`,
   },
   {
+    id: 'vertical',
+    title: 'Vertical: periods above, months stacked',
+    about: 'For a side panel or a phone. The same picker, with orientation set to vertical.',
+    inline: true,
+    value: { start: '2026-12-08', end: '2026-12-21' },
+    options: { mode: 'range', presets: ['last7', 'thisMonth', 'thisQuarter', 'yearToDate'], orientation: 'vertical' },
+    code: `createDatePicker('#side', {\n  mode: 'range',\n  presets: ['last7', 'thisMonth', 'thisQuarter', 'yearToDate'],\n  orientation: 'vertical',\n});`,
+  },
+  {
+    id: 'arabic',
+    title: 'Arabic, right to left',
+    about: 'The panel reads right to left, the week starts on the day of the country, and the arrow keys follow.',
+    inline: true,
+    value: '2026-12-04',
+    options: { locale: 'ar-TN', zone: 'Africa/Tunis' },
+    code: `createDatePicker('#date', { locale: 'ar-TN', zone: 'Africa/Tunis' });`,
+  },
+  {
     id: 'months',
     title: 'Three months side by side, with week numbers',
     about: 'For a long stay or a planning.',
@@ -131,6 +158,7 @@ const copied = ref('');
 
 const show = (value: PickerValue): string => (value === null ? 'null' : typeof value === 'string' ? value : JSON.stringify(value));
 const instants = (s: Selection | null | undefined): string => (s?.start && s.end ? `${s.start.toISOString()} → ${s.end.toISOString()}` : '');
+const compared = (s: Selection | null | undefined): string => (s?.compare ? `${s.compare.value.start} → ${s.compare.value.end} (${s.compare.with})` : '');
 async function copy(code: string): Promise<void> {
   await navigator.clipboard.writeText(code);
   copied.value = code;
@@ -159,11 +187,13 @@ async function copy(code: string): Promise<void> {
     <article v-for="e in shownExamples" :id="only ? undefined : e.id" :key="e.id" class="dt-card">
       <header><h3>{{ e.title }}</h3><p>{{ e.about }}</p></header>
       <div class="dt-live">
-        <NvDateTime v-model="values[e.id]" :inline="e.inline" :options="{ ...shared, ...e.options }" @change="(s: Selection) => (selections[e.id] = s)" />
+        <NvDateTime v-model="values[e.id]" :inline="e.inline" :options="{ ...shared, ...e.options }" :key="e.id" @change="(s: Selection) => (selections[e.id] = s)" />
       </div>
       <dl class="dt-out" aria-live="polite">
         <dt>value</dt><dd><code>{{ show(values[e.id] ?? null) }}</code></dd>
         <template v-if="instants(selections[e.id])"><dt>instants</dt><dd><code>{{ instants(selections[e.id]) }}</code></dd></template>
+        <template v-if="selections[e.id]?.granularity"><dt>granularity</dt><dd><code>{{ selections[e.id]?.granularity }}</code></dd></template>
+        <template v-if="compared(selections[e.id])"><dt>compare</dt><dd><code>{{ compared(selections[e.id]) }}</code></dd></template>
       </dl>
       <div v-if="!only" class="dt-code"><pre><code>{{ e.code }}</code></pre><button type="button" @click="copy(e.code)">{{ copied === e.code ? 'Copied' : 'Copy' }}</button></div>
     </article>
