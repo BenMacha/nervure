@@ -13,8 +13,8 @@ Please do not open a public issue. Use [a private report on GitHub](https://gith
 
 Tell us:
 
-- the version, the browser and the framework;
-- the shortest spec or page that shows the problem;
+- the version, the browser and the framework
+- the shortest spec or page that shows the problem
 - what someone could do with it.
 
 | Step | Within |
@@ -41,7 +41,7 @@ We tell you before the fix is published, name you in the release notes if you wi
 ## How the package is protected
 
 - No runtime dependency.
-- Text goes through `textContent`; the linter refuses `innerHTML`.
+- Text goes through `textContent`. The linter refuses `innerHTML`.
 - Cells of a CSV that start like a formula get a quote in front.
 - The release workflow publishes from a tag, with a provenance statement: `npm audit signatures` checks it.
 - With a content security policy, nervure needs `style-src 'unsafe-inline'` for the size of its elements, and nothing else. A map loaded by `loadMap` needs its host in `connect-src`.

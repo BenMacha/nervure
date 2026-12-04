@@ -6,7 +6,7 @@ description: Free dashboard templates for real estate, restaurants, sport, healt
 
 # Dashboard templates
 
-A start for yours, by trade. The figures are made up; the code is short.
+A start for yours, by trade. The figures are made up. The code is short.
 
 | Template | Shows |
 |---|---|

@@ -22,13 +22,13 @@ Recharts builds charts out of React components (`<LineChart>`, `<XAxis>`, `<Line
 
 ## Choose Recharts when
 
-- your team prefers composing charts from JSX components;
+- your team prefers composing charts from JSX components
 - you only build for React and already use its ecosystem.
 
 ## Choose nervure when
 
-- the same charts must run in several frameworks, or in PHP templates;
-- you want a spec you can store, send from a server, or have an assistant write;
+- the same charts must run in several frameworks, or in PHP templates
+- you want a spec you can store, send from a server, or have an assistant write
 - you need maps, diagrams or exports without extra packages.
 
 ## Moving

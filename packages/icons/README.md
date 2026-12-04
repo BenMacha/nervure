@@ -1,6 +1,6 @@
 # @nervure/icons
 
-Animated SVG icons from the [nervure](https://nervurejs.github.io) family: 846 icons drawn by hand on a 24 grid, in one colour, two colours or four tints of their own, that draw themselves in and move: the bell rings, the heart beats, the download drops. Plain JavaScript, web component, React and Vue. MIT, no dependency.
+Animated SVG icons from the [nervure](https://nervurejs.github.io) family. 846 icons are drawn by hand on a 24 grid, in one colour, two colours or four tints of their own. They draw themselves in and move: the bell rings, the heart beats, the download drops. Plain JavaScript, web component, React and Vue. MIT, no dependency.
 
 **[See every icon](https://nervurejs.github.io/icons/)** · [Guide](https://nervurejs.github.io/icons/guide)
 

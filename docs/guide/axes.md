@@ -20,11 +20,11 @@ The value axes of `xy` charts are listed in `axes` (the first one is the default
 | `scale` | `log`: powers of ten; zero and negative values have no place on it |
 | `title` | the name of the axis |
 
-`step` and `ticks` round the range to the step; with `min` and `max` set, the ticks start at the first multiple of the step. A step that would write more than 200 ticks is ignored. A log axis has its ticks at the powers of ten, whatever `step` and `ticks` say.
+`step` and `ticks` round the range to the step. With `min` and `max` set, the ticks start at the first multiple of the step. A step that would write more than 200 ticks is ignored. A log axis has its ticks at the powers of ten, whatever `step` and `ticks` say.
 
 ## A suggested range
 
-A score out of 100 that only reached 64 so far still shows the whole scale; a score of 130 would widen it:
+A score out of 100 that only reached 64 so far still shows the whole scale. A score of 130 would widen it:
 
 ```ts
 axes: [{ suggestedMin: 0, suggestedMax: 100 }]
@@ -41,7 +41,7 @@ axes: [
 ]
 ```
 
-`tickFormat` writes the ticks only; tooltips keep the `format` of the chart.
+`tickFormat` writes the ticks only. Tooltips keep the `format` of the chart.
 
 ## Grid of each axis
 

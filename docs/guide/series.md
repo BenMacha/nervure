@@ -16,7 +16,7 @@ The `xy` chart (lines, areas and bars) takes a few fields that change how each s
 
 ## Stack groups
 
-With `stacked: true`, every bar series piles into one bar per category. Give series a `stack` name and each name gets a pile of its own, side by side in the category: two totals and their parts, compared at once.
+With `stacked: true`, every bar series piles into one bar per category. Give series a `stack` name, and each name gets a pile of its own, side by side in the category. You then compare two totals and their parts at once.
 
 ```js
 {
@@ -43,7 +43,7 @@ With `stacked: true`, every bar series piles into one bar per category. Give ser
 
 ## Colours from values
 
-`color` and `colors` take a function as well as a text: `(value, index, category) => colour`. It is called for each value that is not empty; `index` is the place in `data` (zoomed or thinned charts give the same index), `category` the text of the category (a date as `2024-03-01`).
+`color` and `colors` take a function as well as a text: `(value, index, category) => colour`. It is called for each value that is not empty. `index` is the place in `data` (zoomed or thinned charts give the same index), `category` the text of the category (a date as `2024-03-01`).
 
 ```ts
 series: [{
@@ -56,7 +56,7 @@ series: [{
 
 - A list in `colors` wins over the function, point by point.
 - The legend, the line of a line series and the exports take the first colour worked out.
-- Pie and donut charts take `color: (value, index, name) => colour` for the slices with no colour of their own; scatter charts take `color: (y, index, label) => colour`.
+- Pie and donut charts take `color: (value, index, name) => colour` for the slices with no colour of their own. Scatter charts take `color: (y, index, label) => colour`.
 
 ::: warning From code only
 A function cannot be written in JSON. Specs written as JSON (the editor, the MCP server, the `spec` attribute of `<nervure-chart>`, Symfony and Laravel templates) keep plain colour texts: work out the colours before, into `colors`.
@@ -77,10 +77,10 @@ series: [
 
 The same shapes work on other charts:
 
-- scatter: `shape` on the chart, or on one point (`data: [{ x, y, label, shape: 'star' }]`); points painted on a canvas (`render`) stay circles;
+- scatter: `shape` on the chart, or on one point (`data: [{ x, y, label, shape: 'star' }]`). Points painted on a canvas (`render`) stay circles
 - radar: `dots: true` or `{ shape, size }` on a series puts a point on each corner.
 
-On a line cut into `segments`, each point takes the colour of its segment; dashed lines and dashed segments have no points, except a point alone between two gaps.
+On a line cut into `segments`, each point takes the colour of its segment. Dashed lines and dashed segments have no points, except a point alone between two gaps.
 
 Points keep what screen readers say and what the keyboard reads: the shape is only drawn.
 
@@ -90,4 +90,4 @@ Points keep what screen readers say and what the keyboard reads: the shape is on
 { type: 'xy', radius: 0, barWidth: 0.9, categories, series }
 ```
 
-`radius` rounds the end of each bar (the end of each pile when stacked); `barWidth` is the share of the category that the bars of one category take together, grouped or stacked.
+`radius` rounds the end of each bar (the end of each pile when stacked). `barWidth` is the share of the category that the bars of one category take together, grouped or stacked.

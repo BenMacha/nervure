@@ -48,10 +48,10 @@ With `gaps: 'zero'`, the value stays missing for the tooltip, the keyboard and t
 | `opacity` | opacity of the line, and of the area under it |
 | `label` | said after the name of the series in the tooltip and to screen readers: `Sales (forecast), Dec: 104` |
 
-The line is drawn once for the whole series and once for each segment, each copy kept to its stretch: the curve is the same on both sides of a change, with `curve: 'linear'`, `'smooth'` or `'step'`, and so is the area under it.
+nervure draws the line once for the whole series, then once for each segment, each copy kept to its stretch. So the curve is the same on both sides of a change, with `curve: 'linear'`, `'smooth'` or `'step'`. The area under it is the same too.
 
 <ClientOnly><Plot :height="280" :spec="{ type: 'xy', categories: ['Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8','Q9','Q10'], series: [{ name: 'Revenue', kind: 'area', curve: 'step', data: [30, 34, 33, 38, 41, 40, 45, 47, 50, 52], segments: [{ from: 2, to: 4, color: '#e76f51', label: 'strike' }, { from: 7, dashed: true, opacity: 0.6, label: 'plan' }] }] }" /></ClientOnly>
 
-Segments follow the zoom and `thin`: they are counted in the indexes of the whole series. They should not overlap; when they do, the last one listed wins for the dots and the tooltip.
+Segments follow the zoom and `thin`: they are counted in the indexes of the whole series. They should not overlap. When they do, the last one listed wins for the dots and the tooltip.
 
 The SVG and PNG exports keep them.

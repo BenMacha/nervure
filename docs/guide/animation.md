@@ -41,7 +41,7 @@ The room of the chart is kept while it waits, so nothing on the page jumps.
 
 ## Easing
 
-`bounce` and `elastic` go past the end and come back. They are written as a CSS `linear()` curve; a browser that cannot read it uses the easing of the chart instead.
+`bounce` and `elastic` go past the end and come back. They are written as a CSS `linear()` curve. A browser that cannot read it uses the easing of the chart instead.
 
 ```ts
 createChart(host, spec, { animation: { easing: 'bounce' } });
@@ -62,7 +62,7 @@ createChart(host, spec, { animation: { line: 'draw' } });
 
 <ClientOnly><Plot :height="260" :options="{ animation: { start: 'visible', line: 'draw' } }" :spec="{ type: 'xy', categories: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], series: [{ name: 'Visits', kind: 'area', curve: 'smooth', data: [62, 70, 74, 81, 77, 86, 90, 84, 92, 95, 99, 104], segments: [{ from: 8, dashed: true, label: 'forecast' }] }, { name: 'Orders', data: [30, 36, 33, 40, 44, 41, 48, 52, 50, 55, 58, 61] }] }" /></ClientOnly>
 
-`line` applies to lines, areas and bands of `xy` charts; bars and other charts keep their own entrance. With `effect: 'fade'`, lines fade like the rest.
+`line` applies to lines, areas and bands of `xy` charts. Bars and other charts keep their own entrance. With `effect: 'fade'`, lines fade like the rest.
 
 ## Loop
 
@@ -74,4 +74,4 @@ The entrance plays again once every movement has ended, after a short pause, unt
 
 Charts use the Web Animations API of the browser: no timer runs once they are drawn. Only `liquid` and `pipeline` with `flow` move without end.
 
-`chart.update(spec)` plays again; `chart.refresh(spec)` does not, for live data.
+`chart.update(spec)` plays again. `chart.refresh(spec)` does not, for live data.
