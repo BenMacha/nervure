@@ -1,6 +1,6 @@
 {
   "name": "nervure",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "The nervure family in one package: animated SVG charts, maps and diagrams (@nervure/chart) and animated SVG icons (@nervure/icons), for React, Vue, Svelte, Angular and HTML. No code of its own, no other dependency.",
   "keywords": [
     "nervure",
@@ -149,8 +149,8 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@nervure/chart": "0.15.0",
-    "@nervure/icons": "0.2.1"
+    "@nervure/chart": "0.15.1",
+    "@nervure/icons": "0.3.0"
   },
   "sideEffects": [
     "./dist/figure.js",

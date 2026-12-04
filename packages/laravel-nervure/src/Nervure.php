@@ -117,7 +117,7 @@ final class Nervure
             return "<!-- nervure: import '@nervure/chart/element' and vendor/nervure/laravel/resources/js/nervure-blade.js in resources/js/app.js -->";
         }
 
-        $version = (string) ($this->config['version'] ?? '0.15.0');
+        $version = (string) ($this->config['version'] ?? '0.15.1');
         $url = str_replace('{version}', rawurlencode($version), (string) ($this->config['cdn'] ?? 'https://cdn.jsdelivr.net/npm/@nervure/chart@{version}/cdn/nervure.min.js'));
 
         return '<script src="'.e($url).'"'.$nonce.'></script>'."\n".'<script'.$nonce.'>'.$glue.'</script>';
