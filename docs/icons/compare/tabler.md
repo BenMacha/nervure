@@ -12,7 +12,7 @@ Tabler Icons is the largest free set of this kind: 5,525 outline and 1,373 fille
 
 | | @nervure/icons | Tabler Icons |
 |---|---|---|
-| Icons | 846, growing to 1,000 | 5,525 outline, 1,373 filled |
+| Icons | 1,003 | 5,525 outline, 1,373 filled |
 | License | MIT | MIT |
 | Animation | 26 motions, CSS only | none |
 | Colours | mono, two colours, four tints | one colour |
