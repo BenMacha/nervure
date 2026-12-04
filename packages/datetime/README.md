@@ -1,6 +1,6 @@
 # @nervure/datetime
 
-A date and time picker from the [nervure](https://nervurejs.github.io) family. It picks one day, a range, several days, a week, a month, a quarter, a year or a time, in any time zone and 28 languages. Plain JavaScript, web component, React and Vue. MIT, no dependency, about 16 kB gzipped.
+A date and time picker from the [nervure](https://nervurejs.github.io) family. It picks one day, a range, several days, a week, a month, a quarter, a year or a time, in any time zone and 28 languages. Plain JavaScript, web component, React and Vue. MIT, no dependency, about 18 kB gzipped.
 
 [Examples](https://nervurejs.github.io/datetime/) · [Guide](https://nervurejs.github.io/datetime/guide)
 
@@ -35,8 +35,17 @@ On a text field, the panel opens under it. On any other element, the calendar is
 | `quarter` | `2026-Q4` |
 | `year` | `2026` |
 | `time` | `14:30` |
+| `period` | `{ start: '2026-10-01', end: '2026-12-31' }`, picked on tabs: day, week, month, quarter, year, free range |
 
 Every value is ISO 8601 text. Each selection also gives `start` and `end`, two instants in the zone, so a query for a quarter or a week needs no date arithmetic.
+
+## The period block
+
+`mode: 'period'` is one block for the date filter of a dashboard: tabs for the kind of period, ready-made periods, and a comparison with last year or the period before. The value is always a first and a last day.
+
+```js
+createDatePicker('#filter', { mode: 'period', compare: true, orientation: 'vertical' });
+```
 
 ## Web component, React, Vue
 

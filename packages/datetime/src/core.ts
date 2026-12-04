@@ -18,10 +18,32 @@ import {
   type PlainTime,
 } from './calendar.ts';
 import { digits, firstDayOf, isRtl, labelsFor, monthNames, uses12Hours, weekdayNames, type Labels } from './i18n.ts';
-import { MIDNIGHT, complete, emptyPick, readValue, selectionOf, writeValue, type Pick, type Shape } from './model.ts';
+import {
+  MIDNIGHT,
+  comparedSpan,
+  complete,
+  emptyPick,
+  granularityOf,
+  innerMode,
+  readValue,
+  selectionOf,
+  spanOf,
+  writeValue,
+  type Pick,
+  type Shape,
+} from './model.ts';
 import { pickerCss } from './styles.ts';
-import type { CustomPeriod, Mode, Picker, PickerOptions, PickerValue, Selection } from './types.ts';
-import { isZone, resolveZone, today, wallClock, zoneLabel } from './zone.ts';
+import type {
+  Comparison,
+  CustomPeriod,
+  Granularity,
+  Mode,
+  Picker,
+  PickerOptions,
+  PickerValue,
+  Selection,
+} from './types.ts';
+import { instant, isZone, resolveZone, today, wallClock, zoneLabel } from './zone.ts';
 
 export { pickerCss } from './styles.ts';
 export { LANGUAGES, labelsFor } from './i18n.ts';
@@ -67,16 +89,41 @@ interface Config {
   presets: readonly (PeriodName | CustomPeriod)[];
   inline: boolean;
   autoClose: boolean;
+  /** The period block: tabs, and a value that is always a first and a last day. */
+  period: boolean;
+  granularities: readonly Granularity[];
   hour12: boolean;
   minuteStep: number;
   zones: readonly string[];
 }
 
-function configure(options: PickerOptions, doc: Document, attached: boolean): Config {
-  const mode = options.mode ?? 'date';
+const GRANULARITIES: readonly Granularity[] = ['day', 'week', 'month', 'quarter', 'year', 'custom'];
+// The tab a ready-made period belongs to; the others are free ranges
+const PERIOD_TAB: Partial<Record<PeriodName, Granularity>> = {
+  today: 'day',
+  yesterday: 'day',
+  thisWeek: 'week',
+  lastWeek: 'week',
+  thisMonth: 'month',
+  lastMonth: 'month',
+  thisQuarter: 'quarter',
+  lastQuarter: 'quarter',
+  thisYear: 'year',
+  lastYear: 'year',
+};
+
+/** `true` lets the reader choose and starts on last year; `false` or nothing compares with nothing. */
+const comparisonOf = (compare: PickerOptions['compare']): Comparison =>
+  compare === true ? 'previousYear' : typeof compare === 'string' ? compare : 'none';
+
+function configure(options: PickerOptions, doc: Document, attached: boolean, granularity: Granularity): Config {
+  const period = options.mode === 'period';
+  const mode: Mode = period ? innerMode(granularity) : (options.mode ?? 'date');
+  const tabs = (options.granularities ?? GRANULARITIES).filter((g) => GRANULARITIES.includes(g));
+  const presets = options.presets ?? period;
   // An empty lang attribute counts as no language at all
   const locale = [options.locale, doc.documentElement.lang, globalThis.navigator?.language].find(Boolean) ?? 'en';
-  const time = mode === 'time' || (!!options.time && (mode === 'date' || mode === 'range'));
+  const time = !period && (mode === 'time' || (!!options.time && (mode === 'date' || mode === 'range')));
   const zone = resolveZone(options.zone);
   const hour12 = options.hour12 ?? uses12Hours(locale);
   return {
@@ -89,9 +136,11 @@ function configure(options: PickerOptions, doc: Document, attached: boolean): Co
     max: options.max ? parseDate(options.max) : null,
     months: Math.min(3, Math.max(1, options.months ?? (mode === 'range' ? 2 : 1))),
     weekNumbers: options.weekNumbers ?? mode === 'week',
-    presets: mode !== 'range' || !options.presets ? [] : options.presets === true ? PERIODS : options.presets,
+    presets: (mode !== 'range' && !period) || !presets ? [] : presets === true ? PERIODS : presets,
     inline: options.inline ?? !attached,
-    autoClose: options.autoClose ?? !time,
+    autoClose: options.autoClose ?? (!time && !period),
+    period,
+    granularities: tabs.length ? tabs : GRANULARITIES,
     hour12,
     minuteStep: Math.max(1, Math.floor(options.minuteStep ?? 1)),
     zones: (options.zones ?? []).map(resolveZone).filter(isZone),
@@ -111,8 +160,33 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
   injectStyles(root.nodeType === 9 || root.nodeType === 11 ? root : doc);
 
   let opts: PickerOptions = { ...options };
-  let cfg = configure(opts, doc, !!field);
-  let pick: Pick = readValue(opts.value, cfg.shape);
+  let gran: Granularity = 'month';
+  let comparison: Comparison = comparisonOf(opts.compare);
+  let cfg = configure(opts, doc, !!field, gran);
+
+  /** Reads a value. In the period mode it also chooses the tab: the one that fits the two days, else the one asked for. */
+  function load(value: PickerValue | Date | undefined): Pick {
+    if (opts.mode !== 'period') return readValue(value, cfg.shape);
+    const tabs = cfg.granularities;
+    const fallback = tabs.includes('custom') ? 'custom' : tabs[0];
+    const range = readValue(value, { ...cfg.shape, mode: 'range', time: false });
+    const [first, last] = range.dates;
+    if (first && last) {
+      const fit = granularityOf(first, last);
+      gran = tabs.includes(fit) ? fit : fallback;
+    } else
+      gran =
+        opts.granularity && tabs.includes(opts.granularity)
+          ? opts.granularity
+          : tabs.includes('month')
+            ? 'month'
+            : tabs[0];
+    cfg = configure(opts, doc, !!field, gran);
+    if (!first || !last) return emptyPick();
+    return gran === 'custom' ? range : { dates: [first], times: [MIDNIGHT, MIDNIGHT] };
+  }
+
+  let pick: Pick = load(opts.value);
   let view: View = baseView(cfg.shape.mode);
   let cursor: PlainDate = pick.dates[0] ?? today(cfg.shape.zone);
   let shown: PlainDate = { ...cursor, d: 1 };
@@ -130,8 +204,11 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
   ): HTMLElementTagNameMap[K] => {
     const node = doc.createElement(tag);
     for (const [key, value] of Object.entries(attrs)) {
-      if (value === null || value === undefined || value === false) continue;
-      if (key === 'class') node.className = String(value);
+      if (value === null || value === undefined) continue;
+      // ARIA states are written out: aria-selected="false" is not the same as no attribute
+      if (key.startsWith('aria-')) node.setAttribute(key, String(value));
+      else if (value === false) continue;
+      else if (key === 'class') node.className = String(value);
       else node.setAttribute(key, value === true ? '' : String(value));
     }
     node.append(...children);
@@ -157,7 +234,53 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
     return !!cfg.min && compare(last, cfg.min) < 0;
   }
 
-  const selection = (): Selection => selectionOf(pick, cfg.shape, cfg.labels, opts.format);
+  function selection(): Selection {
+    const base = selectionOf(pick, cfg.shape, cfg.labels, opts.format);
+    if (!cfg.period) return base;
+    const span = spanOf(pick, cfg.shape.mode);
+    const other = span ? comparedSpan(span[0], span[1], comparison) : null;
+    const at = (d: PlainDate): Date => new Date(instant(d, MIDNIGHT, cfg.shape.zone));
+    return {
+      ...base,
+      mode: 'period',
+      value: span ? { start: dateText(span[0]), end: dateText(span[1]) } : null,
+      granularity: gran,
+      compare: other
+        ? {
+            with: comparison,
+            start: at(other[0]),
+            end: at(addDays(other[1], 1)),
+            value: { start: dateText(other[0]), end: dateText(other[1]) },
+          }
+        : null,
+    };
+  }
+
+  /** Period mode: goes to a tab and keeps what was picked, as the period of that kind that holds its first day. */
+  function switchTo(
+    next: Granularity,
+    span: [PlainDate, PlainDate] | null = spanOf(pick, cfg.shape.mode),
+    fromReader = true,
+  ): void {
+    gran = cfg.granularities.includes(next)
+      ? next
+      : cfg.granularities.includes('custom')
+        ? 'custom'
+        : cfg.granularities[0];
+    cfg = configure(opts, doc, !!field, gran);
+    pick = !span
+      ? emptyPick()
+      : gran === 'custom'
+        ? { dates: [span[0], span[1]], times: [MIDNIGHT, MIDNIGHT] }
+        : { dates: [span[0]], times: [MIDNIGHT, MIDNIGHT] };
+    hover = null;
+    cursor = pick.dates[0] ?? now();
+    shown = { ...cursor, d: 1 };
+    view = baseView(cfg.shape.mode);
+    draw(true);
+    place();
+    publish(fromReader && !!span);
+  }
 
   function publish(fromReader: boolean): void {
     const s = selection();
@@ -222,6 +345,11 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
       last = parseDate(b);
     }
     if (!first || !last) return;
+    if (cfg.period) {
+      switchTo(typeof item === 'string' ? (PERIOD_TAB[item] ?? 'custom') : 'custom', [first, last], false);
+      done();
+      return;
+    }
     pick.dates = [first, last];
     pick.times = [MIDNIGHT, cfg.shape.time ? { h: 23, mi: 59, s: 59 } : MIDNIGHT];
     cursor = first;
@@ -512,7 +640,7 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
   function draw(keepFocus = false): void {
     const { mode, time, locale } = cfg.shape;
     const hadFocus = keepFocus || panel.contains(root.activeElement);
-    panel.className = `nv-dt${field && !cfg.inline ? ' nv-dt-pop' : ''}${opts.class ? ` ${opts.class}` : ''}`;
+    panel.className = `nv-dt${field && !cfg.inline ? ' nv-dt-pop' : ''}${opts.orientation === 'vertical' ? ' nv-dt-vertical' : ''}${opts.class ? ` ${opts.class}` : ''}`;
     panel.dir = cfg.rtl ? 'rtl' : 'ltr';
     panel.lang = locale;
     panel.dataset.theme = opts.theme ?? 'auto';
@@ -527,7 +655,7 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
 
     if (cfg.presets.length) {
       const list = el('div', { class: 'nv-dt-presets' });
-      const value = JSON.stringify(writeValue(pick, { ...cfg.shape, time: false }));
+      const value = JSON.stringify(cfg.period ? selection().value : writeValue(pick, { ...cfg.shape, time: false }));
       for (const item of cfg.presets) {
         const label = typeof item === 'string' ? cfg.labels.periods[item] : item.label;
         const range =
@@ -544,6 +672,28 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
     }
 
     const main = el('div', { class: 'nv-dt-main' });
+    if (cfg.period && cfg.granularities.length > 1) {
+      const names = new Intl.DisplayNames(locale, { type: 'dateTimeField' });
+      const field: Record<Granularity, string> = {
+        day: 'day',
+        week: 'weekOfYear',
+        month: 'month',
+        quarter: 'quarter',
+        year: 'year',
+        custom: '',
+      };
+      const tabs = el('div', { class: 'nv-dt-tabs', role: 'tablist' });
+      for (const g of cfg.granularities) {
+        const tab = el(
+          'button',
+          { type: 'button', role: 'tab', 'aria-selected': g === gran, 'data-granularity': g },
+          g === 'custom' ? cfg.labels.custom : (names.of(field[g]) ?? g),
+        );
+        tab.addEventListener('click', () => switchTo(g));
+        tabs.append(tab);
+      }
+      main.append(tabs);
+    }
     if (mode !== 'time') main.append(view === 'days' ? daysView() : cellsView());
     if (time) {
       const times = el('div', { class: 'nv-dt-times' });
@@ -568,6 +718,23 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
         row.append(select);
       } else
         row.append(el('span', {}, `${cfg.shape.zone.replace(/_/g, ' ')} (${zoneLabel(at, cfg.shape.zone, locale)})`));
+      main.append(row);
+    }
+
+    if (cfg.period && opts.compare === true) {
+      const row = el('label', { class: 'nv-dt-zone nv-dt-compare' }, el('span', {}, cfg.labels.compareTo));
+      const select = el('select', {});
+      for (const [value, label] of [
+        ['previousYear', cfg.labels.previousYear],
+        ['previousPeriod', cfg.labels.previousPeriod],
+        ['none', cfg.labels.none],
+      ] as const)
+        select.append(el('option', { value, selected: value === comparison }, label));
+      select.addEventListener('change', () => {
+        comparison = select.value as Comparison;
+        publish(complete(pick, cfg.shape.mode));
+      });
+      row.append(select);
       main.append(row);
     }
 
@@ -771,10 +938,11 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
 
   const api: Picker = {
     element: panel,
-    getValue: (): PickerValue => writeValue(pick, cfg.shape),
+    getValue: (): PickerValue => (cfg.period ? selection().value : writeValue(pick, cfg.shape)),
     getSelection: selection,
     setValue(value) {
-      pick = readValue(value, cfg.shape);
+      pick = load(value);
+      view = baseView(cfg.shape.mode);
       cursor = pick.dates[0] ?? now();
       shown = { ...cursor, d: 1 };
       if (isOpen || cfg.inline) draw();
@@ -782,12 +950,14 @@ export function createDatePicker(target: HTMLElement | string, options: PickerOp
     },
     update(next) {
       const before = cfg.shape;
-      const value =
-        'value' in next ? next.value : before.mode === (next.mode ?? before.mode) ? writeValue(pick, before) : null;
+      const sameMode = (opts.mode ?? 'date') === (next.mode ?? opts.mode ?? 'date');
+      const current = cfg.period ? selection().value : writeValue(pick, before);
+      const value = 'value' in next ? next.value : sameMode ? current : null;
       opts = { ...opts, ...next };
-      cfg = configure(opts, doc, !!field);
+      if ('compare' in next) comparison = comparisonOf(opts.compare);
+      cfg = configure(opts, doc, !!field, gran);
       // A value with its hour carries its offset: read in a new zone, it stays the same instant (Paris 14:30 is Tokyo 22:30)
-      pick = readValue(value, cfg.shape);
+      pick = load(value);
       cursor = pick.dates[0] ?? now();
       shown = { ...cursor, d: 1 };
       view = baseView(cfg.shape.mode);

@@ -42,7 +42,7 @@ const picker = createDatePicker('#start', {
 <nv-datetime mode="range" presets locale="fr" zone="Europe/Paris" name="period"></nv-datetime>
 ```
 
-Attributes: `mode`, `value`, `zone`, `zones`, `locale`, `min`, `max`, `months`, `time`, `seconds`, `minute-step`, `hour12`, `first-day`, `week-numbers`, `presets`, `inline`, `placeholder`, `accent`, `theme`, `name`, `disabled`.
+Attributes: `mode`, `value`, `zone`, `zones`, `locale`, `min`, `max`, `months`, `time`, `seconds`, `minute-step`, `hour12`, `first-day`, `week-numbers`, `presets`, `granularity`, `granularities`, `compare`, `orientation`, `inline`, `placeholder`, `accent`, `theme`, `name`, `disabled`.
 
 A range is written `2026-01-01/2026-03-31`. Several days are written `2026-01-01,2026-01-05`. The `change` event carries the selection in `event.detail`. Options that an attribute cannot carry go through the `options` property: `el.options = { disable: (date, weekday) => weekday >= 5 }`.
 
@@ -89,6 +89,7 @@ Every value is ISO 8601 text. You can store it, send it and compare it as it is.
 | `quarter` | a quarter | `2026-Q4` |
 | `year` | a year | `2026` |
 | `time` | a time of day | `14:30` |
+| `period` | a period, on a tab: day, week, month, quarter, year or free range | `{ start: '2026-10-01', end: '2026-12-31' }` |
 
 `onChange` and `getSelection()` give more than the value:
 
@@ -104,6 +105,37 @@ Every value is ISO 8601 text. You can store it, send it and compare it as it is.
 ```
 
 So a query for a quarter, a week or a range needs no date arithmetic.
+
+## The period block
+
+`mode: 'period'` is one block for the date filter of a dashboard or a report. The reader chooses the kind of period on a tab (day, week, month, quarter, year, or a free range), then the period. Whatever the tab, the value is a first and a last day. Your query does not change.
+
+```js
+createDatePicker('#period', {
+  mode: 'period',
+  granularities: ['month', 'quarter', 'year', 'custom'], // the tabs, in order; default: all six
+  granularity: 'quarter',                                // the tab to start on, without a value
+  compare: true,                                         // the reader chooses what to compare with
+  onChange: ({ value, granularity, start, end, compare }) => {
+    // value: { start: '2026-10-01', end: '2026-12-31' }, granularity: 'quarter'
+    // compare: { with: 'previousYear', start: Date, end: Date, value: { start: '2025-10-01', end: '2025-12-31' } }
+  },
+});
+```
+
+- With a value, the block opens on the tab that fits it: a whole month opens the month tab, 1 October to 31 December opens the quarter tab.
+- The pick stays when the tab changes. 4 December becomes December on the month tab, then 2026 on the year tab.
+- A ready-made period goes to its tab: "Last year" opens the year tab, "Last 7 days" the free range.
+- `compare` is `true` (the reader chooses), `'previousYear'`, `'previousPeriod'` or `'none'`. The same period last year keeps the days of the month. The previous period has as many days, just before.
+- Under a text field, the panel has an Apply button: the reader can change tab and comparison before closing.
+
+## Orientation
+
+`orientation: 'vertical'` puts the ready-made periods above the calendar and stacks the months. Use it in a side panel or a narrow column. The default, `horizontal`, puts the periods beside the calendar and the months side by side. Below 520 px wide, the panel stacks by itself.
+
+```js
+createDatePicker('#side', { mode: 'range', presets: true, orientation: 'vertical' });
+```
 
 ## Time zones
 
@@ -154,6 +186,9 @@ createDatePicker('#d', { locale: 'fr', labels: { clear: 'Vider', periods: { last
 | `months` | 1, 2 for a range | Months side by side, 1 to 3. |
 | `weekNumbers` | `false` | ISO week numbers. |
 | `presets` | `false` | `true` for the usual periods, or your list, for `range`. |
+| `granularities`, `granularity` | all six, the one that fits | Tabs of the `period` mode, and the tab to start on. |
+| `compare` | | `period` mode: `true`, `'previousYear'`, `'previousPeriod'` or `'none'`. |
+| `orientation` | `horizontal` | `vertical` stacks the periods and the months. |
 | `inline` | | Always open, in the page. |
 | `autoClose` | `true` | Close when the pick is complete. |
 | `placeholder` | | Text of the empty field. |
@@ -220,3 +255,29 @@ Everything is a CSS variable on `.nv-dt`. Set them in your stylesheet, or pass `
 ## On a server
 
 The package can be imported on a server: nothing touches the DOM until `createDatePicker` runs. The calendar helpers work everywhere: `period('lastQuarter', today('Europe/Paris'), 0)`, `isoWeek`, `monthGrid`, `instant`, `wallClock`.
+
+## Questions
+
+### Does it need a date library?
+
+No. The calendar arithmetic is in the package, and time zones, month names and digits come from the `Intl` API of the browser. There is no dependency, and no zone data to update.
+
+### How do I get a date for my database?
+
+Use `selection.start` and `selection.end`. They are `Date` instants in the time zone of the picker, and `end` is excluded: `WHERE created_at >= :start AND created_at < :end` is right for a day, a week, a quarter or a range, on days when the clock changes too.
+
+### Can the reader type a date?
+
+Yes, in ISO form: `2026-12-04`, `2026-W49`, `2026-Q4`, `14:30`. A date that does not exist or that is closed is refused, and the field shows the last valid pick again.
+
+### How do I change the first day of the week?
+
+It follows the language: Monday in France, Sunday in the United States, Saturday in Egypt. Set `firstDay` (0 Monday to 6 Sunday) to force it. The `week` mode always starts on Monday, as ISO 8601 says.
+
+### Does it work with Symfony, Laravel, Svelte or Angular?
+
+Yes, through the web component. `<nv-datetime name="start">` in a Twig or Blade form sends the ISO value under that name. Svelte and Angular use the same tag.
+
+### Is it accessible?
+
+The panel is a dialog, the calendar is a grid, each day has its full date as a name, and tabs and periods say whether they are selected. Everything works with the keyboard. Colours can be set to meet your contrast needs.

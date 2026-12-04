@@ -2,7 +2,7 @@ import { createElement, useEffect, useRef, type CSSProperties, type ReactElement
 import { createDatePicker } from './core.ts';
 import type { Picker, PickerOptions } from './types.ts';
 
-export type { Mode, Picker, PickerOptions, PickerValue, Selection } from './types.ts';
+export type { Comparison, Granularity, Mode, Picker, PickerOptions, PickerValue, Selection } from './types.ts';
 
 export interface DateTimePickerProps extends Omit<PickerOptions, 'class'> {
   /** Classes of the text field, or of the box of an inline calendar. */

@@ -5,8 +5,15 @@ import type { Labels } from './i18n.ts';
  * What the reader picks.
  * `date`: one day. `range`: a first and a last day. `multiple`: several days. `week`, `month`, `quarter`, `year`:
  * one whole period. `time`: a time of day. Add `time: true` to `date` or `range` to pick the hour too.
+ * `period`: a block with tabs (day, week, month, quarter, year, free range) that always gives a first and a last day.
  */
-export type Mode = 'date' | 'range' | 'multiple' | 'week' | 'month' | 'quarter' | 'year' | 'time';
+export type Mode = 'date' | 'range' | 'multiple' | 'week' | 'month' | 'quarter' | 'year' | 'time' | 'period';
+
+/** The tabs of the `period` mode: what kind of period the reader picks. `custom` is a free range. */
+export type Granularity = 'day' | 'week' | 'month' | 'quarter' | 'year' | 'custom';
+
+/** What a period is compared with. */
+export type Comparison = 'none' | 'previousPeriod' | 'previousYear';
 
 /**
  * A value, as ISO 8601 text.
@@ -27,6 +34,15 @@ export interface Selection {
   readonly zone: string;
   /** The pick as the field shows it. */
   readonly text: string;
+  /** `period` mode: the tab the pick was made in. */
+  readonly granularity?: Granularity;
+  /** `period` mode with `compare`: the period to compare with, its two instants and its first and last day. */
+  readonly compare?: {
+    readonly with: Comparison;
+    readonly start: Date;
+    readonly end: Date;
+    readonly value: { readonly start: string; readonly end: string };
+  } | null;
 }
 
 /** A ready-made period of your own. `range` gives the first and last day, from today's date in the zone. */
@@ -69,6 +85,14 @@ export interface PickerOptions {
   weekNumbers?: boolean;
   /** Ready-made periods beside the calendar (`range`): true for the usual ones, or your list. */
   presets?: boolean | readonly (PeriodName | CustomPeriod)[];
+  /** `period` mode: the tabs to show, in order. Default: all six. */
+  granularities?: readonly Granularity[];
+  /** `period` mode: the tab to start on. Default: the one that fits the value, else `month`. */
+  granularity?: Granularity;
+  /** `period` mode: compare with the previous period or the same period last year. `true` lets the reader choose. */
+  compare?: boolean | Comparison;
+  /** `horizontal` (default): periods beside the calendar, months side by side. `vertical`: periods above, months stacked. */
+  orientation?: 'horizontal' | 'vertical';
   /** Always open, in the page, instead of a panel under the field. Default: true when the target is not a field. */
   inline?: boolean;
   /** Close the panel when the pick is complete. Default true, false with `time`. */

@@ -1,6 +1,6 @@
 {
   "name": "@nervure/datetime",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Date and time picker from the nervure family: one day, a range, several days, a week, a month, a quarter, a year or a time, in any time zone and language. Framework-free, web component, React and Vue. No dependency.",
   "keywords": [
     "nervure",
@@ -9,6 +9,8 @@
     "datetime",
     "datetime picker",
     "date range picker",
+    "period picker",
+    "dashboard date filter",
     "time picker",
     "month picker",
     "quarter picker",

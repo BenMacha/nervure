@@ -15,6 +15,13 @@ export const pickerCss = `
 .nv-dt-presets button{text-align:start;padding:7px 10px;white-space:nowrap}
 .nv-dt-presets button:hover{background:var(--nv-dt-hover)}
 .nv-dt-presets button[aria-pressed=true]{background:var(--nv-dt-range);color:var(--nv-dt-accent);font-weight:600}
+.nv-dt-vertical{flex-direction:column}
+.nv-dt-vertical .nv-dt-presets{flex-direction:row;flex-wrap:wrap;border-inline-end:0;border-bottom:1px solid var(--nv-dt-line);min-width:0}
+.nv-dt-vertical .nv-dt-months{flex-direction:column}
+.nv-dt-tabs{display:flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--nv-dt-hover);border-radius:var(--nv-dt-radius)}
+.nv-dt-tabs button{flex:1;padding:6px 10px;white-space:nowrap;text-transform:capitalize;color:var(--nv-dt-muted)}
+.nv-dt-tabs button:hover{color:var(--nv-dt-ink)}
+.nv-dt-tabs button[aria-selected=true]{background:var(--nv-dt-bg);color:var(--nv-dt-ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
 .nv-dt-main{display:flex;flex-direction:column;gap:10px;padding:12px;min-width:0}
 .nv-dt-months{display:flex;gap:18px;flex-wrap:wrap}
 .nv-dt-month{display:flex;flex-direction:column;gap:6px}

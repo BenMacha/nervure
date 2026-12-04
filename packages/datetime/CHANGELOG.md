@@ -2,6 +2,17 @@
 
 Versions follow [semantic versioning](https://semver.org). Before 1.0, a minor version may rename an option.
 
+## 0.2.0 - 2026-12-04
+
+### Added
+- **The period block**, `mode: 'period'`: tabs for day, week, month, quarter, year and a free range (`granularities`, `granularity`). The value is always a first and a last day. It opens on the tab that fits the value, keeps the pick when the tab changes, and sends a ready-made period to its tab.
+- **Comparison**, `compare`: the same period last year or the period just before, chosen by the reader (`true`) or fixed. The selection gives `compare` with its two instants and its two days, and `granularity`.
+- **Orientation**, `orientation: 'vertical'`: periods above the calendar and months stacked, for a side panel.
+- Five more words in the 28 languages: Custom, Compare to, Same period last year, Previous period, None.
+
+### Fixed
+- ARIA states are written out (`aria-selected="false"`, `aria-pressed="true"`): they were empty attributes.
+
 ## 0.1.0 - 2026-12-04
 
 ### Added
