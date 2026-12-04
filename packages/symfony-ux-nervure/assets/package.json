@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@hotwired/stimulus": "^3.2.2",
-    "@nervure/chart": "npm:nervure@>=0.8.0 <1",
+    "@nervure/chart": "^0.15.0",
     "jsdom": "^26.1.0",
     "vitest": "^3.2.4"
   },

@@ -23,13 +23,13 @@ Highcharts is one of the oldest and most complete chart libraries. It draws in S
 
 ## Choose Highcharts when
 
-- you need a support contract and years of stability guarantees;
+- you need a support contract and years of stability guarantees
 - you need stock charts with navigator and range selector, or PDF export out of the box.
 
 ## Choose nervure when
 
-- the license must stay MIT for a commercial product;
-- charts, maps and diagrams should look like one family, from one package;
+- the license must stay MIT for a commercial product
+- charts, maps and diagrams should look like one family, from one package
 - your bundle matters: load only the charts you draw.
 
 ## Moving

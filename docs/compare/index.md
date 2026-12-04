@@ -5,7 +5,7 @@ description: nervure charts beside amCharts, Chart.js, Apache ECharts, ApexChart
 
 # nervure and the others
 
-There are good chart libraries already. This page says what each is made for, so that you choose well, even if it is not nervure. Written from their public documentation on 1 December 2026, sizes and licenses checked on 2 December 2026 from the files published on npm; [tell us](https://github.com/nervurejs/nervure/issues) what is wrong or out of date.
+There are good chart libraries already. This page says what each is made for, so that you choose well, even if it is not nervure. We wrote it from their public documentation on 1 December 2026. We checked sizes and licenses on 2 December 2026, from the files published on npm. [Tell us](https://github.com/nervurejs/nervure/issues) what is wrong or out of date.
 
 | | nervure | [amCharts 5](https://docs.amcharts.com/v5/) | [Chart.js](https://www.chartjs.org/docs/latest/) | [ECharts](https://echarts.apache.org/en/feature.html) | [ApexCharts](https://apexcharts.com/docs/) |
 |---|---|---|---|---|---|
@@ -38,9 +38,9 @@ There are good chart libraries already. This page says what each is made for, so
 
 ## Choose nervure when
 
-- you want marks that your own CSS can reach, print and inspect;
-- charts, maps and diagrams should look like one family;
-- your bundle matters: [one chart is 13 to 15 kB](/guide/size);
+- you want marks that your own CSS can reach, print and inspect
+- charts, maps and diagrams should look like one family
+- your bundle matters: [one chart is 13 to 15 kB](/guide/size)
 - you want nothing between you and the license: MIT, for everything.
 
 ## One by one

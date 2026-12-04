@@ -9,7 +9,7 @@ Thank you for helping. Bug reports, ideas, documentation and code are all welcom
 - Name a branch by its theme: `feat/kagi`, `fix/legend-wrap`, `docs/maps`.
 - One theme for each pull request, small commits with a clear sentence.
 
-When a version is ready, `dev` is merged into `main` and tagged; the tag publishes it.
+When a version is ready, `dev` is merged into `main` and tagged. The tag publishes it.
 
 ## Start
 
@@ -53,7 +53,7 @@ Node 20 or later.
 - It reads well at 300 px wide and in a dark theme.
 - The size budget of `npm run size` is a promise.
 - Write your own code. Do not copy code or examples from another chart library.
-- Map files keep one country named Palestine (`PS`); a test checks it.
+- Map files keep one country named Palestine (`PS`). A test checks it.
 
 ## Whatever tools you use
 

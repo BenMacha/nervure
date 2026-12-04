@@ -83,7 +83,7 @@ const chart = createChart(document.querySelector('#chart'), {
 });
 ```
 
-The element needs a height; the chart follows its size.
+The element needs a height. The chart follows its size.
 
 | Framework | Import |
 |---|---|
@@ -155,7 +155,7 @@ A title, a subtitle and a caption can be written in the file only.
 .sales [data-part="axes"] text { font-style: italic; }
 ```
 
-Every mark is plain SVG, and what your stylesheet changes is kept in exports. `theme` takes `'light'`, `'dark'`, `'auto'` or your own colours; `setPalette` and `setColor` change them later.
+Every mark is plain SVG, and what your stylesheet changes is kept in exports. `theme` takes `'light'`, `'dark'`, `'auto'` or your own colours. `setPalette` and `setColor` change them later.
 
 ## Figures
 
@@ -248,11 +248,11 @@ In a framework, `@nervure/chart/react/core`, `@nervure/chart/vue/core` and `@ner
 
 ## Limits
 
-Each mark is an SVG element: aim for a few thousand at most. PNG files use system fonts. Until 1.0, a minor version may change the spec; see the [changelog](CHANGELOG.md).
+Each mark is an SVG element: aim for a few thousand at most. PNG files use system fonts. Until 1.0, a minor version may change the spec. See the [changelog](CHANGELOG.md).
 
 ## Contribute
 
-Read [CONTRIBUTING](CONTRIBUTING.md) and the [roadmap](ROADMAP.md). Work happens on `dev`; `main` is what is released.
+Read [CONTRIBUTING](CONTRIBUTING.md) and the [roadmap](ROADMAP.md). Work happens on `dev`. `main` is what is released.
 
 ```bash
 npm install

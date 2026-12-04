@@ -24,7 +24,7 @@ createChart(host, {
 | `onClick` | `(name, visible) => …`: called before a name is switched; return `false` to keep it as it is |
 
 - On a side, the legend takes a column of about a quarter of the width, one name by line. Under 360 pixels wide it goes back to the bottom, so small charts keep their room.
-- `xy`, `scatter`, `pie`, `radar`, `density`, `ecdf`, `qq`, `flowmap`, `dotdensity` and `piemap` take the options. On a `pie`, `legend: true` writes a legend instead of the labels around it; `false` hides it.
+- `xy`, `scatter`, `pie`, `radar`, `density`, `ecdf`, `qq`, `flowmap`, `dotdensity` and `piemap` take the options. On a `pie`, `legend: true` writes a legend instead of the labels around it. `false` hides it.
 
 ## onClick
 

@@ -46,7 +46,7 @@ registerChart('gauge', gauge);
 
 ## Many points
 
-A scatter plot paints more than 3000 points on one canvas; axes, legend and labels stay SVG, and the tooltip finds the nearest point. Draw 100 000 points here, with a canvas and with SVG:
+A scatter plot paints more than 3000 points on one canvas. Axes, legend and labels stay SVG, and the tooltip finds the nearest point. Draw 100 000 points here, with a canvas and with SVG:
 
 <ClientOnly><DenseBench /></ClientOnly>
 

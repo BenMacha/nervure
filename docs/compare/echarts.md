@@ -22,7 +22,7 @@ ECharts covers almost everything, draws millions of points, and renders on a can
 
 ## Moving
 
-`xAxis.data` becomes `categories`; `series` keep their data:
+`xAxis.data` becomes `categories`. `series` keep their data:
 
 ```ts
 createChart(host, {
