@@ -159,7 +159,7 @@ return [
     'zoom' => false,
     'height' => 300,
     'assets' => env('NERVURE_ASSETS', 'cdn'), // cdn or vite
-    'version' => '0.15.0',   // @nervure/chart version loaded from the CDN
+    'version' => '0.15.1',   // @nervure/chart version loaded from the CDN
     'cdn' => 'https://cdn.jsdelivr.net/npm/@nervure/chart@{version}/cdn/nervure.min.js',
 ];
 ```
